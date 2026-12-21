@@ -1,7 +1,5 @@
 # SpaceMouse Manager für Windows
 
-Herausgegeben von **FPVader** ([@Vadergit](https://github.com/Vadergit)).
-
 Mit dem Manager lässt sich die **SpaceMouse Wireless 3DX-600044** über ein Micro-USB-Datenkabel ohne 3DxWare verwenden. Die App zeigt die sechs Achsen und beide Tasten an. Mit dem Testwürfel kannst du die Bewegung prüfen, bevor du Inventor öffnest.
 
 **Vorabversion 0.1.0** · USB am echten Gerät getestet. Die Navigation in Autodesk Inventor muss noch mit einer installierten Inventor-Version geprüft werden.
