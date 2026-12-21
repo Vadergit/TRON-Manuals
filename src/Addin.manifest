@@ -1,0 +1,4 @@
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+ <assemblyIdentity name="SpaceMouseInventor" version="1.0.0.0" type="win32"/>
+ <clrClass clsid="{C509B818-9D77-431B-B7E2-3022272BADC9}" name="SpaceMouseServer" threadingModel="Both" runtimeVersion="v4.0.30319"/>
+</assembly>
