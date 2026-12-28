@@ -526,178 +526,6 @@ const guides = {
     ],
   ],
 };
-let cues = [],
-  cue = 0,
-  playing = false,
-  clockId,
-  guided = false,
-  serial = 0;
-function stopTour() {
-  clearTimeout(clockId);
-  playing = false;
-  document.querySelectorAll(".play").forEach((b) => {
-    b.textContent = "▶ Abspielen";
-    b.setAttribute("aria-pressed", "false");
-  });
-}
-function enhance(actions) {
-  stopTour();
-  addStores();
-  cue = 0;
-  cues = guides[m + (idx + 1)] || guides[m + s.p + "a"] || [];
-  const card = $(".left .card"),
-    section = $(".info section");
-  if (cues.length) {
-    card.insertAdjacentHTML(
-      "afterbegin",
-      '<div class="mode"><button class="on" onclick="setGuide(true)">Ablauf</button><button onclick="setGuide(false)">Originalzeichnung</button></div><div class="demo"></div>',
-    );
-    section.querySelectorAll(".action").forEach((b) => b.remove());
-    section.insertAdjacentHTML(
-      "beforeend",
-      cues
-        .map(
-          ([label, box, points, text], i) =>
-            `<button class="action task" onclick="selectCue(${i},true)"><span class="num">${i + 1}</span><span><b>${label}</b><span class="tasktext">${text}</span></span></button>`,
-        )
-        .join(""),
-    );
-    setGuide(true);
-  } else {
-    guided = false;
-    if (actions.length > 1) {
-      section.querySelectorAll(".action").forEach((el, i) => {
-        const b = document.createElement("button");
-        b.className = "action task plain";
-        b.innerHTML = el.innerHTML;
-        b.onclick = () => selectCue(i, true);
-        el.replaceWith(b);
-      });
-      card.insertAdjacentHTML("afterend", '<div class="simpleTour"></div>');
-      selectCue(0);
-    }
-  }
-}
-function setGuide(on) {
-  stopTour();
-  guided = on;
-  $(".left .card").classList.toggle("guiding", on);
-  document
-    .querySelectorAll(".mode button")
-    .forEach((b, i) => b.classList.toggle("on", i === +!on));
-  if (on) selectCue(cue);
-}
-function tourLength() {
-  return cues.length || document.querySelectorAll(".task").length;
-}
-function tourControls() {
-  const n = tourLength();
-  return `<div class="tourControls"><button class="play" aria-pressed="${playing}" onclick="playTour()">${playing ? "Ⅱ Pause" : "▶ Abspielen"}</button>${cues.length ? btn("reset", "selectCue(cue,true)", "Animation wiederholen") : ""}<div class="pair">${btn("left", "selectCue(cue-1,true)", "Zurück im Ablauf", cue === 0)}<strong>${cue + 1} / ${n}</strong>${btn("right", "selectCue(cue+1,true)", "Weiter im Ablauf", cue === n - 1)}</div></div><div class="segments">${Array.from({ length: n }, (_, i) => `<button class="${i <= cue ? "fill" : ""}" aria-label="Teilschritt ${i + 1}" onclick="selectCue(${i},true)"></button>`).join("")}</div>`;
-}
-function selectCue(i, manual = false) {
-  if (i < 0 || i >= tourLength()) return;
-  if (manual) stopTour();
-  cue = i;
-  if (cues.length && !guided) {
-    setGuide(true);
-    return;
-  }
-  const tasks = document.querySelectorAll(".task");
-  tasks.forEach((b, j) => {
-    b.classList.toggle("chosen", i === j);
-    b.setAttribute("aria-current", i === j ? "step" : "false");
-  });
-  if (cues.length) {
-    document
-      .querySelectorAll(".demo")
-      .forEach((d) => (d.innerHTML = frame(d.closest("dialog") != null)));
-  } else if ($(".simpleTour")) {
-    $(".simpleTour").innerHTML =
-      `<div class="activeText">${tasks[i].textContent.slice(String(i + 1).length)}</div>` +
-      tourControls();
-  }
-}
-function playTour() {
-  if (playing) {
-    stopTour();
-    document
-      .querySelectorAll(".demo *")
-      .forEach((el) => (el.style.animationPlayState = "paused"));
-    return;
-  }
-  playing = true;
-  function advance(next) {
-    selectCue(next);
-    clockId = setTimeout(
-      () => {
-        if (cue + 1 < tourLength()) advance(cue + 1);
-        else stopTour();
-      },
-      Math.max(
-        4500,
-        document.querySelector(".task.chosen").textContent.length * 56,
-      ),
-    );
-  }
-  advance(cue === tourLength() - 1 ? 0 : cue);
-}
-function bigDemo() {
-  stopTour();
-  modal(s.title, '<div class="demo"></div>', true);
-  selectCue(cue);
-}
-function frame(big) {
-  const [label, [x, y, w, h], targets, text] = cues[cue],
-    uid = "g" + serial++;
-  const special = m === "H" && idx === 4;
-  const clean = m === "H" && [10, 11, 12, 23, 38].includes(s.p);
-  const src = clean ? "diagramH" + s.p + ".png" : m + s.p + ".webp";
-  const graphic = targets
-    .map(([cx, cy, r, tx, ty], j) => {
-      let line = "";
-      if (tx !== undefined) {
-        const angle = (Math.atan2(ty - cy, tx - cx) * 180) / Math.PI,
-          L = Math.hypot(ty - cy, tx - cx),
-          size = Math.min(L * 0.58, w * 0.105),
-          thick = Math.max(1.2, w * 0.007);
-        line = `<g transform="translate(${cx} ${cy}) rotate(${angle})"><path d="M0 0H${L}" stroke="white" stroke-width="${thick * 2}"/><path class="flow" d="M0 0H${L}" stroke="#f45110" stroke-width="${thick}" stroke-dasharray="${thick * 2} ${thick}"/><path d="M${L} 0l-${thick * 3} -${thick * 2}v${thick * 4}Z" fill="#e64202"/><g class="runner" style="--travel:${L * 0.9}px;animation-delay:${j * 0.18}s"><path d="M0 0L-10 -6V6Z" transform="scale(${size / 16})" stroke="white" stroke-width=".8" fill="#ff580e"/></g></g>`;
-      }
-      return `<g><circle class="halo" cx="${cx}" cy="${cy}" r="${r}" fill="#ff671620" stroke="white" stroke-width="5" vector-effect="non-scaling-stroke"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f45110" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${line}</g>`;
-    })
-    .join("");
-  return `<div class="demoTitle"><span>${label}</span>${big ? "" : btn("expand", "bigDemo()", "Ablauf vergrössern")}</div>
- <div class="focusPicture ${special ? "split" : ""}"><svg aria-label="${label}" role="img" viewBox="${x} ${y} ${w} ${h}"><defs><clipPath id="${uid}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${uid})"><image x="36" y="97" width="523" height="709" href="assets/${src}" preserveAspectRatio="none"/>${graphic}</g></svg>${special ? sectionView(uid) : ""}</div>
- <div class="activeText" aria-live="polite">${text}</div>${tourControls()}`;
-}
-dialog.addEventListener("close", () => {
-  if (dialog.querySelector(".demo")) stopTour();
-});
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stopTour();
-});
-function sectionView(uid) {
-  const motion = ["", "extract", "loose", "insert", ""][cue];
-  return `<svg class="cross" viewBox="0 0 200 270" role="img" aria-label="Schematischer Schnitt. Schraube E von unten, Schraube D bleibt montiert.">
- <defs>
- <linearGradient id="steel${uid}"><stop stop-color="#727f8b"/><stop offset=".23" stop-color="#f2f6fa"/><stop offset=".54" stop-color="#a4aeb7"/><stop offset=".88" stop-color="#dce2e9"/><stop offset="1" stop-color="#65737f"/></linearGradient>
- <linearGradient id="bolt${uid}"><stop stop-color="#131922"/><stop offset=".33" stop-color="#596573"/><stop offset=".8" stop-color="#202832"/><stop offset="1" stop-color="#070d15"/></linearGradient>
- <pattern id="thread${uid}" width="16" height="3.5" patternUnits="userSpaceOnUse"><path d="M0 3.5L16 0" stroke="#050b14" stroke-width="1.3"/><path d="M0 5L16 1.5" stroke="white" stroke-opacity=".45" stroke-width=".7"/></pattern></defs>
- <g font-family="Arial" font-size="11" fill="#5b6570"><text x="100" y="14" text-anchor="middle" font-weight="bold" letter-spacing="1.1">SCHNITT · SCHEMA</text>
- <path d="M100 26V250" stroke="#9ba5b2" stroke-dasharray="4 4"/>
- <rect x="56" y="34" width="70" height="43" rx="6" fill="url(#bolt${uid})"/><path d="M56 40H24Q6 56 24 70H56" fill="#505966"/><circle cx="29" cy="55" r="8.5" fill="#fff"/>
- <path d="M126 51H88V42H77V69H88V60H126Z" fill="#0a1016"/><path d="M126 55H148" stroke="#7c8690"/><text x="153" y="58" font-weight="bold">D</text>
- <path d="M66 84Q66 80 70 80H130V93H181V115H130V130H66Z" fill="url(#steel${uid})" stroke="#86909a"/>
- <path d="M77 80h46v14H77zM77 116h46v14H77z" fill="#85919b" stroke="#475563"/><rect x="83" y="94" width="34" height="22" fill="#c6a659"/>
- <path d="M92 77H108V131H92Z" fill="#f6f8fa"/><path d="M92 77V63H108V77" fill="#090f18"/>
- <g class="screw ${motion}">
- <path d="M94 65L96 63H104L106 65V131H94Z" fill="url(#bolt${uid})"/><rect x="94" y="65" width="12" height="24" fill="url(#thread${uid})"/>
- ${cue >= 2 ? '<path d="M94 69L106 66V76L94 79Z" fill="#1379ee" opacity=".9"/>' : ""}
- <rect x="89" y="130" width="22" height="14" rx="2" fill="url(#bolt${uid})"/><path d="M90 142H110" stroke="#687587"/>
- <path d="M115 137H133" stroke="#fa5818"/><circle cx="142" cy="137" r="9" fill="#ed500f"/><text x="142" y="141" font-size="11" font-weight="bold" text-anchor="middle" fill="white">E</text></g>
- ${cue == 2 ? '<path d="M54 169H88" stroke="#1971dd"/><text x="52" y="172" text-anchor="end" fill="#1264c3">243</text>' : ""}
- ${cue == 1 || cue == 3 ? '<path d="M68 155V221m-6-6 6 6 6-6" stroke="#ff591b" fill="none" stroke-width="2" transform="' + (cue == 3 ? "rotate(180 68 188)" : "") + '"/>' : ""}
- </g></svg>`;
-}
 Object.assign(guides, {
   H14a: [
     [
@@ -976,4 +804,251 @@ Object.assign(guides, {
       "Vergleiche die seitlichen Positionen der A- und B-Schrauben mit der Legende. Beachte auch die zuvor lose angesetzten Rahmenschrauben.",
     ],
   ],
+});
+let cues = [],
+  actionsNow = [],
+  cue = 0,
+  guided = false,
+  key3d = "",
+  position = 0,
+  rate = 1,
+  running = false,
+  raf = 0;
+let fitObserver;
+let lastFrame = 0,
+  modelError = false;
+const motionOK = () =>
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function releaseView() {
+  fitObserver?.disconnect();
+  stopTour();
+  window.Mechanics?.clear();
+  $("main .view")?.cleanup();
+  document.body.classList.remove("bigScene");
+}
+function stepPicker() {
+  modal(
+    "Schritt wählen",
+    `<form class="jumpForm"><input type="number" min="1" max="${steps.length}" required placeholder="1 – ${steps.length}" aria-label="Schrittnummer"><button class="light">Öffnen</button></form>` +
+      chapters
+        .map(
+          (c) =>
+            `<h3>${c}</h3>` +
+            steps
+              .map((x, i) =>
+                x.c === c
+                  ? `<button class="hit ${i === idx ? "active" : ""}" onclick="go(${i})"><b>${pad(i + 1)}</b><span>${x.title}</span>${done.includes(i) ? icon("check") : ""}</button>`
+                  : "",
+              )
+              .join(""),
+        )
+        .join(""),
+  );
+  dialog.querySelector("form").onsubmit = (e) => {
+    e.preventDefault();
+    go(dialog.querySelector("input").valueAsNumber - 1);
+  };
+}
+function enhance(actions) {
+  addStores();
+  const code = m + (idx + 1),
+    ref = m + s.p + "a";
+  key3d = guides[code] ? code : ref;
+  cues = guides[key3d] || [];
+  const models = {
+    H8: ["Welle einschieben", "Klemmung prüfen", "Scheibe E zurücklegen"],
+    N6: ["Welle einschieben", "Klemmung prüfen"],
+    H14: ["Pitchschieber ansehen", "Rückseite prüfen"],
+  };
+  if (models[code]) {
+    key3d = code;
+    cues = actions.map((text, i) => [models[code][i], null, null, text]);
+  }
+  if (hero()) {
+    key3d = "H1";
+    cues = actions.map((text, i) => [
+      ["Zentralstück prüfen", "Dämpfer vergleichen", "Sitz kontrollieren"][i],
+      null,
+      null,
+      text,
+    ]);
+  }
+  actionsNow = cues.length
+    ? cues.map(([label, , , text]) => ({ label, text }))
+    : actions.map((text, i) => ({
+        label: actions.length > 1 ? "Handgriff " + (i + 1) : "Montage",
+        text,
+      }));
+  cue = Math.min(
+    actionsNow.length - 1,
+    Math.max(0, (parseInt(location.hash.split("-")[2], 10) || 1) - 1),
+  );
+  const modelAvailable = cues.length && window.Mechanics && !modelError;
+  $(".sceneHead").innerHTML =
+    `<div class="switcher">${modelAvailable ? `<button onclick="setGuide(true)">${icon("cube", 16)} 3D</button>` : ""}<button onclick="setGuide(false)">${icon("book", 16)} Zeichnung</button></div><div class="pair sceneRight"><span class="schema">3D-Schema</span>${btn("expand", "expandScene()", "Ansicht vergrössern")}</div>`;
+  $(".player").innerHTML =
+    `<div class="cameraBar"><span>Ziehen zum Drehen</span><div class="controls"><button title="Verkleinern" onclick="Mechanics.adjust(.8)">${icon("minus", 16)}</button><button title="Vergrössern" onclick="Mechanics.adjust(1.25)">${icon("plus", 16)}</button><button title="Ansicht zurücksetzen" onclick="Mechanics.reset()">${icon("reset", 16)}</button></div></div>
+ <div class="timeline"><button class="play" onclick="togglePlayback()" aria-label="Abspielen"></button><input type="range" aria-label="Animationsposition" min="0" max="1000" step="1" value="0" oninput="stopTour();seekMovie(this.value/1000)"><button class="rate" title="Tempo ändern" onclick="changeSpeed()">${rate}×</button><button title="Wiederholen" onclick="startMovie(0)">${icon("reset", 17)}</button></div>`;
+  $(".flowHead").innerHTML =
+    `<div class="between"><b></b><button onclick="showActions()">${icon("list", 16)} Ablauf</button></div><div class="stepTicks">${actionsNow.map((x, i) => `<button class="task" aria-label="${i + 1} · ${htmlText(x.label)}" title="${htmlText(x.label)}" onclick="selectCue(${i})"></button>`).join("")}</div>`;
+  guided = !!modelAvailable;
+  selectCue(cue, false);
+  const card = $(".stagecard"),
+    desk = $(".desk"),
+    instructions = $(".instructions");
+  fitObserver = new ResizeObserver(() => {
+    const h =
+      innerHeight -
+      (desk.getBoundingClientRect().top + scrollY) -
+      instructions.offsetHeight -
+      24;
+    card.style.setProperty("--available", h + "px");
+  });
+  for (const e of [instructions, $(".heading"), document.documentElement])
+    fitObserver.observe(e);
+}
+function showActions() {
+  modal(
+    s.title,
+    actionsNow
+      .map(
+        (x, i) =>
+          `<button class="hit ${cue === i ? "active" : ""}" onclick="dialog.close();selectCue(${i})"><b class="num">${i + 1}</b><span>${x.label}<small>${x.text}</small></span></button>`,
+      )
+      .join(""),
+  );
+}
+function expandScene() {
+  document.body.classList.toggle("bigScene");
+  const expanded = document.body.classList.contains("bigScene"),
+    b = $(".sceneRight .square");
+  b.innerHTML = icon(expanded ? "close" : "expand");
+  b.title = expanded ? "Ansicht verkleinern" : "Ansicht vergrössern";
+  b.setAttribute("aria-label", b.title);
+}
+function selectCue(i, remember = true) {
+  if (i < 0 || i >= actionsNow.length) return;
+  stopTour();
+  cue = i;
+  const n = actionsNow.length,
+    doneHere = done.includes(idx),
+    end = i === n - 1;
+  if (remember) {
+    const fragment = "#" + m + "-" + (idx + 1) + (i ? "-" + (i + 1) : "");
+    try {
+      history.replaceState(null, "", fragment);
+    } catch {}
+  }
+  $(".flowHead b").textContent = "Teil " + (i + 1) + " von " + n;
+  document.querySelectorAll(".stepTicks button").forEach((b, j) => {
+    b.classList.toggle("lit", j <= i);
+    b.setAttribute("aria-current", j === i ? "step" : "false");
+  });
+  const a = actionsNow[i];
+  $(".focusStep").innerHTML =
+    `<h2>${a.label}</h2><p>${a.text}</p>${hero() && hard ? "<small>Optionale Dämpfer, separat erhältlich.</small>" : ""}`;
+  $(".miniFlow").innerHTML =
+    cues.length && n > 1
+      ? "<div>" +
+        actionsNow
+          .map(
+            (item, j) =>
+              '<button onclick="selectCue(' +
+              j +
+              ')" aria-current="' +
+              (i === j ? "step" : "false") +
+              '"><b>' +
+              (j + 1) +
+              "</b>" +
+              htmlText(item.label) +
+              "</button>",
+          )
+          .join("") +
+        "</div>"
+      : "";
+  if (hero() && !hard)
+    $(".focusStep").insertAdjacentHTML(
+      "beforeend",
+      "<small>Explosionsansicht zur Orientierung. Vormontiert lassen.</small>",
+    );
+  $(".move").innerHTML =
+    `<div class="pair">${btn("left", i ? "selectCue(cue-1)" : "go(idx-1)", "Zurück", !i && !idx)}
+ <button class="primary" onclick="${!end ? "selectCue(cue+1)" : !doneHere ? "mark()" : idx + 1 === steps.length ? "service()" : "go(idx+1)"}">${!end ? "Weiter" : !doneHere ? "Abschliessen & weiter" : idx + 1 === steps.length ? "Zur Wartung" : "Nächster Schritt"} ${icon(end && !doneHere ? "check" : "arrow")}</button></div>
+ <button class="direct" onclick="${doneHere || !end ? "mark()" : idx + 1 === steps.length ? "service()" : "go(idx+1)"}">${doneHere ? "✓ Erledigt · rückgängig" : !end ? "Schritt abschliessen & weiter" : "Ohne Abhaken weiter"}</button>`;
+  setGuide(guided);
+}
+function setGuide(on) {
+  stopTour();
+  guided = on && !!cues.length && !modelError;
+  $(".stagecard").classList.toggle("is3d", guided);
+  document
+    .querySelectorAll(".switcher button")
+    .forEach((b, i, list) =>
+      b.classList.toggle("chosen", guided ? i === 0 : i === list.length - 1),
+    );
+  if (!guided) {
+    window.Mechanics?.clear();
+    return;
+  }
+  try {
+    Mechanics.open($(".space"), key3d, cue, hard);
+    seekMovie(0);
+    if (motionOK()) startMovie(0);
+  } catch (error) {
+    console.warn("3D nicht verfügbar", error);
+    modelError = true;
+    setGuide(false);
+    $(".switcher").firstElementChild.remove();
+    $(".schema").textContent = "3D nicht verfügbar";
+    $(".schema").style.display = "inline";
+  }
+}
+function seekMovie(t) {
+  position = Math.min(1, Math.max(0, t));
+  const range = $(".timeline input");
+  range.value = position * 1000;
+  range.style.setProperty("--played", position * 100 + "%");
+  Mechanics.seek(position);
+}
+function changeSpeed() {
+  rate = rate === 1 ? 0.5 : rate === 0.5 ? 0.25 : 1;
+  $(".rate").textContent = rate + "×";
+}
+function stopTour() {
+  running = false;
+  cancelAnimationFrame(raf);
+  const b = $(".play");
+  if (b) {
+    b.innerHTML =
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg>';
+    b.setAttribute("aria-label", "Abspielen");
+  }
+}
+function startMovie(start) {
+  stopTour();
+  running = true;
+  seekMovie(start);
+  const b = $(".play");
+  b.innerHTML =
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';
+  b.setAttribute("aria-label", "Pause");
+  lastFrame = performance.now() + 150;
+  const duration = key3d === "H4" && cue === 3 ? 8800 : 4600;
+  function tick(now) {
+    if (!running) return;
+    if (now >= lastFrame) {
+      seekMovie(position + (Math.min(100, now - lastFrame) * rate) / duration);
+      lastFrame = now;
+    }
+    if (position < 1) raf = requestAnimationFrame(tick);
+    else stopTour();
+  }
+  raf = requestAnimationFrame(tick);
+}
+function togglePlayback() {
+  if (running) stopTour();
+  else startMovie(position >= 1 ? 0 : position);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopTour();
 });

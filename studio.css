@@ -1,0 +1,679 @@
+body {
+  --top: 60px;
+  --side: 248px;
+  background: #f4f6f8;
+}
+header {
+  padding: 0 24px;
+}
+header img {
+  width: 77px;
+}
+nav .navSearch {
+  display: none;
+}
+.model {
+  padding: 15px 19px;
+}
+.model img {
+  height: 65px;
+  margin: 4px 0;
+}
+.model button {
+  font-size: 16px;
+}
+nav {
+  padding-top: 5px;
+}
+nav .sub {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+main:has(.desk) {
+  padding: 19px clamp(16px, 2.1vw, 40px) 34px;
+}
+main:has(.desk) .heading {
+  margin: 0 0 16px;
+}
+.heading h1 {
+  font-size: clamp(23px, 2.1vw, 34px);
+  line-height: 1.15;
+  margin-top: 4px;
+}
+.jump {
+  gap: 5px;
+  padding: 8px 2px;
+  font-weight: 500;
+}
+.jumpForm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+#popup .jumpForm input {
+  margin: 0;
+}
+#popup h3 {
+  margin: 18px 0 8px;
+}
+.desk {
+  --panel: clamp(444px, calc(100dvh - 220px), 760px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(305px, 29vw, 430px);
+  gap: 16px;
+  align-items: stretch;
+}
+.stagecard,
+.instructions {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.stagecard {
+  min-height: var(--panel);
+  background: white;
+}
+.stagecard.is3d {
+  background: radial-gradient(
+    ellipse at 45% 34%,
+    #fff 8%,
+    #f5f7fa 66%,
+    #e6eaf0 100%
+  );
+}
+.sceneHead {
+  padding: 14px 17px;
+  position: relative;
+  z-index: 1;
+}
+.switcher {
+  background: #e6eaf0;
+  border-radius: 9px;
+  display: flex;
+  padding: 3px;
+}
+.switcher button {
+  color: #5d6978;
+  padding: 7px 12px;
+  gap: 6px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.switcher .chosen {
+  color: #151d28;
+  background: white;
+  box-shadow: 0 1px 4px #15243b1f;
+}
+.schema,
+.cameraBar span {
+  font-size: 12px;
+  color: #677487;
+}
+.stagecard:not(.is3d) :is(.player, .space, .schema),
+.stagecard.is3d :is(.view, .sectionpick),
+.stagecard .toolbar {
+  display: none;
+}
+.stagecard .view,
+.stagecard .view.short {
+  height: auto;
+  flex: 1;
+  min-height: 215px;
+}
+.stagecard .view .stage {
+  position: absolute;
+  inset: 0;
+}
+.stagecard .bottom {
+  bottom: 8px;
+  left: 12px;
+}
+.space {
+  position: relative;
+  flex: 1;
+  min-height: 200px;
+  isolation: isolate;
+}
+.space:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(#6570843b 0.75px, transparent 0.9px) 50% 50% /
+    18px 18px;
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  z-index: -2;
+}
+.space:after {
+  position: absolute;
+  content: "";
+  left: 18%;
+  right: 18%;
+  bottom: -1%;
+  height: 9%;
+  background: radial-gradient(ellipse, #2f415624, transparent 69%);
+  filter: blur(5px);
+  z-index: -1;
+}
+.space canvas {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.space canvas:active {
+  cursor: grabbing;
+}
+.cameraBar,
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 6px 17px;
+  justify-content: space-between;
+}
+.cameraBar .controls {
+  background: #ffffffdb;
+}
+.timeline {
+  padding: 12px 18px;
+  background: #fff;
+  border-top: 1px solid #dce1e8;
+}
+.timeline .play {
+  min-width: 0;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  padding: 0;
+  flex-shrink: 0;
+}
+.timeline .rate {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  width: 42px;
+}
+.timeline input {
+  appearance: none;
+  height: 26px;
+  min-width: 32px;
+  flex: 1;
+  background: linear-gradient(
+      to right,
+      var(--orange) var(--played),
+      #e0e4e8 var(--played)
+    )
+    center / 100% 5px no-repeat;
+  cursor: pointer;
+  margin: 0;
+}
+.timeline input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow:
+    0 0 0 2px white,
+    0 1px 5px #0003;
+}
+.timeline input::-moz-range-thumb {
+  border: 2px solid white;
+  background: var(--orange);
+  border-radius: 50%;
+}
+.stagecard .variants {
+  background: white;
+  padding: 9px 6px;
+}
+.stagecard .variants button {
+  padding: 5px 10px;
+}
+.instructions {
+  padding: clamp(16px, 1.65vw, 27px);
+}
+.flowHead .between {
+  font-size: 13px;
+  color: #536171;
+}
+.flowHead b {
+  letter-spacing: 0.3px;
+}
+.flowHead button {
+  font-size: 13px;
+  color: #4b5869;
+}
+.stepTicks {
+  display: flex;
+  gap: 6px;
+  margin: 5px 0 12px;
+}
+.stepTicks .task {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  height: 21px;
+  border: none;
+  background: linear-gradient(#e6e9ed, #e6e9ed) center / 100% 5px no-repeat;
+}
+.stepTicks .lit,
+.stepTicks .task:hover {
+  background-image: linear-gradient(var(--orange), var(--orange));
+}
+.focusStep {
+  padding: 0 0 14px;
+}
+.focusStep h2 {
+  font-size: clamp(19px, 1.6vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+.focusStep p {
+  color: #34404d;
+  font-size: clamp(15px, 1.14vw, 18px);
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+.stopnote {
+  font-size: 13px;
+  line-height: 1.45;
+  border-left: 3px solid #e56420;
+  padding: 9px 11px;
+  background: #fff3e9;
+  color: #773704;
+  margin-bottom: 12px;
+}
+.supplies {
+  display: grid;
+  gap: 13px;
+  margin-top: auto;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+.supplies > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.supplies svg {
+  box-sizing: content-box;
+  padding: 9px;
+  background: #f1f4f7;
+  border-radius: 9px;
+}
+.supplies .lock svg {
+  background: #e9f3ff;
+  color: #1765c4;
+}
+.supplies small {
+  display: block;
+  margin-top: 2px;
+}
+.move {
+  margin-top: 6px;
+}
+.move .square {
+  height: 46px;
+  width: 46px;
+}
+.move .primary {
+  height: 46px;
+  padding: 6px 10px;
+}
+.move .direct {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: #586572;
+  margin-top: 12px;
+}
+.move .direct:hover {
+  color: #d84810;
+}
+.under .foot {
+  justify-content: flex-start;
+  padding: 15px 0 18px;
+  gap: 22px;
+}
+.under .parts {
+  margin: 0;
+  scroll-margin-top: calc(var(--top) + 12px);
+}
+.bigScene {
+  overflow: hidden;
+}
+.bigScene .stagecard {
+  position: fixed;
+  inset: 8px;
+  z-index: 20;
+  box-shadow: 0 0 0 20px #13181e;
+  min-height: 0;
+}
+@media (min-width: 1021px) and (max-width: 1200px) {
+  body {
+    --side: 224px;
+  }
+  .model button {
+    font-size: 14px;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr) 306px;
+  }
+  .sceneHead {
+    padding: 11px;
+  }
+  .switcher button {
+    padding: 6px 9px;
+  }
+}
+@media (min-width: 761px) and (max-height: 765px) {
+  body {
+    --top: 52px;
+  }
+  header img {
+    width: 68px;
+  }
+  main:has(.desk) {
+    padding-top: 12px;
+  }
+  main:has(.desk) .heading {
+    margin-bottom: 12px;
+  }
+  .heading h1 {
+    font-size: 24px;
+  }
+  .desk {
+    --panel: clamp(377px, calc(100dvh - 183px), 560px);
+  }
+  .instructions {
+    padding: 15px 18px;
+  }
+  .stepTicks {
+    margin: 1px 0 5px;
+  }
+  .focusStep {
+    padding-bottom: 10px;
+  }
+  .focusStep p {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 6px;
+  }
+  .supplies {
+    padding: 10px 0;
+    gap: 9px;
+    font-size: 13px;
+  }
+  .move .direct {
+    margin-top: 9px;
+  }
+  .sceneHead {
+    padding: 10px 14px;
+  }
+  .timeline {
+    padding: 8px 16px;
+  }
+  .stagecard .variants {
+    padding: 5px;
+  }
+  .stopnote {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 880px) {
+  .schema {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    --top: 50px;
+  }
+  header img {
+    width: 61px;
+  }
+  main:has(.desk) {
+    padding: 10px 10px 30px;
+  }
+  main:has(.desk) .heading {
+    margin-bottom: 10px;
+    padding-left: 4px;
+  }
+  .heading h1 {
+    font-size: 22px;
+    letter-spacing: -0.6px;
+    margin-top: 6px;
+  }
+  .heading .bar {
+    top: -4px;
+  }
+  .jump {
+    padding: 4px 2px;
+    gap: 3px;
+  }
+  .desk {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stagecard {
+    min-height: 0;
+    height: clamp(265px, calc(100svh - 490px), 56svh);
+  }
+  .space,
+  .stagecard .view,
+  .stagecard .view.short {
+    min-height: 100px;
+  }
+  .sceneHead {
+    padding: 6px 10px;
+  }
+  .sceneHead .square,
+  .cameraBar .controls button {
+    width: 30px;
+    height: 30px;
+    padding: 4px;
+  }
+  .switcher button {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .cameraBar {
+    padding: 2px 12px 5px;
+  }
+  .cameraBar span {
+    font-size: 11px;
+  }
+  .timeline {
+    padding: 6px 12px;
+    gap: 9px;
+  }
+  .timeline .play {
+    width: 32px;
+    height: 32px;
+  }
+  .stagecard .variants {
+    padding: 4px;
+  }
+  .stagecard .variants button {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  .instructions {
+    padding: 12px 14px;
+  }
+  .stepTicks {
+    margin: 0 0 4px;
+  }
+  .flowHead .between,
+  .flowHead button {
+    font-size: 12px;
+  }
+  .focusStep h2 {
+    font-size: 18px;
+  }
+  .focusStep p {
+    font-size: 14px;
+    line-height: 1.38;
+    margin-top: 5px;
+  }
+  .focusStep {
+    padding-bottom: 10px;
+  }
+  .supplies {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .supplies > div {
+    flex: 1;
+    gap: 6px;
+    font-size: 12px;
+    align-items: flex-start;
+  }
+  .supplies svg {
+    padding: 4px;
+    width: 15px;
+    height: 15px;
+  }
+  .supplies small {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .move {
+    margin-top: 0;
+  }
+  .move .direct {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  .move .primary,
+  .move .square {
+    height: 41px;
+  }
+  .under .foot {
+    padding: 14px 0;
+    gap: 10px;
+    font-size: 11px;
+    justify-content: space-between;
+  }
+  .bigScene .stagecard {
+    height: auto;
+  }
+  .stopnote {
+    font-size: 12px;
+    margin-bottom: 8px;
+    padding: 6px;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .stagecard {
+    height: 240px;
+  }
+  .cameraBar {
+    position: absolute;
+    right: 0;
+    top: 4px;
+    padding-right: 47px;
+  }
+  .cameraBar span {
+    display: none;
+  }
+  .instructions {
+    padding: 9px 13px;
+  }
+  .flowHead .between {
+    font-size: 11px;
+  }
+  .stepTicks .task {
+    height: 13px;
+  }
+  .heading h1 {
+    font-size: 20px;
+  }
+  .focusStep p {
+    font-size: 13px;
+  }
+  .move .direct {
+    margin-top: 6px;
+  }
+  .supplies {
+    padding: 7px 0;
+  }
+}
+.focusStep small {
+  display: block;
+  margin-top: 8px;
+  color: #566679;
+}
+.miniFlow {
+  flex: 1;
+  container-type: size;
+}
+.miniFlow > div {
+  display: none;
+}
+@container (min-height:115px) {
+  .miniFlow > div {
+    display: grid;
+    gap: 3px;
+  }
+  .miniFlow > div:has(button:nth-child(4)) {
+    display: none;
+  }
+  .miniFlow button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #586572;
+    text-align: left;
+    height: 33px;
+    border-radius: 7px;
+    padding: 0 8px;
+  }
+  .miniFlow button b {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef1f5;
+    font-size: 11px;
+    height: 21px;
+    width: 21px;
+  }
+  .miniFlow button[aria-current="step"],
+  .miniFlow button:hover {
+    color: #ac390c;
+    background: #fff1ea;
+  }
+  .miniFlow button[aria-current="step"] b {
+    background: #fb5817;
+    color: white;
+  }
+}
+@container (min-height:150px) {
+  .miniFlow > div:has(button:nth-child(4)):not(:has(button:nth-child(5))) {
+    display: grid;
+  }
+}
+@container (min-height:190px) {
+  .miniFlow > div:has(button:nth-child(5)) {
+    display: grid;
+  }
+}
+@media (max-width: 760px) {
+  .miniFlow {
+    display: none;
+  }
+  body:not(.bigScene) .stagecard {
+    height: clamp(224px, var(--available, 36svh), 58svh);
+  }
+}

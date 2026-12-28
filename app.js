@@ -78,9 +78,10 @@ function save() {
 }
 function route() {
   stopTour();
+  releaseView();
   let maint = location.hash.match(/^#([HN])-wartung$/);
   inService = !!maint;
-  let [, code, no] = location.hash.match(/^#([HN])-(\d+)$/) || [];
+  let [, code, no] = location.hash.match(/^#([HN])-(\d+)(?:-\d+)?$/) || [];
   m = maint?.[1] || code || cache.m || "H";
   let h = m == "H";
   db = h ? H : N;
@@ -204,7 +205,7 @@ function page(p) {
 function help() {
   modal(
     "Über dieses Handbuch",
-    `<p>Konzeptversion für den ${model}. Lies vor der Montage die Sicherheitshinweise und die vollständige Originalseite. Bei Widersprüchen zuerst TRON kontaktieren. Diese Fassung ist technisch noch nicht freigegeben.</p><p>Die blauen Hinweise beziehen sich auf die markierten Verbindungen im Original. Ein fehlender Hinweis bedeutet keine Freigabe zur Montage ohne Sicherung.</p><p>* Geschätzte Schlüsselweiten für übliche Schraubenköpfe. Prüfe den Sitz direkt an der Schraube.</p><p>Mit ← und → blättern, mit ⌘ K oder Strg K suchen. Der Fortschritt bleibt lokal in diesem Browser. Varianten kannst du überspringen.</p><div class="pair row"><button class="light" onclick="prep()">Sicherheit</button><a class="light" target="_blank" href="${orig(s.p)}">Original-PDF</a><button class="light" onclick="resetProgress()">Fortschritt zurücksetzen</button></div>`,
+    `<p>Konzeptversion für den ${model}. Lies vor der Montage die Sicherheitshinweise und die vollständige Originalseite. Bei Widersprüchen zuerst TRON kontaktieren. Diese Fassung ist technisch noch nicht freigegeben.</p><p>Die blauen Hinweise beziehen sich auf die markierten Verbindungen im Original. Ein fehlender Hinweis bedeutet keine Freigabe zur Montage ohne Sicherung.</p><p>* Geschätzte Schlüsselweiten für übliche Schraubenköpfe. Prüfe den Sitz direkt an der Schraube.</p><p>Die 3D-Modelle sind vereinfachte Schemata. Für Masse und Einbaulage gilt die Originalzeichnung. Ziehen dreht die Ansicht, mit zwei Fingern oder dem Mausrad zoomst du. Der Zeitregler zeigt jede Zwischenposition.</p><p>Mit ← und → blättern, mit ⌘ K oder Strg K suchen. Der Fortschritt bleibt lokal in diesem Browser. Varianten kannst du überspringen.</p><div class="pair row"><button class="light" onclick="prep()">Sicherheit</button><a class="light" target="_blank" href="${orig(s.p)}">Original-PDF</a><button class="light" onclick="resetProgress()">Fortschritt zurücksetzen</button></div>`,
   );
 }
 function resetProgress() {
@@ -315,7 +316,7 @@ function setup(view) {
       view.classList.toggle("short", b - a < 350);
       let W = Math.min(
         stage.clientWidth - 16,
-        ((stage.clientHeight - 118) * 523) / (b - a),
+        ((stage.clientHeight - 54) * 523) / (b - a),
       );
       obj.style.width = W + "px";
       obj.style.height = ((b - a) * W) / 523 + "px";
@@ -371,36 +372,55 @@ function render() {
     side.scrollTop = current.offsetTop - side.clientHeight / 2;
   $("#print").href = file + "-Print.pdf";
   document.title = s.title + " · " + model + " · TRON Manuals";
-  let isDone = done.includes(idx),
-    a =
-      hero() && hard
-        ? [
-            "Diese Abstimmung ist für hartes 3D-Fliegen vorgesehen.",
-            "Tausche die grünen O-Ringe (70 Shore) gegen die schwarzen O-Ringe (90 Shore).",
-            "Prüfe die Reihenfolge beidseitig anhand von Abbildung 2.",
-          ]
-        : s.a,
-    warning = s.lock.startsWith("!"),
-    lock = s.lock != "-" && !warning;
-  $("main .view")?.cleanup();
-  $("main").innerHTML =
-    `<div class="heading between"><div><div class="eyebrow">${s.c}</div><h1>${s.title}</h1></div><div class="bar">${btn("left", "go(idx-1)", "Vorheriger Schritt", idx == 0)}<span>Schritt <strong>${pad(idx + 1)}</strong> / ${steps.length}</span>${btn("right", "go(idx+1)", "Nächster Schritt", idx == steps.length - 1)}</div></div>
-<div class="grid"><div class="columns"><div class="left"><div class="card">${drawing()}${panels()}${hero() ? `<div class="variants pair"><button class="${hard ? "" : "chosen"}" onclick="variant(false)"><span class="dot"></span>Medium · 70 Shore</button><button class="${hard ? "chosen" : ""}" onclick="variant(true)"><span class="dot" style="background:#242932"></span>Hard · 90 Shore</button></div>` : ""}</div>
-${
-  ids().length
-    ? `<div class="card parts"><div class="between"><h2 class="pair">${icon("cube", 20)} ${hero() ? "Bauteile" : "Bauteile auf Seite " + s.p} <span class="count">${ids().length}</span></h2>${hero() ? "" : icon("search", 16)}</div>${ids()
-        .map(
-          (x, k) =>
-            `<button class="part" data-key="${k}" onclick="${hero() ? "selectPart(" + k + ")" : "locate(" + s.p + ",'" + x + "')"}">${hero() ? "<b>" + (k + 1) + "</b>" : ""}${partName(x)}<code>${x}</code>${icon("right", 14)}</button>`,
-        )
-        .join("")}<div id="detail"></div></div>`
-    : ""
-}</div>
-<div class="right"><div class="card info"><section><h2 class="pair">${icon("list", 21)} Montageanleitung</h2>${warning ? `<div class="notice"><strong>Vor der Montage klären</strong>${s.lock.slice(1)}</div>` : ""}${a.map((t, k) => `<div class="action"><span class="num">${k + 1}</span><p>${t}</p></div>`).join("")}${hero() && hard ? '<div class="notice">Der schwarze Dämpfersatz ist separat erhältlich.</div>' : ""}</section>
-<section><h2 class="pair">${icon("tool", 20)} Werkzeug & Hilfsmittel</h2><div class="tool"><i>${icon(s.t == "Sichtprüfung" ? "eye" : "tool", 21)}</i><div>${hero() && hard ? "Werkzeug nach Schraubenkopf" : s.t}<small>${s.t.includes("*") ? "* Geschätzt · am Schraubenkopf prüfen" : hero() && !hard ? "Kein Werkzeug erforderlich" : s.t == "Innensechskant" ? "Schlüsselweite am Kopf prüfen" : "Für diesen Arbeitsschritt"}</small></div></div>
-<div class="tool"><i class="${lock ? "blue" : ""}">${icon("drop", 21)}</i><div>${lock ? (s.p == 64 ? "Schraubensicherung" : "Loctite 243") : warning ? "Angaben prüfen" : "Schraubensicherung"}<small>${lock ? s.lock : warning ? "Siehe Hinweis oben" : "Keine separate Angabe für diesen Schritt"}</small></div></div></section>
-<section><button class="primary ${isDone ? "done" : ""}" onclick="mark()">${icon("check", 20)} ${isDone ? "Erledigt · rückgängig" : "Schritt abschliessen & weiter"}</button>${idx < steps.length - 1 ? `<button class="skip" onclick="go(idx+1)">Nächster Schritt ${icon("arrow", 16)}</button>` : `<button class="skip" onclick="service()">Zur Wartung</button>`}</section></div>
-<div class="foot"><a target="_blank" href="${orig(s.p)}">${icon("book", 15)} Original · Seite ${s.p}</a> &nbsp;·&nbsp; <button onclick="help()">Testversion</button> · <a target="_blank" rel="noopener" href="https://github.com/Vadergit/TRON-Manuals/issues/new?title=${encodeURIComponent(model + " · Schritt " + (idx + 1) + " · " + s.title)}&body=${encodeURIComponent("https://vadergit.github.io/TRON-Manuals/#" + m + "-" + (idx + 1) + " · Original S. " + s.p)}">Feedback auf GitHub ↗</a></div></div></div></div>`;
+  const a =
+    hero() && hard
+      ? [
+          "Die schwarze 90-Shore-Variante ist für hartes 3D-Fliegen vorgesehen. Sie ist separat erhältlich.",
+          "Tausche die grünen O-Ringe gegen die schwarzen O-Ringe aus.",
+          "Prüfe die Reihenfolge beidseitig anhand von Abbildung 2.",
+        ]
+      : s.a;
+  releaseView();
+  $("main").innerHTML = `
+    <div class="heading between"><div><div class="eyebrow">${s.c}</div><h1>${s.title}</h1></div><div class="bar">${btn("left", "go(idx-1)", "Vorheriger Schritt", idx === 0)}<button class="jump" onclick="stepPicker()">Schritt <strong>${pad(idx + 1)}</strong> / ${steps.length} ${icon("down", 14)}</button>${btn("right", "go(idx+1)", "Nächster Schritt", idx === steps.length - 1)}</div></div>
+    <div class="desk">
+      <div class="card stagecard">
+       <div class="sceneHead between"></div>
+       <div class="space"></div>
+       ${drawing()}
+       <div class="player"></div>
+       ${panels()}
+       ${hero() ? `<div class="variants pair"><button class="${hard ? "" : "chosen"}" onclick="variant(false)"><span class="dot"></span>Medium · 70 Shore</button><button class="${hard ? "chosen" : ""}" onclick="variant(true)"><span class="dot" style="background:#242932"></span>Hard · 90 Shore</button></div>` : ""}
+      </div>
+      <div class="card instructions">
+       <div class="flowHead"></div>
+       <div class="focusStep" aria-live="polite"></div>
+       ${s.lock.startsWith("!") ? `<div class="stopnote"><b>Vor Montage klären</b> · ${s.lock.slice(1)}</div>` : ""}
+       <div class="miniFlow"></div><div class="supplies">
+        <div>${icon(s.t === "Sichtprüfung" ? "eye" : "tool", 18)}<div>${hero() && hard ? "Werkzeug nach Schraubenkopf" : s.t}${s.t.includes("*") ? "<small>* Geschätzt, am Kopf prüfen</small>" : ""}</div></div>
+        ${s.lock === "-" || s.lock.startsWith("!") ? "" : `<div class="lock">${icon("drop", 18)}<div>${s.p === 64 ? "Schraubensicherung" : "Loctite 243"}<small>${s.lock}</small></div></div>`}
+       </div>
+       <div class="move"></div>
+      </div>
+    </div>
+    <div class="under">
+      <div class="foot">
+       <a target="_blank" href="${orig(s.p)}">${icon("book", 16)} Original · S. ${s.p}</a>
+       ${ids().length ? `<button onclick="document.querySelector('.parts').scrollIntoView({behavior:'smooth',block:'start'})">${icon("cube", 16)} ${ids().length} Bauteile</button>` : ""}
+       <button onclick="service()">${icon("tool", 15)} Wartung</button>
+       <a target="_blank" rel="noopener" href="https://github.com/Vadergit/TRON-Manuals/issues/new?title=${encodeURIComponent(model + " · Schritt " + (idx + 1) + " · " + s.title)}&body=${encodeURIComponent("https://vadergit.github.io/TRON-Manuals/#" + m + "-" + (idx + 1) + " · Original S. " + s.p)}">Feedback ↗</a>
+      </div>
+      ${
+        ids().length
+          ? `<div class="card parts"><div class="between"><h2>Bauteile auf Seite ${s.p}</h2><button onclick="window.scrollTo({top:0,behavior:'smooth'})">Zur Montage ↑</button></div>${ids()
+              .map(
+                (x, k) =>
+                  `<button class="part" data-key="${k}" onclick="locate(${s.p},'${x}')">${hero() ? "<b>" + (k + 1) + "</b>" : ""}${partName(x)}<code>${x}</code>${icon("right", 14)}</button>`,
+              )
+              .join("")}<div id="detail"></div></div>`
+          : ""
+      }
+    </div>`;
   setup($("main .view"));
   enhance(a);
 }
@@ -554,8 +574,24 @@ window.onkeydown = (e) => {
     return;
   }
   if (dialog.open || inService) return;
-  if (e.key == "ArrowRight" && idx < steps.length - 1) go(idx + 1);
-  if (e.key == "ArrowLeft" && idx) go(idx - 1);
+  if (e.key === "Escape" && document.body.classList.contains("bigScene")) {
+    expandScene();
+    return;
+  }
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space" && e.target.tagName !== "BUTTON" && guided) {
+    e.preventDefault();
+    togglePlayback();
+    return;
+  }
+  if (e.key == "ArrowRight") {
+    if (cue + 1 < actionsNow.length) selectCue(cue + 1);
+    else if (idx + 1 < steps.length) go(idx + 1);
+  }
+  if (e.key == "ArrowLeft") {
+    if (cue > 0) selectCue(cue - 1);
+    else if (idx) go(idx - 1);
+  }
   if (e.key == "Escape") document.body.classList.remove("show");
 };
 window.addEventListener("DOMContentLoaded", route);
@@ -633,6 +669,10 @@ function panels() {
 let focusPanel = 0;
 function panel(k) {
   focusPanel = k;
-  render();
-  if(cues.length)setGuide(false);
+  const v = $("main .view");
+  v.cleanup();
+  setup(v);
+  document
+    .querySelectorAll(".sectionpick button")
+    .forEach((el, i) => el.classList.toggle("chosen", i === k));
 }

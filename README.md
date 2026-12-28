@@ -1,15 +1,15 @@
 # TRON Manuals
 
-[Montagehandbuch öffnen](https://vadergit.github.io/TRON-Manuals/) · [Mitnehmer im Schnitt](https://vadergit.github.io/TRON-Manuals/#H-5) · [Wartung](https://vadergit.github.io/TRON-Manuals/#H-wartung) · [Rückmeldung](https://github.com/Vadergit/TRON-Manuals/issues/new)
+[Montagehandbuch öffnen](https://vadergit.github.io/TRON-Manuals/) · [Mitnehmer in 3D](https://vadergit.github.io/TRON-Manuals/#H-5) · [Wartung](https://vadergit.github.io/TRON-Manuals/#H-wartung) · [Rückmeldung](https://github.com/Vadergit/TRON-Manuals/issues/new)
 
 **Testversion zur technischen Prüfung.** Die Originalzeichnungen und die deutschen Arbeitsanweisungen sind gemeinsam zu lesen. Bei unklaren Angaben vor der Montage TRON kontaktieren. Die Prüfintervalle von 100 und 300 Flügen sind veränderbare Beispiele und keine Herstellerfreigabe.
 
 | Modell | Schritte | Animierte Abläufe | Druckfassung |
 |---|---:|---:|---|
-| NiTron 50 Heritage v1.0.1 | 64 | 25 | [68 Seiten](Heritage-Print.pdf) |
-| NiTron 50 v1.0.6 | 37 | 6 | [46 Seiten](NiTron-Print.pdf) |
+| NiTron 50 Heritage v1.0.1 | 64 | 27 | [68 Seiten](Heritage-Print.pdf) |
+| NiTron 50 v1.0.6 | 37 | 7 | [46 Seiten](NiTron-Print.pdf) |
 
-31 Abläufe mit 90 Detailansichten zeigen einzelne Positionen, Bewegungsrichtungen und Sicherungshinweise. Die Reihenfolge innerhalb von Schraubengruppen ist eine visuelle Führung. Wo der Hersteller eine Reihenfolge vorgibt, gilt diese. Der Schnitt in Schritt 5 des Heritage ist schematisch.
+34 Abläufe mit 98 Teilansichten zeigen Bauteile und Bewegungen in 3D. Die Modelle sind schematisch und aus den Zeichnungen abgeleitet. Für Masse und Einbaulagen gilt das Original. Die übrigen Schritte zeigen die Originalzeichnung. Die Reihenfolge innerhalb von Schraubengruppen ist eine visuelle Führung. Wo der Hersteller eine Reihenfolge vorgibt, gilt diese.
 
 Für die gemeinsame Prüfung unten am jeweiligen Schritt **Feedback auf GitHub** wählen. Die Vorlage enthält Modell, Schritt, Originalseite und Link. Bitte die Beobachtung und den gewünschten Korrekturvorschlag ergänzen. Meldungen sind öffentlich. Es wird nichts automatisch versendet.
 
@@ -17,10 +17,10 @@ Die Website läuft statisch über GitHub Pages aus dem Hauptverzeichnis von main
 
 ## Test in fünf Minuten
 
-1. Wähle beim Heritage im ersten Schritt Medium und Hard. Vergleiche Dämpfer, Anleitung und Teilenummer. Tippe auf eine Ziffer.
-2. Hake einen Schritt ab und lade neu. Der Fortschritt bleibt im selben Browser und unter derselben Adresse gespeichert, sofern der Browser lokalen Speicher zulässt. Bei privaten Fenstern oder direkt geöffneten Dateien kann das Verhalten abweichen.
+1. Wähle beim Heritage im ersten Schritt Medium und Hard. Vergleiche Dämpfer, Anleitung und Teilenummer. Über Zeichnung kommst du zu den nummerierten Markierungen.
+2. Öffne [Blatthalter aufschieben](https://vadergit.github.io/TRON-Manuals/#H-4-2) und [Schrauben einsetzen](https://vadergit.github.io/TRON-Manuals/#H-4-4). Drehe das Modell, ziehe den Zeitregler und teste die Zeitlupe. Hake einen Schritt ab und lade neu. Der Fortschritt bleibt im selben Browser und unter derselben Adresse gespeichert, sofern der Browser lokalen Speicher zulässt. Bei privaten Fenstern oder direkt geöffneten Dateien kann das Verhalten abweichen.
 3. Suche mit ⌘ K oder Strg K nach TR502-103, nach 5,5 mm oder nach Riemen. Wähle eine TR-Nummer für die markierte Stelle im Original. Über die Seitenangabe unter dem Schritt öffnest du das PDF.
-4. Öffne das Heckrohr-Kapitel, wähle eine Detailansicht, zoome und ziehe die Zeichnung. Mit den Pfeiltasten wechselst du den Schritt. Auf dem Handy steckt die Kapitelliste im Menü oben links.
+4. Öffne das Heckrohr-Kapitel, wähle eine Detailansicht, zoome und ziehe die Zeichnung. Mit den Pfeiltasten wechselst du den Handgriff. Über die Schrittnummer oben springst du direkt zu einem anderen Schritt. Auf dem Handy steckt die Kapitelliste im Menü oben links.
 5. Wechsle über den Modellnamen zum klassischen NiTron 50. Die Schritte und der Fortschritt sind getrennt. Unpassende Servovarianten kann man über Weiter überspringen. Der Zähler zeigt abgehakte Schritte inklusive aller verfügbaren Varianten als Nenner.
 
 ## Quellen und Redaktion
@@ -46,6 +46,7 @@ Zur Neugenerierung mit Python, PyMuPDF und Pillow im Projektordner nacheinander 
 
 ## Entwicklung und Prüfung
 
+- mechanics.js erzeugt die 3D-Baugruppen mit der lokal eingebundenen Three.js-Version 0.160.1 (MIT, siehe vendor/three.LICENSE). Bei fehlendem WebGL bleibt die Zeichnung verfügbar.
 - guide.js enthält die Bildausschnitte, Koordinaten in PDF-Punkten und die Teilschritte. workshop.js enthält den Wartungsplan sowie die Zuordnungsprüfung für den Shop. assets/shop.js ist ein Auszug aus dem öffentlichen Produktkatalog nach Artikelnummer.
 - Bei Änderungen am Manual die Zuordnung der Schritte und den Shop prüfen. Die abweichenden Angaben auf den Heritage-Seiten 17, 23, 41 und 49 sind zusätzlich zu klären.
 - Für den lokalen Browser-Test Python mit Playwright und PyMuPDF installieren und mit dem Befehl `python -m playwright install chromium` den Testbrowser einrichten. Danach `python verify.py` ausführen. Der Test prüft Navigation, Darstellung, Zeichnungen, Shop-Verknüpfungen, Suchbeispiele und die lokale Speicherung. Er ersetzt keine Prüfung am Modell.
