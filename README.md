@@ -1,33 +1,51 @@
-# SpaceMouse Manager für Windows
+# TRON Manuals
 
-Mit dem Manager lässt sich die **SpaceMouse Wireless 3DX-600044** über ein Micro-USB-Datenkabel ohne 3DxWare verwenden. Die App zeigt die sechs Achsen und beide Tasten an. Mit dem Testwürfel kannst du die Bewegung prüfen, bevor du Inventor öffnest.
+[Montagehandbuch öffnen](https://vadergit.github.io/TRON-Manuals/) · [Mitnehmer im Schnitt](https://vadergit.github.io/TRON-Manuals/#H-5) · [Wartung](https://vadergit.github.io/TRON-Manuals/#H-wartung) · [Rückmeldung](https://github.com/Vadergit/TRON-Manuals/issues/new)
 
-**Vorabversion 0.1.0** · USB am echten Gerät getestet. Die Navigation in Autodesk Inventor muss noch mit einer installierten Inventor-Version geprüft werden.
+**Testversion zur technischen Prüfung.** Die Originalzeichnungen und die deutschen Arbeitsanweisungen sind gemeinsam zu lesen. Bei unklaren Angaben vor der Montage TRON kontaktieren. Die Prüfintervalle von 100 und 300 Flügen sind veränderbare Beispiele und keine Herstellerfreigabe.
 
-![Windows-App mit Testwürfel und sechs Achsen](docs/manager.png)
+| Modell | Schritte | Animierte Abläufe | Druckfassung |
+|---|---:|---:|---|
+| NiTron 50 Heritage v1.0.1 | 64 | 25 | [68 Seiten](Heritage-Print.pdf) |
+| NiTron 50 v1.0.6 | 37 | 6 | [46 Seiten](NiTron-Print.pdf) |
 
-## Installation
+31 Abläufe mit 90 Detailansichten zeigen einzelne Positionen, Bewegungsrichtungen und Sicherungshinweise. Die Reihenfolge innerhalb von Schraubengruppen ist eine visuelle Führung. Wo der Hersteller eine Reihenfolge vorgibt, gilt diese. Der Schnitt in Schritt 5 des Heritage ist schematisch.
 
-1. Inventor schliessen und die SpaceMouse mit einem USB-Datenkabel anschliessen. In Parallels unter **Geräte → USB → SpaceMouse Wireless** die Maus Windows zuweisen. Auf einem Windows-PC entfällt dieser Schritt.
-2. Unter **Releases** die passende Datei laden und öffnen. Für Intel und AMD mit Windows x64 ist das `SpaceMouse-Manager-Setup-x64.exe`. Für Windows 11 auf ARM ist es `SpaceMouse-Manager-Setup-ARM64.exe`. Die Pakete sind nicht digital signiert. Die Prüfsummen stehen in SHA256SUMS.txt.
-3. Auf **USB verbunden** achten. Bewege die Kappe leicht. Der Würfel und die Balken sollten reagieren. In Ruhe kann die Anzeige 0 Hz betragen. Die Simulation wirkt nur im Testfenster.
-4. Den Manager geöffnet oder minimiert lassen. Inventor starten und ein Bauteil oder eine Baugruppe öffnen. Das Inventor-Fenster muss im Vordergrund sein. Falls Inventor das Add-in blockiert, den Eintrag **SpaceMouse Manager** im Zusatzmodul-Manager überprüfen. Die App versucht zusätzlich eine Verbindung über die aktive COM-Instanz.
-5. Probiere zunächst die linke Taste für **Alles einpassen** und die rechte für **Isometrisch**. Bei ungewohnter Drehrichtung die betreffende Achse invertieren. Zum Kalibrieren die Kappe loslassen.
+Für die gemeinsame Prüfung unten am jeweiligen Schritt **Feedback auf GitHub** wählen. Die Vorlage enthält Modell, Schritt, Originalseite und Link. Bitte die Beobachtung und den gewünschten Korrekturvorschlag ergänzen. Meldungen sind öffentlich. Es wird nichts automatisch versendet.
 
-Die Installation erfolgt pro Windows-Benutzer. Als Laufzeit dient das in aktuellen Windows-11-Installationen enthaltene .NET Framework 4.8.1. Der ARM-Installer verwendet eine plattformneutrale .NET-Anwendung. Die Rechnerarchitektur des Inventor-Prozesses kann abweichen. Das ältere Framework-Add-in ist insbesondere bei neueren Inventor-Versionen noch nicht bestätigt.
+Die Website läuft statisch über GitHub Pages aus dem Hauptverzeichnis von main. Für die lokale Vorschau das Projekt herunterladen, entpacken und index.html öffnen. Montagefortschritt und Prüfprotokoll bleiben je Modell im lokalen Browserspeicher. Es gibt keine Synchronisierung zwischen Geräten. Produktlinks öffnen den TRON-Shop. Bei fehlender oder widersprüchlicher Zuordnung führt der Link zur Produktsuche.
 
-**Bei Problemen** unter Diagnose exportieren das Protokoll speichern. Es enthält Betriebssystem, Verbindungsstatus, Gerätewerte und gegebenenfalls Fehlermeldungen. Vor einer öffentlichen Weitergabe persönliche Pfade prüfen. Unter Windows → Installierte Apps lässt sich der Manager wieder entfernen. Einstellungen und Diagnose bleiben unter %LOCALAPPDATA%\SpaceMouseManager erhalten.
+## Test in fünf Minuten
 
-## Funk ohne separaten Dongle
+1. Wähle beim Heritage im ersten Schritt Medium und Hard. Vergleiche Dämpfer, Anleitung und Teilenummer. Tippe auf eine Ziffer.
+2. Hake einen Schritt ab und lade neu. Der Fortschritt bleibt im selben Browser und unter derselben Adresse gespeichert, sofern der Browser lokalen Speicher zulässt. Bei privaten Fenstern oder direkt geöffneten Dateien kann das Verhalten abweichen.
+3. Suche mit ⌘ K oder Strg K nach TR502-103, nach 5,5 mm oder nach Riemen. Wähle eine TR-Nummer für die markierte Stelle im Original. Über die Seitenangabe unter dem Schritt öffnest du das PDF.
+4. Öffne das Heckrohr-Kapitel, wähle eine Detailansicht, zoome und ziehe die Zeichnung. Mit den Pfeiltasten wechselst du den Schritt. Auf dem Handy steckt die Kapitelliste im Menü oben links.
+5. Wechsle über den Modellnamen zum klassischen NiTron 50. Die Schritte und der Fortschritt sind getrennt. Unpassende Servovarianten kann man über Weiter überspringen. Der Zähler zeigt abgehakte Schritte inklusive aller verfügbaren Varianten als Nenner.
 
-Für die Micro-USB-Ausführung nennt [3Dconnexion im Handbuch auf Seite 5](https://3dconnexion.com/manuals/spacemouse-wireless/de/Manual_3Dconnexion-SpaceMouse-Wireless_DE.pdf#page=5) drei Optionen. Das sind das USB-Kabel, der Universal Receiver und der im Keyboard Pro integrierte Empfänger. Das Keyboard Pro erfordert zur Kopplung laut Handbuch die 3Dconnexion-Einstellungen. Die [Bluetooth Edition mit USB-C](https://3dconnexion.com/us/press-room/introducing-the-spacemouse-wireless-bluetooth-edition-effortless-3d-navigation-anywhere-anytime/) ist eine andere Hardwaregeneration.
+## Quellen und Redaktion
 
-Dieser Manager unterstützt ausschliesslich die geprüfte USB-Kennung 256F:C62E. Er kann der älteren Maus keine Bluetooth-Funktion hinzufügen. Empfänger, Keyboard Pro und Bluetooth-Modelle sind nicht getestet oder freigeschaltet. Ein [nRF52832](https://www.nordicsemi.com/Products/nRF52832) hat ein programmierbares 2,4-GHz-Funkmodul. Daraus folgt keine Kompatibilität mit dem proprietären Kopplungs- und Datenprotokoll. Ein eigener Empfänger wäre zusätzliche Hardware. Eine externe USB-zu-Bluetooth-Brücke bräuchte USB-Host, Stromversorgung und Firmware und bliebe mit der Maus verkabelt.
+- https://tronhelicopters.com/downloads/
+- https://tronhelicopters.com/wp-content/uploads/2026/07/1.0.1_nitron_50_heritage.pdf
+- https://tronhelicopters.com/wp-content/uploads/2024/05/1.0.6_manual_nitron.pdf
 
-## Tests und Entwicklung
+Die Originale sind englisch. Die deutsche Kurzführung ergänzt die Abbildungen. Die Nummern folgen der tatsächlichen Seitenfolge inklusive abweichender Inhaltsverzeichnisse. Die Listen enthalten auf der Seite lesbare TR-Nummern, keine vollständige Stückliste. Die Zuordnung gilt jeweils nur für das gewählte Modell und die Seite.
 
-[Prüfbericht](docs/TESTS.md) · [Autodesk Add-in-Verzeichnis](https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/CreatingAnAddIn_Overview.htm) · [Autodesk zur Migration ab Inventor 2025](https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/PortToNetCore_Overview.htm)
+steps.js enthält je Zeile die PDF-Seite mit optionalem vertikalem Ausschnitt, Titel, Werkzeug, Sicherung und Arbeitsanweisungen. Zahlen im Werkzeugfeld sind geschätzte Innensechskantweiten. Ein Ausrufezeichen am Anfang der Sicherung erzeugt einen Prüfhinweis. parts.js enthält die Kurzbezeichnungen. Die interaktiven Positionsziffern und der Dämpfungswechsel sind ein Muster für den ersten Heritage-Schritt. Sonst dienen Originalzeichnungen, Ausschnitte, Zoom und markierte Teilenummern der Orientierung.
 
-Unter Windows mit Windows PowerShell im Hauptverzeichnis `.\build.ps1` ausführen. Das Skript erzeugt beide Setups in artifacts und prüft die Kamera-Mathematik, HID-Verarbeitung und COM-Aktivierung. `.\verify.ps1` ist für ein isoliertes Testkonto ohne bestehende Installation vorgesehen. GitHub Actions führt beide Skripte aus.
+Zur Neugenerierung mit Python, PyMuPDF und Pillow im Projektordner nacheinander prepare.py, detail.py, locations.py und print.py ausführen. Nach Änderungen an Seitenformat oder Version Bildausschnitte, Codezuordnungen, Drucktext und Schrittfolge erneut prüfen. Die Skripte gehören zum Arbeitsordner und werden auf dem Webserver nicht benötigt.
 
-Unabhängiges Projekt ohne Verbindung zu Autodesk oder 3Dconnexion.
+## Fachprüfung vor Kundenfreigabe
+
+- Alle mit Stern bezeichneten Schlüsselweiten am realen Kit bestätigen. Schraubenkopf und Gewindedurchmesser getrennt erfassen. Klebstoff und Sicherung je Verbindung abgleichen.
+- Heritage S. 11–13 und klassisch S. 15 prüfen. Angaben zu Schraubenlängen, Anzug und 243 bzw. 248 abgleichen. Heritage S. 13 nennt mehrere Gestängemasse und einen abweichenden Verweis für Scheibe E.
+- Heritage S. 14–15 Halterschrauben prüfen, S. 18 Scheibe C und S. 54 Schraubenzuordnung klären. Auch die Verweise für den Tankhalter und die Varianten auf S. 57–58 kontrollieren.
+- Modellübergreifend gleiche Nummern mit unterschiedlichen Beschreibungen prüfen, insbesondere TR562-025. Klassisch TR560-405 auf S. 26 und 33 abgleichen.
+- Alle übrigen Angaben, sicherheitsrelevanten Schritte, Flugwerte und Alternativen durch den Hersteller prüfen. Die vorliegende Testfassung ersetzt keine technische Freigabe.
+
+
+## Entwicklung und Prüfung
+
+- guide.js enthält die Bildausschnitte, Koordinaten in PDF-Punkten und die Teilschritte. workshop.js enthält den Wartungsplan sowie die Zuordnungsprüfung für den Shop. assets/shop.js ist ein Auszug aus dem öffentlichen Produktkatalog nach Artikelnummer.
+- Bei Änderungen am Manual die Zuordnung der Schritte und den Shop prüfen. Die abweichenden Angaben auf den Heritage-Seiten 17, 23, 41 und 49 sind zusätzlich zu klären.
+- Für den lokalen Browser-Test Python mit Playwright und PyMuPDF installieren und mit dem Befehl `python -m playwright install chromium` den Testbrowser einrichten. Danach `python verify.py` ausführen. Der Test prüft Navigation, Darstellung, Zeichnungen, Shop-Verknüpfungen, Suchbeispiele und die lokale Speicherung. Er ersetzt keine Prüfung am Modell.
