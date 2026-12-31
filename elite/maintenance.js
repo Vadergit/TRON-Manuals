@@ -196,9 +196,9 @@ const Maintenance = (() => {
       "379 386 389 396",
       -1.23,
       0.3,
-      "Blatthalterlager unter Zug|Lass Rotorblätter und Hebel montiert. Hänge nur die beiden Kugelpfannen an den Blatthalterarmen aus. Ziehe jeden Halter leicht nach aussen und drehe ihn dabei von Hand. Danach beide Pfannen wieder vollständig einrasten und prüfen.|Rattern oder Rastpunkte unter Zug erfordern einen Lagerwechsel. Unpräzises Pitch oder Schwierigkeiten beim Halten der Höhe sind Anlass für eine frühere Kontrolle.",
-      "Grip bearings under load|Leave blades and arms installed. Disconnect only the ball links at both grip arms with a link tool. Pull each grip lightly outwards while rotating it by hand. Fully reconnect both links and check seating afterwards.|Replace bearings that rumble or feel notchy under load. Check early if collective feels imprecise or holding altitude becomes difficult.",
-      "受力检查桨夹轴承|保留桨叶和摇臂，仅用球头钳脱开两个桨夹臂的球头扣。轻轻向外拉各桨夹并用手转动。检查后完全扣回并确认牢固。|受拉时有异响或卡点需换轴承。总距不精准或难以保持高度时应提前检查。",
+      "Hauptrotor · Blatthalterlager unter Zug|Lass Rotorblätter und Hebel montiert. Hänge die Kugelpfannen an beiden Blatthalterarmen aus. Ziehe jeden Blatthalter leicht nach aussen und drehe ihn dabei von Hand. Raste danach beide Kugelpfannen wieder vollständig ein und prüfe ihren Sitz.|Ruckelt oder rastet ein Blatthalter unter Zug oder lässt er sich nur schwer drehen, ersetze seine Lager vor dem nächsten Flug. Prüfe sie auch bei unpräzisem Pitch oder Problemen beim Halten der Höhe.",
+      "Main rotor · Grip bearings under tension|Leave the blades and arms installed. Disconnect the ball links at both grip arms with a link tool. Pull each grip gently outwards while turning it by hand. Reconnect both links fully and check their seating.|If a grip feels jerky, notchy or stiff under tension, replace its bearings before flying again. Check early if collective feels imprecise or holding altitude becomes difficult.",
+      "主旋翼 · 桨夹轴承受拉检查|保留桨叶和摇臂，用球头钳脱开两侧桨夹臂的球头扣。逐一轻轻向外拉桨夹，同时用手转动。检查后将两侧球头扣完全扣回并确认牢固。|若向外拉时桨夹转动不顺、有卡点或阻力大，下次飞行前须更换该桨夹的轴承。总距不精准或难以保持高度时也应提前检查。",
     ],
     [
       100,
@@ -262,9 +262,9 @@ const Maintenance = (() => {
       "524-540 663 664 668 669",
       1.24,
       0.34,
-      "Heckblatthalter und Nabe|Vergleiche beide Blatthalter auf freien Lauf und Spiel an der Nabe. Kontrolliere Blattbolzen und Sitz der Stoppmuttern.|Rauer Lauf oder neues Spiel erfordern eine Lagerprüfung. Bei wiederholt lockeren Blättern Stoppmuttern ersetzen.",
-      "Tail grips and hub|Compare both grips for free movement and play at the hub. Check blade bolts and locknut seating.|Roughness or new play requires a bearing check. Replace locknuts if blades repeatedly loosen.",
-      "尾桨夹与桨毂|比较两侧桨夹的顺畅度和间隙。检查螺栓及防松螺母。|转动粗糙或出现间隙应检查轴承。桨叶反复松动时更换防松螺母。",
+      "Heckrotor · Blatthalterlager und Nabe|Prüfe beide Halter auf freien Lauf und Spiel an der Nabe. Kontrolliere die Blattbolzen und den Sitz der Stoppmuttern. Hänge nach einem Crash beide Anlenkungen des Pitchschiebers an den Heckblatthaltern aus. Ziehe jeden Halter leicht nach aussen und drehe ihn dabei von Hand. Raste beide Anlenkungen wieder ein und prüfe ihren Sitz.|Ruckelt ein Heckblatthalter unter Zug oder lässt er sich nur schwer drehen, ersetze seine Lager vor dem nächsten Flug. Prüfe die Lager auch bei neuem Spiel. Werden die Blätter wiederholt locker, ersetze die Stoppmuttern.",
+      "Tail rotor · Grip bearings and hub|Check both grips for free movement and play at the hub. Check blade bolts and locknut seating. After a crash, disconnect both pitch slider links at the tail grips. Pull each grip gently outwards while turning it by hand. Reconnect both links and check their seating.|If a tail grip feels jerky or stiff under tension, replace its bearings before flying again. Check the bearings if new play develops. Replace locknuts if blades repeatedly loosen.",
+      "尾旋翼 · 桨夹轴承与桨毂|检查两个桨夹的顺畅度和桨毂间隙，检查桨叶螺栓和防松螺母。炸机后，从两个尾桨夹上脱开变距滑套的连杆。逐一轻轻向外拉桨夹，同时用手转动。重新扣好两侧连杆并确认牢固。|若向外拉时尾桨夹转动不顺或阻力大，下次飞行前须更换该桨夹的轴承。出现新的间隙时也要检查轴承。桨叶反复松动时应更换防松螺母。",
     ],
     [
       200,
@@ -481,7 +481,7 @@ const Maintenance = (() => {
   const btn = (id, label) =>
     '<button id="' + id + '">' + t(label) + "</button>";
   const initialNote = () => t("Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.|Inspect the whole helicopter once after the first 20 flights. Look for loose screws, incorrect settings, play and unusual wear.|完成最初20次飞行后，对整机进行一次全面检查。特别注意螺丝松动、设置不当、间隙和异常磨损。");
-  const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli, insbesondere alle Kugelpfannen. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight, especially every ball link. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机，尤其是所有球头扣。本清单不能替代炸机后的全面检查。如有旧记录，请先选“重新检查”。");
+  const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli. Kontrolliere alle Kugelpfannen und prüfe die Blatthalterlager am Haupt- und Heckrotor unter Zug. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight. Check all ball links and test the main and tail blade grip bearings under tension. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机。检查所有球头扣，并在向外拉动桨夹时检查主旋翼和尾旋翼的桨夹轴承。本清单不能替代完整的炸机后检查。如有旧记录，请先选择“重新检查”。");
   const initial = () => mode !== "area" && filter === 20;
   const ids = () => {
     if (mode === "time" && filter === 0)
