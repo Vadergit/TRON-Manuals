@@ -1212,7 +1212,7 @@ const assemblies = {
     guidedFrame: true, fixedFrame: true,
     frontMount: [56, 57, 58],
     view: [-.92, .38],
-    views: [[-.83,.42,-155,305],[-1.1,.31,-155,305],[-.85,.4,-162,280],[-1.09,.34,-162,280],[-.89,.38,-115,280],[-1.09,.32,-115,280]],
+    views: [[-.83,.42,-155,305],[-1.1,.31,-155,305],[-.85,.4,-162,280],[-1.09,.34,-162,280],[.91,-.24,-115,245],[-1.09,.32,-115,280]],
     stages: [
       ["Reglereinheit", "Setze die montierte Reglerplatte mit den Querstreben innen an.", {"47-53":"x62"}],
       ["Reglerplatte befestigen", "Trage Loctite 243 auf das Gewinde auf und drehe die Schrauben einzeln ein.", {"59 60":"s52"}],
@@ -1225,7 +1225,7 @@ const assemblies = {
   joinLeft: {
     guidedFrame: true, fixedFrame: true,
     view: [-1.01, .32],
-    views: [[-0.83, 0.45, 81, 320], [-1.07, 0.32, 86, 270], [-1.07, 0.32, 86, 270], [-0.86, 0.45, 114, 320], [-1.1, 0.32, 114, 320], [-0.78, 0.45, 78, 288], [-1.1, 0.32, 78, 288], [-0.83, 0.45, 112, 320], [-1.1, 0.32, 117, 320]],
+    views: [[.95, .32, 81, 245], [-1.07, 0.32, 86, 270], [-1.07, 0.32, 86, 270], [-0.86, 0.45, 114, 320], [-1.1, 0.32, 114, 320], [.91, -.34, 78, 236], [-1.1, 0.32, 78, 288], [-0.83, 0.45, 112, 320], [-1.1, 0.32, 117, 320]],
     stages: [
       ["Obere Querstrebe",
         "Setze die obere Sechskantstrebe von innen an die oberste Bohrung neben dem Nickservo. Halte sie in Position.",
@@ -1339,13 +1339,13 @@ const assemblies = {
         "Lege die Motorstütze aussen an. Richte die vier Bohrungen am Motorträger und am Servorahmen aus.",
         { "133": "x-42" }],
       ["Motorstütze am Motorträger",
-        "Schiebe zuerst die Unterlegscheibe bis an den Schraubenkopf. Trage dann Loctite 243 auf das freie Gewinde auf und ziehe die Schraube fest. Wiederhole den Ablauf für die zweite Schraube.",
+        "Schiebe die Unterlegscheibe auf, trage Loctite 243 auf das freie Gewinde auf und drehe die Schraube nur leicht ein. Wiederhole das an der zweiten Schraube. Der Motorträger muss verschiebbar bleiben. Ziehe beide erst nach dem Einstellen des Zahnflankenspiels auf Seite 56 fest.",
         { "151 150": "s54" }],
       ["Motorstütze am Servorahmen",
         "Trage Loctite 243 auf das Gewinde auf und drehe die Schrauben einzeln ein.",
         { "148 149": "s54" }],
       ["Unterer Stützlagerbock",
-        "Schiebe zuerst die Unterlegscheibe bis an den Schraubenkopf. Trage dann Loctite 243 auf das freie Gewinde auf und ziehe die Schraube fest. Wiederhole den Ablauf für die zweite Schraube.",
+        "Schiebe die Unterlegscheibe auf, trage Loctite 243 auf das freie Gewinde auf und drehe die Schraube nur leicht ein. Wiederhole das an der zweiten Schraube. Der Motorträger muss verschiebbar bleiben. Ziehe beide erst nach dem Einstellen des Zahnflankenspiels auf Seite 56 fest.",
         { "146 147": "s54" }],
       ["Dritten Lagerbock einsetzen",
         "Setze die Baugruppe von innen an die Seitenplatte. Richte die Bohrungen aus.",
@@ -1426,6 +1426,16 @@ const assemblies = {
       [-1.03, 0.26],
     ],
   },
+  braceFix: {
+    guidedFrame: true, fixedFrame: true,
+    view: [.92, -.22],
+    views: [-230,-141,-50,50,161].map(z => [.78, -.24, z, 245]),
+    stages: Array.from({length: 5}, (_,i) => [
+      "Querverbinder " + (i+1),
+      "Halte den Querverbinder innen an die markierte Bohrung. Drehe von aussen eine M3 × 8 mm ohne Loctite ein. Sie hält den Querverbinder beim Schliessen des Rahmens in Position.",
+      { [154+i]: "x58", [265+i]: "b43" },
+    ]),
+  },
   closeFrame: {
     guidedFrame: true, fixedFrame: true,
     view: [1.01, .32],
@@ -1446,13 +1456,13 @@ const assemblies = {
         "Lege die Motorstütze aussen an. Richte die vier Bohrungen am Motorträger und am Servorahmen aus.",
         { "204": "x42" }],
       ["Motorstütze am Motorträger",
-        "Schiebe zuerst die Unterlegscheibe bis an den Schraubenkopf. Trage dann Loctite 243 auf das freie Gewinde auf und ziehe die Schraube fest. Wiederhole den Ablauf für die zweite Schraube.",
+        "Schiebe die Unterlegscheibe auf, trage Loctite 243 auf das freie Gewinde auf und drehe die Schraube nur leicht ein. Wiederhole das an der zweiten Schraube. Der Motorträger muss verschiebbar bleiben. Ziehe beide erst nach dem Einstellen des Zahnflankenspiels auf Seite 56 fest.",
         { "221 222": "s54" }],
       ["Motorstütze am Servorahmen",
         "Trage Loctite 243 auf das Gewinde auf und drehe die Schrauben einzeln ein.",
         { "224 223": "s54" }],
       ["Unterer Stützlagerbock",
-        "Schiebe zuerst die Unterlegscheibe bis an den Schraubenkopf. Trage dann Loctite 243 auf das freie Gewinde auf und ziehe die Schraube fest. Wiederhole den Ablauf für die zweite Schraube.",
+        "Schiebe die Unterlegscheibe auf, trage Loctite 243 auf das freie Gewinde auf und drehe die Schraube nur leicht ein. Wiederhole das an der zweiten Schraube. Der Motorträger muss verschiebbar bleiben. Ziehe beide erst nach dem Einstellen des Zahnflankenspiels auf Seite 56 fest.",
         { "217 218": "s54" }],
       ["Lagerbock lose ansetzen",
         "Schiebe je eine Unterlegscheibe auf die Schrauben. Setze beide nur lose ein. Erst auf Seite 52 mit Loctite 243 sichern und festziehen.",
@@ -1513,6 +1523,7 @@ const assemblies = {
   lower44: {
     view: [-0.85, 0.25],
     stages: [
+      ["Provisorische Schrauben entfernen", "Die erste untere Rahmenplatte hält die Querverbinder jetzt fest. Drehe auf der Gegenseite alle fünf provisorischen Schrauben von Seite 41 heraus. Lege sie für die Befestigung der zweiten unteren Rahmenplatte bereit.", { "265-269": "b38" }],
       [
         "Distanzstücke einsetzen",
         "Setze die fünf Distanzstücke von aussen in die untere Seitenplatte ein. Der Bund bleibt aussen.",

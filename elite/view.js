@@ -2292,7 +2292,7 @@ const Viewer = (() => {
     }
     // Keep manual pan and zoom relative to the moving frame centre.
     if (plan?.guidedFrame && stageView) {
-      const next = new V(20, -54, stageView[2]);
+      const next = new V(20, stageView[4] ?? -54, stageView[2]);
       target.add(next.clone().sub(pivot));
       pivot.copy(next);
       width = stageView[3];
@@ -3982,12 +3982,20 @@ const Viewer = (() => {
         const side = ease((step - 0.88) / 0.48) - ease((step - 2.88) / 0.48);
         const links = ease((step - 4.8) / 0.65) - ease((step - 7.65) / 0.35);
         stageView = [base[0] + 0.97 * side - 0.45 * links, base[1]];
+      } else if (mode === "braceFix") {
+        const u = t * 5 - phase, sweep = ease((u - .42) / .23);
+        const enter = ease(u / .23), exit = phase === 4 ? ease((u - .9) / .1) : 0;
+        const prev = phase ? [-.94, -.16, plan.views[phase-1][2], 245, -98] : [...base, -8, 515, -54];
+        const next = [.78 - 1.72*sweep, -.24 + .08*sweep, plan.views[phase][2], 245, -98];
+        stageView = prev.map((v,i) => v + (next[i]-v)*enter);
+        stageView = stageView.map((v,i) => v + ([-.94,-.16,-8,515,-54][i]-v)*exit);
       } else if (plan.views) {
         const next = plan.views[phase] ?? plan.views.at(-1),
           prev = plan.guidedFrame && !phase ? [...base, -8, 515] : plan.views[Math.max(0, phase - 1)] ?? next;
         const k = ease(
           (t * plan.stages.length - phase) *
-            (mode === "tailFit" && phase === 3 ? 1.4 : 5),
+            (mode === "tailFit" && phase === 3 ? 1.4 :
+              plan.guidedFrame && Math.abs(next[0]-prev[0]) > 1.4 ? 3.3 : 5),
         );
         stageView = prev.map((v, i) => v + (next[i] - v) * k);
         if (plan.guidedFrame && phase === plan.stages.length - 1) {
@@ -4013,7 +4021,15 @@ const Viewer = (() => {
         const { object: o, axis, slot, count, gap, kind, index, total } = track;
         let u = t * count - slot;
         // Subassemblies remain rigid. Independent pieces enter in sequence.
-        const series = (mode === "lower43" || mode === "lower44") && (slot < 2 || slot === 3);
+        const series = (mode === "lower43" && (slot < 2 || slot === 3)) ||
+          (mode === "lower44" && (slot === 1 || slot === 2));
+        const removing = mode === "lower44" && slot === 0;
+        if (mode === "lower44" && o.userData.id === 255) o.visible = phase > 0;
+        if (removing) {
+          const out = (u - .05) * 5.6 - index;
+          u = 1 - out;
+          o.visible = out < 1 || highlightIds.has(o.userData.id);
+        }
         if (series || (mode === "motor" && slot === 1)) {
           const order = series ? index : [114,117,118].indexOf(o.userData.id);
           u = u * (series ? total : 3) - order;
@@ -4109,13 +4125,18 @@ const Viewer = (() => {
           u = (u - bearingLead) / (1 - bearingLead);
         const washer = pieces.get(plan.washers?.[o.userData.id]);
         let washerTravel = 0;
-        if (mode === "motorFit" && kind === "s") {
+        if (mode === "braceFix") {
+          const screw = kind === "b";
+          o.visible = u >= (screw ? .57 : 0) || highlightIds.has(o.userData.id);
+          u = screw ? (u - .65) / .24 : (u - .23) / .19;
+        } else if (mode === "motorFit" && kind === "s") {
           u = u * total - index;
           o.visible = slot <= phase && (!index || u >= 0) || highlightIds.has(o.userData.id);
         } else if (plan.guidedFrame) {
           // Leave time to pan, then present one fastener at a time. Derive
           // everything from the timeline so dragging backwards is reversible.
-          const lead = slot === 0 ? .23 : .16;
+          const prior = slot ? plan.views[slot-1] : base;
+          const lead = Math.abs(plan.views[slot][0] - prior[0]) > 1.4 ? .31 : slot === 0 ? .23 : .16;
           u = (u - lead) / (1 - lead - (slot === count-1 ? .11 : .035));
           if (kind === "s") u = u * total - index;
           o.visible = (slot <= phase && (kind !== "s" || !index || u >= 0)) || highlightIds.has(o.userData.id);
@@ -4157,6 +4178,8 @@ const Viewer = (() => {
             ? ease((Math.abs(u - 0.5) - 0.1) / 0.4)
             : ease(u);
         let distance = gap * (1 - f);
+        // Leave the slotted motor support free until gear mesh is set on page 56.
+        if (washer && track.dose && plan.guidedFrame) distance += .55 * f;
         if (plan.driver && slot === 3) {
           // Separate the approach from the two illustrative turns in the hub.
           const engaged = ease((u - .46) / .48);
@@ -4286,6 +4309,8 @@ const Viewer = (() => {
         if (mode === "guard" && slot === 1)
           o.rotateZ((-Math.min(4.6, distance) * 2 * Math.PI) / 0.45);
         if (
+          !(removing && (u > 1 || u < 0)) &&
+          !(mode === "braceFix" && kind === "b" && u >= 1) &&
           !((series || mode === "motor") && distance <= 0) &&
           !(plan.guidedFrame && (t === 1 || (kind === "s" && distance <= 0))) &&
           !(mode === "stack" && t === 1) &&
@@ -4309,6 +4334,7 @@ const Viewer = (() => {
           o.userData.normal = mat(-1);
         if (
           !(mode === "idler" && o.userData.id === 28 && u < 0) &&
+          !(washer && distance < 1) &&
           !(mode === "gripArms" && phase < 2 && slot !== phase) &&
           mode !== "snapLocks" &&
           !(mode === "edgeTrim" && slot > 0 && u < 0) &&
@@ -4433,6 +4459,10 @@ const Viewer = (() => {
             color: 0x008ee8, metalness: .2, roughness: .4,
           });
       }
+      if (mode === "lower44" && !phase) {
+        const u = t * plan.stages.length;
+        stageView = [base[0] - .34 * Math.sin(Math.PI*u), base[1] - .38*Math.sin(Math.PI*u)];
+      } else if (mode === "lower44") stageView = null;
       if (mode === "tailFit") positionTailFit(t, phase);
       if (mode === "boomGuide") positionJig(t);
       // Resolve destinations after all parent group offsets have been applied.
@@ -4474,6 +4504,7 @@ const Viewer = (() => {
               ? t / 0.68
               : t;
       let f = Math.min(1, Math.max(0, travel * count - slot));
+      if (object.userData.id === 121 && !closeUp) f = Math.max(0, (f - .32) / .68);
       if (track.serial) {
         object.visible = slot <= Math.floor(t * count) || highlightIds.has(object.userData.id);
         object.userData.normal = mat(f < 1 ? -1 : object.userData.type);
@@ -4603,6 +4634,11 @@ const Viewer = (() => {
     // Follow the shaft from the rotor side, then face both sockets before engagement.
     if (mode === "pitchFit") {
       stageView = [base[0] + 0.61 * ease((t - 0.31) / 0.34), base[1]];
+    }
+    if (tracks[0]?.object.userData.id === 119) {
+      // Orbit to the opposite plate before applying threadlocker to screw 3.
+      const swing = ease((t - .5) / .08);
+      stageView = closeUp ? null : [base[0] + 1.58 * swing, base[1] - .18 * Math.sin(Math.PI*swing)];
     }
     // Move below the housing while both carrier screws are still seated.
     if (mode === "inspect") {
@@ -4778,6 +4814,9 @@ const Viewer = (() => {
     wiringView = harness?.(wiringIndex, false, wired, installed);
 
     const [page, , ids, active, path] = row;
+    // Reuse the five M3 × 8 screws from the second lower frame. Without the
+    // flanged inserts their heads bear directly on the 1.8 mm upper plate.
+    const temporary = (+page >= 41 && +page <= 43) || path === "lower44";
     const tightenDrivers = active === "433 448" && parts.includes(470);
     const prep = row[1] === "Endkappe vorbereiten";
     const tail = active === "562" || active === "563";
@@ -4955,7 +4994,7 @@ const Viewer = (() => {
     study = !path || path === "gearCheck";
     const tokens = path.split(" "),
       batches = active.split(" ");
-    for (const id of expand(ids)) {
+    for (const id of expand(temporary ? ids + " 265-269" : ids)) {
       const type = kitType(id),
         matrix = placements[id].slice(1),
         geom = geometries[type];
@@ -4975,6 +5014,7 @@ const Viewer = (() => {
       }
       o.applyMatrix4(new T.Matrix4().set(...matrix, 0, 0, 0, 1));
 
+      if (temporary && id >= 265 && id <= 269) o.position.x += 4.7;
       if (prep && id >= 401) o.position.z += id <= 402 ? 42 : -42;
       o.userData = {
         id,
@@ -5046,7 +5086,7 @@ const Viewer = (() => {
         axis[step[0]] = Math.sign(distance);
         gap = Math.abs(distance);
       }
-      const serial = active === "154-158" || active === "99 100";
+      const serial = active === "99 100";
       tracks.push({
         object: o,
         axis,
@@ -5135,6 +5175,8 @@ const Viewer = (() => {
         const group = tracks.filter(track => track.slot === slot);
         const first = group[0];
         if (first.frontMount) return 6000;
+        if (Math.abs(plan.views[slot][0] - (slot ? plan.views[slot-1] : plan.view)[0]) > 1.4)
+          return first.kind === "s" ? 2400 + group.length*3400 : 5650;
         if (first.kind !== "s") return 4100;
         return 1300 + group.length * (first.washerId ? 4750 : 3300);
       });
@@ -5737,8 +5779,10 @@ const Viewer = (() => {
     tour, stopTour:()=>cancelAnimationFrame(tourFrame), inspect,
     spread,
     mark,
-    stageDuration: () => mode === "motor" && progress >= .5 ? 6500
-      : (mode === "lower43" || mode === "lower44") && progress * plan.stages.length < 2 ? 7700
+    stageDuration: () => mode === "braceFix" ? 7600
+      : mode === "lower44" && progress < .25 ? 9700
+      : mode === "motor" && progress >= .5 ? 6500
+      : (mode === "lower43" || mode === "lower44") && progress * plan.stages.length < (mode === "lower44" ? 3 : 2) ? 7700
       : mode === "motorFit" && Math.floor(progress * 4) === 1 ? 8500
       : plan?.guidedFrame
       ? plan.durations[Math.min(plan.stages.length - 1, Math.floor(progress * plan.stages.length))]

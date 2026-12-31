@@ -54,6 +54,13 @@ const driverFitHardware = [
   ["", "A · M3 × 28 mm · Noch nicht anziehen"],
 ];
 const phaseData = {
+  braceFix: Array.from({length: 5}, () => ["M3 × 8 mm", "TR701-219 · A · M3 × 8 mm", "Kein Loctite"]),
+  lower44: [
+    ["5 × M3 × 8 mm", "A · 5 × M3 × 8 mm"],
+    ["", "Distanzstücke einsetzen"],
+    ["", "Hülsen aufschieben"],
+    ["", "Unterrahmen ansetzen"],
+  ],
   closeFrame: [
     ["", "Rahmenhälften verbinden"],
     ["M3 × 12 mm", "M3 × 12 mm", "Loctite 243"],

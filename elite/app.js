@@ -999,7 +999,7 @@ function seek(x, navigate = false) {
       hardwareText(tr(["Hauptzahnrad und Nabe", "Vorderes Riemenrad", "", "Hauptwelle"][index]));
     else if (row[4] === "springPreload" && index < 2) hardwareText("I · M4 × 12 mm · "+tr("Inbus 2,5 mm"));
     else if (seq.remove && seq.gripTool && index < 2) hardwareText("TR732-103 · Ø 2,5 mm");
-    else if (seq.guidedFrame && data?.[1] === label) hardwareText("");
+    else if ((seq.guidedFrame || row[4] === "lower44") && data?.[1] === label) hardwareText("");
     else hardwareText(fastener || data?.[1] || row[6], data?.[2], fastener || data?.[3]);
     el("next").textContent =
       optionalService(row) || index + 1 === seq.stages.length
@@ -1105,7 +1105,7 @@ function play() {
           (Math.max(0, Math.min(100, now - last)) * rate) /
             (sequence(row)
               ? sequence(row).stages.length * Viewer.stageDuration()
-              : row[3] === "154-158" ? 8500
+              : row[3] === "119-122" && t >= .5 && t < .75 ? 6200 * n
               : row[3] === "99 100" ? 4500
               : row[4] === "r"
                 ? (["430", "447"].includes(row[3]) ? 10500 : 6000) * n
