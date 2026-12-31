@@ -5415,6 +5415,7 @@ const Viewer = (() => {
       side: T.FrontSide,
     });
     const lever = ids === "522 523" && !wide;
+    const linkage = ids === "514-523 532 538 546-557 590" && !wide;
     const pin = ids === "562 563";
     const cables = ids === "wires" || ids === "esc";
     if (cables) harness ??= Wiring.create(T, scene);
@@ -5473,6 +5474,12 @@ const Viewer = (() => {
             part.renderOrder = 0;
             return;
           }
+          // Keep the fasteners and bearings distinct from the orange linkage.
+          if (on && linkage && (id >= 516 && id <= 538 || id === 547 || id >= 553 && id <= 557 && id !== 554)) {
+            part.material = mat(o.userData.type);
+            part.renderOrder = 3;
+            return;
+          }
           if (on && (drivers || swash)) {
             part.material = mat(accent ? -1 : o.userData.type);
             part.renderOrder = 3;
@@ -5508,6 +5515,7 @@ const Viewer = (() => {
       : inspectionView === "mainShaft" ? box.getSize(new V()).length() * 1.65
       : zone === 4 ? 88
       : shaft ? 332
+      : linkage ? 94
       : lever ? 78
       : pin ? 22
       : swash ? 124

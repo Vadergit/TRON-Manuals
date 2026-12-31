@@ -248,7 +248,7 @@ const Maintenance = (() => {
       100,
       1,
       19,
-      "514 515 547-555 590",
+      "514-523 532 538 546-557 590",
       1.08,
       0.23,
       "Heckanlenkung und Kugelköpfe|Prüfe die Stange und beide Pfannen vom Heckservo bis zum Heckhebel. Kontrolliere Führung, Gelenke und Schiebehülse. Nicht gegen das Servo drücken.|Ausgeschlagene oder rissige Pfannen ersetzen. Scheuern, Klemmen oder lockere Anlenkungen sofort abklären.",
