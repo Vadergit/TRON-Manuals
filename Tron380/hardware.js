@@ -1568,6 +1568,12 @@ function supplemental(T, root, pieces, mat) {
       if (src) {
         src.updateMatrix();
         item.matrix.multiplyMatrices(xform, src.matrix);
+        if (n === 14 && required === 224 && id !== 214 && !proof && !model.repair) {
+          // The mirrored hardware moves with the second driver during sequential fitting.
+          const first = pieces.get(190), second = pieces.get(224);
+          item.matrix.elements[14] += (first.position.z - first.userData.origin.z)
+            + (second.position.z - second.userData.origin.z);
+        }
         if (n === 52 && [186, 187].includes(id)) {
           // The grip on the opposite side has a small CAD pitch offset.
           // Use the installed grip-to-grip transform in the moving head frame.

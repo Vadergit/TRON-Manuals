@@ -902,17 +902,19 @@ const Viewer = (() => {
     );
   }
   function showSection(id, o, plane) {
-    // The section plane stays fixed as the upper ring rotates through it.
-    if (id === 460 && mode === "swash") {
-      const prev = sectionCache.get(id);
-      if (prev && !prev.userData.cutQ?.equals(o.quaternion)) {
-        prev.dispose();
-        sectionCache.delete(id);
-      }
+    // Opposite views of the same grip need opposite cap normals (pages 19–20).
+    const prev = sectionCache.get(id);
+    if (!prev || !prev.plane.equals(plane) || !prev.q.equals(o.quaternion)) {
+      prev?.geom?.dispose();
+      sectionCache.set(id, {
+        geom: capGeometry(o, plane), plane: plane.clone(), q: o.quaternion.clone(),
+      });
     }
-    if (!sectionCache.has(id)) sectionCache.set(id, capGeometry(o, plane));
-    const geom = sectionCache.get(id);
-    if (!geom) return;
+    const { geom } = sectionCache.get(id);
+    if (!geom) {
+      if (o.userData.cap) o.userData.cap.visible = false;
+      return;
+    }
     const material = hatch(
       o.material === mat(-1) || o.material === mat(-2),
       id % 2 ? 1 : -1,
@@ -922,8 +924,7 @@ const Viewer = (() => {
       o.userData.cap = new T.Mesh(geom, material);
       o.add(o.userData.cap);
     }
-    if (id === 460 && mode === "swash")
-      geom.userData.cutQ ??= o.quaternion.clone();
+
     o.userData.cap.geometry = geom;
     o.userData.cap.material = material;
     o.userData.cap.visible = true;
@@ -3239,6 +3240,15 @@ const Viewer = (() => {
     }
   }
   function positionTailFit(t, phase) {
+    if (phase <= 1) {
+      // The two pulley flanges travel with the wheel. Only the thin shim is loose.
+      const flange = (materials.pulleyFlange ??= new T.MeshStandardMaterial({
+        color: 0x1756ae, metalness: .34, roughness: .46, side: T.DoubleSide,
+      }));
+      for (const id of [560, 561]) pieces.get(id).userData.normal = flange;
+      pieces.get(559).userData.normal = (materials.pulleyShim ??=
+        new T.MeshStandardMaterial({color: 0x008bea, metalness:.22, roughness:.45, side:T.DoubleSide}));
+    }
     const pivot = new V(49, -73.75, 937.5),
       axis = new V(0, 1, 0);
     const a = leverAngle(t),

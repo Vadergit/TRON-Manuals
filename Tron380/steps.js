@@ -133,7 +133,7 @@ sheet(
   "Mitnehmer sichern · 2×|Secure drivers · 2×|锁固随动臂 · 2×",
   "189-193 211-213 219-221",
   "V0 221",
-  "Beide Mitnehmer gleich behandeln. Gezeigt ist ein Exemplar. Gelenkschraube herausdrehen, wenig Loctite 243 auf das Gewinde geben und wieder eindrehen. Leichtlauf prüfen. Lager, Hülsen und Kugelpfanne zusammenlassen.|Repeat on both drivers. One shown. Remove the pivot screw, apply a small amount of Loctite 243 and refit. Check free movement. Keep the bearings, sleeves and socket together.|两侧相同，图示一套。旋出关节螺钉，涂少量 Loctite 243 后装回。检查活动顺畅。轴承、套筒和球扣保持预装。",
+  "Beide Mitnehmer einzeln prüfen. Die dünne Passscheibe auf der Innenseite des Hebels nicht verlieren. Lager, Distanzhülse und Kugelpfanne zusammenlassen. Die Gelenkschraube herausdrehen, wenig Loctite 243 aufs Gewinde geben und wieder eindrehen. Leichtlauf prüfen.|Check each driver. Keep the thin shim on the inner face of the arm. Leave the bearings, spacer and socket together. Remove the pivot screw, apply a little Loctite 243 to its thread and refit. Check free movement.|逐一检查两个随动臂。勿遗失臂内侧的薄垫片。轴承、隔套和球扣保持预装。旋出关节螺钉，螺纹涂少量 Loctite 243 后装回，检查转动顺畅。|Controllare i due trascinatori uno alla volta. Non perdere il rasamento interno. Lasciare insieme cuscinetti, distanziale e uniball. Svitare la vite dello snodo, applicare poco Loctite 243 e riavvitare. Verificare la scorrevolezza.|Contrôler chaque entraîneur. Ne pas perdre la rondelle fine du côté intérieur du bras. Laisser les roulements, l’entretoise et la chape en place. Dévisser la vis de pivot, appliquer un peu de Loctite 243 sur le filet et revisser. Vérifier la liberté de mouvement.",
   "front",
 );
 sheet(
@@ -141,7 +141,7 @@ sheet(
   "Beide Mitnehmer ansetzen|Fit both drivers|安装两侧随动臂",
   "177-187 196-208 238 239 241 242",
   "Z20 190 193 219-221 192 191 189 211-213,z20 222-226;S43 214",
-  "Beide Mitnehmer mit Kugelpfannen nach unten ansetzen. Die beiden M3 × 18 zunächst nur lose ansetzen. Erst nach Hauptwelle und Querbolzen auf Seite 16 endgültig sichern.|Fit both drivers with sockets down. Start both M3 × 18 screws loosely. Secure only after the shaft and cross bolt on page 16.|球扣朝下安装两侧随动臂。先松装两颗 M3 × 18，待第16页装好主轴和横栓后再固定。",
+  "Je eine Passscheibe zwischen Hebel und Zentralstück halten. Beide Mitnehmer mit den Kugelpfannen nach unten ansetzen. Die M3 × 18 nur lose eindrehen. Erst nach dem Einbau von Hauptwelle und Querbolzen auf Seite 16 sichern.|Keep one shim between each arm and the hub. Fit both drivers with the sockets down. Start the M3 × 18 screws loosely. Secure them after fitting the main shaft and cross bolt on page 16.|每个随动臂与中央座之间各放一片垫片，球扣朝下。先松装 M3 × 18，待第16页装好主轴和横栓后再锁固。|Tenere un rasamento tra ciascun braccio e il mozzo. Posare i trascinatori con gli uniball in basso. Avvitare le M3 × 18 senza serrare. Bloccarle dopo aver montato albero e bullone trasversale a pagina 16.|Maintenir une rondelle entre chaque bras et le moyeu. Poser les entraîneurs, chapes vers le bas. Engager les M3 × 18 sans serrer. Les bloquer après la pose de l’arbre et du boulon transversal à la page 16.",
   "side",
 );
 sheet(

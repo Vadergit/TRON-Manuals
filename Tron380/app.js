@@ -691,6 +691,7 @@ function play(end) {
                 : 8950
               : p === 55
                 ? 6800
+                : p === 14 && step === 0 ? 9000
                 : (p === 12 && [0, 5].includes(step)) ||
                     ([51, 52].includes(p) && step === 0) ||
                     (p === 52 && [2, 3, 4, 5, 6].includes(step)) ||

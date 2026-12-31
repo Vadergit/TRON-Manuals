@@ -221,6 +221,20 @@ function instruction(n, ids) {
       "2 × M2.5 · 13.95 mm",
       "Kurzer Ansatz zum Aluarm|Short spigot towards arm|短凸台朝向铝臂",
     );
+  if (n === 13 && id === 212)
+    return info(
+      "Distanzhülse zwischen den Lagern|Spacer between bearings|轴承间隔套|Distanziale tra i cuscinetti|Entretoise entre les roulements",
+      "Ø 3 / 4.5 × 1 mm",
+      "Hülse nicht verlieren|Do not lose the spacer|勿遗失隔套|Non perdere il distanziale|Ne pas perdre l’entretoise",
+      "caution",
+    );
+  if (n === 14 && id === 190)
+    return info(
+      "Mitnehmer mit Passscheiben ansetzen|Fit drivers with shims|安装随动臂与垫片|Montare i trascinatori con i rasamenti|Poser les entraîneurs et les rondelles",
+      "2 × Ø 3 / 5.5 × 0.15 mm",
+      "Passscheiben nicht verlieren|Do not lose the shims|勿遗失垫片|Non perdere i rasamenti|Ne pas perdre les rondelles",
+      "caution",
+    );
   if (n === 13 && axis === "V")
     return info(
       "Gelenkschraube sichern · 2×|Secure pivot screw · 2×|锁固关节螺钉 · 2×",

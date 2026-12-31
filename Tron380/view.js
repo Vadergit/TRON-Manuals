@@ -735,6 +735,7 @@ const Viewer = (() => {
     10:[[0,-.75,.36,39,60,0,98,61],[1,.21,.21,44,60,0,79,50],[1.31,.57,.16,61,60,0,46,32],[1.96,.19,.12,26,60,0,46,32],[2.42,.52,.26,45,60,0,84,54],[3.34,1.16,.18,43,60,0,82,52],[3.98,.12,.12,26,60,0,47,32]],
     9:[[0,.5,.28,28,60,0,164,76],[1.9,.1,.12,0,60,0,103,52]],
     12:[[0,-1.39,.35,19,60,19,52,40],[.29,-1.39,.35,19,60,19,52,40],[.82,-.97,.54,19,60,13,40,31],[1.41,-.97,.54,19,60,13,40,31],[1.7,.5,1.23,0,60,0,98,79],[4.9,.25,.85,0,60,0,115,83],[6,.16,.72,0,60,0,143,89]],
+    14:[[0,1.06,-.28,0,37,0,84,53],[.16,1.02,-.27,3,39,14,52,37],[.42,1.02,-.27,3,39,14,52,37],[.65,1.97,-.3,-3,39,-14,54,38],[.9,1.97,-.3,-3,39,-14,54,38],[1,1.66,-.34,0,37,0,61,44],[1.45,.74,-.25,2,39,10,71,47],[1.85,.74,-.25,2,39,6,57,43],[2,.89,.18,0,40,0,110,62]],
     13:[[0,-.72,.28,-4,41,7,55,43],[3,-.68,.36,4,41,6,41,33],[4.5,-1,.32,-14,40,3,45,37],[7.6,-.72,.23,-14,35,3,44,40]],
     15:[[0,.57,.66,-6,21,2,103,92],[1.9,-.53,.72,-6,21,0,95,89],[3.6,-.48,.91,0,21,0,82,75],[4.3,.4,.65,31,22,0,96,69]],
     16:[[0,-.46,.3,0,-21,0,155,224],[.98,-.43,.24,0,46,0,116,82],[1.19,-1.574705,0,0,47,0,30,23],[1.42,-1.574705,0,0,47,0,30,23],[1.71,-2.18,.14,8,47,0,42,32],[1.99,-2.18,.14,8,47,0,42,32],[2.37,-1.03,.28,-3,47,0,47,35],[2.99,-1.03,.28,-3,47,0,47,35],[3.8,-.44,.33,0,47,0,98,74],[4.14,-.49,.13,0,-42,0,160,289],[4.88,-.41,.33,0,16,0,166,152],[5.48,-.57,.15,0,30,0,83,55],[6,-.57,.15,0,30,0,83,55],[9,.52,.18,0,41,0,97,85],[9.82,.25,.1,0,41,0,90,75],[10,-.45,.29,0,35,0,145,111]],
@@ -1202,7 +1203,65 @@ const Viewer = (() => {
     ctx.fillText(label, x, y);
     return out;
   }
+  // Trace the two actual 0.15 mm washers, even when recessed behind the arms.
+  function driverMarks(bg) {
+    const u = current * model.phases.length;
+    if (u >= 1 || !directed || section || detailMode || selected !== null ||
+        proofing || model.repair || touring) return bg;
+    const second = u >= .5;
+    const t = u * 2 - Number(second);
+    const pos = centre(second ? 222 : 189);
+    const w = bg ? bg.width : host.clientWidth, h = bg ? bg.height : host.clientHeight;
+    if (!w || !h) return bg;
+    const out = bg ? document.createElement("canvas") : armCanvas;
+    const d = bg ? 1 : Math.min(devicePixelRatio || 1, 2);
+    out.width = w*d;
+    out.height = h*d;
+    out.hidden = false;
+    const ctx = out.getContext("2d");
+    ctx.scale(d,d);
+    if (bg) ctx.drawImage(bg,0,0);
+    ctx.globalAlpha = T.MathUtils.smoothstep(t,0,.14)*(1-T.MathUtils.smoothstep(t,.8,1));
+    const screen = (x,y) => {
+      const v = pos.clone().add(new V(x,y,0)).project(camera);
+      return [(1+v.x)*w/2,(1-v.y)*h/2];
+    };
+    function ring(r) {
+      for (let i=0;i<=64;i++) {
+        const a = i*Math.PI/32, pt = screen(r*Math.cos(a),r*Math.sin(a));
+        if (i) ctx.lineTo(...pt); else ctx.moveTo(...pt);
+      }
+      ctx.closePath();
+    }
+    ctx.beginPath();
+    ring(2.75); ring(1.5);
+    ctx.fillStyle = "#00c8e4";
+    ctx.fill("evenodd");
+    const label = L("Passscheibe nicht verlieren|Do not lose the shim|勿遗失垫片|Non perdere il rasamento|Ne pas perdre la rondelle");
+    out.setAttribute("aria-label", label);
+    const size = Math.max(11,Math.min(22,w*.032,h*.05));
+    ctx.font = "bold "+size+"px Arial";
+    const width = ctx.measureText(label).width+size*1.6;
+    const x = w/2, y = size*1.65;
+    ctx.beginPath();
+    ring(3.45+.25*Math.sin(t*Math.PI*4));
+    ctx.moveTo(...screen(0,3.45));
+    ctx.lineTo(x,y);
+    for (const [color,line] of [["white",5],["#006782",2.4]]) {
+      ctx.strokeStyle = color; ctx.lineWidth = line; ctx.stroke();
+    }
+    ctx.fillStyle="#006782";
+    ctx.beginPath();
+    ctx.roundRect(x-width/2,y-size,width,size*2,size*.5);
+    ctx.fill();
+    ctx.fillStyle="white";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText(label,x,y);
+    return out;
+  }
   function inspectionMarks(bg) {
+    if (model.number === 14) return driverMarks(bg);
     if (
       model.number === 51 &&
       !model.repair &&
@@ -1664,7 +1723,7 @@ const Viewer = (() => {
             m.emissive.set(selected !== null ? 0x00a4cc : 0xcc4e13);
         } else m.color.set(selected !== null ? 0x00acdf : 0xff641b);
       }
-      if (selected === null && [183, 203, 126, 130].includes(i)) {
+      if (selected === null && [183, 203, 126, 130, 189, 222].includes(i)) {
         m.color.set(0x0070dc);
         m.emissive.set(0x002b72);
       }
@@ -2187,6 +2246,18 @@ const Viewer = (() => {
       if (index === k && !model.repair) active.add(i);
     }
     if (!model.repair && !model.service) articulate(model.number, t * n);
+    if (model.number === 14 && !model.repair && !model.service && !proofing) {
+      // Move each complete driver with its washer still against its inner bearing.
+      for (const [id, track] of motion) {
+        if (track.index !== 0) continue;
+        const side = track.delta.z < 0 ? 1 : 0;
+        const local = t * n * 2 - side;
+        const part = pieces.get(id);
+        part.position.copy(part.userData.origin).addScaledVector(track.delta,
+          1 - T.MathUtils.smoothstep(local, .36, .94));
+        if (local < 0 || local >= 1) active.delete(id);
+      }
+    }
     if (model.number === 13 && !model.optional && !model.repair) {
       const screw = pieces.get(221);
       screw.position.copy(screw.userData.origin);
