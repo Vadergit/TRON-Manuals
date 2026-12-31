@@ -2172,7 +2172,8 @@ const Viewer = (() => {
         }
         if (mode === "swashFit") {
           const k = ease(progress / .42);
-          frame = [20, -28 + 73 * k, 0, 337 - 233 * k];
+          const seat = ease((progress - .54) / .20);
+          frame = [20, -28 + 64 * k + 9 * seat, 0, 337 - 202 * k - 26 * seat];
         }
         if (mode === "pitchFit") {
           const k = ease((progress - 0.31) / 0.34);
@@ -3187,7 +3188,7 @@ const Viewer = (() => {
     const axis = new V(1, 0, 0);
     for (const [pivotId, arm, side] of [[430, 424, 1], [447, 441, -1]]) {
       const pivot = pieces.get(pivotId).userData.home;
-      const angle = -side * .265 * (opening - closing);
+      const angle = -side * .31 * (opening - closing);
       for (let id = arm; id <= arm + 2; id++) {
         const o = pieces.get(id);
         o.position.copy(o.userData.home).sub(pivot).applyAxisAngle(axis, angle).add(pivot);
@@ -4103,8 +4104,13 @@ const Viewer = (() => {
             ? ease((Math.abs(u - 0.5) - 0.1) / 0.4)
             : ease(u);
         let distance = gap * (1 - f);
-        if (plan.driver && slot === 3 && o.userData.id === plan.driver.screw)
-          turn(o, axis, Math.min(19.5, distance));
+        if (plan.driver && slot === 3) {
+          // Separate the approach from the two illustrative turns in the hub.
+          const engaged = ease((u - .46) / .48);
+          const depth = 19.1;
+          distance = (gap - depth) * (1 - ease(u / .46)) + depth * (1 - engaged);
+          if (o.userData.id === plan.driver.screw) o.rotateOnWorldAxis(axis, -4 * Math.PI * engaged);
+        }
         if (track.frontMount) {
           // Approach as one piece, then show two illustrative turns at the brace.
           const seated = ease((u - 0.36) / 0.64);
@@ -4476,6 +4482,18 @@ const Viewer = (() => {
         object.material =
           selection === object ? mat(-2) : object.userData.normal;
         turn(object, axis, gap * remaining);
+      }
+    }
+    if (mode === "swashFit") {
+      // Turn the outer ring and its hardware about the shaft, leaving the
+      // inner ring and its four ball studs aligned with the head.
+      const angle = -.49 * (1 - ease((t - .92) / .08));
+      const axis = new V(0, 1, 0), pivot = pieces.get(449).userData.home;
+      for (const id of [450,451,452,453,454,455,456,457,458,459,463,464,465]) {
+        const ringPart = pieces.get(id);
+        ringPart.position.sub(pivot).applyAxisAngle(axis, angle).add(pivot);
+        ringPart.quaternion.copy(ringPart.userData.q);
+        ringPart.rotateOnWorldAxis(axis, angle);
       }
     }
     lines(points);
@@ -5047,7 +5065,7 @@ const Viewer = (() => {
     if (pg === 1 || pg === 59 || pg === 3) base = [-1.41, 0.18];
     if (pg === 26 && screw) base = [-1.06, 0.25];
     if (pg === 53) base = active === "494 495" ? [Math.PI - 0.25, 0.43] : [0.61, 0.48];
-    if (mode === "swashFit") base = [1.34, .12];
+    if (mode === "swashFit") base = [1.27, .23];
     if (mode === "pitchFit") base = [0.54, -0.24];
     if (prep) base = [1.38, 0.15];
     if (tail) base = active === "562" ? [0, 0] : [-1.02, 0.67];
