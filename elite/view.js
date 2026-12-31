@@ -4119,6 +4119,15 @@ const Viewer = (() => {
             ? ease((Math.abs(u - 0.5) - 0.1) / 0.4)
             : ease(u);
         let distance = gap * (1 - f);
+        if (track.frontMount) {
+          // Approach as one piece, then show two illustrative turns at the brace.
+          const seated = ease((u - 0.36) / 0.64);
+          distance = (gap - 6) * (1 - ease(u / 0.36)) + 6 * (1 - seated);
+          const pivot = pieces.get(plan.frontMount[1]).userData.home;
+          track.mountAngle = -4 * Math.PI * seated;
+          o.position.sub(pivot).applyAxisAngle(axis, track.mountAngle).add(pivot);
+          o.rotateOnWorldAxis(axis, track.mountAngle);
+        }
         // Slide 189/190 onto 191/192 first. Each spacer then follows its
         // screw's actual staggered travel without inheriting its rotation.
         if (bracketPair) {

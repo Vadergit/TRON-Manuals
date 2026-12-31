@@ -345,7 +345,7 @@ function createThreadlock(
       nozzle.rotation.z = lean || -0.23;
       nozzle.position.x = -(nozzle.position.y - 1.5) * Math.tan(lean);
       drop.position.x = -(drop.position.y - 1.5) * Math.tan(lean);
-      if (phase <= 1 && !preview) preview = { track, phase, anchor, classic };
+      if ((phase <= 1 || track.studHolder) && !preview) preview = { track, phase, anchor, classic };
     }
   }
   function render(cam) {
@@ -408,6 +408,9 @@ function createThreadlock(
       ? shade(mat(51), object.userData.type, null)
       : shade(mat(19), object.userData.type, null);
     bolt.quaternion.setFromUnitVectors(local, X);
+    // The exposed thread points left in the lens, the holder points along +X.
+    lens.rotation.x = track.mountAngle || 0;
+    if (track.studHolder) bolt.rotateOnWorldAxis(X, lens.rotation.x);
     bolt.position.set(-center, 0, 0);
     animate(lens, phase, scale, half, object.userData.type === 116);
     // Fit the entire rotated CAD part, keeping the applicator anchored at the origin.
