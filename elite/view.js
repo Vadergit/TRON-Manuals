@@ -1238,7 +1238,8 @@ const Viewer = (() => {
         if (x < 0 || x > w || y < 0 || y > h) return;
         overlay.setAttribute("aria-label",label);
         const tx = Math.max(w*.28,Math.min(w*.72,x+w*.18));
-        const ty = Math.max(22, y-h*.28);
+        // Keep the shim callout below the magnified Loctite view.
+        const ty = Math.min(h-22, y+h*.28);
         const color = "#006782";
         ctx.save();
         ctx.globalAlpha = fade;
@@ -1251,7 +1252,7 @@ const Viewer = (() => {
           if (i) ctx.lineTo(px,py); else ctx.moveTo(px,py);
         }
         ctx.closePath();
-        ctx.moveTo(...screen(center.clone().add(new V(0,radius,0))));
+        ctx.moveTo(...screen(center.clone().add(new V(0,-radius,0))));
         ctx.lineTo(tx,ty);
         ctx.strokeStyle = "white";
         ctx.lineWidth = 5;
