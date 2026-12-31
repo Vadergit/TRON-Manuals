@@ -786,11 +786,14 @@ body:not(.full) #viewport:has(.reading:not([hidden])) #intro {
   .heading #chapter {display:block;line-height:18px;}
   .heading h1 {line-height:1.2;}
 }
-.introPage .cover38 {
-  font: italic 1000 clamp(34px,5vw,80px)/1 Arial,sans-serif;
-  letter-spacing:-.07em; color:#181e26; padding-top:2%;
+.cover38 {
+  display:block;
+  width:min(84%,570px,54vh);
+  height:auto;
+  margin:clamp(12px,2vh,22px) auto 0;
+  justify-self:center;
 }
-.cover38 em {font-weight:700; margin-left:.12em;}
+#printSheet .cover38 {width:120mm;max-width:100%}
 .introPage #viewport:has(.hero) {background:white}
 .introPage #intro .hero {min-height:0;object-fit:contain}
 .introPage .desk:has(.wideGuide) #jumpLinks {display:none}
@@ -803,4 +806,25 @@ body:not(.full) #viewport:has(.reading:not([hidden])) #intro {
   .introPage #intro:not(.reading) > div img {height:62px}
   .introPage #viewport:has(#intro:not(.reading):not([hidden]) > div) #stage {height:auto;flex:auto;}
   .introPage #viewport:has(#intro:not(.reading):not([hidden]) > div) {height:auto!important}
+}
+
+/* Page 8: keep root dimensions beside the corresponding blade length. */
+#intro.page8 .bladeFit {align-items:stretch;gap:12px;font-size:14px;line-height:1.4}
+#intro.page8 .bladeFit figure {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,41%);
+  grid-template-rows:auto auto auto auto 1fr auto;
+  column-gap:10px;align-items:start;padding:14px;
+}
+#intro.page8 .bladeFit svg {grid-area:2/2/5/3;width:100%;max-width:190px;align-self:center;justify-self:end;margin:0}
+#intro.page8 .bladeFit :is(h2,p,a) {grid-column:1/-1}
+#intro.page8 .bladeFit h2 {font-size:20px;margin:0 0 9px;overflow-wrap:anywhere}
+#intro.page8 .bladeFit small {margin:0 0 2px}
+#intro.page8 .bladeFit strong {font-size:16px}
+#intro.page8 .bladeFit h3 {margin:6px 0 0;padding:0;border:0;letter-spacing:.06em}
+#intro.page8 .bladeFit p {border-top:1px solid var(--line);margin:10px 0 6px;padding-top:8px}
+#intro.page8 .kitPrep {margin-bottom:14px;padding-bottom:14px}
+#intro.page8 .kitPrep > div {row-gap:12px}
+#intro.page8 .kitPrep h2 {margin-bottom:12px}
+@media(max-width:380px) {
+  #intro.page8 .bladeFit figure {padding:10px;column-gap:6px;grid-template-columns:minmax(0,1fr) 39%}
 }

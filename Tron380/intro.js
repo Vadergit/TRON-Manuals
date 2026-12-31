@@ -72,12 +72,27 @@ function kitImage(id) {
     ? "../elite/intro/" + file
     : offlineImages[file];
 }
+// The shared TRON artwork stays unchanged. Only show the brand and tagline.
+function coverWordmark(src = typeof offlineImages === "undefined"
+  ? "../elite/intro/wordmark.png" : offlineImages["wordmark.png"]) {
+  return `<svg class="cover38" role="img" aria-label="TRON Performance Helicopter 3.8"
+    viewBox="0 0 1320 318" xmlns="http://www.w3.org/2000/svg">
+    <image href="${src}" width="2106" height="318" style="clip-path:polygon(0 0,1236px 0,1236px 205px,1068px 205px,1068px 280px,0 280px)"/>
+    <g fill="#1d1d1b" fill-rule="evenodd">
+      <path d="M1079 212H1151Q1175 212 1175 234V239Q1175 250 1165 255Q1177 259 1177 272V277Q1177 300 1153 300H1079V280H1146Q1153 280 1153 274V271Q1153 265 1146 265H1101V247H1145Q1151 247 1151 241V238Q1151 232 1145 232H1079Z"/>
+      <path d="M1186 279H1208V300H1186Z"/>
+      <path d="M1240 212H1278Q1301 212 1301 234V239Q1301 250 1291 255Q1302 260 1302 272V278Q1302 300 1279 300H1239Q1216 300 1216 278V272Q1216 260 1227 255Q1217 250 1217 239V234Q1217 212 1240 212Z
+        M1246 231Q1240 231 1240 237V241Q1240 247 1246 247H1272Q1278 247 1278 241V237Q1278 231 1272 231Z
+        M1246 265Q1239 265 1239 271V275Q1239 281 1246 281H1272Q1279 281 1279 275V271Q1279 265 1272 265Z"/>
+    </g>
+  </svg>`;
+}
 function guidePage() {
   const body = (name, desc) =>
     "<b>" + tr(name) + "</b><span>" + tr(desc) + "</span>";
   if (p === 1) {
     const image = typeof offlineImages === "undefined" ? "preview.png" : offlineImages["preview.png"];
-    return `<strong class="cover38">TRON <em>3.8</em></strong><img class="hero" src="${image}" alt="TRON 3.8">`;
+    return `${coverWordmark()}<img class="hero" src="${image}" alt="TRON 3.8">`;
   }
   if (p === 2) {
     const links = {

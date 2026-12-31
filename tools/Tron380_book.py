@@ -34,6 +34,8 @@ def book(b, lang):
     page.add_init_script("localStorage.setItem('Tron380Manual',JSON.stringify({auto:false,autoChosen:true}))")
     page.goto(Path("Tron380/index.html").resolve().as_uri() + f"?lang={lang}#2")
 
+    cover_logo = page.evaluate('coverWordmark("../../elite/intro/wordmark.png")')
+
     def l(s):
         return page.evaluate("s => L(s)", s)
 
@@ -70,7 +72,7 @@ def book(b, lang):
             toc.append([1, ch, n])
         toc.append([2, f"{n:02d}  {title}", n])
         seq.append(
-            f"""<article class="page {style}"><header><img src="../../logo.png"><b>TRON 3.8</b><span>{ch}</span></header><h1>{title}</h1>{body}<footer><div>{content["warning"]}</div><b>TRON 3.8 &nbsp; · &nbsp; {lang.upper()} &nbsp; / &nbsp; {n:02d}</b></footer></article>"""
+            f"""<article class="page {style}"><header><img src="../../logo.png"><b>TRON 3.8</b><span>{ch}</span></header><h1>{cover_logo if style == 'cover' else title}</h1>{body}<footer><div>{content["warning"]}</div><b>TRON 3.8 &nbsp; · &nbsp; {lang.upper()} &nbsp; / &nbsp; {n:02d}</b></footer></article>"""
         )
 
     for i, k in enumerate(content["all"], 1):

@@ -175,9 +175,13 @@ a {
   color: #a8390b;
 }
 .cover h1 {
-  font-size: 51pt;
-  letter-spacing: -2.6pt;
-  margin: 11mm 0 0;
+  margin: 6mm 0 3mm;
+}
+.cover .cover38 {
+  display:block;
+  width:120mm;
+  height:auto;
+  margin:auto;
 }
 .cover > img {
   width: 100%;
@@ -516,3 +520,5 @@ html:is([lang=it], [lang=fr]) .reading:has(.risk) article { padding-block: 1.5mm
 .reading > section:not(.electronics) > article:has(img) {padding:1mm 0;margin:0}
 .reading > section:not(.electronics) > article img {height:12mm}
 .reading .kitLink a {margin-left:4mm}
+.reading .bladeFit svg {width:52mm;max-width:100%;margin:auto}
+.reading .bladeFit h3 {margin-top:3mm}

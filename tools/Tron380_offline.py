@@ -31,6 +31,7 @@ images = {
     p.name: uri(p)
     for p in [
         base / "preview.png",
+        Path("elite/intro/wordmark.png"),
         *Path("elite/intro").glob("kit*.jpg"),
         Path("elite/intro/kit-syringe.png"),
         base / "bay.png",
