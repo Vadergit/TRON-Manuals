@@ -1598,9 +1598,35 @@ const Viewer = (() => {
   // Limit cutaway views to the working assembly and its support. Mask both
   // STEP occurrences and supplemental parts for this draw only, so scrubbing,
   // picking and later assembly operations retain the complete installed state.
+  // Include generated fasteners, thread meshes, mirrored links and servo horns
+  // in the same background layer as the frame for every cable channel.
+  const cableContext = contextMaterial.clone();
+  cableContext.opacity = .019;
+  function renderCables(view) {
+    const focus = new Set([...extras.wiringParts, ...extras.leads.map(l => l.g)]);
+    for (const id of [42, 243]) focus.add(pieces.get(id));
+    const servos = new Set([263, 24, 265, 85, 174].map(id => pieces.get(id)));
+    const faded = [];
+    function visit(node) {
+      if (!node.visible || focus.has(node)) return;
+      if (node.isMesh && !servos.has(node)) {
+        faded.push([node, node.material]);
+        node.material = cableContext;
+      }
+      for (const child of node.children) visit(child);
+    }
+    try {
+      visit(scene);
+      renderer.render(scene, view);
+    } finally {
+      for (const [node, material] of faded) node.material = material;
+    }
+  }
   function renderAssembly(view = camera) {
     const n = model.number,
       u = current * model.phases.length;
+    if ((model.wiring || n === 53) && !model.service && !model.repair &&
+        !proofing && selected === null && !section) return renderCables(view);
     const clamps = n === 52 && u >= 5.18 && u < 7;
     const latch = n === 47 && u >= 2 && (u < 7.25 || u >= 7.84);
     // Keep the same isolated drive through both fasteners and the pullback.
@@ -1703,13 +1729,15 @@ const Viewer = (() => {
         m.depthWrite = true;
         continue;
       }
-      if (model.wiring && selected === null && !proofing) {
-        const id = Wiring.ids()[model.channel];
-        const keep =
-          i === 34 || (model.channel < 2 ? !!harnessColour[i] : id === i);
-        m.transparent = !keep;
-        m.opacity = keep ? 1 : 0.065;
-        m.depthWrite = keep;
+      if ((model.wiring || model.number === 53) && selected === null &&
+          !proofing && !model.service && !model.repair && !section) {
+        const servo = i !== 42 && !!harnessColour[i];
+        const source = model.wiring && (model.channel < 2 || Wiring.ids()[model.channel] === i);
+        const solid = i === 42 || i === 243;
+        m.transparent = !solid;
+        m.opacity = solid ? 1 : servo ? (source ? .38 : .05) : .019;
+        m.depthWrite = solid;
+        if (model.number === 53 && chosen && current < 1) m.color.set(0xff641b);
         continue;
       }
       if (
