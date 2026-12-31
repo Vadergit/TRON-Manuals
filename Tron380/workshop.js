@@ -360,7 +360,7 @@ function instruction(n, ids) {
           "lock",
         ],
         G: [
-          "Entriegelungsknopf aufsetzen|Fit battery release knob|安装电池解锁旋钮",
+          "Deckelschraube herausdrehen|Remove cap screw|拧出盖螺钉|Svitare la vite del coperchio|Dévisser la vis du capuchon",
           source,
         ],
         J: [
@@ -459,14 +459,14 @@ function instruction(n, ids) {
       );
     if (axis === "W")
       return info(
-        "Scheiben auf die Schrauben schieben|Slide washers onto screws|将垫圈套到螺钉上|Infilare le rondelle sulle viti|Enfiler les rondelles sur les vis",
-        "4 × schwarz eloxiert *|4 × black anodized *|4 × 黑色阳极氧化 *",
+        "Erste Lasche befestigen|Fasten first ear|固定第一个舵耳|Fissare la prima linguetta|Fixer la première patte",
+        "2 × Schraube mit Scheibe *|2 × screw with washer *|2 × 螺钉和垫圈 *|2 × vite con rondella *|2 × vis avec rondelle *",
         "Je eine pro Schraube|One per screw|每颗螺钉一片",
       );
     if (axis === "H")
       return info(
-        "In Klemmplatten verschrauben|Fasten into backing plates|拧入夹板",
-        "4 × Schrauben von aussen *|4 × screws from outside *|4 × 螺钉从外侧拧入 *",
+        "Zweite Lasche befestigen|Fasten second ear|固定第二个舵耳|Fissare la seconda linguetta|Fixer la seconde patte",
+        "2 × Schraube mit Scheibe *|2 × screw with washer *|2 × 螺钉和垫圈 *|2 × vite con rondella *|2 × vis avec rondelle *",
         "Länge, Gewinde und Sicherung prüfen|Verify length, thread and locking|核实长度、螺纹及防松方式",
         "caution",
       );
@@ -913,7 +913,7 @@ function instruction(n, ids) {
       209: 2,
       140: 2,
     }[id] || ids.length;
-  let name = operations[id] || operations[{13:10}[id]],
+  let name = operations[id === 13 ? 10 : id],
     spec = count + " × " + screwName(t),
     care = threadlocker,
     kind = "lock";
@@ -932,8 +932,8 @@ function instruction(n, ids) {
     return info(
       "Motorhalter lose ansetzen|Start mount screws loosely|预装电机座",
       spec,
-      "Flankenspiel auf Seite 56 einstellen|Set backlash on page 56|第56页调整齿隙",
-      "caution",
+      "Loctite 243 · Erst auf Seite 56 festziehen|Loctite 243 · Tighten on page 56|Loctite 243 · 第56页再拧紧|Loctite 243 · Serrare a pagina 56|Loctite 243 · Serrer à la page 56",
+      "lock",
     );
   if (id === 27)
     name = "Leiste an Servoplattform|Brace to platform|加强条与平台";
@@ -1024,11 +1024,11 @@ function phaseNote(p, k, optional) {
     47: [
       "Den schwarzen Keil in Flugrichtung rechts unter den Träger legen. Die Spitze zeigt zum Heck. Die Sitzhöhe des Elite-Teils ist im Modell um 0,22 mm angepasst. Passung am 3.8-Kit prüfen.|Place the black catch under the right side of the tray, tip toward the tail. The Elite seat height is adjusted by 0.22 mm in this illustration. Check fit on the 3.8 kit.|将黑色锁座放在托板右侧下方，楔尖朝后。图中 Elite 锁座高度已调整 0.22 mm。请核对 3.8 实物配合。",
       "Beide Senkschrauben von oben einsetzen. Die Köpfe müssen bündig mit der CFK-Platte abschliessen.|Fit both countersunk screws from above. Heads must sit flush with the carbon tray.|从上方安装两颗沉头螺钉，头部与碳板齐平。",
-      "In Flugrichtung rechts an der Seitenplatte #84 arbeiten. Das Gehäuse mit Stift und Sicherungsring von aussen bis zum Anschlag einschieben.|Use panel #84 on the aircraft’s right. Insert the housing with its pin and retaining ring from outside until the shoulder seats against the panel.|在机体右侧板 #84 上操作。由外侧将带销和卡环的锁体装入，直至贴合侧板。",
+      "In Flugrichtung rechts an der Seitenplatte #84 arbeiten. Das vormontierte Gehäuse mit Stift, Sicherungsring, Deckel und Schraube von aussen bis zum Anschlag einschieben.|Use panel #84 on the aircraft’s right. Insert the housing with its pin and retaining ring from outside until the shoulder seats against the panel.|在机体右侧板 #84 上操作。由外侧将带销和卡环的锁体装入，直至贴合侧板。",
       "Die Federscheibe von innen über das Gehäusegewinde bis an die Seitenplatte schieben.|Slide the spring washer over the housing thread from inside until it touches the panel.|从内侧将弹垫套过锁体螺纹，推至侧板。",
       "Das Gehäuse aussen halten. Die Mutter innen gegen die Federscheibe schrauben. Die Schraubensicherung gehört auf das Gehäusegewinde. Den beweglichen Stift frei halten.|Hold the housing from outside. Tighten the nut against the spring washer. Apply threadlocker to the housing thread. Keep it off the moving pin.|外侧扶住锁体，内侧将螺母拧至弹垫。螺纹胶仅用于锁体螺纹，避开活动销。",
-      "Den Knopf von aussen auf das Stiftende setzen. Die mittlere Bohrung am Gewinde des Stifts ausrichten.|Seat the knob on the outer end of the pin. Align the centre bore with the pin thread.|从外侧将旋钮装到销端。中心孔对准销的螺纹孔。",
-      "Die Schraube hält den Knopf am Stift. Die Elite-Zeichnung nennt 6 mm, das Elite-CAD zeigt 8 mm. Schraubenlänge am 3.8-Kit prüfen.|The screw retains the knob on the pin. The Elite drawing specifies 6 mm and the Elite CAD shows 8 mm. Check the length on the 3.8 kit.|中心螺钉将旋钮固定到销上。Elite 图纸为 6 mm，CAD 为 8 mm。请核实 3.8 套件长度。",
+      "Lass den Deckel auf dem Stift. Drehe die mittlere Schraube heraus.|Leave the cap on the pin and remove the centre screw.|保留销上的盖，拧出中心螺钉。|Lascia il coperchio sul perno e svita la vite centrale.|Laisse le capuchon sur la tige et dévisse la vis centrale.",
+      "Prüfe zuerst die Schraubenlänge. Trage bei bestätigter Ausführung Loctite 243 auf das Gewinde auf und drehe die Schraube wieder ein. Die Elite-Zeichnung nennt 6 mm, das Elite-CAD zeigt 8 mm. Schraubenlänge am 3.8-Kit prüfen.|Verify the hardware, apply Loctite 243 to the thread and refit the screw. The Elite drawing specifies 6 mm and the Elite CAD shows 8 mm. Check the length on the 3.8 kit.|中心螺钉将旋钮固定到销上。Elite 图纸为 6 mm，CAD 为 8 mm。请核实 3.8 套件长度。",
       "Knopf nach aussen ziehen und festhalten. Den leeren Träger von vorn in beide Schienen schieben, bis das Raststück vor dem Stift steht.|Pull and hold the knob out. Slide the empty tray into both rails from the front until the catch aligns with the pin.|拉住旋钮，从前方将空托板推入两导轨，直至锁座对准锁销。",
       "Knopf loslassen. Der Stift muss in die Querbohrung einrasten. Am Träger leicht nach vorn ziehen und den sicheren Sitz prüfen. Zum Herausnehmen den Knopf wieder ziehen.|Release the knob. The pin must engage in the cross hole. Gently pull the tray forward to check retention. Pull the knob again to remove the tray.|松开旋钮，锁销须进入横孔。轻拉托板确认锁止。再次拉动旋钮即可取出托板。",
     ],
@@ -1054,8 +1054,8 @@ function phaseNote(p, k, optional) {
       "Beide Rollgestänge und das versetzte Nickgestänge einclipsen. Alle Pfannen auf vollständigen Sitz prüfen.|Snap on both aileron links and the offset elevator link. Check that all sockets are fully seated.|扣上两根横滚连杆和偏置升降连杆，检查所有球扣就位。",
     ],
   };
-  if (p === 40 && k === 2) return L("Schiebe auf jede Schraube eine blaue Scheibe bis unter den Kopf. Prüfe die Teile am Bausatz.|Slide one blue washer under each screw head. Verify hardware on the kit.|每颗螺钉套上蓝色垫圈，推到螺钉头下。核对套件。|Infila una rondella blu fino alla testa di ogni vite. Verifica il kit.|Glisse une rondelle bleue sous chaque tête de vis. Vérifie le kit.");
-  if (p === 40 && k === 3) return L("Setze jede Schraube mit ihrer Scheibe von aussen an. Prüfe Länge, Gewinde und Sicherung am Bausatz.|Fit each screw and washer from outside. Check length, thread and locking on the kit.|从外侧逐个装入螺钉和垫圈。核对长度、螺纹和防松方式。|Monta ogni vite con rondella dall’esterno. Controlla lunghezza, filetto e fissaggio.|Monte chaque vis avec sa rondelle par l’extérieur. Vérifie longueur, filetage et freinage.");
+  if (p === 40 && k === 2) return L("Schiebe die blau markierte Scheibe bis unter den Schraubenkopf. Drehe die Schraube von aussen in die Klemmplatte. Wiederhole das an der zweiten Bohrung.|Slide one blue washer under each screw head. Verify hardware on the kit.|每颗螺钉套上蓝色垫圈，推到螺钉头下。核对套件。|Infila una rondella blu fino alla testa di ogni vite. Verifica il kit.|Glisse une rondelle bleue sous chaque tête de vis. Vérifie le kit.");
+  if (p === 40 && k === 3) return L("Schiebe auch hier zuerst die Scheibe auf jede Schraube und drehe sie dann von aussen ein. Prüfe Länge, Gewinde und Sicherung am Bausatz.|Fit each screw and washer from outside. Check length, thread and locking on the kit.|从外侧逐个装入螺钉和垫圈。核对长度、螺纹和防松方式。|Monta ogni vite con rondella dall’esterno. Controlla lunghezza, filetto e fissaggio.|Monte chaque vis avec sa rondelle par l’extérieur. Vérifie longueur, filetage et freinage.");
   if (p === 48 && k < 6) return L("Nutze die Hülse als Führung. Schiebe vom freien Ende her zuerst die POM-Scheibe und dann die Distanzscheibe bis zum Bund. Es folgen die Nabe mit Freilauf, die zweite Distanzscheibe und zuletzt die POM-Scheibe.|Use the sleeve as a guide. Slide the POM washer and spacer up to the flange. Follow with the hub and clutch, the other spacer and the final POM washer.|用轴套导向，依次套入POM垫圈、隔圈、带单向轴承的轮毂、隔圈和POM垫圈。|Usa la boccola come guida. Infila rondella POM, distanziale, mozzo con ruota libera, distanziale e rondella POM.|Utilise la douille comme guide. Enfile rondelle POM, entretoise, moyeu avec roue libre, entretoise et rondelle POM.");
   return notes[p]?.[k] && L(notes[p][k]);
 }

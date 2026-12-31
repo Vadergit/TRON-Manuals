@@ -310,11 +310,11 @@ const Viewer = (() => {
   function planFixings(page) {
     const n = page.number;
     runs = [];
-    if (page.optional || page.service || page.repair || ![17,24,28,29,33,34,36,37,38,39,40,42,43,44,45,46,49,50].includes(n)) return;
+    if (page.optional || page.service || page.repair || ![17,24,28,29,33,34,36,37,38,39,40,42,43,44,45,46,49,50,56].includes(n)) return;
     const { entries, clampParts } = extras.extraFixings;
     page.phases.forEach(([g], k) => {
       const mirrored = g.axis === "M", added = g.axis === "H";
-      if (!added && (!(mirrored || g.axis === "S") || !screwTypes.includes(partTypes[g.ids[0]]))) return;
+      if (!(n === 56 && k === 1) && !added && (!(mirrored || g.axis === "S") || !screwTypes.includes(partTypes[g.ids[0]]))) return;
       const bolts = [];
       for (const id of g.ids) {
         const src = pieces.get(id);
@@ -327,7 +327,7 @@ const Viewer = (() => {
         }
         const axis = direction(id, "S");
         if (!mirrored) bolts.push({mesh:src, pos:src.userData.origin, rest:src.userData.rest, axis, support:n === 46 ? 244 : null});
-        for (const e of entries.filter(e => e.id === id && e.src && (mirrored ? e.required === 84 : e.required !== 84))) {
+        for (const e of entries.filter(e => e.id === id && e.src && ((mirrored || n === 56) ? e.required === 84 : e.required !== 84))) {
           const matrix = new T.Matrix4().compose(src.userData.origin,src.userData.rest,src.scale).premultiply(e.xform);
           const pos = new V(), rest = new T.Quaternion(), size = new V();
           matrix.decompose(pos,rest,size);
@@ -335,6 +335,13 @@ const Viewer = (() => {
         }
       }
       if (bolts.length < 2) return;
+      if (n === 56) {
+        bolts.sort((a,b) => b.pos.z-a.pos.z);
+        for (const b of bolts) {
+          b.pos = b.pos.clone();
+          b.pos.x += 1.6;
+        }
+      }
       if (n === 38 && k < 6) for (const b of bolts) {
         b.pos = b.pos.clone();
         b.pos.x += 72;
@@ -343,7 +350,11 @@ const Viewer = (() => {
         b.pos.z -= page.phases[2][0].distance;
       }
       runs[k] = {bolts, distance:g.distance, lock:doseSchedule[k] != null};
-      if (n === 40) runs[k-1] = {...runs[k], prep:true};
+      if (n === 40) {
+        // Complete the two screws at one servo ear before moving to the other.
+        runs[k-1] = {...runs[k], first:0, count:2};
+        runs[k] = {...runs[k], first:2, count:2};
+      }
     });
   }
 
@@ -351,7 +362,7 @@ const Viewer = (() => {
     const k = Math.min(model.phases.length-1,Math.floor(step + 1e-9));
     const run = runs[k];
     if (!run) return;
-    const u = Math.max(0,step-k)*run.bolts.length;
+    const u = (run.first || 0)+Math.max(0,step-k)*(run.count || run.bolts.length);
     const index = Math.min(run.bolts.length-1,Math.floor(u+1e-8));
     return {...run,index,u,bolt:run.bolts[index]};
   }
@@ -366,34 +377,36 @@ const Viewer = (() => {
       for (const id of [245,246,247]) pieces.get(id).visible = false;
     }
     if (!run) return;
-    const {index,bolts,distance,lock,prep,u} = run;
+    const {index,bolts,distance,lock,u} = run;
     for (const [j,b] of bolts.entries()) {
       const {mesh,pos,rest,axis,washer,support} = b;
       const v = u-j, live = j === index;
-      const align = support && j ? .27 : .08;
+      const align = support && j ? .32 : .12;
       const start = lock ? align+.38 : align;
-      const slide = prep ? 0 : ease(v,start,.98);
-      const gap = distance*(1-slide);
+      const slide = ease(v,washer ? .54 : start,.98);
+      const finalTurn = model.number === 56;
+      const loose = [44,45].includes(model.number) && [29,30].includes(b.id ?? mesh.userData.id);
+      const gap = finalTurn ? .52*(1-slide) : distance*(1-slide)+(loose ? .52*slide : 0);
       if (support) {
         const holder = pieces.get(support);
         holder.visible = v >= 0;
-        holder.position.copy(holder.userData.origin).addScaledVector(axis,j ? 10*(1-ease(v,0,align)) : 0);
+        holder.position.copy(holder.userData.origin).addScaledVector(axis,j ? -10*(1-ease(v,0,align)) : 0);
         holder.material.color.copy(holder.userData.base);
-        if (live && v < align) holder.material.color.set(0xff641b);
+        if (live) holder.material.color.set(0xff641b);
       }
-      mesh.visible = v >= align-.00001 || !!washer && (!prep || v >= 0);
+      mesh.visible = finalTurn || v >= (washer ? 0 : align)-.00001;
       mesh.position.copy(pos).addScaledVector(axis,gap);
       mesh.quaternion.copy(rest);
-      mesh.rotateOnWorldAxis(axis, -4*Math.PI*ease(slide,.52,1));
+      mesh.rotateOnWorldAxis(axis, finalTurn ? 2*Math.PI*(1-slide) : -4*Math.PI*ease(slide,.52,1));
       if (b.size) {
         mesh.userData.id = b.id;
         mesh.scale.copy(b.size);
         mesh.updateMatrix();
       }
-      mesh.material.color.set(live && !prep ? 0xff641b : 0xaebcd1);
+      mesh.material.color.set(live ? 0xff641b : 0xaebcd1);
       if (washer) {
         washer.mesh.visible = mesh.visible;
-        washer.mesh.position.copy(washer.pt).addScaledVector(axis,gap-(prep ? 10*(1-ease(v,.1,.9)) : 0));
+        washer.mesh.position.copy(washer.pt).addScaledVector(axis,gap-10*(1-ease(v,.13,.48)));
         washer.mesh.material.color.set(live ? 0x0070dc : 0x232931);
       }
       if (live && lock) {
@@ -410,15 +423,16 @@ const Viewer = (() => {
     const a = index ? bolts[index-1] : bolt;
     const mix = T.MathUtils.smoothstep(v,0,.23);
     const focus = a.pos.clone().lerp(bolt.pos,mix);
-    const normal = bolt.axis;
+    const normal = a.axis.clone().lerp(bolt.axis,mix);
     focus.addScaledVector(normal,distance*.35);
     const blend = T.MathUtils.smoothstep(u,0,.24)*(1-T.MathUtils.smoothstep(u,bolts.length-.12,bolts.length));
-    const az = Math.atan2(normal.x+.42,normal.z+.23);
+    const ear = bolt.washer ? (index < 2 ? -1 : 1) : 0;
+    const az = Math.atan2(normal.x+(ear ? ear*.72 : .42),normal.z+.23);
     const delta = az-angle;
     angle += Math.atan2(Math.sin(delta),Math.cos(delta))*blend;
-    elevation = T.MathUtils.lerp(elevation,normal.y*.98+.18,blend);
+    elevation = T.MathUtils.lerp(elevation,ear ? ear*.38 : normal.y*.98+.18,blend);
     target.lerp(focus,blend);
-    const w = Math.max(86,distance*2.1);
+    const w = ear ? 58 : Math.max(86,distance*2.1);
     frameSize = [T.MathUtils.lerp(frameSize[0],w,blend),T.MathUtils.lerp(frameSize[1],w*.78,blend)];
   }
 
@@ -1930,6 +1944,8 @@ const Viewer = (() => {
           m.opacity = opacity;
           m.depthWrite = opacity >= 1;
         };
+        if (model.number === 46 && u < 2 && [84,173].includes(i) && !proofing) dim(.22);
+        if (model.number === 40 && u >= 2 && u < 3.99 && [85,174].includes(i) && !proofing) dim(.36);
         if (model.number === 56 && !proofing && (u < 1 || u >= 2) && i !== 78)
           dim([28, 43, 44].includes(i) ? 0.14 : 0.026);
         if (model.number === 55 && !proofing) {
@@ -2079,6 +2095,10 @@ const Viewer = (() => {
         o.quaternion.copy(o.userData.rest).premultiply(r);
       }
     };
+    if (n === 46 && u < 1) {
+      const holder = pieces.get(244);
+      holder.position.z = holder.userData.origin.z + 10*(1-ease(.12,.91));
+    }
     // Depict the slotted mount moving as a unit. This mesh pose is not a setup dimension.
     if ((n === 1 || n >= 56) && model.ids.includes(28)) {
       const slide = n === 56 ? ease(0.36, 0.86) : 1;
@@ -2087,7 +2107,7 @@ const Viewer = (() => {
         o.position.x = o.userData.origin.x + 1.6 * slide;
       }
     }
-    if (n === 56 && !proofing) {
+    if (n === 56 && !proofing && (u < 1 || u >= 2)) {
       for (const id of [29, 30]) {
         const o = pieces.get(id);
         const q = 1 - ease(id === 29 ? 1.12 : 1.38, id === 29 ? 1.38 : 1.7);
@@ -2362,6 +2382,7 @@ const Viewer = (() => {
         : [13, 30].includes(model.number) && !model.optional
           ? (t * n - k - 0.32) / 0.32
           : (t * n - k) / 0.49;
+    if (model.number === 47 && k === 6) dosePhase = (t*n-6)/.45;
     active = new Set();
     for (const [i, { index, delta }] of motion) {
       const u =
@@ -3529,11 +3550,11 @@ const Viewer = (() => {
     return out.toDataURL();
   }
   return {
-    rotorSource: () => ({pieces,blades:displayBlades}),
-    fixingCount: k => runs[k]?.bolts.length || 0,
+    rotorSource: () => ({pieces,blades:displayBlades, copies:extras.extraFixings.entries}),
+    fixingCount: k => runs[k]?.count || runs[k]?.bolts.length || 0,
     fixingLabel: () => {
       const run = slot(current * model.phases.length);
-      return run ? (run.prep ? L("Scheibe|Washer|垫圈|Rondella|Rondelle") : L("Schraube|Screw|螺钉|Vite|Vis")) + " " + (run.index+1) + " / " + run.bolts.length : "";
+      return run ? (run.bolt.washer && run.u-run.index < .5 ? L("Scheibe|Washer|垫圈|Rondella|Rondelle") : L("Schraube|Screw|螺钉|Vite|Vis")) + " " + (run.index+1) + " / " + run.bolts.length : "";
     },
     fastenerView,
     gripView: (id) => {

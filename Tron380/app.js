@@ -689,7 +689,7 @@ function play(end) {
         end,
         t +
           (elapsed * rate) /
-            ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 2350 : 3650)
+            ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 4800 : p === 56 ? 2400 : 3650)
               : (p === 22 && step === 0 || p === 48 && step === 2) ? 6500
               : p === 51 && step >= 2
               ? step === 2

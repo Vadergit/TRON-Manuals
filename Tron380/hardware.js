@@ -930,7 +930,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
     const nut = 1 - ramp(4.42, 4.94),
       screw = 1 - ramp(6.53, 6.96);
     latchParts.forEach((mesh, j) => {
-      const stage = [2, 2, 2, 5, 6, 3, 4][j];
+      const stage = [2, 2, 2, 2, 2, 3, 4][j];
       const sliding = j >= 1 && j <= 4;
       mesh.visible = u >= stage;
       mesh.rotation.z = 0;
@@ -942,10 +942,10 @@ function fittings(T, scene, pieces, latch, driveCAD) {
           shift = -12 * (1 - ramp(4.1, 4.42)) - 4.5 * nut;
           mesh.rotation.z = -12 * Math.PI * nut;
         }
-        if (j === 3) shift = 16 * (1 - ramp(5.33, 5.95));
-        if (j === 4) {
-          shift = 14 * (1 - ramp(6.13, 6.53)) + 4.5 * screw;
-          mesh.rotation.z = 20 * Math.PI * screw;
+
+        if (j === 4 && u >= 5) {
+          shift = 14 * (ramp(5.44,5.93) - ramp(6.45, 6.66)) + 4.5 * ramp(5.08,5.44) * screw;
+          mesh.rotation.z = 20 * Math.PI * ramp(5.08,5.44) * screw;
         }
         if (sliding) shift += pull;
       }
@@ -955,6 +955,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
       if (
         assembling &&
         ((u >= stage && u < stage + 1) ||
+          (u >= 5 && u < 7 && j === 4) ||
           (u >= 7 && u < 8 && j === 3) ||
           (inspect && j === 1))
       )

@@ -921,7 +921,7 @@ const SpindleDemo = (() => {
   const copy = {
     de: [
       "Rundlauf prüfen · Animation", "Rundlauf der Blattlagerwelle", "Zugang", "Blattspitze", "Spalt",
-      "Die orange markierte Welle verbindet beide Blatthalter. Prüfe den Rundlauf nur, wenn sich die Welle drehen lässt, ohne die Stoppmuttern zu lösen.",
+      "Die Blattlagerwelle verbindet die beiden Blatthalter. Ihre Stoppmuttern sind orange markiert. Prüfe den Rundlauf nur, wenn sich die Welle drehen lässt, ohne die Stoppmuttern zu lösen.",
       "Drehe die Welle langsam. Beobachte die gegenüberliegende Blattspitze. Bewegt sie sich auf und ab oder im Kreis, kann die Welle verbogen sein.",
       "Achte beim Drehen auf den Spalt zwischen Zentralstück und Blatthalter. Wird er abwechselnd enger und weiter, kann auch das auf eine verbogene Welle hinweisen. Montiere anschliessend alle ausgebauten Teile wieder gemäss Anleitung.",
       "Nur für Erfahrene. Die Bewegung ist überhöht dargestellt. Auch ohne sichtbare Bewegung kann die Welle verbogen sein. Im Zweifel vor dem nächsten Flug ersetzen.",
@@ -980,12 +980,11 @@ const SpindleDemo = (() => {
       camera.lookAt(x,y,z);
       camera.updateProjectionMatrix();
     }
-    const {pieces,blades} = Viewer.rotorSource();
+    const {pieces,blades,copies} = Viewer.rotorSource();
     const spindle = tail ? 101 : 196;
     const root = new T.Group();
     scene.add(root);
-    const axis = new V(0,0,1).applyQuaternion(pieces.get(spindle).userData.rest);
-    const hub = tail ? new V(570,-55.5,-36) : new V(0,60,0);
+    const axis = new V(), hub = new V();
     // Centre on the CAD axis, using blade root positions to avoid end-based origins.
     const pair = blades.children.filter(o => o.userData.main === !tail);
     hub.copy(pair[0].userData.home).lerp(pair[1].userData.home,.5);
@@ -1005,6 +1004,7 @@ const SpindleDemo = (() => {
       const mat = src.material.clone();
       materials.push(mat);
       mat.color.copy(src.userData.base);
+      mat.metalness = Math.min(.43,mat.metalness);
       mat.emissive.set(0);
       mat.opacity=1; mat.transparent=false; mat.depthWrite=true;
       const spin = [spindle,128,131,198,205].includes(id);
@@ -1014,6 +1014,15 @@ const SpindleDemo = (() => {
       o.scale.copy(src.scale);
       (fixed.includes(id) ? root : moving).add(o);
       if (spin) rotating.push([o,o.quaternion.clone()]);
+      // The source contains a single blade bolt per rotor. Use the same
+      // opposing grip transform as the full assembly for the other side.
+      for (const copy of copies.filter(e=>e.src === src && e.xform)) {
+        const twin = o.clone();
+        twin.position.add(hub);
+        twin.applyMatrix4(copy.xform);
+        twin.position.sub(hub);
+        moving.add(twin);
+      }
     }
     for (const blade of pair) {
       const o = blade.clone();
@@ -1022,7 +1031,7 @@ const SpindleDemo = (() => {
       moving.add(o);
     }
     const size = tail ? 100 : 430;
-    const close = tail ? 55 : 118;
+    const close = tail ? 73 : 135;
     const pivot = new V().crossVectors(axis,normal).normalize();
     function render(t,ramp) {
       const turn=t*Math.PI*.72;
