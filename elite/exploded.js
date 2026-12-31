@@ -1632,30 +1632,33 @@ const assemblies = {
     ],
   },
   stack: {
-    view: [0.8, 0.25],
+    view: [0.8, -0.28],
+    fixedFrame: true,
     stages: [
       [
-        "Scheiben A und B",
-        "Lege je eine dünne Scheibe A oben und unten an die Lager. Die dickere Kunststoffscheibe B sitzt unter der unteren Scheibe A zum Riemenrad hin.",
-        {
-          344: "y17",
-          345: "y-19",
-          346: "y-35",
-        },
+        "Erste Scheibe A aufschieben",
+        "Stelle die Freilaufhülse auf den breiten Absatz. Schiebe die erste dünne Scheibe A bis zum Absatz auf. Die Hülse zentriert beim Zusammenbau alle Teile.",
+        { "344": "y-53" },
       ],
       [
-        "Riemenrad anlegen",
-        "Führe das montierte Riemenrad mit dem Adapter an die Nabe.",
-        {
-          "347-362": "y-59",
-        },
+        "Hauptzahnrad aufschieben",
+        "Schiebe das vormontierte Hauptzahnrad auf die Hülse, bis das Lager auf der ersten Scheibe A aufliegt.",
+        { "318-343": "y-55" },
       ],
       [
-        "Freilaufhülse einsetzen",
-        "Führe die Freilaufhülse von oben ein. Das schmale Ende zeigt nach unten. Der breite Absatz bleibt oben und liegt auf der oberen Scheibe auf.",
-        {
-          363: "y72",
-        },
+        "Zweite Scheibe A aufschieben",
+        "Schiebe die zweite dünne Scheibe A auf die Hülse, bis sie am Lager anliegt.",
+        { "345": "y-35" },
+      ],
+      [
+        "Kunststoffscheibe B aufschieben",
+        "Schiebe die dickere Kunststoffscheibe B direkt auf die zweite Scheibe A.",
+        { "346": "y-31" },
+      ],
+      [
+        "Riemenrad aufsetzen",
+        "Setze das Riemenrad mit dem montierten Adapter auf die Hülse. Die Kunststoffscheibe B liegt jetzt zwischen der zweiten Scheibe A und dem Riemenrad.",
+        { "347-362": "y-34" },
       ],
     ],
   },

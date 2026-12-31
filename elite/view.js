@@ -131,6 +131,10 @@ const Viewer = (() => {
   // Nuts are paired with their actual CAD fastener. Local +Z points
   // outward on locknuts. Plain servo nuts use the opposing stud axis.
   const studForNut = { 44: 43, 172: 171, 297: 296, 312: 311 };
+  const lowerFrameSpacers = {
+    245:[239,244], 246:[238,243], 247:[237,242], 248:[236,241], 249:[235,240],
+    265:[254,260], 266:[258,261], 267:[256,262], 268:[257,263], 269:[259,264],
+  };
   const capturedNut = { 470: 471, 364: 365 };
   const shaftAxis = {
     206: -2,
@@ -523,7 +527,7 @@ const Viewer = (() => {
       .add(focus);
     camera.lookAt(focus);
     // Work with the guide facing up, as shown on page 24.
-    if (mode === "boomGuide") camera.rotateZ(Math.PI);
+    if (mode === "boomGuide" || mode === "stack") camera.rotateZ(Math.PI);
     camera.updateMatrixWorld();
   }
   let section,
@@ -3991,6 +3995,11 @@ const Viewer = (() => {
       for (const track of tracks) {
         const { object: o, axis, slot, count, gap, kind, index, total } = track;
         let u = t * count - slot;
+        if (mode === "stack") {
+          // The sleeve stays on its flange. Only introduce the next part once its seat is clear.
+          o.visible = slot <= phase || highlightIds.has(o.userData.id);
+          u = (u - .12) / .78;
+        }
         const bracketPair = mode === "tailBracket" && slot === 1;
         const spacerFit = bracketPair ? ease(u / .2) : 1;
         if (bracketPair) u = (u - .2) / .8;
@@ -4229,6 +4238,7 @@ const Viewer = (() => {
         if (mode === "guard" && slot === 1)
           o.rotateZ((-Math.min(4.6, distance) * 2 * Math.PI) / 0.45);
         if (
+          !(mode === "stack" && t === 1) &&
           !(mode === "slider" && (t === 1 || o.userData.id === 547)) &&
           !(mode === "mainGear" && (t === 1 || (kind === "s" && (u < 0 || u >= 1)))) &&
           !(bladeMode() && (t * count > count - .28 || (slot === 2 && mode === "mainBlades" && o.userData.id % 5 < 2))) &&
@@ -4383,6 +4393,19 @@ const Viewer = (() => {
       return;
     }
     const points = [];
+    // The opposite frame uses a different CAD order. Follow the active screw axis.
+    const activeScrew = tracks[Math.min(tracks.length - 1, Math.floor(t * tracks.length))]?.object.userData.id;
+    const pair = lowerFrameSpacers[activeScrew];
+    if (pair) {
+      const side = activeScrew < 265 ? 245 : 265;
+      for (let screw = side; screw < side + 5; screw++) {
+        for (const id of lowerFrameSpacers[screw]) {
+          const spacer = pieces.get(id);
+          spacer.userData.normal = mat(screw === activeScrew && t < 1 ? -1 : spacer.userData.type);
+          spacer.material = selection === spacer ? mat(-2) : spacer.userData.normal;
+        }
+      }
+    }
     if (mode === "pitchFit") positionPitchDriver(t);
     if (mode === "swashFit") positionSwashDrivers(t);
     for (const track of tracks) {
@@ -5130,6 +5153,12 @@ const Viewer = (() => {
     span = bounds.getSize(new V());
     width = span.x * 1.1;
     height = span.y * 1.14;
+    if (mode === "stack") {
+      target.set(20,-93,0);
+      pivot.copy(target);
+      width = 155;
+      height = 132;
+    }
     if (driverSpacerId) {
       width = Math.max(width, 70);
       height = Math.max(height, 60);
