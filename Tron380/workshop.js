@@ -988,6 +988,24 @@ const fixingKey =
 function phaseNote(p, k, optional) {
   if (optional) return;
   const notes = {
+    33: [
+      "Setze den vorbereiteten Lagerbock auf die Mittelplatte. Das lange Ende der Platte zeigt zum Heck.|Seat the bearing block on the centre plate, long end towards the tail.|将轴承座放到中板上，长端朝尾部。",
+      "Befestige den Lagerbock von unten. Sichere jede Schraube einzeln.|Secure the bearing block from below, one screw at a time.|从下方逐颗固定轴承座。",
+      "Setze den gemeinsamen Servoträger oben auf den Lagerbock.|Place the upper servo mount on the bearing block.|将上舵机座放到轴承座上。",
+      "Befestige den oberen Träger an den drei gezeigten Bohrungen.|Fasten the upper mount at the three holes shown.|在所示三个孔处固定上支架。",
+      "Lege den ersten unteren Servohalter an der Mittelplatte an.|Position the first lower servo mount against the centre plate.|将第一个下舵机座放到中板上。",
+      "Sichere beide Schrauben dieses Halters, bevor du zur Gegenseite wechselst.|Secure both screws before moving to the opposite side.|固定两颗螺钉后再换到另一侧。",
+      "Setze den zweiten Servohalter auf der Gegenseite an.|Position the second mount on the opposite side.|将第二个舵机座装到另一侧。",
+      "Befestige auch diesen Halter mit zwei Schrauben.|Secure this mount with two screws as well.|同样用两颗螺钉固定。"
+    ],
+    48: [
+      "Schiebe die erste POM-Scheibe vom freien Ende der Hülse bis zum Bund. Die Hülse hält die Teile zentriert.|Slide the first POM washer onto the free end of the sleeve up to its flange. The sleeve centres the stack.|从轴套自由端套入第一片POM垫圈，推至凸缘。",
+      "Schiebe die erste Distanzscheibe auf die Hülse, bis sie an der POM-Scheibe anliegt.|Slide the first spacer up to the POM washer.|将第一片隔圈推至POM垫圈。",
+      "Setze den Freilauf HF1216 in die Nabe. Prüfe die Sperrrichtung und schiebe die Nabe auf die Hülse.|Seat the HF1216 in the hub. Check its locking direction and slide the hub onto the sleeve.|将HF1216装入轮毂，检查锁止方向后将轮毂套到轴套上。",
+      "Schiebe die zweite Distanzscheibe bis an die Nabe.|Slide the second spacer up to the hub.|将第二片隔圈推至轮毂。",
+      "Schiebe zuletzt die zweite POM-Scheibe auf.|Fit the second POM washer last.|最后装上第二片POM垫圈。",
+      "Prüfe, ob alle vier Scheiben plan anliegen. Die POM-Scheiben liegen aussen.|Check that all four washers are flat, with the POM washers on the outside.|确认四个垫圈平贴，POM垫圈在外侧。"
+    ],
     14: [
       "An beiden Hebeln gleich vorgehen. Die Schraube von aussen gerade durch die Lager schieben. Das Gewinde steht auf der Innenseite zum Zentralstück hin über.|Repeat on both arms. Push the screw straight through the bearings from outside. The thread projects on the hub side.|两侧相同。从外侧将螺钉穿过轴承，螺纹朝中心座伸出。|Ripetere su entrambe le leve. Inserire la vite dall’esterno attraverso i cuscinetti. Il filetto sporge verso il mozzo.|Répéter sur les deux bras. Passer la vis dans les roulements depuis l’extérieur. Le filetage dépasse côté moyeu.",
       "Je eine blaue Passscheibe auf das freie Schraubenende schieben, bis sie am inneren Lager anliegt. Beim Ansetzen festhalten, damit sie nicht herunterfällt.|Slide one blue-marked shim onto each exposed screw until it rests against the inner bearing. Hold it in place when fitting the arm.|每侧将蓝色标记的垫片套在螺钉上，推到内侧轴承处。安装时按住，防止掉落。|Infilare un rasamento evidenziato in blu su ogni vite fino al cuscinetto interno. Trattenerlo durante il montaggio.|Glisser une rondelle repérée en bleu sur chaque vis jusqu’au roulement intérieur. La maintenir en place pendant la pose.",
@@ -1056,6 +1074,5 @@ function phaseNote(p, k, optional) {
   };
   if (p === 40 && k === 2) return L("Schiebe die blau markierte Scheibe bis unter den Schraubenkopf. Drehe die Schraube von aussen in die Klemmplatte. Wiederhole das an der zweiten Bohrung.|Slide one blue washer under each screw head. Verify hardware on the kit.|每颗螺钉套上蓝色垫圈，推到螺钉头下。核对套件。|Infila una rondella blu fino alla testa di ogni vite. Verifica il kit.|Glisse une rondelle bleue sous chaque tête de vis. Vérifie le kit.");
   if (p === 40 && k === 3) return L("Schiebe auch hier zuerst die Scheibe auf jede Schraube und drehe sie dann von aussen ein. Prüfe Länge, Gewinde und Sicherung am Bausatz.|Fit each screw and washer from outside. Check length, thread and locking on the kit.|从外侧逐个装入螺钉和垫圈。核对长度、螺纹和防松方式。|Monta ogni vite con rondella dall’esterno. Controlla lunghezza, filetto e fissaggio.|Monte chaque vis avec sa rondelle par l’extérieur. Vérifie longueur, filetage et freinage.");
-  if (p === 48 && k < 6) return L("Nutze die Hülse als Führung. Schiebe vom freien Ende her zuerst die POM-Scheibe und dann die Distanzscheibe bis zum Bund. Es folgen die Nabe mit Freilauf, die zweite Distanzscheibe und zuletzt die POM-Scheibe.|Use the sleeve as a guide. Slide the POM washer and spacer up to the flange. Follow with the hub and clutch, the other spacer and the final POM washer.|用轴套导向，依次套入POM垫圈、隔圈、带单向轴承的轮毂、隔圈和POM垫圈。|Usa la boccola come guida. Infila rondella POM, distanziale, mozzo con ruota libera, distanziale e rondella POM.|Utilise la douille comme guide. Enfile rondelle POM, entretoise, moyeu avec roue libre, entretoise et rondelle POM.");
   return notes[p]?.[k] && L(notes[p][k]);
 }

@@ -1513,11 +1513,11 @@ function supplemental(T, root, pieces, mat) {
     driveNut.visible =
       pieces.get(240).visible &&
       pieces.get(81).visible &&
-      (n !== 52 || proof || step >= 2.18);
+      (n !== 52 || proof || step >= 2.52);
     if (driveNut.visible) {
       const placing = n === 52 && !proof && step < 3;
       const travel = placing
-        ? 16 * (1 - T.MathUtils.smoothstep(step, 2.35, 2.85))
+        ? 16 * (1 - T.MathUtils.smoothstep(step, 2.63, 2.94))
         : 0;
       driveNut.position
         .copy(crossCentre)
