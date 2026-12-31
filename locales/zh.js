@@ -1,4 +1,12 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Mitnehmer und Hauptwelle": "随动臂与主轴",
+  "Taumelscheibe und Gestänge": "十字盘与连杆",
+  "Mitnehmer ansetzen": "放置随动臂",
+  "Setze beide Mitnehmer am Zentralstück an. Lege auf jeder Seite eine Distanzscheibe C (3 × 5,5 × 0,15 mm) zwischen Mitnehmer und Zentralstück.": "将两个随动臂对准旋翼头中心座。在每个随动臂与中心座之间各放一片调整垫片 C（3 × 5.5 × 0.15 mm）。",
+  "Schrauben A einsetzen": "装入螺丝 A",
+  "Gib Loctite 243 auf das Gewinde beider Schrauben A. Drehe sie zunächst nur lose ein. Achte darauf, dass beide Distanzscheiben C an ihrem Platz bleiben. Setze direkt danach die Hauptwelle ein.": "在两颗螺丝 A 的螺纹上涂 Loctite 243。先旋入两颗螺丝，暂不拧紧，确保两片垫片 C 保持就位。随即插入主轴。",
+  "Schrauben A festziehen": "拧紧螺丝 A",
+  "Hauptwelle und Querbolzen sind montiert. Ziehe die beiden bereits mit Loctite 243 versehenen Schrauben A abwechselnd in kleinen Schritten fest. Lass sie dabei eingedreht.": "主轴和横向螺栓装好后，交替逐步拧紧两颗螺丝 A。螺纹上已涂好 Loctite 243，无需退出螺丝。",
   "Reglerplatte": "电调板",
   "Gib auch auf dieser Seite Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Schraube ihn von aussen in die Querstrebe. Setze Motorstütze, hinteren Haubenhalter und Scheiben von aussen an.": "在这一侧也要在前机罩支座紧定螺钉的外露螺纹上涂抹 Loctite 243。从外侧将支座拧入横撑，再从外侧安装电机支架、后机罩支座和垫圈。",
   "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.": "在前机罩支座紧定螺钉的外露螺纹上涂抹 Loctite 243。将隔柱放在内侧，从外侧将支座拧入横撑。",

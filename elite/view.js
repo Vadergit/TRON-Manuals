@@ -4649,6 +4649,7 @@ const Viewer = (() => {
   let tensionSetup = false,
     bowedTube, fittedSpring;
   let harness, wiringView, capTool, greaseDemo;
+  const driverSlack = 0.25; // Small visual clearance before final tightening.
   const driverEngagement = 10.7;
   let swashWarning = false;
   let driverShimStep = false, driverSpacerId = null;
@@ -4664,6 +4665,7 @@ const Viewer = (() => {
     wiringView = harness?.(wiringIndex, false, wired, installed);
 
     const [page, , ids, active, path] = row;
+    const tightenDrivers = active === "433 448" && parts.includes(470);
     const prep = row[1] === "Endkappe vorbereiten";
     const tail = active === "562" || active === "563";
     tensionSetup = active === "28 11";
@@ -4721,7 +4723,7 @@ const Viewer = (() => {
     selection = null;
     tracks = [];
     driverSpacerId = active === "430" ? 423 : active === "447" ? 440 : null;
-    driverShimStep = !!driverSpacerId || active === "433 448";
+    driverShimStep = !!driverSpacerId || (active === "433 448" && !tightenDrivers);
     mode = active === "524-545" ? "pitchFit" : path;
     stageView = null;
     plan = sequence(row);
@@ -4890,6 +4892,14 @@ const Viewer = (() => {
         home: o.position.clone(),
         q: o.quaternion.clone(),
       };
+      if (+page === 14 && (id === 433 || id === 448) &&
+          !tightenDrivers) {
+        const axis = screwAxis(o);
+        o.position.addScaledVector(axis, driverSlack);
+        turn(o, axis, driverSlack);
+        o.userData.home.copy(o.position);
+        o.userData.q.copy(o.quaternion);
+      }
       scene.add(o);
       pieces.set(id, o);
       if (
@@ -4911,6 +4921,8 @@ const Viewer = (() => {
             .getComponent(Math.abs(shaftAxis[type]) - 1) * 1.5,
           +page >= 32 && +page <= 45 ? 56 : 12,
         );
+        // A stays threaded until the shaft and cross bolt are fitted.
+        if (tightenDrivers) gap = driverSlack;
         // The rear stud has 7.7 mm clearance to the coaxial guide pin.
         if (id === 468) gap = 6.8;
       } else {
@@ -5022,7 +5034,7 @@ const Viewer = (() => {
     if (assembledSlider) base = [-0.72, 0.36];
     if ([28, 29, 30, 35, 36, 37, 38, 45, 48, 49, 50, 55, 56].includes(pg))
       base = [0.69, 0.68];
-    if (pg === 16 || pg === 52) base = [0.85, 0.23];
+    if ((pg === 14 && parts.includes(449)) || pg === 16 || pg === 52) base = [0.85, 0.23];
     if (screw || (pg === 22 && path)) {
       const d = tracks[0].axis;
       base = [

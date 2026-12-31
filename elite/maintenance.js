@@ -137,13 +137,13 @@ const Maintenance = (() => {
     [
       20,
       0,
-      16,
+      14,
       "419-448 466 468",
       -1.32,
       0.38,
-      "Mitnehmer und Kopfschrauben|Halte das Zentralstück fest. Bewege beide Mitnehmer leicht und prüfe die beiden Schrauben A am Kopf. Achte auch zwischen den Kontrollen auf Lockerung.|Bei Spiel die Ursache an Gelenken, Lagern und Befestigungen klären. Schrauben A bei erneuter Montage gemäss Seite 16 abwechselnd sichern.",
-      "Swash drivers and head bolts|Hold the hub. Gently move both drivers and check the two A bolts at the head. Watch for loosening between checks.|Trace play to joints, bearings or fasteners. When refitting, secure bolts A alternately per page 16.",
-      "随动臂与头部螺丝|固定中心座，轻动两个随动臂，检查头部两颗 A 螺丝。平时也要留意松动。|查明关节、轴承或紧固件间隙的原因。重新装配时按第16页交替紧固 A 螺丝。",
+      "Mitnehmer und Kopfschrauben|Halte das Zentralstück fest. Bewege beide Mitnehmer leicht und prüfe die beiden Schrauben A am Kopf. Achte auch zwischen den Kontrollen auf Lockerung.|Bei Spiel die Ursache an Gelenken, Lagern und Befestigungen klären. Schrauben A bei erneuter Montage gemäss Seite 14 abwechselnd sichern.",
+      "Swash drivers and head bolts|Hold the hub. Gently move both drivers and check the two A bolts at the head. Watch for loosening between checks.|Trace play to joints, bearings or fasteners. When refitting, secure bolts A alternately per page 14.",
+      "随动臂与头部螺丝|固定中心座，轻动两个随动臂，检查头部两颗 A 螺丝。平时也要留意松动。|查明关节、轴承或紧固件间隙的原因。重新装配时按第14页交替紧固 A 螺丝。",
     ],
     [
       20,

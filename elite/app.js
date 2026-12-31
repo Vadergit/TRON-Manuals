@@ -15,9 +15,9 @@ const menuLabels = {
   11: "Blattlagerwelle",
   12: "Endkappen und Stifte",
   13: "Fettöffnungen und Arme",
-  14: "Mitnehmer",
+  14: "Mitnehmer und Hauptwelle",
   15: "Taumelscheibe",
-  16: "Hauptwelle und Gestänge",
+  16: "Taumelscheibe und Gestänge",
   19: "Heckhebel und Lager",
   20: "Blatthalter und Pitchschieber",
   21: "Heckwelle",
@@ -629,7 +629,7 @@ const phaseBreaks = {
   rollOne: [3], rollTwo: [3], freewheel: [4], mainGear: [4],
   gearMesh: [3], capNut: [2],
 };
-const pageBreaks = {16: [3,5], 52: [3], 54: [2,5]};
+const pageBreaks = {14: [4], 52: [3], 54: [2,5]};
 
 function groupSteps(container, cuts, current) {
   const bar = el("stepGroups");
@@ -638,7 +638,7 @@ function groupSteps(container, cuts, current) {
   const steps = Array.from(container.children);
   if (steps.length <= 4 || p < 9 || p === 60) return;
   const names = container.id === "flow" && ({
-    16: ["Hauptwelle", "Taumelscheibe", "Gestänge"],
+    14: ["Mitnehmer", "Hauptwelle"],
     52: ["Hauptantrieb", "Riemenspannung"],
   })[p];
   const starts = [0, ...(cuts || [])].filter(i => i < steps.length);

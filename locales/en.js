@@ -1,4 +1,12 @@
 ManualLanguages.register("en", "English", {
+  "Mitnehmer und Hauptwelle": "Swash drivers and main shaft",
+  "Taumelscheibe und Gestänge": "Swashplate and links",
+  "Mitnehmer ansetzen": "Position the swash drivers",
+  "Setze beide Mitnehmer am Zentralstück an. Lege auf jeder Seite eine Distanzscheibe C (3 × 5,5 × 0,15 mm) zwischen Mitnehmer und Zentralstück.": "Position both swash drivers against the hub. Place one shim C (3 × 5.5 × 0.15 mm) between each driver and the hub.",
+  "Schrauben A einsetzen": "Insert screws A",
+  "Gib Loctite 243 auf das Gewinde beider Schrauben A. Drehe sie zunächst nur lose ein. Achte darauf, dass beide Distanzscheiben C an ihrem Platz bleiben. Setze direkt danach die Hauptwelle ein.": "Apply Loctite 243 to the threads of both screws A. Start both screws loosely, keeping both shims C in place. Insert the main shaft immediately afterwards.",
+  "Schrauben A festziehen": "Tighten screws A",
+  "Hauptwelle und Querbolzen sind montiert. Ziehe die beiden bereits mit Loctite 243 versehenen Schrauben A abwechselnd in kleinen Schritten fest. Lass sie dabei eingedreht.": "With the main shaft and cross bolt in place, tighten the two screws A alternately in small increments. Loctite 243 is already on the threads. Leave both screws in place.",
   "Reglerplatte": "ESC plate",
   "Gib auch auf dieser Seite Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Schraube ihn von aussen in die Querstrebe. Setze Motorstütze, hinteren Haubenhalter und Scheiben von aussen an.": "On this side too, apply Loctite 243 to the exposed threads of the front canopy mount set screw. Screw the mount into the cross brace from outside. Fit the motor support, rear canopy mount and washers from outside.",
   "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.": "Apply Loctite 243 to the exposed threads of the front canopy mount set screw. Position the spacers inside and screw the mount into the cross brace from outside.",
