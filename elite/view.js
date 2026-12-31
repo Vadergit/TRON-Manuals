@@ -5415,7 +5415,7 @@ const Viewer = (() => {
       side: T.FrontSide,
     });
     const lever = ids === "522 523" && !wide;
-    const linkage = ids === "514-523 532 538 546-557 590" && !wide;
+    const linkage = ids === "514-523 546-551 590" && !wide;
     const pin = ids === "562 563";
     const cables = ids === "wires" || ids === "esc";
     if (cables) harness ??= Wiring.create(T, scene);
@@ -5459,7 +5459,8 @@ const Viewer = (() => {
       const context = (lever && id >= 508 && id <= 521) || (ids === "wires" && id === 127 && cableIndex !== 9)
         || (boom && (id === 73 || id === 74)) || (shaft || holder || zone === 3 || zone === 4) && ((id >= 500 && id < 596) || (id >= 660 && id < 670))
         || (grips || zone === 1) && ((id >= 366 && id <= 491) || id >= 670);
-      o.visible = (id !== 648 || wide || pin) && (!cables || id < 660);
+      const sliderLinks = (id >= 552 && id <= 557) || id === 532 || id === 538;
+      o.visible = (id !== 648 || wide || pin) && (!cables || id < 660) && !(linkage && sliderLinks);
       o.traverse((part) => {
         if (part.isMesh) {
           if (pin && id === 563) {
@@ -5475,7 +5476,7 @@ const Viewer = (() => {
             return;
           }
           // Keep the fasteners and bearings distinct from the orange linkage.
-          if (on && linkage && (id >= 516 && id <= 538 || id === 547 || id >= 553 && id <= 557 && id !== 554)) {
+          if (on && linkage && (id >= 516 && id <= 523 || id === 547)) {
             part.material = mat(o.userData.type);
             part.renderOrder = 3;
             return;
@@ -5515,7 +5516,7 @@ const Viewer = (() => {
       : inspectionView === "mainShaft" ? box.getSize(new V()).length() * 1.65
       : zone === 4 ? 88
       : shaft ? 332
-      : linkage ? 94
+      : linkage ? 88
       : lever ? 78
       : pin ? 22
       : swash ? 124
