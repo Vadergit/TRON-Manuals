@@ -137,13 +137,13 @@ const Maintenance = (() => {
     [
       20,
       0,
-      16,
+      14,
       "190-193 211-214 217-226 234 235",
       [0.25, 0.38, 0, 36, 0, 73, 52],
       null,
-      "Mitnehmer und Kopfschrauben|Zentralstück festhalten. Beide Mitnehmer leicht bewegen. Die beiden M3 × 18 sowie Querbolzen und Mutter auf festen Sitz prüfen.|Bei Spiel Gelenke, Lager und Schraubensitze kontrollieren. Die Sicherung der Mitnehmer ist auf Seite 16 beschrieben.",
-      "Drivers and head fasteners|Hold the hub and move both drivers gently. Check both M3 × 18 screws, the cross bolt and the nut.|If there is play, inspect joints, bearings and seats. See page 16 for securing the drivers.",
-      "随动臂和旋翼头螺钉|握住中央座，轻动两侧随动臂，检查两颗 M3 × 18 螺钉、横栓和螺母。|有松动时检查关节、轴承和螺钉座。随动臂锁固见第16页。",
+      "Mitnehmer und Kopfschrauben|Zentralstück festhalten. Beide Mitnehmer leicht bewegen. Die beiden M3 × 18 sowie Querbolzen und Mutter auf festen Sitz prüfen.|Bei Spiel Gelenke, Lager und Schraubensitze kontrollieren. Die Sicherung der Mitnehmer ist auf Seite 14 beschrieben.",
+      "Drivers and head fasteners|Hold the hub and move both drivers gently. Check both M3 × 18 screws, the cross bolt and the nut.|If there is play, inspect joints, bearings and seats. See page 14 for securing the drivers.",
+      "随动臂和旋翼头螺钉|握住中央座，轻动两侧随动臂，检查两颗 M3 × 18 螺钉、横栓和螺母。|有松动时检查关节、轴承和螺钉座。随动臂锁固见第14页。",
     ],
     [
       20,

@@ -47,7 +47,7 @@ const operations = {
   186: "Arme innen befestigen|Fasten inner holes|固定内侧孔",
   187: "Arme an den Hülsen befestigen|Fasten arms at sleeves|固定套筒侧",
   221: "Gelenk am Mitnehmer|Driver pivot|随动臂关节",
-  214: "Mitnehmer lose ansetzen|Start driver screws loosely|松装随动臂",
+  214: "Mitnehmer befestigen|Secure drivers|固定随动臂",
   218: "Nur den Querbolzen drehen|Turn cross bolt only|仅旋转横栓",
   111: "Hebelträger befestigen|Fasten fork bracket|固定摇臂座",
   118: "Oberen Drehpunkt befestigen|Fasten upper pivot|固定上转轴",
@@ -230,13 +230,13 @@ function instruction(n, ids) {
     );
   if (n === 14 && id === 214)
     return info("Schraube durch den Hebel stecken|Insert the screw through the arm|螺钉穿过随动臂|Inserire la vite nella leva|Passer la vis dans le bras",
-      "2 × M3 × 18 mm", "Noch kein Loctite|No Loctite yet|暂不涂螺纹胶|Per ora senza Loctite|Pas encore de Loctite", "caution");
+      "2 × M3 × 18 mm");
   if (n === 14 && id === 189)
     return info("Passscheibe auf die Schraube schieben|Slide the shim onto the screw|将垫片套在螺钉上|Infilare il rasamento sulla vite|Enfiler la rondelle sur la vis",
       "2 × Ø 3 / 5.5 × 0.15 mm", "Passscheiben nicht verlieren|Do not lose the shims|勿遗失垫片|Non perdere i rasamenti|Ne pas perdre les rondelles", "caution");
   if (n === 14 && id === 190)
     return info("Mitnehmer am Zentralstück anschrauben|Fit the drivers to the hub|将随动臂装到中心座|Avvitare i trascinatori al mozzo|Visser les entraîneurs sur le moyeu",
-      "2 × M3 × 18 mm", "Nur lose ansetzen · Sichern auf Seite 16|Fit loosely · secure on page 16|仅松装 · 第16页锁紧|Non serrare · fissare a pagina 16|Sans serrer · bloquer à la page 16", "caution");
+      "2 × M3 × 18 mm", threadlocker, "lock");
   if (n === 13 && axis === "V")
     return info(
       "Gelenkschraube sichern · 2×|Secure pivot screw · 2×|锁固关节螺钉 · 2×",
@@ -916,8 +916,8 @@ function instruction(n, ids) {
     care = threadlocker,
     kind = "lock";
   if (count > ids.length || axis === "M") spec += " *";
-  if (id === 214 && n === 16)
-    name = "Mitnehmer jetzt sichern|Secure drivers now|现在固定随动臂";
+
+
   if (n === 39 && (id === 48 || id === 62))
     name =
       (id === 48 ? "#48 · " : "#62 · ") +
@@ -953,11 +953,11 @@ function instruction(n, ids) {
     spec += " · CAD 7.5 mm ⚠";
     care = threadlocker;
   }
-  if ((id === 214 && n === 14) || (id === 57 && n === 29)) {
+  if (id === 57 && n === 29) {
     care =
       L(
         "Noch kein Loctite · erst auf Seite |No Loctite yet · wait for page |暂不用螺纹胶 · 见第",
-      ) + (id === 214 ? 16 : 52);
+      ) + 52;
     kind = "caution";
   }
   if (id === 40) {
@@ -989,7 +989,10 @@ function phaseNote(p, k, optional) {
     14: [
       "An beiden Hebeln gleich vorgehen. Die Schraube von aussen gerade durch die Lager schieben. Das Gewinde steht auf der Innenseite zum Zentralstück hin über.|Repeat on both arms. Push the screw straight through the bearings from outside. The thread projects on the hub side.|两侧相同。从外侧将螺钉穿过轴承，螺纹朝中心座伸出。|Ripetere su entrambe le leve. Inserire la vite dall’esterno attraverso i cuscinetti. Il filetto sporge verso il mozzo.|Répéter sur les deux bras. Passer la vis dans les roulements depuis l’extérieur. Le filetage dépasse côté moyeu.",
       "Je eine blaue Passscheibe auf das freie Schraubenende schieben, bis sie am inneren Lager anliegt. Beim Ansetzen festhalten, damit sie nicht herunterfällt.|Slide one blue-marked shim onto each exposed screw until it rests against the inner bearing. Hold it in place when fitting the arm.|每侧将蓝色标记的垫片套在螺钉上，推到内侧轴承处。安装时按住，防止掉落。|Infilare un rasamento evidenziato in blu su ogni vite fino al cuscinetto interno. Trattenerlo durante il montaggio.|Glisser une rondelle repérée en bleu sur chaque vis jusqu’au roulement intérieur. La maintenir en place pendant la pose.",
-      "Kugelpfannen nach unten richten. Hebel, Schraube und Passscheibe zusammen an die Bohrung führen. Nur die Schraube drehen. Prüfen, dass die Scheibe zwischen Hebel und Zentralstück sitzt. Erst nach Einbau von Hauptwelle und Querbolzen sichern.|Point the sockets down. Bring the arm, screw and shim to the hole together. Turn only the screw. Check the shim sits between arm and hub. Secure after fitting the main shaft and cross bolt.|球扣朝下，整组对准孔位。只旋转螺钉。确认垫片位于随动臂与中心座之间。装好主轴和横栓后再锁紧。|Uniball in basso. Accostare leva, vite e rasamento insieme. Ruotare solo la vite. Verificare il rasamento tra leva e mozzo. Fissare dopo aver montato albero e bullone trasversale.|Chapes vers le bas, présenter ensemble le bras, la vis et la rondelle. Tourner uniquement la vis. Vérifier la rondelle entre bras et moyeu. Bloquer après avoir monté l’arbre et le boulon transversal.",
+      "Auf beide freien Schraubenenden sparsam Loctite 243 geben. Passscheiben und Lager frei halten. Kugelpfannen nach unten richten und beide Einheiten am Zentralstück festschrauben. Nur die Schrauben drehen. Beide Hebel müssen frei schwenken.|Apply a small amount of Loctite 243 to both exposed threads. Keep the shims and bearings clean. Point the sockets down and fasten both assemblies to the hub. Turn only the screws. Check both arms swing freely.|在两个外露螺纹上少量涂 Loctite 243，避开垫片和轴承。球扣朝下，仅旋转螺钉，将两组随动臂锁紧在中央座上，确认摆动顺畅。|Applicare poco Loctite 243 sui due filetti esposti, evitando rasamenti e cuscinetti. Orientare gli uniball verso il basso e fissare i gruppi al mozzo girando solo le viti. Verificare il movimento libero.|Déposer un peu de Loctite 243 sur les deux filetages libres en évitant les rondelles et les roulements. Orienter les chapes vers le bas et fixer les bras au moyeu en tournant uniquement les vis. Vérifier leur liberté de mouvement.",
+      "Hauptrotorwelle von unten ins Zentralstück schieben. Durch die Querbohrung schauen und die Welle drehen, bis beide Bohrungen fluchten.|Slide the main shaft into the hub from below. Look through the cross hole and rotate the shaft until the holes align.|从下方插入主轴，透过横孔观察并旋转主轴，直到两孔对齐。|Inserire l’albero dal basso nel mozzo. Guardare nel foro trasversale e ruotare l’albero finché i fori coincidono.|Insérer l’arbre dans le moyeu par le bas. Regarder dans le trou transversal et tourner l’arbre pour aligner les trous.",
+      "Die Mutter vollständig in die Sechskantfräsung setzen. Die Bohrungen müssen dabei fluchten.|Seat the nut fully in the hex recess. Keep the holes aligned.|将螺母完全放入六角槽，保持孔位对齐。|Inserire a fondo il dado nella sede esagonale mantenendo i fori allineati.|Engager complètement l’écrou dans son logement hexagonal en gardant les trous alignés.",
+      "Den Querbolzen von der Gegenseite durch Zentralstück und Welle führen und festziehen. Nur den Bolzen drehen. Die Mutter bleibt in der Ausfräsung. Anschliessend die Taumelscheibe vorbereiten.|Insert the cross bolt from the opposite side through the hub and shaft and tighten it. Turn only the bolt, keeping the nut seated. Next prepare the swashplate.|从另一侧穿过中央座和主轴并拧紧横栓。只转动横栓，螺母保持在槽内。接着准备十字盘。|Inserire la vite trasversale dal lato opposto attraverso mozzo e albero e serrarla. Girare solo la vite, lasciando il dado in sede. Preparare il piatto oscillante.|Passer la vis transversale de l’autre côté à travers le moyeu et l’arbre et la serrer. Tourner uniquement la vis en maintenant l’écrou dans son logement. Préparer ensuite le plateau cyclique.",
     ],
     36: [
       "Den Ring zum Motor ausrichten. Die Verzahnung zeigt zum freien Wellenende. Das Ritzel auf die 5-mm-Welle schieben. Ritzelhöhe prüfen und das Ritzel mit der seitlichen Madenschraube M3 × 4 mm sichern.|Face the ring towards the motor and the teeth towards the shaft tip. Slide onto the 5 mm shaft. Check the pinion height and secure it with the radial M3 × 4 mm set screw.|环朝向电机，齿部朝向轴端。套到 5 mm 轴上。核对小齿轮高度，用侧面的 M3 × 4 mm 紧定螺钉固定。|Anello verso il motore, denti verso la punta dell’albero da 5 mm. Controllare l’altezza e fissare il pignone con il grano laterale M3 × 4 mm.|Bague côté moteur, dents côté extrémité de l’arbre de 5 mm. Vérifier la hauteur et bloquer le pignon avec la vis sans tête latérale M3 × 4 mm.",

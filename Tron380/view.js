@@ -319,7 +319,7 @@ const Viewer = (() => {
     motion.clear();
     doseSchedule = page.phases.map((g) => {
       const ids = phaseIds(g);
-      return instruction(page.number, ids)?.kind === "lock" ? ids[0] : null;
+      return instruction(page.number, ids)?.kind === "lock" ? (page.number === 14 && ids[0] === 190 ? 214 : ids[0]) : null;
     });
     section = detailMode = touring = false;
     selected = null;
@@ -741,7 +741,8 @@ const Viewer = (() => {
       [.56,1.28,-.14,2,37,46,84,62],[.91,1.28,-.14,2,37,46,84,62],
       [1.4,2.12,-.21,3,36,34,69,55],[1.89,2.12,-.21,3,36,34,69,55],
       [2.28,1.79,-.15,0,40,0,133,87],[2.77,1.79,-.15,0,39,0,96,70],
-      [2.9,1.79,-.15,0,39,0,96,70],[3,1.79,-.15,0,39,0,100,73]],
+      [2.9,1.79,-.15,0,39,0,96,70],[3,1.79,-.15,0,39,0,100,73],
+      [3.27,-.46,.3,0,-21,0,155,231],[3.98,-.43,.24,0,46,0,116,82],[4.19,-1.574705,0,0,47,0,30,23],[4.42,-1.574705,0,0,47,0,30,23],[4.71,-2.18,.14,8,47,0,42,32],[4.99,-2.18,.14,8,47,0,42,32],[5.37,-1.03,.28,-3,47,0,47,35],[5.78,-1.03,.28,-3,47,0,54,41],[6,-.52,.25,0,39,0,166,115]],
     13:[[0,-.72,.28,-5,36,7,86,70],[.2,-.72,.28,-5,36,7,86,70],
       [1,-.68,.27,-4,36,7,66,55],[3,-.68,.36,4,37,6,60,51],
       [4.5,-1,.32,-11,36,3,63,51],[7.6,-.72,.23,-10,35,3,67,53]],
@@ -753,10 +754,7 @@ const Viewer = (() => {
       [4,-.3,.94,0,18,0,122,103],[4.64,-.23,.94,0,19,3,94,80],
       [5.63,-.25,1.09,0,19,-3,97,84],[6.52,.28,.77,23,20,0,123,95],
       [6.94,.28,.77,23,20,0,123,95],[7.86,.38,.63,10,19,0,124,97]],
-    16:[[0,-.46,.3,0,-21,0,155,224],[.98,-.43,.24,0,46,0,116,82],[1.19,-1.574705,0,0,47,0,30,23],[1.42,-1.574705,0,0,47,0,30,23],[1.71,-2.18,.14,8,47,0,42,32],[1.99,-2.18,.14,8,47,0,42,32],[2.37,-1.03,.28,-3,47,0,47,35],[2.94,-1.03,.28,-3,47,0,54,41],[3.34,-.54,.25,0,44,0,158,103],
-      [3.69,-.51,.23,0,42,0,126,87],[4.06,-.49,.13,0,-42,0,172,280],
-      [4.4,-.49,.13,0,-42,0,172,280],[5,-.45,.28,0,22,0,160,125],
-      [5.61,-.57,.17,0,35,0,113,83],[5.86,-.57,.17,0,35,0,113,83],[6,-.57,.17,0,35,0,119,87],[9,.52,.18,0,41,0,97,85],[9.82,.25,.1,0,41,0,90,75],[10,-.45,.29,0,35,0,145,111]],
+    16:[[0, -0.49, 0.13, 0, -42, 0, 172, 280], [0.4, -0.49, 0.13, 0, -42, 0, 172, 280], [1, -0.45, 0.28, 0, 22, 0, 160, 125], [1.61, -0.57, 0.17, 0, 35, 0, 113, 83], [1.86, -0.57, 0.17, 0, 35, 0, 113, 83], [2, -0.57, 0.17, 0, 35, 0, 119, 87], [5, 0.52, 0.18, 0, 41, 0, 97, 85], [5.82, 0.25, 0.1, 0, 41, 0, 90, 75], [6, -0.45, 0.29, 0, 35, 0, 145, 111]],
     17:[[0,1.05,.73,569,-49,-1,51,41],[.48,1.23,.83,569,-54,-2,42,35],[.93,1.17,.39,569,-56,-8,39,32],[1.35,.54,.38,569,-56,9,45,37],[1.95,.54,.38,569,-56,9,45,37],[2.48,2.53,.32,558,-56,-16,52,39],[2.98,2.53,.32,558,-56,-16,52,39],[3.5,.52,.28,558,-56,-8,37,32],[5,1.98,.19,562,-56,-17,53,42],[7,2.16,.27,559,-56,-17,54,72],[8,2.49,.08,565,-56,-18,53,55],[8.43,2.69,.09,570,-56,-21,42,57],[9,2.57,.17,570,-55,-21,36,40]],
     21:[[0,1.99,.2,570,-55,-9,105,76],[.28,1.95,.18,570,-55,-9,108,77],[.95,2.39,.24,570,-55,-29,52,43],[1.96,2.89,.26,570,-55,-30,44,37],[2.9,2.29,.57,570,-55,-27,51,39]],
     22:[[0,1.12,-.54,565,-63,-6,65,62],[.85,1.21,-.36,565,-59,-4,60,56],[1.15,1.34,.14,566,-56,-32,119,82],[1.89,1.66,.45,565,-56,-23,82,62],[2.24,1.95,.65,565,-56,-23,60,47],[2.91,1.59,.56,567,-56,-20,59,43],[3.38,.76,-.95,569,-58,2,50,41]],
@@ -1106,7 +1104,7 @@ const Viewer = (() => {
     if (model?.number !== 16 || proofing || model.repair || model.service)
       return -1;
     const k = Math.floor(current * model.phases.length);
-    return model.phases[k]?.[0].axis === "L" ? k - 6 : -1;
+    return model.phases[k]?.[0].axis === "L" ? k - 2 : -1;
   }
   function frameLinks() {
     selected = null;
@@ -1439,7 +1437,7 @@ const Viewer = (() => {
         tail.label.hidden =
           true;
       doseLens(camera, null, 0);
-      bench.update(stageLink, current * model.phases.length - stageLink - 6);
+      bench.update(stageLink, current * model.phases.length - stageLink - 2);
       renderer.clippingPlanes = [];
       renderer.render(bench.scene, camera);
       bench.draw(camera);
@@ -1989,11 +1987,15 @@ const Viewer = (() => {
       }
     }
     if (n === 25 || n === 26) tail.pose(model, u, proofing);
-    if (n === 16 && u >= 1 && u < 2) {
+    if (n === 14 && u >= 3 && u < 4 && motion.has(240)) {
+      const shaft = pieces.get(240);
+      shaft.position.copy(shaft.userData.origin).addScaledVector(motion.get(240).delta, 1 - ease(3.29, 3.96));
+    }
+    if (n === 14 && u >= 4 && u < 5 && motion.has(217)) {
       const nut = pieces.get(217);
       nut.position
         .copy(nut.userData.origin)
-        .addScaledVector(motion.get(217).delta, 1 - ease(1.47, 1.95));
+        .addScaledVector(motion.get(217).delta, 1 - ease(4.47, 4.95));
     }
     if (n === 17 && u >= 9) {
       for (const i of [113, 114]) {
@@ -2220,7 +2222,7 @@ const Viewer = (() => {
       k = Math.min(n - 1, Math.floor(t * n));
     doseId = doseSchedule[k];
     dosePhase =
-      model.number === 26
+      model.number === 14 && k === 2 ? (t * n - k) / .36 : model.number === 26
         ? (t * n - k) / 0.4
         : [13, 30].includes(model.number) && !model.optional
           ? (t * n - k - 0.32) / 0.32
@@ -2297,10 +2299,11 @@ const Viewer = (() => {
       const u = t * n, ease = T.MathUtils.smoothstep;
       // Seated tip at −5.338 mm, hub face at +5.525 mm.
       const driverDepth = 10.863;
-      const advance = (32 - driverDepth) * ease(u, 2.28, 2.61);
-      const thread = driverDepth * ease(u, 2.61, 2.94);
+      const advance = (32 - driverDepth) * ease(u, 2.38, 2.65);
+      const thread = driverDepth * ease(u, 2.65, 2.94);
       const offset = 32 - advance - thread;
       for (const [id, track] of motion) {
+        if (track.index >= 3) continue;
         const part = pieces.get(id);
         const shim = id === 189 || id === 222;
         part.userData.pending = shim && u < 1;
@@ -2311,7 +2314,7 @@ const Viewer = (() => {
         if (id === 214) {
           part.quaternion.copy(part.userData.rest);
           part.rotateOnWorldAxis(new V(0,0,1), -4 * Math.PI * thread / driverDepth);
-          if (u >= 2.28) active.add(id);
+          if (u >= 2 && u < 3) active.add(id);
         }
         if (u >= 2.6 && id !== 214) active.delete(id);
       }
@@ -2326,14 +2329,14 @@ const Viewer = (() => {
     if (model.number === 16 && !model.repair) {
       const o = pieces.get(227);
       if (!proofing)
-        o.position.x += 8 * (1 - T.MathUtils.smoothstep(t * n, 9.05, 9.81));
+        o.position.x += 8 * (1 - T.MathUtils.smoothstep(t * n, 5.05, 5.81));
     }
     // Swing attached driver sockets clear while the swashplate slides onto
     // the shaft. The ball sockets stay rigidly attached to the short links.
     if (model.number === 16 && !model.repair) {
       const q = new T.Quaternion().setFromAxisAngle(
         new V(0, 1, 0),
-        0.32 * (1 - T.MathUtils.smoothstep(t * n, 5.53, 6)),
+        0.32 * (1 - T.MathUtils.smoothstep(t * n, 1.53, 2)),
       );
       for (const id of [228, 231, 232, 233]) {
         const o = pieces.get(id);
@@ -2342,7 +2345,7 @@ const Viewer = (() => {
       }
     }
     if (model.number === 16 && !model.repair) {
-      const a = 0.55 * (1 - T.MathUtils.smoothstep(t * n, 5, 6));
+      const a = 0.55 * (1 - T.MathUtils.smoothstep(t * n, 1, 2));
       for (const [arm, socket, sign] of [
         [192, 191, -1],
         [225, 226, 1],
@@ -3047,7 +3050,7 @@ const Viewer = (() => {
     }
     if (model.number === 16 && !mounted) {
       // Show the subassemblies side by side in print only.
-      for (const id of model.phases[4][0].ids)
+      for (const id of model.phases[0][0].ids)
         pieces.get(id).position.add(new V(74, 158, 0));
       pieces.get(227).position.add(new V(74, -15, 0));
     }

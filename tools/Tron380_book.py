@@ -11,9 +11,8 @@ out.mkdir(parents=True, exist_ok=True)
 
 
 def labels(i):
-    if i in (13,24,26,30,31,38,41,47,52,54):return ""
+    if i in (13,14,16,24,26,30,31,38,41,47,52,54):return ""
     marks = json.loads((work / f"{i}.json").read_text())
-    if i==16: marks=[m for m in marks if m["index"] not in (7,8,9)]
     assert all(0 < m["x"] < 1 and 0 < m["y"] < 1 for m in marks), i
     drawing = '<svg viewBox="0 0 1680 980">'
     for top in (True, False):
@@ -185,10 +184,8 @@ def book(b, lang):
                 return f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:3mm;margin-bottom:2mm">{pictures}</div>'
             if i==12:
                 body=body.replace('<img src="12-1.png">',f'<img src="{lang}-12-0.png"><img src="{lang}-12-1.png">')
-            if i==14:
-                body=body.replace(image,panels([1,2,3],3,42))
-            if i==16:
-                body=body.replace('</section><h3>', '</section>'+panels([7,8,9],3,30)+'<h3>')
+            if i in (14,16):
+                body=body.replace(image,panels([1,2,3,4,5,6],3,36))
             if i==21:
                 body=body.replace(image,f'<div class="figure"><img src="{lang}-21-detail-0.png"><b>'+l("Optional · Explosionsansicht|Optional · Exploded view|选看 · 爆炸图")+'</b></div>')
             if i==22:

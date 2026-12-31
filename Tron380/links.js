@@ -38,8 +38,8 @@ const LinkBench = (() => {
     };
   };
   function copy(k) {
-    if (k >= 6 && k <= 8) return L(instructions[k - 6]);
-    if (k === 9)
+    if (k >= 2 && k <= 4) return L(instructions[k - 2]);
+    if (k === 5)
       return L(
         "Die fertigen Pitchgestänge seitlich auf die Kugeln am Innenring und am Aluarm drücken. Beide Pfannen auf vollständigen Sitz und freie Bewegung prüfen. Roll- und Nickgestänge für Seite 52 bereitlegen.|Snap the pitch links onto the inner ring and arm balls from the side. Check full seating and free movement. Set aside the aileron and elevator links for page 52.|将变距连杆从侧面扣到内环和铝臂球头上，检查完全就位且活动顺畅。横滚和升降连杆留待第52页安装。",
       );

@@ -209,8 +209,9 @@ function move(d) {
 const assemblyGroups = {
   10: [2, 3],
   12: [2, 2, 2],
+  14: [3, 3],
   15: [4, 4],
-  16: [3, 3, 4],
+  16: [2, 4],
   17: [4, 3, 3],
   19: [4, 2],
   24: [4, 3, 3],
@@ -692,14 +693,13 @@ function play(end) {
               : p === 55
                 ? 6800
                 : p === 13 && !page.optional ? 7800
-                : p === 14 ? [7400, 6300, 7200][step]
+                : p === 14 ? [7400, 6300, 8800, 5600, 5600, 5300][step]
                 : p === 15 ? [5400, 4900, 4200, 4200, 4700, 4400, 5100, 3300][step]
-                : p === 16 && step >= 3 && step <= 5 ? 6100
+                : p === 16 && step <= 1 ? 6100
                 : (p === 12 && [0, 5].includes(step)) ||
                     ([51, 52].includes(p) && step === 0) ||
                     (p === 52 && [2, 3, 4, 5, 6].includes(step)) ||
-                    (p === 47 && step >= 2) ||
-                    (p === 16 && step === 1)
+                    (p === 47 && step >= 2)
                   ? 5600
                   : p === 24 &&
                       !page.optional &&
@@ -1060,14 +1060,14 @@ function render() {
         "Nick|Elevator|升降",
         "Einbau|Fit|安装",
       ]
-        .map((name, i) => `<button data-link="${i + 6}">${L(name)}</button>`)
+        .map((name, i) => `<button data-link="${i + 2}">${L(name)}</button>`)
         .join("");
     options.onclick = (e) => {
       const btn = e.target.closest("[data-link]");
       if (!ready || !btn) return;
       const k = Number(btn.dataset.link);
-      if (k === 9) single(k);
-      else locate((k + 0.96) / 10);
+      if (k === 5) single(k);
+      else locate((k + 0.96) / page.phases.length);
     };
   }
   if (p === 55 && !repair) {
@@ -1205,7 +1205,7 @@ function render() {
         );
   if (p === 52)
     el("jumpLinks").innerHTML = link(
-      "16/8",
+      "16/4",
       L("Gestängemasse|Link dimensions|连杆尺寸"),
     );
   el("phases").replaceChildren();

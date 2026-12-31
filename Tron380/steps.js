@@ -138,10 +138,10 @@ sheet(
 );
 sheet(
   14,
-  "Beide Mitnehmer ansetzen|Fit both drivers|安装两侧随动臂",
+  "Mitnehmer und Hauptrotorwelle|Drivers and main shaft|随动臂与主轴|Trascinatori e albero principale|Entraîneurs et arbre principal",
   "177-187 196-208 238 239 241 242",
-  "Z54 214;Z14 189,z14 222;Z32 190 193 219-221 192 191 211-213,z32 223-226",
-  "Je eine M3 × 18 durch den Hebel stecken. Innen eine Passscheibe auf das herausstehende Gewinde schieben. Beide Einheiten mit den Kugelpfannen nach unten lose am Zentralstück anschrauben. Erst auf Seite 16 sichern.|Insert one M3 × 18 through each arm. Slide one shim onto the protruding thread on the inside. With the sockets down, screw both assemblies loosely into the hub. Secure on page 16.|每侧先将 M3 × 18 螺钉穿过随动臂，再从内侧套上薄垫片。球扣朝下，将两组松装到中心座，第16页再锁紧。|Inserire una M3 × 18 in ogni leva. Infilare un rasamento sul filetto sporgente interno. Avvitare i gruppi al mozzo senza serrare, con gli uniball in basso. Fissare a pagina 16.|Passer une M3 × 18 dans chaque bras. Enfiler une rondelle sur le filetage qui dépasse côté intérieur. Visser les ensembles sur le moyeu sans serrer, chapes vers le bas. Bloquer à la page 16.",
+  "Z54 214;Z14 189,z14 222;Z32 190 193 219-221 192 191 211-213,z32 223-226;y60 240;N15 217;S25 218",
+  "Je eine M3 × 18 durch den Hebel stecken und die Passscheibe aufschieben. Beide Mitnehmer mit Loctite 243 am Zentralstück festschrauben. Hauptrotorwelle einschieben, Querbohrungen ausrichten, Mutter in die Ausfräsung setzen und Querbolzen eindrehen.|Pass each M3 × 18 through its arm and fit the shim. Secure both drivers to the hub with Loctite 243. Insert the main shaft, align the holes, seat the nut in the recess and tighten the cross bolt.|每侧穿入 M3 × 18 螺钉并套上垫片。使用 Loctite 243 将两臂锁紧在中央座上。插入主轴，对齐横孔，放入螺母并拧紧横栓。|Inserire ogni M3 × 18 nella leva e aggiungere il rasamento. Fissare entrambi i trascinatori al mozzo con Loctite 243. Inserire l’albero, allineare i fori, posizionare il dado nella sede e serrare la vite trasversale.|Passer chaque M3 × 18 dans le bras et enfiler la rondelle. Fixer les deux entraîneurs au moyeu avec de la Loctite 243. Insérer l’arbre, aligner les trous, loger l’écrou et serrer la vis transversale.",
   "side",
 );
 sheet(
@@ -154,10 +154,10 @@ sheet(
 );
 sheet(
   16,
-  "Kopf und Hauptrotorwelle|Head and main shaft|旋翼头与主轴",
-  "177-187 196-208 238 239 241 242 189-193 211-214 219-226",
-  "y60 240;N15 217;S25 218;C0 214;y173 188 194 195 228-237;C0 191 226;L0 236 237;L0 232 233;L0 231;P0 227",
-  "Welle einschieben und durch die Querbohrung schauen. Bohrungen zur Deckung bringen. Mutter in der Fräsung halten und Querbolzen eindrehen. Mitnehmer sichern. Taumelscheibe verdreht aufschieben, zurückdrehen und Mitnehmer einrasten. Innen zwischen den Kunststoffpfannen messen. Pitch beidseits 7,5 mm (vorläufiger CAD-Richtwert). Beide Rollgestänge gleich lang einstellen (servoabhängig). Oben an der Nut Linksgewinde, unten Rechtsgewinde. Am Vierkant einstellen.|Insert shaft and sight through the cross hole. Align bores. Hold the nut in its recess and turn the bolt. Secure drivers. Slide on the rotated swashplate, turn back and clip on drivers. Measure between inner plastic faces. Pitch 7.5 mm both sides (provisional CAD guide). Set both aileron links to the same length (servo dependent). Left-hand thread at the upper groove, right-hand below. Turn square drive.|插入主轴，沿横孔检查对齐。将螺母固定在槽内并旋入螺栓。锁紧随动臂，错位套上十字盘，回转扣好。量塑料球扣内距。两侧变距均为7.5 mm（暂定 CAD 值），两根横滚连杆等长，具体随舵机而变。上端刻槽处左旋，下端右旋，转方头调整。",
+  "Taumelscheibe und Gestänge|Swashplate and linkages|十字盘与连杆|Piatto oscillante e tiranti|Plateau cyclique et tringles",
+  "177-187 196-208 238 239 241 242 189-193 211-214 219-226 240 217 218",
+  "y173 188 194 195 228-237;C0 191 226;L0 236 237;L0 232 233;L0 231;P0 227",
+  "Die vormontierte Taumelscheibe leicht verdreht von unten auf die befestigte Hauptrotorwelle schieben. Zurückdrehen und beide Mitnehmer aufclipsen. Anschliessend die Gestänge vorbereiten.|Slide the assembled swashplate up the secured shaft at a slight rotation. Turn it back, clip on both drivers and prepare the links.|将已组装的十字盘稍微旋转，从下方套上已固定的主轴。转回后扣好两侧随动臂，准备连杆。|Ruotare leggermente il piatto assemblato e infilarlo dal basso sull’albero fissato. Riallinearlo, agganciare i due trascinatori e preparare i tiranti.|Tourner légèrement le plateau assemblé et le glisser par le bas sur l’arbre fixé. Le réaligner, clipser les deux entraîneurs et préparer les tringles.",
   "front",
 );
 sheet(
