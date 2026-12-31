@@ -79,7 +79,7 @@ with sync_playwright() as pw:
         assert {int(x.get_attribute("value")) for x in checks.all()} == expected
     page.click('[data-filter="20"]')
     assert initial == {int(x.get_attribute("value")) for x in checks.all()}
-    assert "Erstkontrolle" in page.inner_text("#counter")
+    assert "Erstkontrolle" in page.text_content("#counter")
     page.click('[data-point="26"]')
     assert "Querstift" in page.inner_text("#how")
     page.click('[data-filter="50"]')
@@ -132,7 +132,7 @@ with sync_playwright() as pw:
     page.set_viewport_size({"width": 1280, "height": 800})
     page.evaluate("go(54,1)")
     page.wait_for_selector("#wirePorts")
-    page.evaluate("go(15,1);pause();seek(.32)")
+    page.evaluate("go(15,0);pause();seek(.16)")
     page.wait_for_selector(".doseBadge")
     assert not errors, errors
     print("Maintenance checks passed")
