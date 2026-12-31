@@ -1,5 +1,5 @@
 ManualLanguages.register("en", "English", {
-  "Nur die fünf Schrauben sind provisorisch.": "Only the five screws are temporary.",
+  "Die fünf Schrauben sind provisorisch.": "The five screws are temporary.",
   "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44.": "They hold the spacers in position. Remove the screws on page 44.",
   "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "Insert the preassembled release knob through the frame plate from outside. Leave the cap and screw C in place.",
   "Deckelschraube C sichern": "Secure cap screw C",

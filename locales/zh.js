@@ -1,5 +1,5 @@
 ManualLanguages.register("zh", "简体中文", {
-  "Nur die fünf Schrauben sind provisorisch.": "仅这五颗螺钉是临时安装的。",
+  "Die fünf Schrauben sind provisorisch.": "这五颗螺钉是临时安装的。",
   "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44.": "它们用于固定机架隔柱的位置。请在第 44 页拆下螺钉。",
   "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "从外侧将预装的解锁按钮穿过侧板。保留端盖和螺钉 C。",
   "Deckelschraube C sichern": "固定端盖螺钉 C",

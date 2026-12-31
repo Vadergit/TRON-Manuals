@@ -1,5 +1,5 @@
 ManualLanguages.register("it", "Italiano", {
-  "Nur die fünf Schrauben sind provisorisch.": "Solo le cinque viti sono provvisorie.",
+  "Die fünf Schrauben sind provisorisch.": "Le cinque viti sono provvisorie.",
   "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44.": "Tengono le traverse in posizione. Rimuovi le viti a pagina 44.",
   "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "Inserisci il pulsante di sgancio premontato dall’esterno attraverso la fiancata. Lascia montati il coperchio e la vite C.",
   "Deckelschraube C sichern": "Blocca la vite C del coperchio",

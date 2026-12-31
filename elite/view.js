@@ -4943,7 +4943,7 @@ const Viewer = (() => {
       const warning = document.createElement("div");
       warning.className = mode === "braceFix" ? "gearWarning braceNote" : "gearWarning";
       const headline = document.createElement("strong");
-      headline.textContent = tr(mode === "braceFix" ? "Nur die fünf Schrauben sind provisorisch." : mode === "guard" ? "Crash Guard nicht zerlegen!" : swashWarning ? "Schraube B nur mit zwei Fingern leicht anziehen!" : "Achtung! Hauptzahnrad nicht zerlegen!");
+      headline.textContent = tr(mode === "braceFix" ? "Die fünf Schrauben sind provisorisch." : mode === "guard" ? "Crash Guard nicht zerlegen!" : swashWarning ? "Schraube B nur mit zwei Fingern leicht anziehen!" : "Achtung! Hauptzahnrad nicht zerlegen!");
       warning.append(headline, mode === "braceFix" ? " " : "", tr(mode === "braceFix" ? "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44." : mode === "guard" ? "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert." : swashWarning ? "Zu festes Anziehen beschädigt das Lager. Mit Loctite 243 sichern." : "Die acht äusseren Schrauben niemals lösen!"));
       host.append(warning);
     }

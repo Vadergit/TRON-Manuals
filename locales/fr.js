@@ -1,5 +1,5 @@
 ManualLanguages.register("fr", "Français", {
-  "Nur die fünf Schrauben sind provisorisch.": "Seules les cinq vis sont provisoires.",
+  "Die fünf Schrauben sind provisorisch.": "Les cinq vis sont provisoires.",
   "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44.": "Elles maintiennent les entretoises en place. Retire les vis à la page 44.",
   "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "Insère le bouton de déverrouillage prémonté de l’extérieur à travers le flanc. Laisse le couvercle et la vis C en place.",
   "Deckelschraube C sichern": "Freiner la vis C du couvercle",
