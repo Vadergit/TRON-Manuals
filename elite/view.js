@@ -2308,7 +2308,7 @@ const Viewer = (() => {
       orient();
     }
     // Orbit around the screen horizontal axis without a camera roll at the pole.
-    const warning = (mode === "gearCheck" || swashWarning) && host.querySelector(".gearWarning");
+    const warning = (mode === "gearCheck" || mode === "guard" || swashWarning) && host.querySelector(".gearWarning");
     if (warning && mode === "gearCheck") {
       camera.rotateX(Math.PI * ease((progress - .17) / .56));
       camera.position.set(0,0,3500).applyQuaternion(camera.quaternion).add(target);
@@ -2318,7 +2318,7 @@ const Viewer = (() => {
     const bottomSpace = host.clientHeight < 310 ? 16 : 42;
     const available = Math.max(.3,1-(inset+bottomSpace)/host.clientHeight);
     const ratio = host.clientWidth / host.clientHeight,
-      h = Math.max(warning ? (swashWarning ? height : 138) / available : height, width / ratio) / zoom,
+      h = Math.max(warning ? (mode === "gearCheck" ? 138 : height) / available : height, width / ratio) / zoom,
       w = h * ratio;
     Object.assign(camera, {
       left: -w / 2,
@@ -4416,13 +4416,13 @@ const Viewer = (() => {
       if (nut) {
         // Seat the captive nut in its recess before bringing in the cross bolt.
         const cross = object.userData.id === 364;
-        const seat = cross ? (f - 0.16) / 0.2 : f / 0.36;
+        const seat = (f - 0.16) / 0.2;
         const offset = axis.clone().multiplyScalar(-19 * (1 - ease(seat)));
         nut.position.copy(nut.userData.home).add(offset);
         nut.material =
           selection === nut ? mat(-2) : mat(f < 0.36 ? -1 : nut.userData.type);
         line(points, nut, offset);
-        const start = cross ? 0.64 : 0.36;
+        const start = cross ? 0.64 : 0.72;
         f = Math.max(0, (f - start) / (1 - start));
       }
       f = dosing.timing(track, f, mode === "r" || track.relock);
@@ -4633,7 +4633,18 @@ const Viewer = (() => {
         zoom = Math.max(height, width / aspect) / Math.max(span * 0.65, span / aspect);
       }
       const frame = tracks[idx].detailFrame;
-      if (tracks[0].object.userData.id === 433 && !manualFrame) {
+      if (tracks[0].object.userData.id === 470 && !manualFrame) {
+        // Start at the hex pocket (+Z), orbit while D is seated, then show the counterbore.
+        const orbit = ease((t - .39) / .26);
+        const pullBack = ease((t - .36) / .14) - ease((t - .55) / .15);
+        const finish = ease((t - .76) / .24);
+        const aspect = host.clientWidth / host.clientHeight;
+        az = -.57 - (Math.PI - 1.14) * orbit;
+        el = -.08 + .23 * pullBack;
+        target.set(20,73,12 - 29 * orbit + 5 * finish);
+        const span = 52 + 60 * pullBack + 22 * orbit - 22 * finish;
+        zoom = Math.max(height, width / aspect) / Math.max(span*.69, span/aspect);
+      } else if (tracks[0].object.userData.id === 433 && !manualFrame) {
         // Keep both screws seated during the half orbit to the opposite driver.
         const approach = ease((2*t - .03) / (locateLead - .03));
         const orbit = ease((2*t - 1) / locateLead);
@@ -4784,12 +4795,12 @@ const Viewer = (() => {
     }
     host.querySelector(".gearWarning")?.remove();
     swashWarning = +page === 15 && active === "453";
-    if (mode === "gearCheck" || swashWarning) {
+    if (mode === "gearCheck" || mode === "guard" || swashWarning) {
       const warning = document.createElement("div");
       warning.className = "gearWarning";
       const headline = document.createElement("strong");
-      headline.textContent = tr(swashWarning ? "Achtung! Schraube B nur leicht anziehen!" : "Achtung! Hauptzahnrad nicht zerlegen!");
-      warning.append(headline, tr(swashWarning ? "Zu festes Anziehen beschädigt das Lager. Mit Loctite 243 sichern." : "Die acht äusseren Schrauben niemals lösen!"));
+      headline.textContent = tr(mode === "guard" ? "Crash Guard nicht zerlegen!" : swashWarning ? "Schraube B nur mit zwei Fingern leicht anziehen!" : "Achtung! Hauptzahnrad nicht zerlegen!");
+      warning.append(headline, tr(mode === "guard" ? "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert." : swashWarning ? "Zu festes Anziehen beschädigt das Lager. Mit Loctite 243 sichern." : "Die acht äusseren Schrauben niemals lösen!"));
       host.append(warning);
     }
     manualFrame = false;

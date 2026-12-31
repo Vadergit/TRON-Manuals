@@ -819,6 +819,7 @@ function switchView(show) {
         : row[4] === "r"
           ? tr("Lösen und sichern")
           : ["inspect", "gearCheck"].includes(row[4]) ? tr("Sichtprüfung")
+          : row[3] === "470" ? tr("Querbolzen montieren")
           : row[4] === "s"
             ? tr("Schraube einsetzen")
             : row[4]
@@ -1106,6 +1107,7 @@ function play() {
                 ? (["430", "447"].includes(row[3]) ? 10500 : 6000) * n
                 : row[3] === "364 489 490" && t * n < 1
                   ? 9400 * n
+                : row[3] === "470" ? 11500
                 : row[3] === "450-469" ? 9200
                 : n > 1
                   ? (row[6].includes("Loctite 243") ? 4550 : 3150) * n

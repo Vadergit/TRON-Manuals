@@ -1,4 +1,9 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Crash Guard nicht zerlegen!": "请勿拆卸 Crash Guard！",
+  "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert.": "两颗螺丝出厂时均已拧紧并涂有 Loctite 螺纹锁固剂。",
+  "Schraube B nur mit zwei Fingern leicht anziehen!": "仅用两根手指轻轻拧紧螺丝 B！",
+  "Setze die Sicherungsmutter D in die Sechskantaufnahme des Zentralstücks. Führe den Querbolzen B von der Gegenseite durch Zentralstück und Hauptwelle zur Mutter. Der Schraubenkopf sitzt in der runden Senkung.": "将防松螺母 D 放入旋翼头中心座的六角凹槽。从另一侧将横向螺栓 B 穿过中心座和主轴，旋入螺母。螺栓头应落在圆形沉孔内。",
+  "Sichere das Gewinde von Schraube B (M3 × 10 mm) mit Loctite 243. Halte den Inbusschlüssel nur mit Daumen und Zeigefinger und ziehe die Schraube leicht an. Drehe die Taumelscheibe von Hand. Geht sie schwer, löse B sofort etwas, ziehe sie behutsamer an und prüfe den Leichtlauf erneut.": "在螺丝 B（M3 × 10 mm）的螺纹上涂 Loctite 243。仅用拇指和食指握住内六角扳手，轻轻拧紧。用手转动十字盘。如果转动费力，立即将螺丝 B 稍微松开，再以更小的力度拧紧，重新检查转动是否顺畅。",
   "Ersten Mitnehmer montieren": "安装第一个随动臂",
   "Zweiten Mitnehmer montieren": "安装第二个随动臂",
   "Schraube A durchstecken": "穿入螺丝 A",

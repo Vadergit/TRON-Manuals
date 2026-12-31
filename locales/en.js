@@ -1,4 +1,9 @@
 ManualLanguages.register("en", "English", {
+  "Crash Guard nicht zerlegen!": "Do not disassemble the Crash Guard!",
+  "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert.": "Both screws are factory-tightened and secured with Loctite.",
+  "Schraube B nur mit zwei Fingern leicht anziehen!": "Tighten screw B lightly with just two fingers!",
+  "Setze die Sicherungsmutter D in die Sechskantaufnahme des Zentralstücks. Führe den Querbolzen B von der Gegenseite durch Zentralstück und Hauptwelle zur Mutter. Der Schraubenkopf sitzt in der runden Senkung.": "Seat locknut D in the hexagonal recess in the head block. From the other side, insert cross bolt B through the head block and main shaft into the nut. The bolt head sits in the round recess.",
+  "Sichere das Gewinde von Schraube B (M3 × 10 mm) mit Loctite 243. Halte den Inbusschlüssel nur mit Daumen und Zeigefinger und ziehe die Schraube leicht an. Drehe die Taumelscheibe von Hand. Geht sie schwer, löse B sofort etwas, ziehe sie behutsamer an und prüfe den Leichtlauf erneut.": "Apply Loctite 243 to screw B (M3 × 10 mm). Hold the hex key with just your thumb and index finger and tighten lightly. Turn the swashplate by hand. If it feels stiff, immediately back off screw B slightly, retighten more gently and check again for free rotation.",
   "Ersten Mitnehmer montieren": "Fit the first swash driver",
   "Zweiten Mitnehmer montieren": "Fit the second swash driver",
   "Schraube A durchstecken": "Insert screw A",
