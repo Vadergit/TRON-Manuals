@@ -1,4 +1,8 @@
 ManualLanguages.register("it", "Italiano", {
+  "Adapter von oben einsetzen": "Inserisci l’adattatore dall’alto",
+  "Setze den Adapter von oben in das Riemenrad ein. Richte die vier Bohrungen aufeinander aus.": "Inserisci l’adattatore nella puleggia dall’alto. Allinea i quattro fori.",
+  "Setze die vier Schrauben A von unten ein.": "Inserisci le quattro viti A dal basso.",
+  "Setze den Adapter von oben in das Riemenrad ein und befestige ihn mit den vier Schrauben A von unten.": "Inserisci l’adattatore nella puleggia dall’alto e fissalo dal basso con le quattro viti A.",
   "Crash Guard nicht zerlegen!": "Non smontare il Crash Guard!",
   "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert.": "Entrambe le viti sono già serrate e fissate con Loctite in fabbrica.",
   "Schraube B nur mit zwei Fingern leicht anziehen!": "Serra leggermente la vite B con due sole dita!",

@@ -1,4 +1,8 @@
 ManualLanguages.register("en", "English", {
+  "Adapter von oben einsetzen": "Insert the adapter from above",
+  "Setze den Adapter von oben in das Riemenrad ein. Richte die vier Bohrungen aufeinander aus.": "Insert the adapter into the pulley from above. Align all four holes.",
+  "Setze die vier Schrauben A von unten ein.": "Insert the four screws A from below.",
+  "Setze den Adapter von oben in das Riemenrad ein und befestige ihn mit den vier Schrauben A von unten.": "Insert the adapter into the pulley from above and secure it with the four screws A from below.",
   "Crash Guard nicht zerlegen!": "Do not disassemble the Crash Guard!",
   "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert.": "Both screws are factory-tightened and secured with Loctite.",
   "Schraube B nur mit zwei Fingern leicht anziehen!": "Tighten screw B lightly with just two fingers!",

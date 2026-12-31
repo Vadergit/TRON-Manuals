@@ -1612,18 +1612,19 @@ const assemblies = {
     ],
   },
   adapter: {
-    view: [0.75, -0.68],
+    view: [0.75, 0.54],
+    views: [[0.75, 0.54], [0.75, -0.68]],
     stages: [
       [
-        "Adapter von unten",
-        "Richte den Adapter an den vier Bohrungen aus.",
+        "Adapter von oben einsetzen",
+        "Setze den Adapter von oben in das Riemenrad ein. Richte die vier Bohrungen aufeinander aus.",
         {
-          358: "y-32",
+          358: "y38",
         },
       ],
       [
         "Vier Befestigungspunkte",
-        "Setze A von der Unterseite ein.",
+        "Setze die vier Schrauben A von unten ein.",
         {
           "359-362": "s57",
         },

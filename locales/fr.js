@@ -1,4 +1,8 @@
 ManualLanguages.register("fr", "Français", {
+  "Adapter von oben einsetzen": "Insérez l’adaptateur par le haut",
+  "Setze den Adapter von oben in das Riemenrad ein. Richte die vier Bohrungen aufeinander aus.": "Insérez l’adaptateur dans la poulie par le haut. Alignez les quatre perçages.",
+  "Setze die vier Schrauben A von unten ein.": "Insérez les quatre vis A par le dessous.",
+  "Setze den Adapter von oben in das Riemenrad ein und befestige ihn mit den vier Schrauben A von unten.": "Insérez l’adaptateur par le haut dans la poulie et fixez-le par le dessous avec les quatre vis A.",
   "Crash Guard nicht zerlegen!": "Ne démontez pas le Crash Guard !",
   "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert.": "Les deux vis sont serrées et bloquées en usine avec du Loctite.",
   "Schraube B nur mit zwei Fingern leicht anziehen!": "Serrez légèrement la vis B avec deux doigts seulement !",

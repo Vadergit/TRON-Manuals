@@ -1,4 +1,8 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Adapter von oben einsetzen": "从上方装入转接座",
+  "Setze den Adapter von oben in das Riemenrad ein. Richte die vier Bohrungen aufeinander aus.": "从上方将转接座装入皮带轮，对齐四个安装孔。",
+  "Setze die vier Schrauben A von unten ein.": "从下方装入四颗螺丝 A。",
+  "Setze den Adapter von oben in das Riemenrad ein und befestige ihn mit den vier Schrauben A von unten.": "从上方将转接座装入皮带轮，再从下方用四颗螺丝 A 固定。",
   "Crash Guard nicht zerlegen!": "请勿拆卸 Crash Guard！",
   "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert.": "两颗螺丝出厂时均已拧紧并涂有 Loctite 螺纹锁固剂。",
   "Schraube B nur mit zwei Fingern leicht anziehen!": "仅用两根手指轻轻拧紧螺丝 B！",
