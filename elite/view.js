@@ -2265,14 +2265,13 @@ const Viewer = (() => {
           frame = [20 + 10 * k, -116 - 13 * k, -86 + 149 * k, 365 - 272 * k];
         }
         if (mode === "tailBracket" && stage < 2) frame = [40, -115, 145, 148];
-        if (mode === "latch")
-          frame = [
-            [52, -128, 66, 81],
-            [33, -128, 66, 61],
-            [26, -128, 66, 65],
-            [74, -128, 66, 80],
-            [84, -128, 66, 91],
-          ][stage];
+        if (mode === "latch") {
+          // Follow the assembly across the plate before backing out screw C.
+          const frames = [[60,-128,66,84],[33,-128,66,61],[26,-128,66,65],[66,-128,66,73]];
+          const local = progress * plan.stages.length - stage;
+          const previous = frames[Math.max(0, stage-1)];
+          frame = previous.map((x,i) => x + (frames[stage][i]-x)*ease(local/.2));
+        }
         if (mode === "tailRod") {
           // Follow the sleeve so the carbon tube enters from the left in the detail view.
           const sleeve = pieces.get(591);
@@ -2349,7 +2348,7 @@ const Viewer = (() => {
       orient();
     }
     // Orbit around the screen horizontal axis without a camera roll at the pole.
-    const warning = (mode === "gearCheck" || mode === "guard" || swashWarning) && host.querySelector(".gearWarning");
+    const warning = (mode === "gearCheck" || mode === "guard" || mode === "braceFix" || swashWarning) && host.querySelector(".gearWarning");
     if (warning && mode === "gearCheck") {
       camera.rotateX(Math.PI * ease((progress - .17) / .56));
       camera.position.set(0,0,3500).applyQuaternion(camera.quaternion).add(target);
@@ -4940,12 +4939,12 @@ const Viewer = (() => {
     }
     host.querySelector(".gearWarning")?.remove();
     swashWarning = +page === 15 && active === "453";
-    if (mode === "gearCheck" || mode === "guard" || swashWarning) {
+    if (mode === "gearCheck" || mode === "guard" || mode === "braceFix" || swashWarning) {
       const warning = document.createElement("div");
       warning.className = "gearWarning";
       const headline = document.createElement("strong");
-      headline.textContent = tr(mode === "guard" ? "Crash Guard nicht zerlegen!" : swashWarning ? "Schraube B nur mit zwei Fingern leicht anziehen!" : "Achtung! Hauptzahnrad nicht zerlegen!");
-      warning.append(headline, tr(mode === "guard" ? "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert." : swashWarning ? "Zu festes Anziehen beschädigt das Lager. Mit Loctite 243 sichern." : "Die acht äusseren Schrauben niemals lösen!"));
+      headline.textContent = tr(mode === "braceFix" ? "Achtung, nur provisorisch fixieren!" : mode === "guard" ? "Crash Guard nicht zerlegen!" : swashWarning ? "Schraube B nur mit zwei Fingern leicht anziehen!" : "Achtung! Hauptzahnrad nicht zerlegen!");
+      warning.append(headline, tr(mode === "braceFix" ? "Die fünf Schrauben dienen als Montagehilfe. Auf Seite 44 wieder entfernen." : mode === "guard" ? "Beide Schrauben sind ab Werk festgezogen und mit Loctite gesichert." : swashWarning ? "Zu festes Anziehen beschädigt das Lager. Mit Loctite 243 sichern." : "Die acht äusseren Schrauben niemals lösen!"));
       host.append(warning);
     }
     manualFrame = false;
@@ -5803,7 +5802,8 @@ const Viewer = (() => {
     tour, stopTour:()=>cancelAnimationFrame(tourFrame), inspect,
     spread,
     mark,
-    stageDuration: () => mode === "braceFix" ? 7600
+    stageDuration: () => mode === "latch" && progress >= .75 ? 8500
+      : mode === "braceFix" ? 7600
       : mode === "lower44" && progress < .25 ? 12400
       : mode === "motor" && progress >= .5 ? 6500
       : (mode === "lower43" || mode === "lower44") && progress * plan.stages.length < (mode === "lower44" ? 3 : 2) ? 7700

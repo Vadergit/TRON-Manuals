@@ -1,4 +1,9 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Achtung, nur provisorisch fixieren!": "注意，仅临时固定！",
+  "Die fünf Schrauben dienen als Montagehilfe. Auf Seite 44 wieder entfernen.": "五颗螺钉仅用于辅助装配。请在第 44 页拆下。",
+  "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "从外侧将预装的解锁按钮穿过侧板。保留端盖和螺钉 C。",
+  "Deckelschraube C sichern": "固定端盖螺钉 C",
+  "Drehe jetzt nur die Schraube C heraus. Lass den Deckel auf dem Stift. Trage Loctite 243 auf das Gewinde auf und drehe die Schraube wieder ein.": "现在只拧出螺钉 C，端盖留在销上。在螺纹上涂抹 Loctite 243，然后重新拧入螺钉。",
   "Ziehe die Ritzelmutter leicht nach. Für das Zahnflankenspiel wird später der gesamte Motorträger verschoben. Ziehe seine seitlichen Befestigungsschrauben erst auf Seite 56 fest.": "轻轻拧紧小齿轮螺母。后续将移动整个电机座调整齿隙，电机座侧面固定螺钉到第 56 页再拧紧。",
   "Schiebe die Unterlegscheibe auf, trage Loctite 243 auf das freie Gewinde auf und drehe die Schraube nur leicht ein. Wiederhole das an der zweiten Schraube. Der Motorträger muss verschiebbar bleiben. Ziehe beide erst nach dem Einstellen des Zahnflankenspiels auf Seite 56 fest.": "套上垫圈，在露出的螺纹上涂 Loctite 243，轻轻旋入螺钉。第二颗同样操作。电机座必须能滑动，待第 56 页调好齿隙后再拧紧。",
   "Die fünf Schrauben halten die Querverbinder beim Schliessen des Rahmens in Position. Lass sie bis zur Montage der gegenüberliegenden unteren Rahmenplatte auf Seite 44 eingesetzt.": "五颗螺钉在合拢机架时固定隔柱。保留至第 44 页安装另一侧下框板时再拆除。",

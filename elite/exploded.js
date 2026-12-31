@@ -588,8 +588,8 @@ const assemblies = {
     stages: [
       [
         "Gehäuse von aussen",
-        "Führe das Gehäuse mit Stift und Sicherungsring von aussen durch die Rahmenplatte. Das Gewinde steht innen über.",
-        { "174-176": "x20" },
+        "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.",
+        { "174-178": "x20" },
       ],
       [
         "Scheibe innen auflegen",
@@ -602,14 +602,9 @@ const assemblies = {
         { 180: "s29" },
       ],
       [
-        "Deckel aufsetzen",
-        "Setze den Deckel von aussen auf das Stiftende. Die mittlere Bohrung muss mit dem Stift fluchten.",
-        { 177: "x32" },
-      ],
-      [
-        "Wichtig · Deckelschraube C",
-        "Sichere die Deckelschraube C (M2,5 × 8 mm) am Stift mit Loctite 243.",
-        { 178: "s49" },
+        "Deckelschraube C sichern",
+        "Drehe jetzt nur die Schraube C heraus. Lass den Deckel auf dem Stift. Trage Loctite 243 auf das Gewinde auf und drehe die Schraube wieder ein.",
+        { 178: "r24" },
       ],
     ],
     focus: [50, -128, 66, 90],
@@ -617,7 +612,6 @@ const assemblies = {
       [0.52, 0.23],
       [-0.64, 0.23],
       [-0.58, 0.18],
-      [0.55, 0.26],
       [0.54, 0.24],
     ],
   },

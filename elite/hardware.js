@@ -223,7 +223,6 @@ const phaseData = {
     ["TR730-420", "TR730-420"],
     ["", "Federscheibe"],
     ["", "Gehäusemutter", "Loctite 243"],
-    ["TR730-420", "TR730-420"],
     ["M2,5 × 8 mm", "C · M2,5 × 8 mm", "Loctite 243"],
   ],
   tailBracket: [
