@@ -182,10 +182,10 @@ function createThreadlock(
             ? pieces.get(123)
             : track.object;
       // Show the already mounted parts in the dosed thread's local coordinates.
-      if (pinion || track.studHolder) {
+      if (pinion || track.studHolder || track.washerId) {
         object.updateMatrix();
         const inverse = object.matrix.clone().invert();
-        const previewParts = pinion ? [124, 125] : [track.studHolder, plan.frontMount[2]];
+        const previewParts = track.washerId ? [track.washerId] : pinion ? [124, 125] : [track.studHolder, plan.frontMount[2]];
         for (const id of previewParts) {
           const part = pieces.get(id);
           part.updateMatrix();

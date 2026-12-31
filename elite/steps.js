@@ -74,7 +74,7 @@ const rows =
 32|Führungsschiene verschrauben|0-7|2-7|s|Befestige die Führungsschiene mit sechs Schrauben M3 × 6 mm an der Seitenplatte. Sichere alle sechs Gewinde mit Loctite 243.|6 × M3 × 6 mm · Loctite 243
 33|Nickservo einsetzen|0-7 29-35 38-46 600||elevator|Erst wenn die Frontschraube sitzt, ziehst du die kleine Klemmschraube an. Prüfe die 90°-Stellung und die freie Bewegung des Hebels.|A · 4 × M2,5 × 10 mm · Loctite 243
 33|Reglerplatte und Distanzstücke|0-7 29-35 38-61 600||escFrame|Wähle die Rahmenplatte passend zum Nickservo. Prüfe die Position der Reglerplatte, Haubenhalter und Distanzstücke.|3 × M3 × 6 mm · Loctite 243 gemäss Markierung
-34|Rahmen verbinden|0-93 600||joinLeft|Richte Kreiselplatte und Heckrohrklemmung zur Rahmenplatte aus. Trenne die vier 6-mm-Schrauben A von den drei 8-mm-Schrauben B.|A · 4 × M3 × 6 mm · B · 3 × M3 × 8 mm · Loctite 243
+34|Rahmen verbinden|0-93 600||joinLeft|Prüfe den Sitz von Querstrebe, FBL-Platte, Riemenspanner, Heckrohrklemmung und Haubenhalter.|A · M3 × 6 mm · B · M3 × 8 mm · Loctite 243
 35|Motorträger vorbereiten|114-118||motor|Prüfe das Stützlager und die Orientierung der beiden seitlichen Platten.|Lager · 10 × 22 × 6 mm
 35|Stützplatten sichern|114-122|119-122|s|Befestige die seitlichen Platten am oberen und unteren Träger.|A · 4 × M2,5 × 6 mm · Loctite 243
 36|Ritzel einsetzen|114-126||pinion|Führe das Ritzel durch das Stützlager.|13 Zähne · TR731-013 · Loctite 243 dünn auf die Ritzelwelle

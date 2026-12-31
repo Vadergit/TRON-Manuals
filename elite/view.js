@@ -547,6 +547,10 @@ const Viewer = (() => {
   const lockSpacing = 0.75;
   const tailNutPitch = .5;
   const threads = {
+    // M4 cross bolts. Limit the thread to the nut end, clear of both chamfers.
+    142: ["z", -28.2, -23, .7, 1.95],
+    101: ["z", -26, -20, .7, 2],
+    102: ["z", .2, 4.8, .7, 2],
     // Reduced tail spindle ends and straight locknut bore, excluding chamfers.
     165: ["z", 22, 26.85, tailNutPitch, 1.45],
     11: ["z", -1.95, 1.567, tailNutPitch, 1.25],
@@ -663,7 +667,7 @@ const Viewer = (() => {
           float ridge = cos(band + ${type === 137 ? ((2 * Math.PI * 6.25) / pitch).toFixed(6) : "0.0"});
           float aa = 1.0 - smoothstep(2.8,6.5,fwidth(band));
           if(abs(r-${threadRadius.toFixed(3)})<0.035 && along>${start.toFixed(3)} && along<${end.toFixed(3)}){
-            ${[11, 105, 165, 173, 176, 201, 202, 209, "mainBladeBolt", "tailBladeBolt"].includes(type) ? "" : "diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.96,0.44,0.12),0.55);"}
+            ${[11, 101, 102, 142, 105, 165, 173, 176, 201, 202, 209, "mainBladeBolt", "tailBladeBolt"].includes(type) ? "" : "diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.96,0.44,0.12),0.55);"}
             diffuseColor.rgb *= .7 + .56 * ridge * aa;
           }`
               : `
@@ -2285,6 +2289,15 @@ const Viewer = (() => {
           );
         orient();
       }
+    }
+    // Keep manual pan and zoom relative to the moving frame centre.
+    if (plan?.guidedFrame && stageView) {
+      const next = new V(20, -54, stageView[2]);
+      target.add(next.clone().sub(pivot));
+      pivot.copy(next);
+      width = stageView[3];
+      height = width * .66;
+      orient();
     }
     // Keep the sampled envelope for rotating hardware so the hex corners cannot pump the zoom.
     if (plan && !plan.focus && !plan.fixedFrame) {
@@ -3971,12 +3984,16 @@ const Viewer = (() => {
         stageView = [base[0] + 0.97 * side - 0.45 * links, base[1]];
       } else if (plan.views) {
         const next = plan.views[phase] ?? plan.views.at(-1),
-          prev = plan.views[Math.max(0, phase - 1)] ?? next;
+          prev = plan.guidedFrame && !phase ? [...base, -8, 515] : plan.views[Math.max(0, phase - 1)] ?? next;
         const k = ease(
           (t * plan.stages.length - phase) *
             (mode === "tailFit" && phase === 3 ? 1.4 : 5),
         );
         stageView = prev.map((v, i) => v + (next[i] - v) * k);
+        if (plan.guidedFrame && phase === plan.stages.length - 1) {
+          const wide = ease((t * plan.stages.length - phase - .9) * 10);
+          stageView = stageView.map((v,i) => v + ([...base,-8,515][i] - v) * wide);
+        }
       }
       if (plan.hornBolt && mode !== "tailBracket") {
         const step = t * plan.stages.length - plan.stages.length + 4;
@@ -3995,6 +4012,13 @@ const Viewer = (() => {
       for (const track of tracks) {
         const { object: o, axis, slot, count, gap, kind, index, total } = track;
         let u = t * count - slot;
+        // Subassemblies remain rigid. Independent pieces enter in sequence.
+        const series = (mode === "lower43" || mode === "lower44") && (slot < 2 || slot === 3);
+        if (series || (mode === "motor" && slot === 1)) {
+          const order = series ? index : [114,117,118].indexOf(o.userData.id);
+          u = u * (series ? total : 3) - order;
+          o.visible = u >= 0 || highlightIds.has(o.userData.id);
+        }
         if (mode === "stack") {
           // The sleeve stays on its flange. Only introduce the next part once its seat is clear.
           o.visible = slot <= phase || highlightIds.has(o.userData.id);
@@ -4073,7 +4097,7 @@ const Viewer = (() => {
         if (mode === "batteryTray" && slot === 0) u = (u - 0.5) / 0.5;
         if (mode === "slider" && (slot === 1 || slot === 3))
           u = (u - 0.36) / 0.64;
-        if (plan.views && slot > 0 && slot < hornStart) u = (u - 0.2) / 0.8;
+        if (plan.views && !plan.guidedFrame && slot > 0 && slot < hornStart) u = (u - 0.2) / 0.8;
         if (mode === "tailRod" && (slot === 0 || slot === 4)) u /= 0.8;
         if (mode === "boomGuide") {
           if (slot === 1) u = (u - 0.32) / 0.68;
@@ -4083,7 +4107,24 @@ const Viewer = (() => {
         }
         if (thrustRaces[mode] && slot === 0)
           u = (u - bearingLead) / (1 - bearingLead);
-        if (kind === "N") {
+        const washer = pieces.get(plan.washers?.[o.userData.id]);
+        let washerTravel = 0;
+        if ((mode === "motorFit" || mode === "escFrame") && kind === "s") {
+          u = u * total - index;
+          o.visible = slot <= phase && (!index || u >= 0) || highlightIds.has(o.userData.id);
+        } else if (plan.guidedFrame) {
+          // Leave time to pan, then present one fastener at a time. Derive
+          // everything from the timeline so dragging backwards is reversible.
+          const lead = slot === 0 ? .23 : .16;
+          u = (u - lead) / (1 - lead - (slot === count-1 ? .11 : .035));
+          if (kind === "s") u = u * total - index;
+          o.visible = slot <= phase && (kind !== "s" || !index || u >= 0) || highlightIds.has(o.userData.id);
+          if (washer) {
+            washer.visible = o.visible || highlightIds.has(washer.userData.id);
+            washerTravel = (Math.abs(o.geometry.boundingBox.min.z) + 7) * (1 - ease(u / .3));
+            u = (u - .33) / .67;
+          }
+        } else if (kind === "N") {
           u = mode === "tailBracket" ? (u - 0.52) / 0.48 : u * total - index;
         } else if (
           mode === "tailBracket" &&
@@ -4184,6 +4225,10 @@ const Viewer = (() => {
         if (mode === "beltPusher" && slot === 3)
           for (const id of [569, 570, 571])
             pieces.get(id).position.addScaledVector(axis, distance);
+        if (washer) {
+          washer.position.addScaledVector(axis, distance - washerTravel);
+          if (slot === phase && o.visible && distance > 0) washer.userData.normal = mat(-1);
+        }
         o.position.addScaledVector(axis, distance);
         // The loose links, pins and clips travel with the plate until it seats.
         if (mode === "slider" && slot > 4) {
@@ -4238,6 +4283,8 @@ const Viewer = (() => {
         if (mode === "guard" && slot === 1)
           o.rotateZ((-Math.min(4.6, distance) * 2 * Math.PI) / 0.45);
         if (
+          !((series || mode === "motor") && distance <= 0) &&
+          !(plan.guidedFrame && (t === 1 || (kind === "s" && distance <= 0))) &&
           !(mode === "stack" && t === 1) &&
           !(mode === "slider" && (t === 1 || o.userData.id === 547)) &&
           !(mode === "mainGear" && (t === 1 || (kind === "s" && (u < 0 || u >= 1)))) &&
@@ -4424,6 +4471,12 @@ const Viewer = (() => {
               ? t / 0.68
               : t;
       let f = Math.min(1, Math.max(0, travel * count - slot));
+      if (track.serial) {
+        object.visible = slot <= Math.floor(t * count) || highlightIds.has(object.userData.id);
+        object.userData.normal = mat(f < 1 ? -1 : object.userData.type);
+        object.material = selection === object ? mat(-2) : object.userData.normal;
+        if (object.visible && f < 1) line(points, object, axis.clone().multiplyScalar(gap * (1 - ease(f))));
+      }
       if (object.userData.id === 409 || locateFirst(object.userData.id)) f = Math.max(0, (f - locateLead) / (1 - locateLead));
       // Factory-secured screws stay seated throughout the camera sweep.
       if (mode === "inspect") {
@@ -4924,7 +4977,7 @@ const Viewer = (() => {
         id,
         thread:
           threads[type] &&
-          ([201, 202, 206, 209].includes(type) ||
+          ([101, 102, 142, 201, 202, 206, 209].includes(type) ||
             type === 51 ||
             type === 54 ||
             type === 165 ||
@@ -4996,8 +5049,9 @@ const Viewer = (() => {
         gap,
         rotation: screw && path !== "inspect",
         relock: +page === 52 && [489, 490].includes(id),
-        slot: screw ? selected.indexOf(id) : 0,
-        count: screw ? selected.length : 1,
+        serial: active === "154-158" || active === "99 100",
+        slot: screw || active === "154-158" || active === "99 100" ? selected.indexOf(id) : 0,
+        count: screw || active === "154-158" || active === "99 100" ? selected.length : 1,
       });
     }
     // Keep the seated loop for the remaining page 52 operations.
@@ -5057,6 +5111,7 @@ const Viewer = (() => {
             }
             tracks.push({
               object,
+              washerId: plan.washers?.[id],
               frontMount: plan.frontMount?.includes(id),
               studHolder: plan.frontMount?.[1] === id ? plan.frontMount[0] : null,
               axis: offset.clone().normalize(),
@@ -5071,6 +5126,15 @@ const Viewer = (() => {
         }
       });
     dosing.setup(row, tracks, pieces, plan);
+    if (plan?.guidedFrame) {
+      plan.durations = plan.stages.map((_, slot) => {
+        const group = tracks.filter(track => track.slot === slot);
+        const first = group[0];
+        if (first.frontMount) return 6000;
+        if (first.kind !== "s") return 4100;
+        return 1300 + group.length * (first.washerId ? 4750 : 3300);
+      });
+    }
     for (const track of tracks) {
       if (!track.dose) continue;
       const temp = {
@@ -5669,7 +5733,13 @@ const Viewer = (() => {
     tour, stopTour:()=>cancelAnimationFrame(tourFrame), inspect,
     spread,
     mark,
-    stageDuration: () => mode === "greaseGrip" ? 4600 : mode === "armLock" ? 6800 : mode === "rodCheck" ? 6200 : mode === "boomFeed" ? 4800 : mode === "tail" ? 5600 : mode === "springPreload" ? 5200 : mode === "boomTension" ? 4000 : plan?.gripTool ? 3600 : directionCheck() ? 6400 : bladeMode()
+    stageDuration: () => mode === "motor" && progress >= .5 ? 6500
+      : (mode === "lower43" || mode === "lower44") && progress * plan.stages.length < 2 ? 7700
+      : mode === "motorFit" && Math.floor(progress * 4) === 1 ? 8500
+      : mode === "escFrame" && Math.floor(progress * 3) === 2 ? 9200
+      : plan?.guidedFrame
+      ? plan.durations[Math.min(plan.stages.length - 1, Math.floor(progress * plan.stages.length))]
+      : mode === "greaseGrip" ? 4600 : mode === "armLock" ? 6800 : mode === "rodCheck" ? 6200 : mode === "boomFeed" ? 4800 : mode === "tail" ? 5600 : mode === "springPreload" ? 5200 : mode === "boomTension" ? 4000 : plan?.gripTool ? 3600 : directionCheck() ? 6400 : bladeMode()
       ? (progress * plan.stages.length < 1 ? 7200 : 4400)
       : dosing.stageDuration(progress, plan, mode),
     drawings,
