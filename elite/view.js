@@ -1194,9 +1194,9 @@ const Viewer = (() => {
       }
       if (driverShimStep) {
         // Project the recessed CAD shim onto the view without moving any hardware.
-        const second = progress >= .5;
+        const second = plan?.driver?.side === -1;
         const shim = pieces.get(driverSpacerId ?? (second ? 435 : 432));
-        const u = driverSpacerId ? progress : 2 * progress - Number(second);
+        const u = driverSpacerId ? progress : (progress - .25) * 4;
         const fade = ease((u - (driverSpacerId ? 0 : .16)) / .12) * (1 - ease((u - .74) / .18));
         const label = tr(driverSpacerId ? "Distanzhülse B bleibt am Hebel" : "Distanzscheibe nicht verlieren");
         overlay.removeAttribute("aria-label");
@@ -1973,6 +1973,15 @@ const Viewer = (() => {
       zoom === 1
     )
       frameFocus(true);
+    if (plan?.driver && !manualFrame && document.querySelector("#detail").getAttribute("aria-pressed") === "true") {
+      const side = plan.driver.side, step = progress * 4;
+      const approach = ease(step), fit = ease(step - 3);
+      const aspect = host.clientWidth / host.clientHeight;
+      target.set(20 + side * (78 - 21 * approach - 46 * fit), 61, -9.25 * side);
+      az = base[0] - 1.11 * ease((step - 2.95) / .8);
+      orient();
+      zoom = Math.max(height, width / aspect) / Math.max(69 - 18 * approach + 15 * fit, (95 - 39 * approach + 26 * fit) / aspect);
+    }
     if (plan?.links) {
       const detail =
         document.querySelector("#detail").getAttribute("aria-pressed") ===
@@ -4112,6 +4121,8 @@ const Viewer = (() => {
         if (mode === "mainGear" && kind === "s")
           u = ((t * count - slot - 0.32) / 0.68) * total - index;
         if (kind === "r") u = u * total - index;
+        // Keep the coating on the screw during the following insertion stage.
+        if (plan.driver && track.dose) u /= 2;
         const currentDose = track.dose && u >= 0 && u < 1;
         if (track.dose) u = dosing.timing(track, u, kind === "r");
         else if (track.frontMount) u = dosing.insertion(u);
@@ -4120,6 +4131,8 @@ const Viewer = (() => {
             ? ease((Math.abs(u - 0.5) - 0.1) / 0.4)
             : ease(u);
         let distance = gap * (1 - f);
+        if (plan.driver && slot === 3 && o.userData.id === plan.driver.screw)
+          turn(o, axis, Math.min(19.5, distance));
         if (track.frontMount) {
           // Approach as one piece, then show two illustrative turns at the brace.
           const seated = ease((u - 0.36) / 0.64);
@@ -4373,6 +4386,14 @@ const Viewer = (() => {
           }
         }
         stageView = capTool.motion(step - (plan.remove ? 2 : 0), plan.remove, pieces, ease);
+      }
+      if (plan.driver) {
+        const shim = pieces.get(plan.driver.shim);
+        shim.visible = phase >= 1 || highlightIds.has(plan.driver.shim);
+        if (phase >= 1 && t < 1)
+          shim.userData.normal = materials.driverShim ??= new T.MeshStandardMaterial({
+            color: 0x008ee8, metalness: .2, roughness: .4,
+          });
       }
       if (mode === "tailFit") positionTailFit(t, phase);
       if (mode === "boomGuide") positionJig(t);
@@ -4724,7 +4745,7 @@ const Viewer = (() => {
     selection = null;
     tracks = [];
     driverSpacerId = active === "430" ? 423 : active === "447" ? 440 : null;
-    driverShimStep = !!driverSpacerId || (active === "433 448" && !tightenDrivers);
+    driverShimStep = !!driverSpacerId || !!sequence(row)?.driver;
     mode = active === "524-545" ? "pitchFit" : path;
     stageView = null;
     plan = sequence(row);

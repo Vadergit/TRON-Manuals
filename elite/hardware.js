@@ -47,7 +47,15 @@ function screwGroup(letter, count, size) {
   return [quantity, letter + " · " + quantity, "Loctite 243", letter + " · " + size];
 }
 const gearFasteners = ["A · M3 × 12 mm", "B · M3 × 8 mm"];
+const driverFitHardware = [
+  ["M3 × 28 mm", "A · M3 × 28 mm"],
+  ["3 × 5,5 × 0,15 mm", "C · 3 × 5,5 × 0,15 mm"],
+  ["Loctite 243", "A · M3 × 28 mm", "Loctite 243"],
+  ["", "A · M3 × 28 mm · Noch nicht anziehen"],
+];
 const phaseData = {
+  fitDriver1: driverFitHardware,
+  fitDriver2: driverFitHardware,
   boomClamps: [
     ["", "TR735-311"],
     screwGroup("B", 2, "M2,5 × 8 mm"),

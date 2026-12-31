@@ -120,7 +120,25 @@ function gripCapSequence(remove) {
     ],
   };
 }
+function fitDriver(second) {
+  const screw = second ? 448 : 433, shim = second ? 435 : 432;
+  const side = second ? -1 : 1;
+  const group = second ? "434-448" : "419-433";
+  return {
+    driver: { screw, shim, side },
+    view: [second ? .48 : .48 - Math.PI, -.18],
+    focus: [20 + 62 * side, 63, -9.25 * side, 78],
+    stages: [
+      ["Schraube A durchstecken", "Stecke Schraube A von aussen durch den Mitnehmer. Das Gewinde zeigt zum Zentralstück.", { [screw]: "x" + 36 * side }],
+      ["Passscheibe C aufschieben", "Schiebe die dünne Passscheibe C auf das herausstehende Gewinde der Schraube A. Sie sitzt später zwischen Mitnehmer und Zentralstück.", { [shim]: "x" + -31 * side }],
+      ["Loctite 243 auftragen", "Gib einen Tropfen Loctite 243 auf die freie Gewindespitze der Schraube A. Die Passscheibe C bleibt auf der Schraube.", { [screw]: "s0" }],
+      ["Mitnehmer anschrauben", "Setze den Mitnehmer mit der Passscheibe C am Zentralstück an. Drehe Schraube A nur lose ein. Ziehe beide Schrauben A erst nach dem Einbau von Hauptwelle und Querbolzen fest.", { [group]: "x" + 52 * side }],
+    ],
+  };
+}
 const assemblies = {
+  fitDriver1: fitDriver(false),
+  fitDriver2: fitDriver(true),
   greaseGrip: {
     view: [1.19, .26], focus: [20, 139, -51.1, 150],
     stages: [
