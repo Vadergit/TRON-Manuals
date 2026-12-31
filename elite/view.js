@@ -5589,17 +5589,19 @@ const Viewer = (() => {
     innovationSection: capGeometry,
     innovationThread: (material,id) => shade(material,kitType(id)),
     // Independent poses, shared CAD buffers. Never move the checklist model.
-    spindleParts() {
+    spindleParts(tail = false) {
       const result = new Map();
       for (const [id, source] of pieces) {
-        if (!(id >= 366 && id <= 471 || id >= 675 && id <= 679)) continue;
+        const included = tail ? (id >= 524 && id <= 545 || id >= 667 && id <= 669)
+          : (id >= 366 && id <= 471 || id >= 675 && id <= 679);
+        if (!included) continue;
         const mesh = new T.Mesh(source.geometry, source.userData.finish || mat(source.userData.type));
         mesh.position.copy(source.userData.home);
         mesh.quaternion.copy(source.userData.q);
-        if (id === 677) mesh.add(new T.Mesh(source.children[0].geometry, bladeFinish(true)));
+        if (id === 677 || id === 667) mesh.add(new T.Mesh(source.children[0].geometry, bladeFinish(!tail)));
         result.set(id, mesh);
       }
-      return { parts: result, axis: screwAxis(pieces.get(406)) };
+      return { parts: result, axis: tail ? null : screwAxis(pieces.get(406)) };
     },
     innovationParts() {
       const parts = new Map(), parent = new T.Group();

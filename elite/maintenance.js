@@ -608,7 +608,9 @@ const Maintenance = (() => {
     for (const button of get("tourZone").children)
       button.setAttribute("aria-pressed", Number(button.dataset.zone) === zoneIndex);
     get("runout").disabled = !mounted;
-    get("runout").hidden = page !== 9 || data[current][3] !== "368";
+    const tailSpindle = page === 19 && data[current][3] === "529";
+    get("runout").hidden = !tailSpindle && !(page === 9 && data[current][3] === "368");
+    get("runout").onclick = () => SpindleDemo.open(tailSpindle);
     get("runout").textContent = "▶  " + SpindleDemo.label();
     get("guideDetail").hidden = !hardware || zoneIndex !== 3;
     get("guideDetail").textContent = guideDetail
@@ -700,7 +702,6 @@ const Maintenance = (() => {
       render();
       focus();
     };
-    get("runout").onclick = SpindleDemo.open;
     get("guideDetail").onclick = () => {
       guideDetail = !guideDetail;
       wide = false;
