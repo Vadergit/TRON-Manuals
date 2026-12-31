@@ -136,6 +136,7 @@ const Flight = (() => {
       <progress max="6" value="0"></progress>
       <div class="tests">${flightChecks.map(([name, text], i) => `<label><input type="checkbox" data-test="${i}" onchange="Flight.check(this)" ${checked.has(i) ? "checked" : ""}><div><b>${msg(name)}</b><small>${msg(text)}</small></div></label>`).join("")}
       </div><div class="service"><strong>${msg("Regelmässige Wartung")}</strong><p>${msg("Prüfpunkte und Intervalle findest du in der {0}.", `<a href="#60-maintenance">${Maintenance.title()}</a>`)}</p></div>
+      <div class="checkShortcuts">${[20,0].map(i => `<a href="#60-maintenance" onclick="Maintenance.prepare(${i})">${Maintenance.when(i)} →</a>`).join("")}</div>
       <p class="caution">${msg("Bei Schäden, Spiel oder unklarer Funktion nicht starten. Die Checkliste ersetzt keine Flugfreigabe.")}</p></section>`;
   }
   function count() {

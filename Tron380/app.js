@@ -217,7 +217,7 @@ const assemblyGroups = {
   24: [4, 3, 3],
   25: [3, 2],
   26: [2, 3, 3, 2, 3],
-  33: [2, 2, 2],
+  33: [2, 2, 2, 2],
   34: [3, 2],
   37: [4, 2, 3],
   38: [4, 4],
@@ -225,7 +225,7 @@ const assemblyGroups = {
   42: [2, 3, 3],
   45: [3, 4, 4],
   47: [2, 3, 2, 2],
-  48: [3, 2],
+  48: [3, 4],
   52: [4, 4, 1, 4],
   54: [2, 3, 2],
 };
@@ -646,6 +646,9 @@ function seek(x) {
   const n = page.phases.length,
     k = Math.min(n - 1, Math.floor(t * n + 1e-9));
   if (n && step !== k) cue(k);
+  const counter = el("fixingCount");
+  const label = Viewer.fixingLabel();
+  if (counter.textContent !== label) counter.textContent = label;
 }
 let playbackEnd;
 function pause() {
@@ -686,7 +689,9 @@ function play(end) {
         end,
         t +
           (elapsed * rate) /
-            ((p === 51 && step >= 2
+            ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 2350 : 3650)
+              : (p === 22 && step === 0 || p === 48 && step === 2) ? 6500
+              : p === 51 && step >= 2
               ? step === 2
                 ? 5900
                 : 8950
@@ -920,6 +925,7 @@ function render() {
     };
   }
   pause();
+  el("fixingCount").textContent = "";
   Maintenance.exit();
   document.body.classList.remove("full");
   placeOptions();

@@ -828,3 +828,9 @@ body:not(.full) #viewport:has(.reading:not([hidden])) #intro {
 @media(max-width:380px) {
   #intro.page8 .bladeFit figure {padding:10px;column-gap:6px;grid-template-columns:minmax(0,1fr) 39%}
 }
+
+#fixingCount:empty {display:none}
+#fixingCount {font-size: .86rem; color: #a33a08; font-weight: 700; margin: .35rem 0}
+
+.checkShortcuts { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0 }
+.checkShortcuts a { background:#eef5fb; color:#154f75; font-weight:650; padding:.7rem; border-radius:8px }

@@ -3,7 +3,7 @@
 const Maintenance = (() => {
   const data = [
     [
-      20,
+      50,
       0,
       16,
       "227",
@@ -14,7 +14,7 @@ const Maintenance = (() => {
       "旋翼头连杆|检查两根连杆的四个球头扣是否完全扣好。轻轻活动球头扣，勿撬开。|正常摆动是允许的。球头扣如有间隙应更换。有疑问立即详细检查。",
     ],
     [
-      20,
+      50,
       0,
       57,
       "215 216",
@@ -47,7 +47,7 @@ const Maintenance = (() => {
       "桨叶螺栓与防松螺母|检查两片主桨的螺栓头、垫片和螺母座，尾桨也要检查。|桨叶反复松动可能是尼龙圈磨损。更换防松螺母并检查螺栓和安装座，不可只拧紧。",
     ],
     [
-      20,
+      50,
       2,
       52,
       "142 143 144",
@@ -102,7 +102,7 @@ const Maintenance = (() => {
       "头罩柱|装卸时检查支柱及锁扣。|破裂、松动或锁止不可靠不得起飞。",
     ],
     [
-      20,
+      50,
       5,
       45,
       "fasteners",
@@ -113,7 +113,7 @@ const Maintenance = (() => {
       "整机螺丝|检查所有螺丝，特别注意十字盘、随动臂等活动件以及机架和尾部。检查整机是否有螺丝突出、磨屑或孔边起毛。用合适工具检查可疑处，切勿盲目拧紧。|检查松动螺丝和螺纹。仅在装配说明要求处拆出清洁，重新涂螺纹胶并按要求固化。滑橇紧定螺丝不上胶。",
     ],
     [
-      20,
+      50,
       1,
       22,
       "89 91",
@@ -124,7 +124,7 @@ const Maintenance = (() => {
       "尾轴保养|用无绒布清洁尾轴外露的滑动面，薄涂适用的机械油。灰尘多时提前清洁。|擦去余油，勿污染皮带。检查划痕或滑套卡滞的原因。",
     ],
     [
-      20,
+      50,
       0,
       16,
       "240",
@@ -135,7 +135,7 @@ const Maintenance = (() => {
       "主轴保养|用无绒布清洁十字盘处主轴外露的滑动面，薄涂适用的机械油。|灰尘多时提前清洁。擦去余油，夹紧面和皮带保持干燥。",
     ],
     [
-      20,
+      50,
       0,
       14,
       "190-193 211-214 217-226 234 235",
@@ -146,7 +146,7 @@ const Maintenance = (() => {
       "随动臂和旋翼头螺钉|握住中央座，轻动两侧随动臂，检查两颗 M3 × 18 螺钉、横栓和螺母。|有松动时检查关节、轴承和螺钉座。随动臂锁固见第14页。",
     ],
     [
-      20,
+      50,
       2,
       24,
       "150 151 162",
@@ -196,9 +196,9 @@ const Maintenance = (() => {
       "180 199",
       [0.34, 0.3, 0, 55, 0, 168, 107],
       null,
-      "Blatthalterlager unter Zug|Lass Rotorblätter und Hebel montiert. Hänge nur die beiden Kugelpfannen an den Blatthalterarmen aus. Ziehe jeden Halter leicht nach aussen und drehe ihn dabei von Hand. Danach beide Pfannen wieder vollständig einrasten und prüfen.|Rattern oder Rastpunkte unter Zug erfordern einen Lagerwechsel. Unpräzises Pitch oder Schwierigkeiten beim Halten der Höhe sind Anlass für eine frühere Kontrolle.",
-      "Grip bearings under load|Leave blades and arms installed. Disconnect only the ball links at both grip arms with a link tool. Pull each grip lightly outwards while rotating it by hand. Fully reconnect both links and check seating afterwards.|Replace bearings that rumble or feel notchy under load. Check early if collective feels imprecise or holding altitude becomes difficult.",
-      "受力检查桨夹轴承|保留桨叶和摇臂，仅用球头钳脱开两个桨夹臂的球头扣。轻轻向外拉各桨夹并用手转动。检查后完全扣回并确认牢固。|受拉时有异响或卡点需换轴承。总距不精准或难以保持高度时应提前检查。",
+      "Hauptrotor · Blatthalterlager unter Zug|Lass Rotorblätter und Hebel montiert. Hänge die Kugelpfannen an beiden Blatthalterarmen aus. Ziehe jeden Blatthalter leicht nach aussen und drehe ihn dabei von Hand. Raste danach beide Kugelpfannen wieder vollständig ein und prüfe ihren Sitz.|Ruckelt oder rastet ein Blatthalter unter Zug oder lässt er sich nur schwer drehen, ersetze seine Lager vor dem nächsten Flug. Prüfe sie auch bei unpräzisem Pitch oder Problemen beim Halten der Höhe.",
+      "Main rotor · Grip bearings under tension|Leave the blades and arms installed. Disconnect the ball links at both grip arms with a link tool. Pull each grip gently outwards while turning it by hand. Reconnect both links fully and check their seating.|If a grip feels jerky, notchy or stiff under tension, replace its bearings before flying again. Check early if collective feels imprecise or holding altitude becomes difficult.",
+      "主旋翼 · 桨夹轴承受拉检查|保留桨叶和摇臂，用球头钳脱开两侧桨夹臂的球头扣。逐一轻轻向外拉桨夹，同时用手转动。检查后将两侧球头扣完全扣回并确认牢固。|若向外拉时桨夹转动不顺、有卡点或阻力大，下次飞行前须更换该桨夹的轴承。总距不精准或难以保持高度时也应提前检查。",
     ],
     [
       100,
@@ -248,8 +248,8 @@ const Maintenance = (() => {
       100,
       1,
       55,
-      "91-96 102-107 112 123 124 132 163 168",
-      [2.65, 0.23, 567, -62, -21, 91, 66],
+      "91-96 103 104 106 107 112-121 132 133 163 168",
+      [2.99, 0.18, 567, -62, -21, 86, 63],
       null,
       "Heckanlenkung und Kugelköpfe|Prüfe die Stange und beide Pfannen vom Heckservo bis zum Heckhebel. Kontrolliere Führung, Gelenke und Schiebehülse. Nicht gegen das Servo drücken.|Ausgeschlagene oder rissige Pfannen ersetzen. Scheuern, Klemmen oder lockere Anlenkungen sofort abklären.",
       "Tail linkage and ball joints|Check the rod and sockets at the servo and bellcrank. Inspect the guide, joints and slider. Do not force the servo.|Replace worn or cracked sockets. Investigate rubbing, binding and loose links immediately.",
@@ -258,13 +258,13 @@ const Maintenance = (() => {
     [
       100,
       1,
-      20,
+      50,
       "89 97-107 123-131 134-141 145",
       [3.84, 0.47, 570, -55, -26, 104, 72],
       null,
-      "Heckblatthalter und Nabe|Vergleiche beide Blatthalter auf freien Lauf und Spiel an der Nabe. Kontrolliere Blattbolzen und Sitz der Stoppmuttern.|Rauer Lauf oder neues Spiel erfordern eine Lagerprüfung. Bei wiederholt lockeren Blättern Stoppmuttern ersetzen.",
-      "Tail grips and hub|Compare both grips for free movement and play at the hub. Check blade bolts and locknut seating.|Roughness or new play requires a bearing check. Replace locknuts if blades repeatedly loosen.",
-      "尾桨夹与桨毂|比较两侧桨夹的顺畅度和间隙。检查螺栓及防松螺母。|转动粗糙或出现间隙应检查轴承。桨叶反复松动时更换防松螺母。",
+      "Heckrotor · Blatthalterlager und Nabe|Prüfe beide Halter auf freien Lauf und Spiel an der Nabe. Kontrolliere die Blattbolzen und den Sitz der Stoppmuttern. Hänge nach einem Crash beide Anlenkungen des Pitchschiebers an den Heckblatthaltern aus. Ziehe jeden Halter leicht nach aussen und drehe ihn dabei von Hand. Raste beide Anlenkungen wieder ein und prüfe ihren Sitz.|Ruckelt ein Heckblatthalter unter Zug oder lässt er sich nur schwer drehen, ersetze seine Lager vor dem nächsten Flug. Prüfe die Lager auch bei neuem Spiel. Werden die Blätter wiederholt locker, ersetze die Stoppmuttern.",
+      "Tail rotor · Grip bearings and hub|Check both grips for free movement and play at the hub. Check blade bolts and locknut seating. After a crash, disconnect both pitch slider links at the tail grips. Pull each grip gently outwards while turning it by hand. Reconnect both links and check their seating.|If a tail grip feels jerky or stiff under tension, replace its bearings before flying again. Check the bearings if new play develops. Replace locknuts if blades repeatedly loosen.",
+      "尾旋翼 · 桨夹轴承与桨毂|检查两个桨夹的顺畅度和桨毂间隙，检查桨叶螺栓和防松螺母。炸机后，从两个尾桨夹上脱开变距滑套的连杆。逐一轻轻向外拉桨夹，同时用手转动。重新扣好两侧连杆并确认牢固。|若向外拉时尾桨夹转动不顺或阻力大，下次飞行前须更换该桨夹的轴承。出现新的间隙时也要检查轴承。桨叶反复松动时应更换防松螺母。",
     ],
     [
       200,
@@ -398,6 +398,12 @@ const Maintenance = (() => {
       "Ball links · tail rotor|Inspect the rear socket at the bellcrank and both links from the pitch slider to the tail grips. Check every ball joint.|Check the rim and stem for hairline cracks, the opening for stretching or ovality and the fit for play. Replace damaged or loose sockets.",
       "球头扣 · 尾旋翼|检查尾摇臂处的连杆后端及从滑套到两个尾桨夹的所有球头连接。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
     ],
+    [
+      50, 1, 17, "112-121 132 133 163", [2.9, .24, 560, -58, -15, 65, 55], null,
+      "Heckhebel und Drehpunkte|Prüfe den Hebel auf Spiel und kontrolliere beide Schrauben am oberen und unteren Drehpunkt, ohne sie zu lösen.|Bei lockeren Schrauben vor dem nächsten Flug die Befestigung gemäss Seite 17 prüfen und korrigieren.",
+      "Tail lever and pivots|Check for play and inspect the upper and lower pivot screws without loosening them.|If loose, correct the mounting as shown on page 17 before flying.",
+      "尾摇臂和转轴|检查间隙及上下转轴螺钉，不要松开。|如有松动，飞行前请按第17页重新固定。"
+    ],
   ];
   const pinCheck = 26;
   // Keep the crash-only inspections together, followed by shared checks.
@@ -436,25 +442,17 @@ const Maintenance = (() => {
   const title = () => t("Nachflugkontrolle|Post-flight checks|飞行后检查");
   const times = [1, 20, 50, 100, 200, -2, -1, 0];
   const when = (n) =>
-    n === -2
-      ? t("Bei Bedienung|When used|每次使用")
-      : n === -1
-        ? t("Bei Auffälligkeiten|If abnormal|出现异常")
-        : n === 0
-          ? t("Nach Crash oder Schlag|After impact|撞击后")
-          : n === 1
-            ? t("Nach jedem Flug|After each flight|每次飞行后")
-            : n === 200
-              ? t("Ab 200 Flügen|From 200 flights|满200次起")
-              : t(
-                  "Alle " +
-                    n +
-                    " Flüge|Every " +
-                    n +
-                    " flights|每" +
-                    n +
-                    "次飞行",
-                );
+    n === -2 ? t("Bei Bedienung|When used|每次使用")
+    : n === -1 ? t("Bei Auffälligkeiten|If abnormal|出现异常")
+    : n === 0
+      ? t("Nach Crash, Schlag oder Neuaufbau|After a crash, impact or rebuild|炸机、撞击或重新组装后")
+      : n === 1
+        ? t("Nach jedem Flug|After each flight|每次飞行后")
+        : n === 20
+          ? t("Erstkontrolle nach 20 Flügen|First check after 20 flights|首次检查（飞行20次后）")
+          : lang() === 0 && ManualLanguages.code !== "de"
+            ? tr("Alle {0} Flüge", n)
+            : t("Alle " + n + " Flüge|Every " + n + " flights|每" + n + "次飞行");
   const areas = [
     "Hauptrotor|Main rotor|主旋翼",
     "Heck|Tail|尾部",
@@ -473,10 +471,6 @@ const Maintenance = (() => {
       return t(
         "Bis Flug 20, dann alle 100 Flüge|By flight 20, then every 100 flights|第20次前，之后每100次",
       );
-    if (i === 15)
-      return t("Alle 50–100 Flüge|Every 50–100 flights|每50–100次飞行");
-    if (i === 21)
-      return t("Alle 100–200 Flüge|Every 100–200 flights|每100–200次飞行");
     return when(interval);
   };
   const fields = (i) => data[i][6 + lang()].split("|").map(field => language() > 2 ? tr(field) : field);
@@ -493,38 +487,16 @@ const Maintenance = (() => {
   const get = (id) => panel.querySelector("#" + id);
   const btn = (id, label) =>
     '<button id="' + id + '">' + t(label) + "</button>";
+  const initialNote = () => t("Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.|Inspect the whole helicopter once after the first 20 flights. Look for loose screws, incorrect settings, play and unusual wear.|完成最初20次飞行后，对整机进行一次全面检查。特别注意螺丝松动、设置不当、间隙和异常磨损。");
+  const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli. Kontrolliere alle Kugelpfannen und prüfe die Blatthalterlager am Haupt- und Heckrotor unter Zug. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight. Check all ball links and test the main and tail blade grip bearings under tension. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机。检查所有球头扣，并在向外拉动桨夹时检查主旋翼和尾旋翼的桨夹轴承。本清单不能替代完整的炸机后检查。如有旧记录，请先选择“重新检查”。");
+  const initial = () => mode !== "area" && filter === 20;
   const ids = () => {
     if (mode === "time" && filter === 0)
-      return [
-        ...impactChecks,
-        14,
-        18,
-        1,
-        2,
-        3,
-        4,
-        5,
-        7,
-        8,
-        9,
-        17,
-        22,
-        23,
-        25,
-        pinCheck,
-      ];
+      return [...impactChecks, ...all.filter(i => data[i][0] !== 0)];
+    if (initial()) return all.filter(i => data[i][0] !== 0);
     return all.filter((i) => {
       const [period] = data[i];
-      if (
-        i === pinCheck &&
-        filter === 20 &&
-        (mode === "due" || mode === "time")
-      )
-        return true;
-      if (mode === "due")
-        return (
-          period > 0 && (period === 200 ? filter >= 200 : filter % period === 0)
-        );
+      if (mode === "due") return period > 0 && filter % period === 0;
       if (filter === null) return true;
       if (mode === "time" && filter === -1)
         return period === -1 || [4, 6, 8].includes(i);
@@ -553,7 +525,7 @@ const Maintenance = (() => {
      <div class="tourCount"><b id="counter"></b><span id="score"></span></div>
      <progress id="tourProgress"></progress>
      <select id="picker" aria-label="${title()}"></select>
-     <div class="checkText"><div id="how" aria-live="polite"></div><button id="guideDetail" hidden></button><div id="warn"></div></div>
+     <div class="checkText"><div id="how" aria-live="polite"></div><button id="guideDetail" hidden></button><button id="runout" hidden></button><div id="warn"></div></div>
      <div class="tourActs"><button id="prevCheck" aria-label="${t("Zurück|Back|上一项")}">←</button>${btn("pass", "In Ordnung|OK|正常")}${btn("fail", "Auffällig|Issue|异常")}<button id="nextCheck" aria-label="${t("Weiter|Next|下一项")}">→</button></div>
      <div id="outcome" role="status"></div>
     </div>
@@ -629,16 +601,9 @@ const Maintenance = (() => {
     );
     get("byTime").setAttribute("aria-pressed", mode === "time");
     get("byArea").setAttribute("aria-pressed", mode === "area");
-    get("explain").textContent =
-      mode === "due"
-        ? t(
-            "Auswahl nach Flugzahl. Frühere Prüfungen werden nicht gespeichert. Bei Zeitspannen gilt der frühere Termin.|Based on flight number only. Previous checks are not stored. Ranges use the earlier interval.|仅按飞行次数计算，不保存检查历史。范围取较早周期。",
-          )
-        : mode === "time" && filter === 0
-          ? t(
-              "Nach einem Crash zwingend alle Kugelpfannen prüfen. Bei alten Häkchen zuerst «Neue Prüfung» wählen. Die Liste ersetzt keine vollständige Crash-Inspektion.|After a crash, check every ball link. Select “New check” first if previous results remain. This list does not replace a full crash inspection.|炸机后必须检查全机所有球头扣。如有旧记录，请先选择“重新检查”。本清单不能替代全面检查。",
-            )
-          : "";
+    get("explain").textContent = initial() ? initialNote()
+      : mode === "time" && filter === 0 ? impactNote()
+      : mode === "due" ? t("Auswahl nach Flugzahl. Frühere Prüfungen werden nicht gespeichert.|Based on flight count. Previous results are not saved.|按飞行次数选择，不保存历史结果。") : "";
     el("tailChoice").hidden = ![5, 22, 34].includes(current);
     get("tourCable").hidden = current !== 5;
     get("tourZone").hidden = data[current][3] !== "fasteners";
@@ -648,7 +613,7 @@ const Maintenance = (() => {
     get("counter").textContent =
       t(areas[area]) +
       " · " +
-      (mode === "time" && filter === 0 ? when(0) : timing(current));
+      (initial() ? when(20) : mode === "time" && filter === 0 ? when(0) : timing(current));
     const count = list.filter((i) => results.has(i)).length;
     get("score").textContent = count + " / " + list.length;
     get("tourProgress").max = list.length;
@@ -672,6 +637,10 @@ const Maintenance = (() => {
         "aria-pressed",
         Number(button.dataset.zone) === zoneIndex,
       );
+    get("runout").hidden = ![29,32].includes(current);
+    get("runout").disabled = !mounted;
+    get("runout").onclick = () => SpindleDemo.open(current === 32);
+    get("runout").textContent = "▶  " + SpindleDemo.label();
     get("guideDetail").hidden = !hardware || zoneIndex !== 3;
     get("guideDetail").textContent = guideDetail
       ? t("Zur Heckeinheit|Tail assembly|尾部总成")
@@ -707,17 +676,10 @@ const Maintenance = (() => {
             "Antrieb stromlos lassen. Bei unklarer Funktion nicht fliegen.|Isolate power. Do not fly if unsure.|断开动力。有疑问时不要飞行。",
           );
     const groupMode = mode === "area" ? "area" : "time";
-    const event = mode === "time" && (filter === 0 || filter === -1);
-    const firstPinCheck = filter === 20 && groupMode === "time";
+    const event = initial() || (mode === "time" && (filter === 0 || filter === -1));
     get("checklist").innerHTML = (event ? [filter] : keys)
       .map((k) => {
-        const part = list.filter(
-          (i) =>
-            event ||
-            (firstPinCheck && i === pinCheck
-              ? k === 20
-              : by(data[i], groupMode) === k),
-        );
+        const part = list.filter(i => event || by(data[i], groupMode) === k);
         if (!part.length) return "";
         return (
           "<section><h4>" +
@@ -910,11 +872,13 @@ const Maintenance = (() => {
         service: true,
       });
       mounted = true;
+      get("runout").disabled = false;
       focus();
     }
     mount();
   }
   function exit() {
+    document.getElementById("spindleDemo")?.close();
     clearTimeout(timer);
     Viewer.stopTour();
     if (mounted) {
@@ -942,5 +906,211 @@ const Maintenance = (() => {
         results.delete(i);
     });
   }
-  return { start, exit, title, data, timing, fields, changeServo };
+  function prepare(interval) {
+    mode = "time";
+    filter = interval;
+    current = ids()[0];
+    zoneIndex = 0;
+    guideDetail = wide = false;
+  }
+  return { start, exit, title, data, timing, fields, changeServo, prepare, when };
+})();
+
+// Motion is deliberately exaggerated, not a tolerance gauge.
+const SpindleDemo = (() => {
+  const copy = {
+    de: [
+      "Rundlauf prüfen · Animation", "Rundlauf der Blattlagerwelle", "Zugang", "Blattspitze", "Spalt",
+      "Die orange markierte Welle verbindet beide Blatthalter. Prüfe den Rundlauf nur, wenn sich die Welle drehen lässt, ohne die Stoppmuttern zu lösen.",
+      "Drehe die Welle langsam. Beobachte die gegenüberliegende Blattspitze. Bewegt sie sich auf und ab oder im Kreis, kann die Welle verbogen sein.",
+      "Achte beim Drehen auf den Spalt zwischen Zentralstück und Blatthalter. Wird er abwechselnd enger und weiter, kann auch das auf eine verbogene Welle hinweisen. Montiere anschliessend alle ausgebauten Teile wieder gemäss Anleitung.",
+      "Nur für Erfahrene. Die Bewegung ist überhöht dargestellt. Auch ohne sichtbare Bewegung kann die Welle verbogen sein. Im Zweifel vor dem nächsten Flug ersetzen.",
+      "Pause", "Abspielen", "Wiederholen", "Schliessen"
+    ],
+    en: [
+      "Check runout · Animation", "Main rotor spindle runout", "Access", "Blade tip", "Gap",
+      "The orange spindle connects both grips. Only check runout if the spindle can turn without loosening either locknut.",
+      "Turn the spindle slowly. If the opposite blade tip moves up and down or traces a circle, the spindle may be bent.",
+      "Watch the gap between the hub and blade grip as you turn the spindle. A gap that alternately narrows and widens can also indicate a bent spindle. Reinstall all removed parts according to the manual.",
+      "For experienced users only. Motion is exaggerated. A spindle can be bent even without visible movement. If in doubt, replace it before flying again.",
+      "Pause", "Play", "Replay", "Close"
+    ],
+    fr: [
+      "Contrôler le faux-rond · Animation", "Faux-rond de l’axe de pieds de pales", "Accès", "Bout de pale", "Écart",
+      "L’axe orange relie les deux pieds de pales. Ne le fais tourner que si les écrous restent serrés.",
+      "Tourne lentement l’axe. Si le bout de la pale opposée monte et descend ou décrit un cercle, l’axe peut être faussé.",
+      "Observe l’écart entre le moyeu et le pied de pale en tournant l’axe. S’il diminue puis augmente, l’axe peut aussi être voilé. Remonte ensuite toutes les pièces déposées en suivant la notice.",
+      "Réservé aux personnes expérimentées. Le mouvement est amplifié. Même sans mouvement visible, l’axe peut être voilé. En cas de doute, remplace-le avant le prochain vol.",
+      "Pause", "Lecture", "Revoir", "Fermer"
+    ],
+    it: [
+      "Controllo dell’asse · Animazione", "Controllo dell’asse portapale", "Accesso", "Punta pala", "Spazio",
+      "L’asse arancione unisce i portapale. Ruotalo solo se i dadi autobloccanti restano serrati.",
+      "Ruota lentamente l’asse. Se la punta della pala opposta oscilla o descrive un cerchio, l’asse potrebbe essere piegato.",
+      "Mentre ruoti l’asse, osserva lo spazio tra il mozzo e il portapala. Se si restringe e si allarga, anche questo può indicare un asse piegato. Rimonta tutti i componenti seguendo il manuale.",
+      "Solo per utenti esperti. Il movimento è amplificato. L’asse può essere piegato anche senza movimenti visibili. In caso di dubbio sostituiscilo prima del prossimo volo.",
+      "Pausa", "Riproduci", "Ripeti", "Chiudi"
+    ],
+    zh: [
+      "检查跳动 · 动画", "主旋翼横轴跳动检查", "准备", "桨尖", "间隙",
+      "橙色横轴连接两侧桨夹。仅在不松动锁紧螺母的情况下转动横轴。",
+      "慢慢转动横轴。如果对侧桨尖上下移动或画圈，横轴可能弯曲。",
+      "转动时观察旋翼头中心座与桨夹之间的间隙。间隙时大时小也可能表示横轴弯曲。检查后按说明书装回所有拆下的零件。",
+      "仅限有经验的用户。动画放大了运动幅度。即使看不到跳动，横轴也可能已弯曲。如有疑问，请在下次飞行前更换横轴。",
+      "暂停", "播放", "重播", "关闭"
+    ]
+  };
+  const words = () => copy[ManualLanguages.code] || copy.en;
+  function studio(canvas,tail) {
+    const T = THREE, V = T.Vector3, scene = new T.Scene();
+    const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true});
+    renderer.setSize(1440,720,false);
+    const camera = new T.OrthographicCamera(-1,1,1,-1,1,2600);
+    scene.add(new T.HemisphereLight(0xf1f7ff,0x8298b8,1.25));
+    for (const [x,y,z,color,intensity] of [
+      [3,6,4,0xfff6eb,2.1],[-4,3,-5,0xcbe4ff,2.6],[2,-4,1,0x93bdff,.85]
+    ]) {
+      const light = new T.DirectionalLight(color,intensity);
+      light.position.set(x,y,z);
+      scene.add(light);
+    }
+    function view(x,y,z,az,el,width) {
+      Object.assign(camera,{left:-width/2,right:width/2,top:width/4,bottom:-width/4});
+      camera.position.set(x+1200*Math.sin(az)*Math.cos(el),y+1200*Math.sin(el),z+1200*Math.cos(az)*Math.cos(el));
+      camera.lookAt(x,y,z);
+      camera.updateProjectionMatrix();
+    }
+    const {pieces,blades} = Viewer.rotorSource();
+    const spindle = tail ? 101 : 196;
+    const root = new T.Group();
+    scene.add(root);
+    const axis = new V(0,0,1).applyQuaternion(pieces.get(spindle).userData.rest);
+    const hub = tail ? new V(570,-55.5,-36) : new V(0,60,0);
+    // Centre on the CAD axis, using blade root positions to avoid end-based origins.
+    const pair = blades.children.filter(o => o.userData.main === !tail);
+    hub.copy(pair[0].userData.home).lerp(pair[1].userData.home,.5);
+    axis.subVectors(pair[0].userData.home,pair[1].userData.home).normalize();
+    const normal = tail ? new V(0,0,1) : new V(0,1,0);
+    const depth = new V().crossVectors(axis,normal).normalize();
+    root.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(axis,new V().crossVectors(depth,axis),depth)).invert();
+    const moving = new T.Group();
+    root.add(moving);
+    const orange = new T.MeshStandardMaterial({color:0xff681b,roughness:.38});
+    const rotating = [];
+    const materials = [];
+    const fixed = tail ? [89,97,98,99,100] : [177,178,179,240];
+    const ids = tail ? "89 97-101 123-131 134-141 145" : "177-187 196-210 215 216 238-242";
+    for (const id of range(ids)) {
+      const src = pieces.get(id);
+      const mat = src.material.clone();
+      materials.push(mat);
+      mat.color.copy(src.userData.base);
+      mat.emissive.set(0);
+      mat.opacity=1; mat.transparent=false; mat.depthWrite=true;
+      const spin = [spindle,128,131,198,205].includes(id);
+      const o = new T.Mesh(src.geometry,spin ? orange : mat);
+      o.position.subVectors(src.userData.origin,hub);
+      o.quaternion.copy(src.userData.rest);
+      o.scale.copy(src.scale);
+      (fixed.includes(id) ? root : moving).add(o);
+      if (spin) rotating.push([o,o.quaternion.clone()]);
+    }
+    for (const blade of pair) {
+      const o = blade.clone();
+      o.visible=true;
+      o.position.subVectors(blade.userData.home,hub);
+      moving.add(o);
+    }
+    const size = tail ? 100 : 430;
+    const close = tail ? 55 : 118;
+    const pivot = new V().crossVectors(axis,normal).normalize();
+    function render(t,ramp) {
+      const turn=t*Math.PI*.72;
+      const wobble=.038*ramp(2,3);
+      const tilt=pivot.clone().applyAxisAngle(axis,turn);
+      moving.quaternion.setFromAxisAngle(tilt,wobble);
+      for (const [mesh,q] of rotating)
+        mesh.quaternion.copy(q).premultiply(new T.Quaternion().setFromAxisAngle(axis,turn));
+      const wide=ramp(9,3)-ramp(21,3);
+      const gap=ramp(21,3);
+      const width=close*(1-wide)+size*1.26*wide-gap*close*.59;
+      view(size*.49*wide+gap*(tail?7:14),0,0,.22*(1-wide),.22,width);
+      renderer.render(scene,camera);
+    }
+    return {render,dispose(){
+      materials.forEach(m=>m.dispose());
+      orange.dispose();
+      renderer.dispose();
+    }};
+  }
+  function open(tail = false) {
+    const w = words().slice(), dialog = document.createElement("dialog");
+    if (tail) w[1] = L("Rundlauf der Heckblattlagerwelle|Tail spindle runout|尾横轴跳动|Asse del rotore di coda|Axe du rotor arrière");
+    dialog.id = "spindleDemo";
+    dialog.setAttribute("aria-labelledby", "sdTitle");
+    dialog.innerHTML = `<div class="sdHead"><strong id="sdTitle">${w[1]}</strong><button aria-label="${w[12]}">×</button></div>
+      <canvas width="1440" height="720" aria-hidden="true"></canvas>
+      <section><div class="sdKeys"><button></button>${w.slice(2,5).map(label => `<button>${label}</button>`).join("")}</div>
+      <p aria-live="polite"></p><div class="sdNote">${w[8]}</div></section>`;
+    document.body.append(dialog);
+    const [close, play, ...tabs] = dialog.querySelectorAll("button");
+    const model = studio(dialog.querySelector("canvas"),tail);
+    const duration = 12;
+    let time = 0, step = -1, frame, last, playing = false;
+    function draw() {
+      const index = Math.min(2, Math.floor(time / duration));
+      if (step !== index) {
+        step = index;
+        tabs.forEach((tab,i) => tab.setAttribute("aria-current", i === step));
+        dialog.querySelector("p").textContent = w[5 + step];
+      }
+      const ramp = (start, length) => {
+        const t = Math.max(0, Math.min(1, (time-start)/length));
+        return t*t*(3-2*t);
+      };
+      model.render(time,ramp);
+    }
+    function tick(now) {
+      time = Math.min(duration*3,time + Math.max(0,Math.min(100,now-last))/1000);
+      last = now;
+      draw();
+      if (time === duration*3) setPlaying(false);
+      else frame = requestAnimationFrame(tick);
+    }
+    function setPlaying(on) {
+      cancelAnimationFrame(frame);
+      playing = on;
+      const ended = time === duration*3;
+      if (on) {
+        if (ended) time = 0;
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+      play.textContent = on ? "Ⅱ" : ended ? "↻" : "▶";
+      play.setAttribute("aria-label", w[on ? 9 : ended ? 11 : 10]);
+    }
+    close.onclick = () => dialog.close();
+    play.onclick = () => setPlaying(!playing);
+    tabs.forEach((tab,i) => tab.onclick = () => {
+      time = i*duration;
+      draw();
+      setPlaying(true);
+    });
+    dialog.onkeydown = e => {
+      e.stopPropagation();
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) play.click();
+      }
+    };
+    dialog.onclose = () => {
+      cancelAnimationFrame(frame);
+      model.dispose();
+      dialog.remove();
+    };
+    draw();
+    dialog.showModal();
+    setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  return { label: () => words()[0], open };
 })();

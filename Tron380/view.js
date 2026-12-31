@@ -304,6 +304,124 @@ const Viewer = (() => {
     micro ? 9.7 - 5.2 * loose : 5.2 * loose;
   // Both grip arms slide on together. Replay either joint from the hub side.
   let gripSide = 1;
+  // Resolve actual CAD occurrences, mirrored copies and supplemental fasteners
+  // once per sheet. Each slot owns its approach, dosing and engagement.
+  let runs = [], currentBolt;
+  function planFixings(page) {
+    const n = page.number;
+    runs = [];
+    if (page.optional || page.service || page.repair || ![17,24,28,29,33,34,36,37,38,39,40,42,43,44,45,46,49,50].includes(n)) return;
+    const { entries, clampParts } = extras.extraFixings;
+    page.phases.forEach(([g], k) => {
+      const mirrored = g.axis === "M", added = g.axis === "H";
+      if (!added && (!(mirrored || g.axis === "S") || !screwTypes.includes(partTypes[g.ids[0]]))) return;
+      const bolts = [];
+      for (const id of g.ids) {
+        const src = pieces.get(id);
+        if (added) {
+          for (const e of entries.filter(e => e.when === id && (id !== 271 || (n === 45) === (e.pt.z < 0)))) {
+            const washer = n === 40 && clampParts.find(c => c.id === id && c.pass === "W" && c.pt.x === e.pt.x && c.pt.y === e.pt.y);
+            bolts.push({mesh:e.item, pos:e.pt, axis:e.axis, rest:new T.Quaternion().setFromUnitVectors(new V(0,0,1),e.axis), washer});
+          }
+          continue;
+        }
+        const axis = direction(id, "S");
+        if (!mirrored) bolts.push({mesh:src, pos:src.userData.origin, rest:src.userData.rest, axis, support:n === 46 ? 244 : null});
+        for (const e of entries.filter(e => e.id === id && e.src && (mirrored ? e.required === 84 : e.required !== 84))) {
+          const matrix = new T.Matrix4().compose(src.userData.origin,src.userData.rest,src.scale).premultiply(e.xform);
+          const pos = new V(), rest = new T.Quaternion(), size = new V();
+          matrix.decompose(pos,rest,size);
+          bolts.push({mesh:e.item,id,pos,rest,size,axis:axis.clone().transformDirection(e.xform),support:n === 46 ? e.required : null});
+        }
+      }
+      if (bolts.length < 2) return;
+      if (n === 38 && k < 6) for (const b of bolts) {
+        b.pos = b.pos.clone();
+        b.pos.x += 72;
+      }
+      if (n === 45 && k < 2) for (const b of bolts) {
+        b.pos.z -= page.phases[2][0].distance;
+      }
+      runs[k] = {bolts, distance:g.distance, lock:doseSchedule[k] != null};
+      if (n === 40) runs[k-1] = {...runs[k], prep:true};
+    });
+  }
+
+  function slot(step) {
+    const k = Math.min(model.phases.length-1,Math.floor(step + 1e-9));
+    const run = runs[k];
+    if (!run) return;
+    const u = Math.max(0,step-k)*run.bolts.length;
+    const index = Math.min(run.bolts.length-1,Math.floor(u+1e-8));
+    return {...run,index,u,bolt:run.bolts[index]};
+  }
+
+  function placeFixings() {
+    currentBolt = null;
+    if (!runs.length || proofing || selected !== null) return;
+    const step = current*model.phases.length;
+    const run = slot(step);
+    const ease = T.MathUtils.smoothstep;
+    if (model.number === 46 && step < 1) {
+      for (const id of [245,246,247]) pieces.get(id).visible = false;
+    }
+    if (!run) return;
+    const {index,bolts,distance,lock,prep,u} = run;
+    for (const [j,b] of bolts.entries()) {
+      const {mesh,pos,rest,axis,washer,support} = b;
+      const v = u-j, live = j === index;
+      const align = support && j ? .27 : .08;
+      const start = lock ? align+.38 : align;
+      const slide = prep ? 0 : ease(v,start,.98);
+      const gap = distance*(1-slide);
+      if (support) {
+        const holder = pieces.get(support);
+        holder.visible = v >= 0;
+        holder.position.copy(holder.userData.origin).addScaledVector(axis,j ? 10*(1-ease(v,0,align)) : 0);
+        holder.material.color.copy(holder.userData.base);
+        if (live && v < align) holder.material.color.set(0xff641b);
+      }
+      mesh.visible = v >= align-.00001 || !!washer && (!prep || v >= 0);
+      mesh.position.copy(pos).addScaledVector(axis,gap);
+      mesh.quaternion.copy(rest);
+      mesh.rotateOnWorldAxis(axis, -4*Math.PI*ease(slide,.52,1));
+      if (b.size) {
+        mesh.userData.id = b.id;
+        mesh.scale.copy(b.size);
+        mesh.updateMatrix();
+      }
+      mesh.material.color.set(live && !prep ? 0xff641b : 0xaebcd1);
+      if (washer) {
+        washer.mesh.visible = mesh.visible;
+        washer.mesh.position.copy(washer.pt).addScaledVector(axis,gap-(prep ? 10*(1-ease(v,.1,.9)) : 0));
+        washer.mesh.material.color.set(live ? 0x0070dc : 0x232931);
+      }
+      if (live && lock) {
+        currentBolt = mesh;
+        dosePhase = (v-align)/.38;
+      }
+    }
+  }
+  function followFixing(step) {
+    const run = slot(step);
+    if (!run) return;
+    const {bolt,index,bolts,u,distance} = run;
+    const v = u-index;
+    const a = index ? bolts[index-1] : bolt;
+    const mix = T.MathUtils.smoothstep(v,0,.23);
+    const focus = a.pos.clone().lerp(bolt.pos,mix);
+    const normal = bolt.axis;
+    focus.addScaledVector(normal,distance*.35);
+    const blend = T.MathUtils.smoothstep(u,0,.24)*(1-T.MathUtils.smoothstep(u,bolts.length-.12,bolts.length));
+    const az = Math.atan2(normal.x+.42,normal.z+.23);
+    const delta = az-angle;
+    angle += Math.atan2(Math.sin(delta),Math.cos(delta))*blend;
+    elevation = T.MathUtils.lerp(elevation,normal.y*.98+.18,blend);
+    target.lerp(focus,blend);
+    const w = Math.max(86,distance*2.1);
+    frameSize = [T.MathUtils.lerp(frameSize[0],w,blend),T.MathUtils.lerp(frameSize[1],w*.78,blend)];
+  }
+
   function open(page) {
     gripSide = 1;
     if (!renderer) return;
@@ -321,6 +439,7 @@ const Viewer = (() => {
       const ids = phaseIds(g);
       return instruction(page.number, ids)?.kind === "lock" ? (page.number === 14 && ids[0] === 190 ? 214 : ids[0]) : null;
     });
+    planFixings(page);
     section = detailMode = touring = false;
     selected = null;
     for (const o of pieces.values()) o.visible = false;
@@ -730,7 +849,7 @@ const Viewer = (() => {
     41:[[0,.55,.19,63,-10,17,45,38],[.96,.08,.12,63,-10,17,44,38],[1.32,2.58,.16,63,-9,9,37,31],[1.73,2.72,.13,63,-9,11,36,30],[2,2.85,.1,63,-9,12,38,32],[2.16,1.24,.35,63,-27,14,58,56],[2.39,1.24,.35,63,-83,14,49,41],[2.89,.61,.24,63,-85,-9,58,49],[3.29,.17,.14,63,-88,-11,45,38],[3.95,.17,.14,63,-88,-11,45,38],[4.35,0,0,64,-86,-9,62,45],[5,0,0,64,-86,-9,62,45]],
     34:[[0,.8,.33,19,-19,0,117,96],[.97,.38,.15,22,-19,0,86,74],[1.36,.45,-1.16,21,-40,0,77,68],[1.97,.45,-1.16,21,-40,0,77,68],[2.36,.48,1.21,21,-2,0,74,63],[2.96,.48,1.21,21,-2,0,74,63],[3.36,-.58,.24,-14,-18,0,95,79],[4.39,-1.2,.18,-14,-18,0,86,77]],
     44:[[0,2.16,.34,-38,-36,0,179,125],[.94,2.16,.34,-38,-36,0,179,125],[1.37,.48,.23,-28,-42,21,146,87],[2.33,.14,.16,-6,-41,24,116,82],[3.38,-.33,.28,-44,-41,21,120,77]],
-    48:[[0,.69,.44,0,-49,0,103,94],[1.4,-.53,.23,0,-53,0,99,103],[2.84,.32,.09,0,-34,0,132,169],[3.96,.14,.06,0,-56,0,67,50]],
+    48:[[0,.52,-.19,0,-75,0,119,117],[4.7,.32,-.18,0,-79,0,123,122],[5.2,.42,.18,0,-56,0,71,54]],
     42:[[0,2.55,.23,-69,-67,12,234,131],[1.19,.24,.16,-86,-66,26,175,108],[2.35,2.24,.51,-91,-52,0,165,116],[3.24,.16,.19,-98,-44,17,155,96],[4.54,.95,.36,-78,-56,0,128,90],[5.67,.57,.21,-77,-62,22,98,74],[6.12,1.43,.33,-17,-63,0,264,138],[6.49,2.43,-.34,46,-59,0,128,94],[7.34,.32,-.25,46,-64,15,113,78]],
     32:[[0,-.58,.57,0,-21,0,97,104],[1.46,.54,-.6,0,-21,0,93,92],[1.98,.1,.17,0,-19,0,74,65]],
     30:[[0,1.03,.41,46,-36,0,44,34],[.85,1.36,.19,46,-40,0,40,29],[1.36,1.74,-.72,46,-44,0,40,30],[2.7,1.54,-.53,46,-43,0,40,30],[3.17,1.19,.42,46,-54,0,70,55],[4.1,1.19,.61,46,-61,0,69,42],[5.04,1.44,.19,46,-54,0,64,50],[6.23,1.73,.53,46,-58,0,64,50],[7.16,1.27,-.56,46,-72,0,70,57],[7.96,1.67,.09,46,-62,0,49,32]],
@@ -767,6 +886,9 @@ const Viewer = (() => {
     25:[[0,3.05159,0.17,314,-76,0,649,136],[0.88,3.12659,0.07,585,-75,4,80,42],[1.35,3.12559,0.03,588,-75,4,55,31],[1.78,3.12559,0.03,588,-75,4,55,31],[2.08,3.12559,0.06,571,-75,4,80,41],[2.94,3.12559,0.04,540,-75,4,53,33],[3.55,3.12559,0.04,540,-75,4,53,33],[3.96,3.12559,0.15,563,-75,4,70,37],[4.72,3.12559,0.14,563,-75,4,70,37],[4.98,3.12659,0.08,315,-76,0,582,137]],
     26:[[0,-2.92,0.17,62,-58,0,113,81],[0.5,-2.92,0.12,174,-58,0,388,108],[0.96,-2.92,0.07,305,-62,0,120,76],[1.18,-2.92,0.21,566,-57,0,168,97],[1.48,-2.92,0.23,564,-57,0,137,86],[1.93,-2.92,0.32,556,-57,0,107,80],[2.11,-2.13,0.24,534,-51,57,165,200],[2.33,-2.13,0.24,511.5,-23,62,60,45],[2.95,-2.13,0.24,511.5,-23,62,60,45],[3.18,-2.13,0.27,511.5,-23,51,53,39],[4.85,-2.13,0.27,511.5,-23,51,53,39],[5.18,-1.1,0.31,531,-39,32,142,104],[5.52,-1.1,0.3,545,-58,27,110,81],[5.98,-0.56,0.27,544,-58,10,65,45],[6.19,-0.33,0.2,541,-57,10,39,30],[6.94,-0.33,0.2,541,-57,10,39,30],[7.23,0.33,0.2,546,-57,10,39,30],[7.88,0.33,0.2,546,-57,10,39,30],[8.15,1.34,0.2,550,-58,0,96,69],[8.43,2.69,0.26,544,-58,-13,58,42],[9.75,3.34,0.18,544,-58,-10,43,34],[10.09,2.56,0.23,412,-64,0,395,164],[10.36,1.92,-.65,305,-71,7,50,41],[10.98,1.86,-.72,305,-71,7,41,32],[11.14,1.69,-0.22,305,-73,4,65,46],[11.33,1.563,-0.018,305,-76,3,27,21],[11.98,1.563,-0.018,305,-76,3,27,21],[12.15,2.96,-0.39,561,-78,3,47,36],[12.97,2.96,-0.39,562,-76,3,42,33]],
     29:[[0,2.89,.52,84,-51,0,106,80],[1.93,2.89,.77,84,-51,0,99,74],[2.34,2.86,.40,84,-58,-12,98,69],[3,2.86,.40,84,-58,-9,95,67]],
+    28:[[0,.38,.72,-98,-49,0,168,120],[1,.28,.96,-98,-49,0,144,108]],
+    49:[[0,.34,.46,0,-39,0,151,134],[2,.34,.67,0,-32,0,158,157]],
+    50:[[0,.32,-.45,0,-67,0,152,130],[2,.42,-.92,0,-78,0,156,146]],
     33:[[0,-.42,.32,0,-18,0,129,121],[1.31,-.58,-.79,0,-35,0,87,77],[2.42,-.42,.64,0,-7,0,111,120],[3.87,-.33,.48,0,-5,0,96,97],[4.9,.42,-.63,0,-32,0,102,94]],
     35:[[0,-.72,.62,-49,-54,0,51,47],[1.23,-.51,.35,-48,-37,0,90,88]],
     36:[[0,-.8,.14,-49,13,0,88,100],[.32,-.97,.13,-49,-4,0,52,56],[.94,-1.05,.05,-49,4,0,41,46],[1.27,-.44,.09,-49,-4,0,131,148],[1.93,-.46,.01,-49,-31,0,99,96],[2,-.46,.01,-49,-31,0,99,96],[2.28,-.63,-.86,-49,-44,0,86,76],[2.98,-.63,-1.1,-49,-44,0,69,60],[3.31,.46,-1.14,-49,-44,0,76,64],[4,.46,-1.14,-49,-44,0,72,60]],
@@ -1008,6 +1130,7 @@ const Viewer = (() => {
         T.MathUtils.lerp(frameSize[1], 88, f),
       ];
     }
+    followFixing(step);
     project();
     return true;
   }
@@ -1518,6 +1641,7 @@ const Viewer = (() => {
         selected === null &&
         bladesVisible);
     extras.update(model, current, selected, classicMode, proofing, active);
+    placeFixings();
     horns.update(model, current, selected, proofing);
     if (!proofing && selected === null && !section && directed)
       horns.measure(camera);
@@ -1601,7 +1725,7 @@ const Viewer = (() => {
         classicMode ||
         !host.clientWidth
         ? null
-        : applicator,
+        : currentBolt || applicator,
       dosePhase,
     );
   }
@@ -1770,7 +1894,7 @@ const Viewer = (() => {
             m.emissive.set(selected !== null ? 0x00a4cc : 0xcc4e13);
         } else m.color.set(selected !== null ? 0x00acdf : 0xff641b);
       }
-      if (selected === null && [183, 203, 126, 130, 189, 222].includes(i)) {
+      if (selected === null && ([183, 203, 126, 130, 189, 222].includes(i) || (model.number === 22 && i === 88))) {
         m.color.set(0x0070dc);
         m.emissive.set(0x002b72);
       }
@@ -2073,6 +2197,12 @@ const Viewer = (() => {
         if (u >= 6 && u < 7) active.add(id);
       }
     }
+    if (n === 48 && u < 3) {
+      const carrier = pieces.get(73);
+      const clutch = pieces.get(74);
+      carrier.position.y = carrier.userData.origin.y - 54*(1-ease(2.4,3));
+      clutch.position.y = carrier.position.y - carrier.userData.origin.y + clutch.userData.origin.y + 17*(1-ease(2,2.35));
+    }
     if (n === 47) {
       const tray = pieces.get(249);
       tray.position
@@ -2154,7 +2284,8 @@ const Viewer = (() => {
       // The pressed pulley and shim enter together, without the belt.
       for (const id of [142, 143, 144, 88]) {
         const o = pieces.get(id);
-        o.position.y = o.userData.origin.y - 23 * (1 - ease(0.23, 1));
+        o.position.y = o.userData.origin.y - 23 * (1 - ease(0.48, 1));
+        if (id === 88) o.position.z += Math.sign(o.userData.origin.z - pieces.get(142).userData.origin.z)*9*(1-ease(.05,.43));
       }
       const pivot = pieces.get(112).userData.origin;
       const pin = pieces.get(113).userData.origin.clone().sub(pivot);
@@ -3398,6 +3529,12 @@ const Viewer = (() => {
     return out.toDataURL();
   }
   return {
+    rotorSource: () => ({pieces,blades:displayBlades}),
+    fixingCount: k => runs[k]?.bolts.length || 0,
+    fixingLabel: () => {
+      const run = slot(current * model.phases.length);
+      return run ? (run.prep ? L("Scheibe|Washer|垫圈|Rondella|Rondelle") : L("Schraube|Screw|螺钉|Vite|Vis")) + " " + (run.index+1) + " / " + run.bolts.length : "";
+    },
     fastenerView,
     gripView: (id) => {
       gripSide = id === 241 ? -1 : 1;

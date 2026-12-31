@@ -319,7 +319,7 @@ sheet(
   33,
   "Mittelplatte und Servositze|Centre plate and servo seats|中板与舵机座",
   "271",
-  "Y17 0-4;S20 47 60 61;Y28 5;S38 6 7 8;Z16 9,z16 12;S20 10 11 13 14",
+  "Y17 0-4;S20 47 60 61;Y28 5;S38 6 7 8;Z16 9;S20 10 11;z16 12;S20 13 14",
   "Das lange Ende der Mittelplatte weist zum Heck. Oben sitzt der gemeinsame Servoträger auf dem Lagerbock. Unten bilden die zwei kleinen Halter ein Paar. Die kurzen M2,5 × 4 oben von den M2,5 × 8 unten trennen.|Long end of centre plate aft. Upper mount sits on the block. Lower mounts form a pair. Separate short M2.5 × 4 top screws from M2.5 × 8 below.|中板长端朝后。上座置于轴承座上，下方两小座成对。上部M2.5 × 4，下部M2.5 × 8。",
   "front",
 );
@@ -438,8 +438,8 @@ sheet(
 sheet(
   48,
   "Freilauf und Distanzscheiben|Clutch and spacers|单向轴承与隔垫",
-  "73",
-  "Y16 74;Y23 75,y12 76;Y31 72,y20 77;Y69 71;Q0 74",
+  "71",
+  "y49 72;y54 75;y54 73 74;y48 76;y49 77;C0 71;Q0 74",
   "HF1216 läuft auf Ø 12 mm. Von der Nabe nach aussen folgt beidseits zuerst 12 × 20 × 1,5, dann POM 12 × 16 × 0,75. Aussen-Ø der Hülse am Bund 13,5 mm. Sperr- und Freilaufrichtung vor Montage bestätigen.|HF1216 runs on Ø12 mm. From hub out on both sides place 12 × 20 × 1.5 then POM 12 × 16 × 0.75. Sleeve flange Ø13.5. Confirm drive and freewheel directions.|HF1216配12毫米轴套。两侧从内向外为12 × 20 × 1.5和POM 12 × 16 × 0.75。凸缘直径13.5。确认锁止和空转方向。",
   "front",
 );

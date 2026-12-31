@@ -97,6 +97,8 @@ function instruction(n, ids) {
     care: L(care),
     kind,
   });
+  if (n === 48 && axis === "C")
+    return info("Sitz am Bund prüfen|Check seating at the flange|检查凸缘处贴合|Controllare la battuta|Vérifier l’appui", "Ø 12 mm");
   if (n === 55) {
     if (id === 167)
       return info(
@@ -457,7 +459,7 @@ function instruction(n, ids) {
       );
     if (axis === "W")
       return info(
-        "Scheiben aussen anlegen|Position outer washers|放置外侧垫圈",
+        "Scheiben auf die Schrauben schieben|Slide washers onto screws|将垫圈套到螺钉上|Infilare le rondelle sulle viti|Enfiler les rondelles sur les vis",
         "4 × schwarz eloxiert *|4 × black anodized *|4 × 黑色阳极氧化 *",
         "Je eine pro Schraube|One per screw|每颗螺钉一片",
       );
@@ -911,7 +913,7 @@ function instruction(n, ids) {
       209: 2,
       140: 2,
     }[id] || ids.length;
-  let name = operations[id],
+  let name = operations[id] || operations[{13:10}[id]],
     spec = count + " × " + screwName(t),
     care = threadlocker,
     kind = "lock";
@@ -994,6 +996,9 @@ function phaseNote(p, k, optional) {
       "Die Mutter vollständig in die Sechskantfräsung setzen. Die Bohrungen müssen dabei fluchten.|Seat the nut fully in the hex recess. Keep the holes aligned.|将螺母完全放入六角槽，保持孔位对齐。|Inserire a fondo il dado nella sede esagonale mantenendo i fori allineati.|Engager complètement l’écrou dans son logement hexagonal en gardant les trous alignés.",
       "Den Querbolzen von der Gegenseite durch Zentralstück und Welle führen und festziehen. Nur den Bolzen drehen. Die Mutter bleibt in der Ausfräsung. Anschliessend die Taumelscheibe vorbereiten.|Insert the cross bolt from the opposite side through the hub and shaft and tighten it. Turn only the bolt, keeping the nut seated. Next prepare the swashplate.|从另一侧穿过中央座和主轴并拧紧横栓。只转动横栓，螺母保持在槽内。接着准备十字盘。|Inserire la vite trasversale dal lato opposto attraverso mozzo e albero e serrarla. Girare solo la vite, lasciando il dado in sede. Preparare il piatto oscillante.|Passer la vis transversale de l’autre côté à travers le moyeu et l’arbre et la serrer. Tourner uniquement la vis en maintenant l’écrou dans son logement. Préparer ensuite le plateau cyclique.",
     ],
+    22: [
+      "Lege die blaue Passscheibe auf der Finnenseite an das orange Riemenrad. Setze beides zusammen von unten ein. Die Bordscheiben bleiben montiert.|Place the blue shim against the orange pulley on the fin side. Insert both from below with flanges fitted.|蓝色垫片靠在橙色带轮的垂尾侧，从下方一起装入，保留挡片。|Appoggia il rasamento blu sul lato deriva della puleggia arancione. Inserisci entrambi dal basso senza smontare le flange.|Place la cale bleue côté dérive contre la poulie orange. Insère les deux par le bas sans retirer les flasques."
+    ],
     36: [
       "Den Ring zum Motor ausrichten. Die Verzahnung zeigt zum freien Wellenende. Das Ritzel auf die 5-mm-Welle schieben. Ritzelhöhe prüfen und das Ritzel mit der seitlichen Madenschraube M3 × 4 mm sichern.|Face the ring towards the motor and the teeth towards the shaft tip. Slide onto the 5 mm shaft. Check the pinion height and secure it with the radial M3 × 4 mm set screw.|环朝向电机，齿部朝向轴端。套到 5 mm 轴上。核对小齿轮高度，用侧面的 M3 × 4 mm 紧定螺钉固定。|Anello verso il motore, denti verso la punta dell’albero da 5 mm. Controllare l’altezza e fissare il pignone con il grano laterale M3 × 4 mm.|Bague côté moteur, dents côté extrémité de l’arbre de 5 mm. Vérifier la hauteur et bloquer le pignon avec la vis sans tête latérale M3 × 4 mm.",
       "Die vier Bohrungen am 25-mm-Lochkreis ausrichten. Motor mit Ritzel von oben absenken und das Wellenende ins Gegenlager führen.|Align the four holes on the 25 mm bolt circle. Lower the motor with its pinion and guide the shaft into the support bearing.|对准 25 mm 分布圆上的四孔。电机连同小齿轮从上方放入，轴端插入支撑轴承。|Allineare i quattro fori sul diametro di 25 mm. Abbassare il motore con il pignone e guidare l’albero nel cuscinetto.|Aligner les quatre trous sur le cercle de 25 mm. Descendre le moteur avec le pignon et guider l’arbre dans le roulement.",
@@ -1049,5 +1054,8 @@ function phaseNote(p, k, optional) {
       "Beide Rollgestänge und das versetzte Nickgestänge einclipsen. Alle Pfannen auf vollständigen Sitz prüfen.|Snap on both aileron links and the offset elevator link. Check that all sockets are fully seated.|扣上两根横滚连杆和偏置升降连杆，检查所有球扣就位。",
     ],
   };
+  if (p === 40 && k === 2) return L("Schiebe auf jede Schraube eine blaue Scheibe bis unter den Kopf. Prüfe die Teile am Bausatz.|Slide one blue washer under each screw head. Verify hardware on the kit.|每颗螺钉套上蓝色垫圈，推到螺钉头下。核对套件。|Infila una rondella blu fino alla testa di ogni vite. Verifica il kit.|Glisse une rondelle bleue sous chaque tête de vis. Vérifie le kit.");
+  if (p === 40 && k === 3) return L("Setze jede Schraube mit ihrer Scheibe von aussen an. Prüfe Länge, Gewinde und Sicherung am Bausatz.|Fit each screw and washer from outside. Check length, thread and locking on the kit.|从外侧逐个装入螺钉和垫圈。核对长度、螺纹和防松方式。|Monta ogni vite con rondella dall’esterno. Controlla lunghezza, filetto e fissaggio.|Monte chaque vis avec sa rondelle par l’extérieur. Vérifie longueur, filetage et freinage.");
+  if (p === 48 && k < 6) return L("Nutze die Hülse als Führung. Schiebe vom freien Ende her zuerst die POM-Scheibe und dann die Distanzscheibe bis zum Bund. Es folgen die Nabe mit Freilauf, die zweite Distanzscheibe und zuletzt die POM-Scheibe.|Use the sleeve as a guide. Slide the POM washer and spacer up to the flange. Follow with the hub and clutch, the other spacer and the final POM washer.|用轴套导向，依次套入POM垫圈、隔圈、带单向轴承的轮毂、隔圈和POM垫圈。|Usa la boccola come guida. Infila rondella POM, distanziale, mozzo con ruota libera, distanziale e rondella POM.|Utilise la douille comme guide. Enfile rondelle POM, entretoise, moyeu avec roue libre, entretoise et rondelle POM.");
   return notes[p]?.[k] && L(notes[p][k]);
 }
