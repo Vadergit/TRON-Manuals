@@ -1,4 +1,7 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Reglerplatte": "电调板",
+  "Gib auch auf dieser Seite Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Schraube ihn von aussen in die Querstrebe. Setze Motorstütze, hinteren Haubenhalter und Scheiben von aussen an.": "在这一侧也要在前机罩支座紧定螺钉的外露螺纹上涂抹 Loctite 243。从外侧将支座拧入横撑，再从外侧安装电机支架、后机罩支座和垫圈。",
+  "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.": "在前机罩支座紧定螺钉的外露螺纹上涂抹 Loctite 243。将隔柱放在内侧，从外侧将支座拧入横撑。",
   "Pitchschieber (optional)": "尾桨变距滑套（可选）",
   "Animation ansehen": "观看动画",
   "Der Pitchschieber wird vollständig montiert geliefert. Weiter geht es auf Seite 21 mit dem Einbau der Heckwelle.": "尾桨变距滑套出厂时已组装完成。请翻到第 21 页继续安装尾轴。",

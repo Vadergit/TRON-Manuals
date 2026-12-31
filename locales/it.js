@@ -1,4 +1,6 @@
 ManualLanguages.register("it", "Italiano", {
+  "Gib auch auf dieser Seite Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Schraube ihn von aussen in die Querstrebe. Setze Motorstütze, hinteren Haubenhalter und Scheiben von aussen an.": "Anche su questo lato applica Loctite 243 sulla filettatura esposta del grano del supporto anteriore della capottina. Avvita il supporto nella traversa dall’esterno. Monta dall’esterno il supporto motore, il supporto posteriore della capottina e le rondelle.",
+  "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.": "Applica Loctite 243 sulla filettatura esposta del grano del supporto anteriore della capottina. Posiziona i distanziali all’interno e avvita il supporto nella traversa dall’esterno.",
   "Pitchschieber (optional)": "Cursore di passo (facoltativo)",
   "Animation ansehen": "Guarda l’animazione",
   "Der Pitchschieber wird vollständig montiert geliefert. Weiter geht es auf Seite 21 mit dem Einbau der Heckwelle.": "Il cursore di passo viene fornito già assemblato. Prosegui a pagina 21 con il montaggio dell’albero di coda.",

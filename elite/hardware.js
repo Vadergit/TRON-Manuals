@@ -122,6 +122,17 @@ const phaseData = {
     ["12 mm", "2 × 12 mm"],
     ["TR704-100", "TR704-100 · 777 mm"],
   ],
+  escFrame: [
+    ["", "Reglerplatte"],
+    ["M3 × 12 mm", "M3 × 12 mm", "Loctite 243"],
+    ["3 × M3 × 6 mm", "3 × M3 × 6 mm", "Loctite 243"],
+  ],
+  closeFrame: [
+    ["", "Rahmenhälften verbinden"],
+    ["M3 × 12 mm", "M3 × 12 mm", "Loctite 243"],
+    ["A · M3 × 6 mm", "A · M3 × 6 mm", "Loctite 243"],
+    ["", "B–D · M3 × 8 / 10 / 12 mm", "Loctite 243 ausser am dritten Lagerbock"],
+  ],
   frontPost: [
     ["M3 × 12 mm", "M3 × 12 mm", "Loctite 243"],
     ["TR734-245", "TR734-245", "Loctite 243"],

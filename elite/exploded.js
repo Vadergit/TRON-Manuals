@@ -1190,6 +1190,7 @@ const assemblies = {
     ],
   },
   escFrame: {
+    frontMount: [56, 57, 58], // holder, set screw, catch
     view: [-0.92, 0.38],
     stages: [
       [
@@ -1201,7 +1202,7 @@ const assemblies = {
       ],
       [
         "Rahmendistanzen",
-        "Setze die Distanzstücke innen und den vorderen Haubenhalter aussen an.",
+        "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.",
         {
           "54 55": "x48",
           "56-58": "x-40",
@@ -1402,6 +1403,7 @@ const assemblies = {
     ],
   },
   closeFrame: {
+    frontMount: [225, 227, 226], // holder, set screw, catch
     view: [0.94, 0.35],
     stages: [
       [
@@ -1413,7 +1415,7 @@ const assemblies = {
       ],
       [
         "Halter und Scheiben",
-        "Setze Motorstütze, Haubenhalter und Scheiben von aussen an.",
+        "Gib auch auf dieser Seite Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Schraube ihn von aussen in die Querstrebe. Setze Motorstütze, hinteren Haubenhalter und Scheiben von aussen an.",
         {
           "204-208 215 216 225-231": "x126",
         },

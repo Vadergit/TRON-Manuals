@@ -1,4 +1,6 @@
 ManualLanguages.register("fr", "Français", {
+  "Gib auch auf dieser Seite Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Schraube ihn von aussen in die Querstrebe. Setze Motorstütze, hinteren Haubenhalter und Scheiben von aussen an.": "De ce côté aussi, applique du Loctite 243 sur le filetage libre de la vis sans tête du support avant de la bulle. Visse le support dans la traverse depuis l’extérieur. Monte le support moteur, le support arrière de la bulle et les rondelles depuis l’extérieur.",
+  "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.": "Applique du Loctite 243 sur le filetage libre de la vis sans tête du support avant de la bulle. Place les entretoises à l’intérieur et visse le support dans la traverse depuis l’extérieur.",
   "Pitchschieber (optional)": "Coulisseau de pas (facultatif)",
   "Animation ansehen": "Voir l’animation",
   "Der Pitchschieber wird vollständig montiert geliefert. Weiter geht es auf Seite 21 mit dem Einbau der Heckwelle.": "Le coulisseau de pas est livré entièrement assemblé. Passez à la page 21 pour monter l’axe du rotor de queue.",

@@ -1,4 +1,7 @@
 ManualLanguages.register("en", "English", {
+  "Reglerplatte": "ESC plate",
+  "Gib auch auf dieser Seite Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Schraube ihn von aussen in die Querstrebe. Setze Motorstütze, hinteren Haubenhalter und Scheiben von aussen an.": "On this side too, apply Loctite 243 to the exposed threads of the front canopy mount set screw. Screw the mount into the cross brace from outside. Fit the motor support, rear canopy mount and washers from outside.",
+  "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.": "Apply Loctite 243 to the exposed threads of the front canopy mount set screw. Position the spacers inside and screw the mount into the cross brace from outside.",
   "Pitchschieber (optional)": "Pitch slider (optional)",
   "Animation ansehen": "Watch animation",
   "Der Pitchschieber wird vollständig montiert geliefert. Weiter geht es auf Seite 21 mit dem Einbau der Heckwelle.": "The pitch slider comes fully assembled. Continue on page 21 to install the tail shaft.",

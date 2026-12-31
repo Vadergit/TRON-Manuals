@@ -154,6 +154,7 @@ function createThreadlock(
       const pinion = row[4] === "pinion" && track.kind === "n";
       const canopyNut = row[4] === "capNut" && track.kind === "N";
       if (
+        !track.studHolder &&
         !canopyNut &&
         !pinion &&
         !(track.rotation || ["s", "r"].includes(track.kind))
@@ -180,23 +181,25 @@ function createThreadlock(
           : pinion
             ? pieces.get(123)
             : track.object;
-      // Show the upper pinion and collar in the shaft's local coordinates.
-      // The nut is still separate while the threadlocker is applied.
-      if (pinion) {
+      // Show the already mounted parts in the dosed thread's local coordinates.
+      if (pinion || track.studHolder) {
         object.updateMatrix();
         const inverse = object.matrix.clone().invert();
-        for (const id of [124, 125]) {
+        for (const id of pinion ? [124, 125] : [track.studHolder]) {
           const part = pieces.get(id);
           part.updateMatrix();
           const type = part.userData.type;
           const mesh = new T.Mesh(part.geometry, mat(type));
           mesh.matrixAutoUpdate = false;
           mesh.matrix.multiplyMatrices(inverse, part.matrix);
+          mesh.userData.doseId = object.userData.id;
           bolt.add(mesh);
         }
       }
       const type = object.userData.type;
-      const d = canopyNut ? 2 : type === 71 ? 3 : pinion ? -3 : shaftAxis[type],
+      // Page 27 secures the holder end. The opposite tip enters the cross brace.
+      const d = track.studHolder ? -shaftAxis[type] :
+        canopyNut ? 2 : type === 71 ? 3 : pinion ? -3 : shaftAxis[type],
         axis = Math.abs(d) - 1;
       const local = new V().setComponent(axis, Math.sign(d));
       const bounds = object.geometry.boundingBox;
@@ -268,14 +271,16 @@ function createThreadlock(
     active = [];
   }
   // Hold at full extension until the drop has landed and the tip has cleared.
+  const doseEnd = 0.5;
+  const insertion = (u, finish = doseEnd) => Math.max(0, (u - finish) / (1 - finish));
   function timing(track, u, reverse) {
     if (!track.dose) return reverse ? Math.abs(2 * u - 1) : u;
     const start = reverse ? 0.26 : 0,
-      finish = reverse ? 0.68 : 0.5;
+      finish = reverse ? 0.68 : doseEnd;
     const phase = (u - start) / (finish - start);
     if (phase > 0 && u < 0.9999) active.push({ track, phase });
     if (u < start) return reverse ? 1 - u / start : 0;
-    return Math.max(0, (u - finish) / (1 - finish));
+    return insertion(u, finish);
   }
   function basis(axis, up) {
     const z = new V().crossVectors(axis, up).normalize();
@@ -413,6 +418,8 @@ function createThreadlock(
     const view = new T.Matrix4().multiplyMatrices(camera.matrixWorldInverse, bolt.matrix);
     const bounds = bolt.geometry.boundingBox.clone().applyMatrix4(view);
     for (const part of bolt.children) {
+      part.visible = part.userData.doseId === object.userData.id;
+      if (!part.visible) continue;
       bounds.union(part.geometry.boundingBox.clone().applyMatrix4(view.clone().multiply(part.matrix)));
     }
     const mid = bounds.getCenter(new V());
@@ -448,6 +455,7 @@ function createThreadlock(
       Math.floor(t * plan.stages.length),
     );
     const size = batches.get(slot)?.length;
+    if (plan.frontMount && slot === 1) return 6000;
     if (mode === "tailBracket" && slot === 1) return 6000;
     if (mode === "tailFit" && slot >= 2) return 5200;
     if (mode === "boomGuide" && slot === 0) return 6200;
@@ -469,6 +477,7 @@ function createThreadlock(
     setup,
     begin,
     timing,
+    insertion,
     prepare,
     render,
     stageDuration,

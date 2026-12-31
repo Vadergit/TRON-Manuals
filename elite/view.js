@@ -4113,6 +4113,7 @@ const Viewer = (() => {
         if (kind === "r") u = u * total - index;
         const currentDose = track.dose && u >= 0 && u < 1;
         if (track.dose) u = dosing.timing(track, u, kind === "r");
+        else if (track.frontMount) u = dosing.insertion(u);
         const f =
           kind === "r" && !track.dose
             ? ease((Math.abs(u - 0.5) - 0.1) / 0.4)
@@ -4979,6 +4980,8 @@ const Viewer = (() => {
             }
             tracks.push({
               object,
+              frontMount: plan.frontMount?.includes(id),
+              studHolder: plan.frontMount?.[1] === id ? plan.frontMount[0] : null,
               axis: offset.clone().normalize(),
               gap: kind === "tighten" ? 0 : offset.length(),
               kind,
@@ -4997,7 +5000,7 @@ const Viewer = (() => {
         quaternion: track.object.userData.q.clone(),
         userData: track.object.userData,
       };
-      turn(temp, track.axis, driverSpacerId ? driverEngagement : track.gap);
+      if (!track.studHolder) turn(temp, track.axis, driverSpacerId ? driverEngagement : track.gap);
       track.extended = temp.quaternion;
     }
     const pg = +page;
