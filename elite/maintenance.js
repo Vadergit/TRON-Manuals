@@ -3,7 +3,7 @@
 const Maintenance = (() => {
   const data = [
     [
-      20,
+      50,
       0,
       60,
       "472-477",
@@ -14,7 +14,7 @@ const Maintenance = (() => {
       "旋翼头连杆|检查两根连杆的四个球头扣是否完全扣好。轻轻活动球头扣，勿撬开。|正常摆动是允许的。球头扣如有间隙应更换。有疑问立即详细检查。",
     ],
     [
-      20,
+      50,
       0,
       59,
       "672 677",
@@ -47,7 +47,7 @@ const Maintenance = (() => {
       "桨叶螺栓与防松螺母|检查两片主桨的螺栓头、垫片和螺母座，尾桨也要检查。|桨叶反复松动可能是尼龙圈磨损。更换防松螺母并检查螺栓和安装座，不可只拧紧。",
     ],
     [
-      20,
+      50,
       2,
       52,
       "558 560 561 564",
@@ -102,7 +102,7 @@ const Maintenance = (() => {
       "头罩和快拆座|每次装卸头罩时检查四个固定座及端盖是否牢固。逐个按压并检查回位。|卡滞时清洁，必要时在活动导向处少量上油，避免沾到螺纹。按第58页固定松动端盖并复测。",
     ],
     [
-      20,
+      50,
       5,
       60,
       "fasteners",
@@ -113,7 +113,7 @@ const Maintenance = (() => {
       "整机螺丝|检查所有螺丝，特别注意十字盘、随动臂等活动件以及机架和尾部。检查整机是否有螺丝突出、磨屑或孔边起毛。用合适工具检查可疑处，切勿盲目拧紧。|检查松动螺丝和螺纹。仅在装配说明要求处拆出清洁，重新涂螺纹胶并按要求固化。滑橇紧定螺丝不上胶。",
     ],
     [
-      20,
+      50,
       1,
       21,
       "524 547",
@@ -124,7 +124,7 @@ const Maintenance = (() => {
       "尾轴保养|用无绒布清洁尾轴外露的滑动面，薄涂适用的机械油。灰尘多时提前清洁。|擦去余油，勿污染皮带。检查划痕或滑套卡滞的原因。",
     ],
     [
-      20,
+      50,
       0,
       16,
       "449",
@@ -135,7 +135,7 @@ const Maintenance = (() => {
       "主轴保养|用无绒布清洁十字盘处主轴外露的滑动面，薄涂适用的机械油。|灰尘多时提前清洁。擦去余油，夹紧面和皮带保持干燥。",
     ],
     [
-      20,
+      50,
       0,
       14,
       "419-448 466 468",
@@ -146,7 +146,7 @@ const Maintenance = (() => {
       "随动臂与头部螺丝|固定中心座，轻动两个随动臂，检查头部两颗 A 螺丝。平时也要留意松动。|查明关节、轴承或紧固件间隙的原因。重新装配时按第14页交替紧固 A 螺丝。",
     ],
     [
-      20,
+      50,
       2,
       23,
       "569-571",
@@ -174,9 +174,9 @@ const Maintenance = (() => {
       "123-125 325 335",
       -1.18,
       0.42,
-      "Ritzel und Hauptzahnrad|Alle 50–100 Flüge. Drehe das Hauptzahnrad von Hand eine volle Umdrehung. Halte die Finger vom Zahneingriff fern. Kontrolliere besonders die Kunststoffzähne.|Fehlende oder angeschlagene Zähne, Späne oder Klemmen abklären. Beschädigte Teile ersetzen. Die beiden Hälften des Hauptzahnrads nie trennen.",
-      "Pinion and main gear|Every 50–100 flights. Turn the main gear one revolution by hand. Keep fingers out of the mesh. Inspect the plastic teeth closely.|Check for missing or chipped teeth, debris or binding. Replace damaged parts. Never separate the main gear halves.",
-      "电机齿与主齿轮|每50至100次飞行检查。用手将主齿轮转一圈，手指远离啮合处。重点检查塑料齿。|检查缺齿、崩齿、碎屑和卡滞。更换损坏件，绝不可分开主齿轮上下两半。",
+      "Ritzel und Hauptzahnrad|Drehe das Hauptzahnrad von Hand eine volle Umdrehung. Halte die Finger vom Zahneingriff fern. Kontrolliere besonders die Kunststoffzähne.|Fehlende oder angeschlagene Zähne, Späne oder Klemmen abklären. Beschädigte Teile ersetzen. Die beiden Hälften des Hauptzahnrads nie trennen.",
+      "Pinion and main gear|Turn the main gear one revolution by hand. Keep fingers out of the mesh. Inspect the plastic teeth closely.|Check for missing or chipped teeth, debris or binding. Replace damaged parts. Never separate the main gear halves.",
+      "电机齿与主齿轮|用手将主齿轮转一圈，手指远离啮合处。重点检查塑料齿。|检查缺齿、崩齿、碎屑和卡滞。更换损坏件，绝不可分开主齿轮上下两半。",
     ],
     [
       50,
@@ -240,9 +240,9 @@ const Maintenance = (() => {
       "8-11 19 20 28",
       1.28,
       0.4,
-      "Spannrollen und Lager|Alle 100–200 Flüge und bei jedem Ausbau. Drehe die frei zugänglichen Rollen von Hand. Prüfe Feder, Spannarm und Befestigungen. Für die Sichtkontrolle nichts zerlegen.|Achte auf Rauheit, Rattern, Schwergang oder seitliches Spiel. Defekte Lager vor dem Weiterflug ersetzen.",
-      "Tension rollers and bearings|Every 100–200 flights and whenever removed. Spin accessible rollers by hand. Check spring, arm and fasteners. No teardown for a visual check.|Look for roughness, rumbling, drag or sideways play. Replace faulty bearings before flight.",
-      "张紧轮与轴承|每100至200次飞行及每次拆下时检查。用手转动可自由转动的滚轮，检查弹簧、张紧臂与紧固件。目检无需拆解。|检查粗糙感、异响、卡滞及侧向间隙。更换损坏的轴承后再飞。",
+      "Spannrollen und Lager|Prüfe die Rollen auch bei jedem Ausbau. Drehe die frei zugänglichen Rollen von Hand. Prüfe Feder, Spannarm und Befestigungen. Für die Sichtkontrolle nichts zerlegen.|Achte auf Rauheit, Rattern, Schwergang oder seitliches Spiel. Defekte Lager vor dem Weiterflug ersetzen.",
+      "Tension rollers and bearings|Also check the rollers whenever removed. Spin accessible rollers by hand. Check the spring, arm and fasteners. No teardown is needed for a visual check.|Look for roughness, rumbling, drag or sideways play. Replace faulty bearings before flight.",
+      "张紧轮与轴承|每次拆下时也要检查张紧轮。用手转动可自由转动的滚轮，检查弹簧、张紧臂与紧固件。目检无需拆解。|检查粗糙感、异响、卡滞及侧向间隙。更换损坏的轴承后再飞。",
     ],
     [
       100,
@@ -273,9 +273,9 @@ const Maintenance = (() => {
       "369-376",
       -1.15,
       0.3,
-      "Kopfdämpfung|Ab etwa 200 Flügen den Zustand der Dämpfer je nach Flugstil beurteilen. Bei ungewohntem Schwingen schon früher kontrollieren.|Kein pauschaler Wechseltermin. Auch andere Ursachen für Schwingungen prüfen. Verschlissene Dämpfer ersetzen.",
-      "Head dampers|Assess damper condition at around 200 flights depending on flying style. Check earlier if unusual oscillations appear.|No automatic replacement deadline. Check other causes of oscillation too. Replace worn dampers.",
-      "旋翼头阻尼|约200次飞行时根据飞行风格评估阻尼件。出现异常振荡时提前检查。|不必按固定次数更换。也要排查其他振荡原因。磨损后更换。",
+      "Kopfdämpfung|Prüfe den Zustand der Dämpfer. Bei ungewohntem Schwingen schon früher kontrollieren.|Kein pauschaler Wechseltermin. Auch andere Ursachen für Schwingungen prüfen. Verschlissene Dämpfer ersetzen.",
+      "Head dampers|Check the condition of the dampers. Check earlier if unusual oscillations appear.|No automatic replacement deadline. Check other causes of oscillation too. Replace worn dampers.",
+      "旋翼头阻尼|检查阻尼件状态。出现异常振荡时提前检查。|不必按固定次数更换。也要排查其他振荡原因。磨损后更换。",
     ],
     [
       -1,
@@ -366,7 +366,7 @@ const Maintenance = (() => {
       "尾桨横轴|检查两侧尾桨夹之间的短横轴是否弯曲，检查桨毂两侧。|仅靠目视不能排除弯曲。如有疑问，请专业人员检测跳动。弯曲的轴必须更换。",
     ],
     [
-      0,
+      50,
       0,
       16,
       "478-483",
@@ -377,7 +377,7 @@ const Maintenance = (() => {
       "球头扣 · 十字盘舵机|从舵臂到十字盘逐一检查三根连杆上的六个球头扣。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
     ],
     [
-      0,
+      50,
       1,
       40,
       "589 171",
@@ -388,7 +388,7 @@ const Maintenance = (() => {
       "球头扣 · 尾舵机|检查尾连杆前端舵臂处的球头扣及球头螺栓。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
     ],
     [
-      0,
+      50,
       1,
       20,
       "517 590 532 538 552 554",
@@ -405,14 +405,13 @@ const Maintenance = (() => {
       "522 523",
       1.12,
       0.18,
-      "Heckhebel · Schrauben oben und unten|Prüfe, ob die obere und die untere M2,5-Schraube am Drehpunkt des Heckhebels fest sitzen. Beide können sich mit der Zeit lösen. Lass sie zur Kontrolle eingebaut.|Bei einer losen Schraube nicht fliegen. Sichere das Gewinde wie auf Seite 19 mit Loctite 243 und beachte die Aushärtezeit.",
-      "Tail bellcrank · upper and lower screws|Check that both M2.5 screws at the tail bellcrank pivot are secure. The upper and lower screws can work loose over time. Leave them in place for inspection.|Do not fly if either screw is loose. Secure the thread with Loctite 243 as shown on page 19 and allow it to cure.",
-      "尾摇臂 · 上下螺钉|检查尾摇臂支点上下两颗 M2.5 螺钉是否牢固。使用一段时间后，两颗螺钉都可能松动。检查时无需拆下。|如有螺钉松动，请勿飞行。按第 19 页的说明用 Loctite 243 锁固螺纹，并等待完全固化。",
+      "Heckhebel · Schrauben oben und unten|Prüfe den Heckhebel auf Spiel und kontrolliere den festen Sitz der oberen und unteren M2,5-Schraube am Drehpunkt. Lass beide Schrauben zur Kontrolle eingebaut.|Bei einer losen Schraube nicht fliegen. Sichere das Gewinde wie auf Seite 19 mit Loctite 243 und beachte die Aushärtezeit.",
+      "Tail bellcrank · upper and lower screws|Check the tail bellcrank for play and make sure the upper and lower M2.5 pivot screws are secure. Leave both screws in place during the check.|Do not fly if either screw is loose. Secure the thread with Loctite 243 as shown on page 19 and allow it to cure.",
+      "尾摇臂 · 上下螺钉|检查尾摇臂是否有间隙，并确认支点上下两颗 M2.5 螺钉牢固。检查时无需拆下螺钉。|如有螺钉松动，请勿飞行。按第 19 页的说明用 Loctite 243 锁固螺纹，并等待完全固化。",
     ],
   ];
   const leverCheck = data.findIndex(row => row[3] === "522 523");
   const pinCheck = data.findIndex(row => row[3] === "562 563");
-  const earlyCheck = i => i === pinCheck || i === leverCheck;
   // Keep the crash-only inspections together, followed by shared checks.
   const impactChecks = data.flatMap((row, i) => row[0] === 0 ? [i] : []);
   const headHardware = "412-414 416-418 425 426 430 433 442 443 447 448 453 457-459 463-473 475 476";
@@ -441,11 +440,11 @@ const Maintenance = (() => {
     n === -2 ? t("Bei Bedienung|When used|每次使用")
     : n === -1 ? t("Bei Auffälligkeiten|If abnormal|出现异常")
     : n === 0
-      ? t("Nach Crash oder Schlag|After impact|撞击后")
+      ? t("Nach Crash, Schlag oder Neuaufbau|After a crash, impact or rebuild|炸机、撞击或重新组装后")
       : n === 1
         ? t("Nach jedem Flug|After each flight|每次飞行后")
-        : n === 200
-          ? t("Ab 200 Flügen|From 200 flights|满200次起")
+        : n === 20
+          ? t("Erstkontrolle nach 20 Flügen|First check after 20 flights|首次检查（飞行20次后）")
           : lang() === 0 && ManualLanguages.code !== "de"
             ? tr("Alle {0} Flüge", n)
             : t("Alle " + n + " Flüge|Every " + n + " flights|每" + n + "次飞行");
@@ -458,16 +457,10 @@ const Maintenance = (() => {
     "Ganzer Heli|Whole helicopter|整机",
   ];
   const timing = (i) => {
-    const [interval, , page] = data[i];
+    const [interval] = data[i];
     if (interval === -1) return t("Bei Auffälligkeiten oder nach Crash|If abnormal or after impact|出现异常或撞击后");
-    if (i === leverCheck)
-      return t("Nach 20 Flügen, danach alle 50 Flüge|After 20 flights, then every 50 flights|首次飞行20次后，之后每50次");
     if (i === pinCheck)
       return t("Bis Flug 20, dann alle 100 Flüge|By flight 20, then every 100 flights|第20次前，之后每100次");
-    if (page === 56)
-      return t("Alle 50–100 Flüge|Every 50–100 flights|每50–100次飞行");
-    if (page === 30)
-      return t("Alle 100–200 Flüge|Every 100–200 flights|每100–200次飞行");
     return when(interval);
   };
   const fields = (i) => {
@@ -487,17 +480,16 @@ const Maintenance = (() => {
   const get = (id) => panel.querySelector("#" + id);
   const btn = (id, label) =>
     '<button id="' + id + '">' + t(label) + "</button>";
+  const initialNote = () => t("Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.|Inspect the whole helicopter once after the first 20 flights. Look for loose screws, incorrect settings, play and unusual wear.|完成最初20次飞行后，对整机进行一次全面检查。特别注意螺丝松动、设置不当、间隙和异常磨损。");
+  const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli, insbesondere alle Kugelpfannen. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight, especially every ball link. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机，尤其是所有球头扣。本清单不能替代炸机后的全面检查。如有旧记录，请先选“重新检查”。");
+  const initial = () => mode !== "area" && filter === 20;
   const ids = () => {
     if (mode === "time" && filter === 0)
-      return [...impactChecks, 14, 18, 1, 2, 3, 4, 5, 7, 8, 9, 17, 22, 23, 25, pinCheck, leverCheck];
+      return [...impactChecks, ...all.filter(i => data[i][0] !== 0)];
+    if (initial()) return all.filter(i => data[i][0] !== 0);
     return all.filter((i) => {
       const [period] = data[i];
-      if (mode === "due" && i === leverCheck) return filter >= 20 && (filter - 20) % period === 0;
-      if (earlyCheck(i) && filter === 20 && (mode === "due" || mode === "time")) return true;
-      if (mode === "due")
-        return (
-          period > 0 && (period === 200 ? filter >= 200 : filter % period === 0)
-        );
+      if (mode === "due") return period > 0 && filter % period === 0;
       if (filter === null) return true;
       if (mode === "time" && filter === -1)
         return period === -1 || [4, 6, 8].includes(i);
@@ -590,20 +582,15 @@ const Maintenance = (() => {
       new Option(k === null ? allLabel : label(k), String(k), false, k === filter)));
     get("byTime").setAttribute("aria-pressed", mode === "time");
     get("byArea").setAttribute("aria-pressed", mode === "area");
-    get("explain").textContent =
-      mode === "due"
-        ? t(
-            "Auswahl nach Flugzahl. Frühere Prüfungen werden nicht gespeichert. Bei Zeitspannen gilt der frühere Termin.|Based on flight number only. Previous checks are not stored. Ranges use the earlier interval.|仅按飞行次数计算，不保存检查历史。范围取较早周期。",
-          )
-        : mode === "time" && filter === 0
-          ? t(
-              "Nach einem Crash zwingend alle Kugelpfannen prüfen. Bei alten Häkchen zuerst «Neue Prüfung» wählen. Die Liste ersetzt keine vollständige Crash-Inspektion.|After a crash, check every ball link. Select “New check” first if previous results remain. This list does not replace a full crash inspection.|炸机后必须检查全机所有球头扣。如有旧记录，请先选择“重新检查”。本清单不能替代全面检查。",
-            )
-          : "";
+    const event = initial() || (mode === "time" && (filter === 0 || filter === -1));
+    get("explain").textContent = initial() ? initialNote()
+      : mode === "time" && filter === 0 ? impactNote()
+      : mode === "due" ? t("Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.|The list includes all checks due at this flight count. Previous checks are not stored.|清单列出该飞行次数应做的所有检查。系统不保存以往检查记录。")
+      : mode === "time" && filter === null ? initialNote() : "";
     get("tourZone").hidden = data[current][3] !== "fasteners";
     get("tourCable").hidden = data[current][3] !== "wires";
     get("zone").textContent = tr("S. {0}", page);
-    get("counter").textContent = t(areas[area]) + " · " + (mode === "time" && filter === 0 ? when(0) : timing(current));
+    get("counter").textContent = t(areas[area]) + " · " + (event ? when(filter) : timing(current));
     const count = list.filter((i) => results.has(i)).length;
     get("score").textContent = count + " / " + list.length;
     get("tourProgress").max = list.length;
@@ -649,11 +636,9 @@ const Maintenance = (() => {
             "Bei unklarer Funktion nicht fliegen.|Do not fly if unsure.|有疑问时不要飞行。",
           );
     const groupMode = mode === "area" ? "area" : "time";
-    const event = mode === "time" && (filter === 0 || filter === -1);
-    const firstCheck = filter === 20 && groupMode === "time";
     get("checklist").innerHTML = (event ? [filter] : keys)
       .map((k) => {
-        const part = list.filter((i) => event || (firstCheck && earlyCheck(i) ? k === 20 : by(data[i], groupMode) === k));
+        const part = list.filter((i) => event || by(data[i], groupMode) === k);
         if (!part.length) return "";
         return (
           "<section><h4>" +
@@ -662,7 +647,7 @@ const Maintenance = (() => {
           part
             .map(
               (i) =>
-                `<button data-point="${i}" class="${current === i ? "active" : ""}"><b>${String(i + 1).padStart(2, "0")}</b><span>${fields(i)[0]}<small>${groupMode === "area" || (!event && earlyCheck(i)) ? timing(i) : t(areas[data[i][1]])}</small></span><i>${results.has(i) ? (results.get(i) ? "✓" : "!") : ""}</i></button>`,
+                `<button data-point="${i}" class="${current === i ? "active" : ""}"><b>${String(i + 1).padStart(2, "0")}</b><span>${fields(i)[0]}<small>${groupMode === "area" || (!event && i === pinCheck) ? timing(i) : t(areas[data[i][1]])}</small></span><i>${results.has(i) ? (results.get(i) ? "✓" : "!") : ""}</i></button>`,
             )
             .join("") +
           "</section>"
@@ -859,5 +844,9 @@ const Maintenance = (() => {
       focus(true);
     }
   });
-  return { start, exit, title, checks: () => all.map(i => [timing(i), ...fields(i)]) };
+  return { start, exit, title, checks: () => [
+    [when(20), title(), initialNote()],
+    [when(0), title(), impactNote()],
+    ...all.map(i => [timing(i), ...fields(i)]),
+  ] };
 })();

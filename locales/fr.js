@@ -1,4 +1,13 @@
 ManualLanguages.register("fr", "Français", {
+  "Erstkontrolle nach 20 Flügen": "Premier contrôle après 20 vols",
+  "Nach Crash, Schlag oder Neuaufbau": "Après un crash, un choc ou un remontage",
+  "Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.": "Après les 20 premiers vols, contrôlez une fois l’ensemble de l’hélicoptère. Recherchez les vis desserrées, les mauvais réglages, le jeu et toute usure inhabituelle.",
+  "Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli, insbesondere alle Kugelpfannen. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.": "Après un crash, un choc ou un remontage, contrôlez tout l’hélicoptère avant le prochain vol, en particulier toutes les chapes. Cette liste ne remplace pas une inspection complète après un crash. Effacez les anciens résultats avec « Nouveau contrôle ».",
+  "Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.": "La liste indique tous les contrôles dus à ce nombre de vols. Les contrôles précédents ne sont pas enregistrés.",
+  "Drehe das Hauptzahnrad von Hand eine volle Umdrehung. Halte die Finger vom Zahneingriff fern. Kontrolliere besonders die Kunststoffzähne.": "Faites tourner la couronne principale à la main sur un tour complet. Gardez les doigts à l’écart de l’engrènement. Examinez surtout les dents en plastique.",
+  "Prüfe die Rollen auch bei jedem Ausbau. Drehe die frei zugänglichen Rollen von Hand. Prüfe Feder, Spannarm und Befestigungen. Für die Sichtkontrolle nichts zerlegen.": "Contrôlez aussi les galets à chaque démontage. Faites tourner à la main les galets accessibles. Vérifiez le ressort, le bras et les fixations. Ne démontez rien pour le contrôle visuel.",
+  "Prüfe den Zustand der Dämpfer. Bei ungewohntem Schwingen schon früher kontrollieren.": "Vérifiez l’état des amortisseurs. En cas d’oscillations inhabituelles, contrôlez-les plus tôt.",
+  "Prüfe den Heckhebel auf Spiel und kontrolliere den festen Sitz der oberen und unteren M2,5-Schraube am Drehpunkt. Lass beide Schrauben zur Kontrolle eingebaut.": "Vérifiez le jeu du renvoi de commande de l’anticouple et le serrage des deux vis M2,5 du pivot, en haut et en bas. Laissez les vis en place pendant le contrôle.",
   "Ersten Mitnehmer montieren": "Monter le premier entraîneur",
   "Zweiten Mitnehmer montieren": "Monter le deuxième entraîneur",
   "Schraube A durchstecken": "Passer la vis A",

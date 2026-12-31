@@ -27,8 +27,8 @@ with sync_playwright() as pw:
     page.click("#next")
     page.wait_for_selector("#cadSpot canvas")
     checks = page.locator("#picker option")
-    assert checks.count() == 36
-    for i in range(36):
+    assert checks.count() == 37
+    for i in range(37):
         page.select_option("#picker", str(i))
         assert page.inner_text("#how") and page.inner_text("#warn")
         # The controller must also survive switching from an isolated cable to a ghosted view.
@@ -57,27 +57,40 @@ with sync_playwright() as pw:
         if i == 5:
             for route in range(10):
                 page.select_option("#tourCable", str(route))
-    for number, count in [(1,3), (20,12), (40,11), (50,7), (100,23), (120,11), (200,24)]:
+    daily = {2, 3, 6}
+    initial = set(range(37)) - set(range(27, 33))
+    every50 = {0, 1, 4, 5, *range(9, 17), *range(33, 37)}
+    every100 = {*range(17, 24), 26}
+    for number in [1, 20, 40, 50, 60, 70, 100, 120, 150, 200, 201, 250, 300, 400]:
         page.fill("#flights", str(number))
         page.click("#due")
-        assert checks.count() == count, (number, checks.count())
-        assert ("Madenschraube B" in checks.all_inner_texts()[-1]) == (number in (20,100,200))
+        expected = initial.copy() if number == 20 else daily.copy()
+        if number % 50 == 0:
+            expected.update(every50)
+        if number % 100 == 0:
+            expected.update(every100)
+        if number % 200 == 0:
+            expected.add(24)
+        assert {int(v) for v in checks.evaluate_all("opts => opts.map(o => o.value)")} == expected, number
+        assert page.locator("#checklist [data-point]").count() == len(expected)
     page.click("#byTime")
     for event, expected in [(-1, {4,6,7,8,25}), (-2, {8}), (1, {2,3,6})]:
         page.click(f'[data-filter="{event}"]')
         assert {int(x.get_attribute("value")) for x in checks.all()} == expected
     page.click('[data-filter="20"]')
-    assert 5 not in {int(x.get_attribute("value")) for x in checks.all()}
-    assert {0,1,4,9}.issubset(int(x.get_attribute("value")) for x in checks.all())
+    assert initial == {int(x.get_attribute("value")) for x in checks.all()}
+    assert "Erstkontrolle" in page.inner_text("#counter")
     page.click('[data-point="26"]')
     assert "Querstift" in page.inner_text("#how")
     page.click('[data-filter="50"]')
+    assert every50 == {int(x.get_attribute("value")) for x in checks.all()}
     page.select_option("#picker","5")
     assert "Antennen" in page.inner_text("#how")
     page.click('[data-filter="0"]')
     assert "Akkuführungen" in " ".join(checks.all_inner_texts())
     assert "alle Kugelpfannen" in page.inner_text("#explain")
-    assert {14,18,*range(27,36)}.issubset(int(x.get_attribute("value")) for x in checks.all())
+    assert checks.count() == 37
+    assert "Neuaufbau" in page.inner_text("#explain")
     page.select_option("#picker","14")
     assert "Nach Crash" in page.text_content("#counter")
     page.click("#fail")

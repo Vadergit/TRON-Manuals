@@ -1,4 +1,13 @@
 ManualLanguages.register("it", "Italiano", {
+  "Erstkontrolle nach 20 Flügen": "Primo controllo dopo 20 voli",
+  "Nach Crash, Schlag oder Neuaufbau": "Dopo un incidente, un urto o un rimontaggio",
+  "Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.": "Dopo i primi 20 voli esegui un controllo completo dell’elicottero. Verifica in particolare se ci sono viti allentate, regolazioni errate, giochi o usura anomala.",
+  "Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli, insbesondere alle Kugelpfannen. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.": "Dopo un incidente, un urto o un rimontaggio controlla tutto l’elicottero prima del prossimo volo, in particolare tutti gli uniball. La lista non sostituisce l’ispezione completa dopo un incidente. Cancella i risultati precedenti con « Nuovo controllo ».",
+  "Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.": "L’elenco mostra tutti i controlli previsti per questo numero di voli. I controlli precedenti non vengono salvati.",
+  "Drehe das Hauptzahnrad von Hand eine volle Umdrehung. Halte die Finger vom Zahneingriff fern. Kontrolliere besonders die Kunststoffzähne.": "Fai compiere a mano un giro completo alla corona principale. Tieni le dita lontane dal punto di ingranamento. Controlla soprattutto i denti in plastica.",
+  "Prüfe die Rollen auch bei jedem Ausbau. Drehe die frei zugänglichen Rollen von Hand. Prüfe Feder, Spannarm und Befestigungen. Für die Sichtkontrolle nichts zerlegen.": "Controlla i rulli anche a ogni smontaggio. Ruota a mano quelli accessibili. Verifica la molla, il braccio e i fissaggi. Per il controllo visivo non smontare nulla.",
+  "Prüfe den Zustand der Dämpfer. Bei ungewohntem Schwingen schon früher kontrollieren.": "Verifica le condizioni degli smorzatori. In caso di oscillazioni insolite anticipa il controllo.",
+  "Prüfe den Heckhebel auf Spiel und kontrolliere den festen Sitz der oberen und unteren M2,5-Schraube am Drehpunkt. Lass beide Schrauben zur Kontrolle eingebaut.": "Verifica il gioco della leva di coda e il serraggio delle viti M2,5 superiore e inferiore del perno. Lascia entrambe le viti in sede durante il controllo.",
   "Ersten Mitnehmer montieren": "Montare il primo trascinatore",
   "Zweiten Mitnehmer montieren": "Montare il secondo trascinatore",
   "Schraube A durchstecken": "Infilare la vite A",
