@@ -607,6 +607,7 @@ const Maintenance = (() => {
       : hardware && zoneIndex ? t(zones[zoneIndex][4]) : how;
     for (const button of get("tourZone").children)
       button.setAttribute("aria-pressed", Number(button.dataset.zone) === zoneIndex);
+    get("runout").disabled = !mounted;
     get("runout").hidden = page !== 9 || data[current][3] !== "368";
     get("runout").textContent = "▶  " + SpindleDemo.label();
     get("guideDetail").hidden = !hardware || zoneIndex !== 3;
@@ -825,6 +826,7 @@ const Maintenance = (() => {
       Viewer.classic(false);
       Viewer.open(completeModel);
       mounted = true;
+      get("runout").disabled = false;
       focus();
     }
     mount();

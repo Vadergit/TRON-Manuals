@@ -608,7 +608,9 @@ body.inTour main > :is(.desk, .links, #parts, #measurements, footer) {
   cursor: pointer;
 }
 #spindleDemo .sdHead button { width: 44px; font-size: 26px }
-#spindleDemo svg {
+#spindleDemo canvas {
+  aspect-ratio: 2 / 1;
+  height: auto;
   display: block;
   width: 100%;
   background: linear-gradient(#95c8ff12 1px,transparent 1px) center / 20px 20px,
