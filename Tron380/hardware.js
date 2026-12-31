@@ -428,21 +428,29 @@ function fittings(T, scene, pieces, latch, driveCAD) {
   const routes = [],
     flexible = [];
   // The lead ends stay threaded under the tray. Offset only the upper bends.
-  function followEsc(mesh, weight) {
+  function followEsc(mesh, weight, atMotor = false) {
     const pos = mesh.geometry.attributes.position;
     const home = pos.array.slice(),
       gain = new Float32Array(pos.count);
     for (let i = 0; i < pos.count; i++) gain[i] = weight(i, pos);
     mesh.frustumCulled = false;
-    flexible.push({ pos, home, gain });
-  }
-  let lastLift = 0;
-  function liftEsc(dy) {
-    if (dy === lastLift) return;
-    lastLift = dy;
-    for (const { pos, home, gain } of flexible) {
+    const slide = atMotor ? new Float32Array(pos.count) : null;
+    if (slide) {
       for (let i = 0; i < pos.count; i++)
+        slide[i] = T.MathUtils.smoothstep(pos.getX(i), -71, -68.5);
+    }
+    flexible.push({ pos, home, gain, slide });
+  }
+  let lastLift = 0, lastSlide = 0;
+  function liftEsc(dy, dx) {
+    if (dy === lastLift && dx === lastSlide) return;
+    lastSlide = dx;
+    lastLift = dy;
+    for (const { pos, home, gain, slide } of flexible) {
+      for (let i = 0; i < pos.count; i++) {
         pos.setY(i, home[i * 3 + 1] + gain[i] * dy);
+        if (slide) pos.setX(i, home[i * 3] + slide[i] * dx);
+      }
       pos.needsUpdate = true;
     }
   }
@@ -463,7 +471,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
       followEsc(m, (i, p) => {
         const v = Math.floor(i / 11) / m.geometry.parameters.tubularSegments;
         return 1 - T.MathUtils.smoothstep(v, 0.08, 0.28);
-      });
+      }, true);
     if (g.name === "42")
       followEsc(m, (i, p) => 1 - T.MathUtils.smoothstep(p.getX(i), -125, -76));
     routes.push({
@@ -514,10 +522,12 @@ function fittings(T, scene, pieces, latch, driveCAD) {
         [-82, -54.8, z],
         [-73, -51.8, z],
         [-70.7, -48, z],
-        [-70.2, -40, z],
-        [-68.7, -36.7, z],
-        [-67.3, -36.2, z],
-        [-65, -36.2, z],
+        // Turn into the offset side window in the stationary motor base.
+        [-70.7, -40, z - 0.8],
+        [-70.5, -35.4, z - 2.4],
+        [-69.6, -33.1, z - 3.2],
+        [-67.7, -32.1, z - 3.4],
+        [-63.5, -32.1, z - 3.4],
       ],
       1.38,
       0xe76507,
@@ -1028,7 +1038,6 @@ function fittings(T, scene, pieces, latch, driveCAD) {
     escStrap.position.set(-111, -34, 0);
     web.color.set(n === 53 && step >= 1 && step < 1.92 ? 0xee641a : 0x1e2935);
     power.position.y = lift;
-    liftEsc(lift);
     // Fit the pinion from the free shaft end above the plate, then lower
     // the shaft into the counterbearing. Collar and gear move together.
     const fitting = n === 36 && !proof;
@@ -1053,6 +1062,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
         .copy(pieces.get(28).position)
         .sub(pieces.get(28).userData.origin);
     if (n === 1 && model.service) motor.position.x = 1.6;
+    liftEsc(lift, motor.position.x);
     fbl.visible = (all || wire || installed) && (!sel || wire || sel === 34);
     motor.visible =
       (seated || (n >= 36 && pieces.get(28).visible)) &&

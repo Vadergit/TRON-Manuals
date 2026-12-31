@@ -351,7 +351,6 @@ function batchPanel(k) {
   el("taskBody").scrollTop = 0;
 }
 function complete() {
-  if (requireTail()) return;
   if (page.optional && step + 1 >= page.phases.length) return go(p);
   if (page.repair) {
     go(page.source);
@@ -366,7 +365,8 @@ function complete() {
     else single(step + 1);
     return;
   }
-  if (!state.done.includes(p)) mark();
+  // Preview navigation never confirms a servo choice.
+  if (!state.done.includes(p) && (p !== 40 || tailChosen())) mark();
   if (p === 60) go("60-preflight");
   else jump(1);
 }
@@ -1343,7 +1343,8 @@ window.addEventListener("keydown", (e) => {
     findStep();
     return;
   }
-  if ($("dialog[open]") || e.target.isContentEditable || e.target.matches("input:not(#seek),select,textarea")) return;
+  if ($("dialog[open]") || e.target.isContentEditable || e.target.matches("input:not(#seek):not(#autoplay),select,textarea")) return;
+  if (e.target === el("autoplay") && e.code === "Space") return;
   if (e.code === "Space" && !el("time").hidden && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
     e.preventDefault();
     if (ready && !e.repeat) play();
