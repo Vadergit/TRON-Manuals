@@ -78,6 +78,9 @@ with sync_playwright() as pw:
             for j,t in enumerate(times):
                 raw=p.evaluate("([t,w,h])=>{if(t!=null)locate(t);return Viewer.capture(w,h)}",[t,w,h])
                 (work/f"{lang}-{n}-{j}.png").write_bytes(base64.b64decode(raw.split(",")[1]))
+            if n in (14,16) and lang == "de":
+                raw=p.evaluate("()=>{locate(1);return Viewer.capture(860,740)}")
+                (work/f"{n}-1.png").write_bytes(base64.b64decode(raw.split(",")[1]))
         p.evaluate('()=>{state.tail=174;history.replaceState(null,"","#41");render();locate(1)}')
         raw=p.evaluate("Viewer.capture(850,565)")
         (work/f"{lang}-41-micro.png").write_bytes(base64.b64decode(raw.split(",")[1]))
