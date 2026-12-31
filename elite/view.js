@@ -951,12 +951,6 @@ const Viewer = (() => {
   function linkageDimension() {
     const overlay = host.querySelector(".rodSize");
     if (!overlay) return;
-    if (driverShimStep && !driverSpacerId) {
-      for (const id of [432,435]) {
-        const shim = pieces.get(id);
-        if (shim?.userData.reveal) shim.userData.reveal.visible = false;
-      }
-    }
     overlay.hidden = !!highlightIds.size || !!selection;
     if (overlay.hidden) return;
     const w = host.clientWidth,
@@ -1166,7 +1160,7 @@ const Viewer = (() => {
       mode === "armLock" ||
       mode === "z22" ||
       tensionSetup ||
-      driverShimStep ||
+      driverSpacerId ||
       thrustRaces[mode] ||
       mode === "tailRod" ||
       mode === "servoBalls" ||
@@ -1192,73 +1186,27 @@ const Viewer = (() => {
         ctx.fillStyle = "white";
         ctx.fillText(text, x, y);
       }
-      if (driverShimStep) {
-        // Project the recessed CAD shim onto the view without moving any hardware.
-        const second = plan?.driver?.side === -1;
-        const shim = pieces.get(driverSpacerId ?? (second ? 435 : 432));
-        const u = driverSpacerId ? progress : (progress - .25) * 4;
-        const fade = ease((u - (driverSpacerId ? 0 : .16)) / .12) * (1 - ease((u - .74) / .18));
-        const label = tr(driverSpacerId ? "Distanzhülse B bleibt am Hebel" : "Distanzscheibe nicht verlieren");
+      if (driverSpacerId) {
+        const shim = pieces.get(driverSpacerId);
+        const fade = ease(progress / .12) * (1 - ease((progress - .74) / .18));
+        const label = tr("Distanzhülse B bleibt am Hebel");
         overlay.removeAttribute("aria-label");
         if (!shim || !fade) return;
-        if (driverSpacerId) {
-          // Point to the lower edge of the actual sleeve, without covering its face.
-          const box = new T.Box3().setFromObject(shim);
-          const edge = box.getCenter(new V());
-          edge.y = box.min.y;
-          const [x,y] = screen(edge);
-          if (x < 0 || x > w || y < 0 || y > h) return;
-          overlay.setAttribute("aria-label",label);
-          const tx = w*.74, ty = h*.79, color = "#006782";
-          ctx.save();
-          ctx.globalAlpha = fade;
-          ctx.beginPath();
-          ctx.moveTo(x,y);
-          ctx.lineTo(tx,ty);
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          tag(tx,ty,label,color);
-          ctx.restore();
-          return;
-        }
-        if (!shim.userData.reveal) {
-          const ghost = new T.Mesh(shim.geometry, materials.shimReveal ??= new T.MeshBasicMaterial({
-            color:0x00bed4, transparent:true, depthWrite:false, depthTest:false,
-          }));
-          ghost.renderOrder = 50;
-          shim.add(ghost);
-          shim.userData.reveal = ghost;
-        }
-        const ghost = shim.userData.reveal;
-        ghost.visible = true;
-        ghost.material.opacity = .88 * fade;
-        const center = new T.Box3().setFromObject(shim).getCenter(new V());
-        const [x,y] = screen(center.clone());
+        // Point to the lower edge of the actual sleeve, without covering its face.
+        const box = new T.Box3().setFromObject(shim);
+        const edge = box.getCenter(new V());
+        edge.y = box.min.y;
+        const [x,y] = screen(edge);
         if (x < 0 || x > w || y < 0 || y > h) return;
         overlay.setAttribute("aria-label",label);
-        const tx = Math.max(w*.28,Math.min(w*.72,x+w*.18));
-        // Keep the shim callout below the magnified Loctite view.
-        const ty = Math.min(h-22, y+h*.28);
-        const color = "#006782";
+        const tx = w*.74, ty = h*.79, color = "#006782";
         ctx.save();
         ctx.globalAlpha = fade;
-        // A pulsing outline identifies the hidden washer in both camera positions.
         ctx.beginPath();
-        const radius = 3.7 + .5 * Math.sin(4*Math.PI*u);
-        for (let i=0; i<=64; i++) {
-          const a = i*Math.PI/32;
-          const [px,py] = screen(center.clone().add(new V(0,radius*Math.cos(a),radius*Math.sin(a))));
-          if (i) ctx.lineTo(px,py); else ctx.moveTo(px,py);
-        }
-        ctx.closePath();
-        ctx.moveTo(...screen(center.clone().add(new V(0,-radius,0))));
+        ctx.moveTo(x,y);
         ctx.lineTo(tx,ty);
-        ctx.strokeStyle = "white";
-        ctx.lineWidth = 5;
-        ctx.stroke();
         ctx.strokeStyle = color;
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2;
         ctx.stroke();
         tag(tx,ty,label,color);
         ctx.restore();
@@ -2054,7 +2002,7 @@ const Viewer = (() => {
         "tailGrip",
         "tailRod",
         "tailBracket",
-        "pitchFit",
+        "pitchFit", "swashFit",
         "tailFit",
         "boomGuide",
       ].includes(mode)
@@ -2221,6 +2169,10 @@ const Viewer = (() => {
             ...new V(...initial).lerp(centre, k).toArray(),
             span + (65 - span) * k,
           ];
+        }
+        if (mode === "swashFit") {
+          const k = ease(progress / .42);
+          frame = [20, -28 + 73 * k, 0, 337 - 233 * k];
         }
         if (mode === "pitchFit") {
           const k = ease((progress - 0.31) / 0.34);
@@ -2484,7 +2436,7 @@ const Viewer = (() => {
     if (guide && highlightIds.size) guide.visible = false;
     // Capture detail cameras before the main pass restores the full viewport.
     const beltOverview = mode === "beltCheck51" && progress*3 < 1.15;
-    if (beltOverview || driverShimStep) linkageDimension();
+    if (beltOverview || driverSpacerId) linkageDimension();
     if (classic) {
       ink ??= createInk(T, renderer);
       ink.render(
@@ -2517,7 +2469,7 @@ const Viewer = (() => {
       const besideLens = lens && !lens.hidden && parseFloat(lens.style.left) < 20;
       repeatBadge.style.left = besideLens ? (parseFloat(lens.style.width) + 19) + "px" : "";
     }
-    if (!beltOverview && !driverShimStep && host.querySelector(".rodSize")) linkageDimension();
+    if (!beltOverview && !driverSpacerId && host.querySelector(".rodSize")) linkageDimension();
     if (guide) guide.visible = guideShown;
     for (const [o, m] of changed) o.material = m;
     inspection?.hooks.project(project);
@@ -3226,6 +3178,26 @@ const Viewer = (() => {
   function leverTravel(t) {
     const a = leverAngle(t);
     return 0.75 * (1 - Math.cos(a)) + 20.99 * Math.sin(a);
+  }
+  // Open each rigid link around its own screw D. Keep the sockets clear
+  // until the swashplate balls have reached their installed height.
+  function positionSwashDrivers(t) {
+    const opening = ease((t - .36) / .18);
+    const closing = ease((t - .76) / .2);
+    const axis = new V(1, 0, 0);
+    for (const [pivotId, arm, side] of [[430, 424, 1], [447, 441, -1]]) {
+      const pivot = pieces.get(pivotId).userData.home;
+      const angle = -side * .265 * (opening - closing);
+      for (let id = arm; id <= arm + 2; id++) {
+        const o = pieces.get(id);
+        o.position.copy(o.userData.home).sub(pivot).applyAxisAngle(axis, angle).add(pivot);
+        o.quaternion.copy(o.userData.q);
+        o.rotateOnWorldAxis(axis, angle);
+        const moving = (opening > 0 && opening < 1) || (closing > 0 && closing < 1);
+        o.userData.normal = mat(moving ? -1 : o.userData.type);
+        o.material = selection === o ? mat(-2) : o.userData.normal;
+      }
+    }
   }
   function positionPitchDriver(t) {
     // Turn both sockets towards the free ends of their ball studs.
@@ -4406,6 +4378,7 @@ const Viewer = (() => {
     }
     const points = [];
     if (mode === "pitchFit") positionPitchDriver(t);
+    if (mode === "swashFit") positionSwashDrivers(t);
     for (const track of tracks) {
       const { object, axis, gap, rotation, slot, count } = track;
       // Look straight through both bores, then pivot off-axis before insertion.
@@ -4466,6 +4439,13 @@ const Viewer = (() => {
       // Slow the final turns. The recessed spring travels only while in
       // contact with the screw. The starting recess is illustrative.
       let remaining = 1 - ease(f);
+      if (mode === "swashFit") {
+        // Pause 18 mm below the balls while the links swing out.
+        const approach = ease(t / .42), seat = ease((t - .54) / .20);
+        remaining = ((gap - 18) * (1 - approach) + 18 * (1 - seat)) / gap;
+        object.userData.normal = mat(t < .36 || (t >= .54 && t < .74) ? -1 : object.userData.type);
+        object.material = selection === object ? mat(-2) : object.userData.normal;
+      }
       if (adjusting && t >= 0.84) {
         // Spend the second half of insertion on the short final travel.
         remaining =
@@ -4674,7 +4654,7 @@ const Viewer = (() => {
   const driverSlack = 0.25; // Small visual clearance before final tightening.
   const driverEngagement = 10.7;
   let swashWarning = false;
-  let driverShimStep = false, driverSpacerId = null;
+  let driverSpacerId = null;
   function open(row) {
     const wiringIndex =
       +row[0] === 54 && row[2]
@@ -4745,8 +4725,7 @@ const Viewer = (() => {
     selection = null;
     tracks = [];
     driverSpacerId = active === "430" ? 423 : active === "447" ? 440 : null;
-    driverShimStep = !!driverSpacerId || !!sequence(row)?.driver;
-    mode = active === "524-545" ? "pitchFit" : path;
+    mode = active === "450-469" ? "swashFit" : active === "524-545" ? "pitchFit" : path;
     stageView = null;
     plan = sequence(row);
     if (feedBelt) feedBelt.visible = false;
@@ -4765,7 +4744,7 @@ const Viewer = (() => {
       capTool.place(1,110.1,9);
     }
     detailTarget =
-      mode === "pitchFit"
+      mode === "swashFit" ? [20, -28, 0, 337] : mode === "pitchFit"
         ? [63, -73.75, 958.5, 48]
         : plan?.focus ||
           (+page === 51
@@ -4808,7 +4787,7 @@ const Viewer = (() => {
       tensionSetup ||
       wiringView?.overview ||
       plan?.links ||
-      driverShimStep ||
+      driverSpacerId ||
       thrustRaces[mode] ||
       mode === "tailRod" ||
       mode === "servoBalls" ||
@@ -5068,6 +5047,7 @@ const Viewer = (() => {
     if (pg === 1 || pg === 59 || pg === 3) base = [-1.41, 0.18];
     if (pg === 26 && screw) base = [-1.06, 0.25];
     if (pg === 53) base = active === "494 495" ? [Math.PI - 0.25, 0.43] : [0.61, 0.48];
+    if (mode === "swashFit") base = [1.34, .12];
     if (mode === "pitchFit") base = [0.54, -0.24];
     if (prep) base = [1.38, 0.15];
     if (tail) base = active === "562" ? [0, 0] : [-1.02, 0.67];
@@ -5137,7 +5117,7 @@ const Viewer = (() => {
       width = w;
       height = w * 0.65;
     }
-    if (plan?.focus || mode === "pitchFit") {
+    if (plan?.focus || mode === "pitchFit" || mode === "swashFit") {
       frameFocus(true);
       document.querySelector("#detail").setAttribute("aria-pressed", "true");
     }

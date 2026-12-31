@@ -123,7 +123,8 @@ function gripCapSequence(remove) {
 function fitDriver(second) {
   const screw = second ? 448 : 433, shim = second ? 435 : 432;
   const side = second ? -1 : 1;
-  const group = second ? "434-448" : "419-433";
+  // Washer B (431/434) stays against the hub. Only C rides on the screw.
+  const group = second ? "435-448" : "419-430 432 433";
   return {
     driver: { screw, shim, side },
     view: [second ? .48 : .48 - Math.PI, -.18],

@@ -151,7 +151,7 @@ ManualLanguages.register("zh", "简体中文", {
   "Achtung! Schraube B nur leicht anziehen!": "注意！螺钉 B 只能轻轻拧紧！",
   "Zu festes Anziehen beschädigt das Lager. Mit Loctite 243 sichern.": "拧得过紧会损坏轴承。请用 Loctite 243 锁固。",
   "Sichere das Gewinde der Schraube B (M3 × 10 mm) mit Loctite 243. Ziehe sie mit viel Fingerspitzengefühl nur leicht an. Wenn du die Schraube überziehst, kannst du das Lager beschädigen.": "在螺钉 B（M3 × 10 mm）的螺纹上涂 Loctite 243。小心轻轻拧紧，用力过大会损坏轴承。",
-  "Schiebe die vormontierte Taumelscheibe von unten auf die Hauptwelle. Prüfe die Ausrichtung der Kugelbolzen zu den Mitnehmern.": "从下方将预装的十字盘套上主轴。检查球头与随动臂的对齐情况。",
+  "Schiebe die Taumelscheibe von unten auf die Hauptwelle. Schwenke beide Anlenkarme leicht nach aussen, damit die Kugelköpfe an den Pfannen vorbeikommen. Richte die Pfannen auf die Kugelköpfe aus und drücke sie auf.": "从下方将十字盘套上主轴。将两侧连杆臂稍向外转，让球头通过。将球头扣对准球头并压入。",
   "Verbinde die Blatthalterarme mit dem Innenring der Taumelscheibe. Der Abstand zwischen den Kugelpfannen beträgt jeweils 28 mm. Die Nut kennzeichnet das Linksgewinde.": "将桨夹臂连接至十字盘内环。每根连杆的两个球头扣间距为 28 mm。凹槽标记左旋螺纹。",
   "Prüfe den Sitz der beiden Mitnehmerstifte und der beiden Lager B. Verwende Loctite nur an den markierten Gewinden.": "检查两个传动销和两个轴承 B 是否就位。仅在标记的螺纹上使用 Loctite。",
   "Kontrolliere die vormontierten Anlenkungen am Heckpitchschieber. Lass die Einheit zusammengebaut.": "检查尾变距滑套上预装的连杆。保持组件完整。",
