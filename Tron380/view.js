@@ -735,7 +735,10 @@ const Viewer = (() => {
     10:[[0,-.75,.36,39,60,0,98,61],[1,.21,.21,44,60,0,79,50],[1.31,.57,.16,61,60,0,46,32],[1.96,.19,.12,26,60,0,46,32],[2.42,.52,.26,45,60,0,84,54],[3.34,1.16,.18,43,60,0,82,52],[3.98,.12,.12,26,60,0,47,32]],
     9:[[0,.5,.28,28,60,0,164,76],[1.9,.1,.12,0,60,0,103,52]],
     12:[[0,-1.39,.35,19,60,19,52,40],[.29,-1.39,.35,19,60,19,52,40],[.82,-.97,.54,19,60,13,40,31],[1.41,-.97,.54,19,60,13,40,31],[1.7,.5,1.23,0,60,0,98,79],[4.9,.25,.85,0,60,0,115,83],[6,.16,.72,0,60,0,143,89]],
-    14:[[0,1.06,-.28,0,37,0,84,53],[.16,1.02,-.27,3,39,14,52,37],[.42,1.02,-.27,3,39,14,52,37],[.65,1.97,-.3,-3,39,-14,54,38],[.9,1.97,-.3,-3,39,-14,54,38],[1,1.66,-.34,0,37,0,61,44],[1.45,.74,-.25,2,39,10,71,47],[1.85,.74,-.25,2,39,6,57,43],[2,.89,.18,0,40,0,110,62]],
+    14:[[0,1.28,-.16,3,35,50,61,47],[.83,1.28,-.16,3,35,47,61,47],
+      [1.2,2.14,-.22,4,39,34,49,35],[1.9,2.14,-.22,4,39,34,49,35],
+      [2.27,1.78,-.24,0,37,0,113,61],[2.6,1.78,-.24,0,37,0,73,50],
+      [2.92,1.78,-.24,0,37,0,57,43],[3,1.78,-.24,0,37,0,72,48]],
     13:[[0,-.72,.28,-4,41,7,55,43],[3,-.68,.36,4,41,6,41,33],[4.5,-1,.32,-14,40,3,45,37],[7.6,-.72,.23,-14,35,3,44,40]],
     15:[[0,.57,.66,-6,21,2,103,92],[1.9,-.53,.72,-6,21,0,95,89],[3.6,-.48,.91,0,21,0,82,75],[4.3,.4,.65,31,22,0,96,69]],
     16:[[0,-.46,.3,0,-21,0,155,224],[.98,-.43,.24,0,46,0,116,82],[1.19,-1.574705,0,0,47,0,30,23],[1.42,-1.574705,0,0,47,0,30,23],[1.71,-2.18,.14,8,47,0,42,32],[1.99,-2.18,.14,8,47,0,42,32],[2.37,-1.03,.28,-3,47,0,47,35],[2.99,-1.03,.28,-3,47,0,47,35],[3.8,-.44,.33,0,47,0,98,74],[4.14,-.49,.13,0,-42,0,160,289],[4.88,-.41,.33,0,16,0,166,152],[5.48,-.57,.15,0,30,0,83,55],[6,-.57,.15,0,30,0,83,55],[9,.52,.18,0,41,0,97,85],[9.82,.25,.1,0,41,0,90,75],[10,-.45,.29,0,35,0,145,111]],
@@ -1206,11 +1209,10 @@ const Viewer = (() => {
   // Trace the two actual 0.15 mm washers, even when recessed behind the arms.
   function driverMarks(bg) {
     const u = current * model.phases.length;
-    if (u >= 1 || !directed || section || detailMode || selected !== null ||
+    if (u < 1 || u >= 2 || !directed || section || detailMode || selected !== null ||
         proofing || model.repair || touring) return bg;
-    const second = u >= .5;
-    const t = u * 2 - Number(second);
-    const pos = centre(second ? 222 : 189);
+    const t = u - 1;
+    const pos = centre(189);
     const w = bg ? bg.width : host.clientWidth, h = bg ? bg.height : host.clientHeight;
     if (!w || !h) return bg;
     const out = bg ? document.createElement("canvas") : armCanvas;
@@ -1235,7 +1237,7 @@ const Viewer = (() => {
     }
     ctx.beginPath();
     ring(2.75); ring(1.5);
-    ctx.fillStyle = "#00c8e4";
+    ctx.fillStyle = "rgba(0,200,228,.52)";
     ctx.fill("evenodd");
     const label = L("Passscheibe nicht verlieren|Do not lose the shim|勿遗失垫片|Non perdere il rasamento|Ne pas perdre la rondelle");
     out.setAttribute("aria-label", label);
@@ -2275,15 +2277,28 @@ const Viewer = (() => {
     }
     if (!model.repair && !model.service) articulate(model.number, t * n);
     if (model.number === 14 && !model.repair && !model.service && !proofing) {
-      // Move each complete driver with its washer still against its inner bearing.
+      // Build both mirrored units off the hub. The screw goes in from
+      // outside and the shim approaches the exposed tip from the inside.
+      const u = t * n, ease = T.MathUtils.smoothstep;
+      // Seated tip at −5.338 mm, hub face at +5.525 mm.
+      const driverDepth = 10.863;
+      const advance = (32 - driverDepth) * ease(u, 2.28, 2.61);
+      const thread = driverDepth * ease(u, 2.61, 2.94);
+      const offset = 32 - advance - thread;
       for (const [id, track] of motion) {
-        if (track.index !== 0) continue;
-        const side = track.delta.z < 0 ? 1 : 0;
-        const local = t * n * 2 - side;
         const part = pieces.get(id);
-        part.position.copy(part.userData.origin).addScaledVector(track.delta,
-          1 - T.MathUtils.smoothstep(local, .36, .94));
-        if (local < 0 || local >= 1) active.delete(id);
+        const shim = id === 189 || id === 222;
+        part.userData.pending = shim && u < 1;
+        const gap = id === 214 ? 22 * (1 - ease(u, .12, .88))
+          : shim ? -18 * (1 - ease(u, 1.22, 1.85)) : 0;
+        part.position.copy(part.userData.origin);
+        part.position.z += Math.sign(track.delta.z) * (offset + gap);
+        if (id === 214) {
+          part.quaternion.copy(part.userData.rest);
+          part.rotateOnWorldAxis(new V(0,0,1), -4 * Math.PI * thread / driverDepth);
+          if (u >= 2.28) active.add(id);
+        }
+        if (u >= 2.6 && id !== 214) active.delete(id);
       }
     }
     if (model.number === 13 && !model.optional && !model.repair) {

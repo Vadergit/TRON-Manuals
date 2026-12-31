@@ -184,7 +184,7 @@ def book(b, lang):
             if i==12:
                 body=body.replace('<img src="12-1.png">',f'<img src="{lang}-12-0.png"><img src="{lang}-12-1.png">')
             if i==14:
-                body=body.replace(image,panels(["",""],2,59))
+                body=body.replace(image,panels([1,2,3],3,42))
             if i==16:
                 body=body.replace('</section><h3>', '</section>'+panels([7,8,9],3,30)+'<h3>')
             if i==21:

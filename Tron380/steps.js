@@ -140,8 +140,8 @@ sheet(
   14,
   "Beide Mitnehmer ansetzen|Fit both drivers|安装两侧随动臂",
   "177-187 196-208 238 239 241 242",
-  "Z20 190 193 219-221 192 191 189 211-213,z20 222-226;S43 214",
-  "Je eine Passscheibe zwischen Hebel und Zentralstück halten. Beide Mitnehmer mit den Kugelpfannen nach unten ansetzen. Die M3 × 18 nur lose eindrehen. Erst nach dem Einbau von Hauptwelle und Querbolzen auf Seite 16 sichern.|Keep one shim between each arm and the hub. Fit both drivers with the sockets down. Start the M3 × 18 screws loosely. Secure them after fitting the main shaft and cross bolt on page 16.|每个随动臂与中央座之间各放一片垫片，球扣朝下。先松装 M3 × 18，待第16页装好主轴和横栓后再锁固。|Tenere un rasamento tra ciascun braccio e il mozzo. Posare i trascinatori con gli uniball in basso. Avvitare le M3 × 18 senza serrare. Bloccarle dopo aver montato albero e bullone trasversale a pagina 16.|Maintenir une rondelle entre chaque bras et le moyeu. Poser les entraîneurs, chapes vers le bas. Engager les M3 × 18 sans serrer. Les bloquer après la pose de l’arbre et du boulon transversal à la page 16.",
+  "Z54 214;Z14 189,z14 222;Z32 190 193 219-221 192 191 211-213,z32 223-226",
+  "Je eine M3 × 18 durch den Hebel stecken. Innen eine Passscheibe auf das herausstehende Gewinde schieben. Beide Einheiten mit den Kugelpfannen nach unten lose am Zentralstück anschrauben. Erst auf Seite 16 sichern.|Insert one M3 × 18 through each arm. Slide one shim onto the protruding thread on the inside. With the sockets down, screw both assemblies loosely into the hub. Secure on page 16.|每侧先将 M3 × 18 螺钉穿过随动臂，再从内侧套上薄垫片。球扣朝下，将两组松装到中心座，第16页再锁紧。|Inserire una M3 × 18 in ogni leva. Infilare un rasamento sul filetto sporgente interno. Avvitare i gruppi al mozzo senza serrare, con gli uniball in basso. Fissare a pagina 16.|Passer une M3 × 18 dans chaque bras. Enfiler une rondelle sur le filetage qui dépasse côté intérieur. Visser les ensembles sur le moyeu sans serrer, chapes vers le bas. Bloquer à la page 16.",
   "side",
 );
 sheet(
