@@ -4416,13 +4416,13 @@ const Viewer = (() => {
       if (nut) {
         // Seat the captive nut in its recess before bringing in the cross bolt.
         const cross = object.userData.id === 364;
-        const seat = (f - 0.16) / 0.2;
+        const seat = cross ? (f - .16) / .2 : (f - .31) / .13;
         const offset = axis.clone().multiplyScalar(-19 * (1 - ease(seat)));
         nut.position.copy(nut.userData.home).add(offset);
         nut.material =
-          selection === nut ? mat(-2) : mat(f < 0.36 ? -1 : nut.userData.type);
+          selection === nut ? mat(-2) : mat(seat < 1 ? -1 : nut.userData.type);
         line(points, nut, offset);
-        const start = cross ? 0.64 : 0.72;
+        const start = cross ? .64 : .76;
         f = Math.max(0, (f - start) / (1 - start));
       }
       f = dosing.timing(track, f, mode === "r" || track.relock);
@@ -4634,16 +4634,19 @@ const Viewer = (() => {
       }
       const frame = tracks[idx].detailFrame;
       if (tracks[0].object.userData.id === 470 && !manualFrame) {
-        // Start at the hex pocket (+Z), orbit while D is seated, then show the counterbore.
-        const orbit = ease((t - .39) / .26);
-        const pullBack = ease((t - .36) / .14) - ease((t - .55) / .15);
-        const finish = ease((t - .76) / .24);
+        // Establish both grips before approaching the empty nut pocket.
+        // Keep the hub centred during the orbit and stay wide for bolt insertion.
+        const approach = ease((t - .09) / .16);
+        const orbit = ease((t - .49) / .24);
+        const retreat = ease((t - .44) / .15);
+        const settle = ease((t - .63) / .12);
         const aspect = host.clientWidth / host.clientHeight;
-        az = -.57 - (Math.PI - 1.14) * orbit;
-        el = -.08 + .23 * pullBack;
-        target.set(20,73,12 - 29 * orbit + 5 * finish);
-        const span = 52 + 60 * pullBack + 22 * orbit - 22 * finish;
-        zoom = Math.max(height, width / aspect) / Math.max(span*.69, span/aspect);
+        az = -1.22 + .65 * approach - (Math.PI - 1.32) * orbit;
+        el = .21 - .29 * approach + .28 * retreat - .12 * settle;
+        target.set(20, 78 - 5 * approach + 5 * retreat - 5 * settle,
+          12 * (approach - retreat) - 17 * settle);
+        const span = 244 - 146 * approach + 146 * retreat - 100 * settle;
+        zoom = Math.max(height, width / aspect) / Math.max(span * .69, span / aspect);
       } else if (tracks[0].object.userData.id === 433 && !manualFrame) {
         // Keep both screws seated during the half orbit to the opposite driver.
         const approach = ease((2*t - .03) / (locateLead - .03));
