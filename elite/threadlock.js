@@ -145,7 +145,7 @@ function createThreadlock(
     [4.95, [51]],
   ])
     for (const type of types) radii.set(type, radius);
-  function setup(row, tracks, pieces) {
+  function setup(row, tracks, pieces, plan) {
     batches.clear();
     bolt.clear();
     const page = +row[0];

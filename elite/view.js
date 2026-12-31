@@ -4993,7 +4993,7 @@ const Viewer = (() => {
           });
         }
       });
-    dosing.setup(row, tracks, pieces);
+    dosing.setup(row, tracks, pieces, plan);
     for (const track of tracks) {
       if (!track.dose) continue;
       const temp = {
