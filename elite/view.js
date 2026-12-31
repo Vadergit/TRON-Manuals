@@ -3241,11 +3241,8 @@ const Viewer = (() => {
   }
   function positionTailFit(t, phase) {
     if (phase <= 1) {
-      // The two pulley flanges travel with the wheel. Only the thin shim is loose.
-      const flange = (materials.pulleyFlange ??= new T.MeshStandardMaterial({
-        color: 0x1756ae, metalness: .34, roughness: .46, side: T.DoubleSide,
-      }));
-      for (const id of [560, 561]) pieces.get(id).userData.normal = flange;
+      // Keep the pulley and both flanges orange. Only shim A is blue.
+      for (const id of [558, 560, 561]) pieces.get(id).userData.normal = mat(-1);
       pieces.get(559).userData.normal = (materials.pulleyShim ??=
         new T.MeshStandardMaterial({color: 0x008bea, metalness:.22, roughness:.45, side:T.DoubleSide}));
     }
