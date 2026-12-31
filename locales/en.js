@@ -1,4 +1,10 @@
 ManualLanguages.register("en", "English", {
+  "Setze die Querstrebe innen an der Bohrung für den vorderen Haubenhalter an.": "Position the brace inside at the front canopy mount hole.",
+  "Querstrebe am Haubenhalter": "Canopy mount brace",
+  "Gib Loctite 243 auf das Gewinde und verschraube das Distanzstück von aussen.": "Apply Loctite 243 to the thread and fasten the spacer from outside.",
+  "Distanzstück sichern": "Secure spacer",
+  "Setze das Distanzstück zwischen den beiden Querstreben der Reglerplatte an.": "Fit the spacer between the two ESC tray braces.",
+  "Scheibe aufschieben": "Slide on washer",
   "Obere Querstrebe": "Upper cross brace",
   "Setze die Querstrebe innen an der obersten Bohrung neben dem Nickservo an.": "Position the brace inside at the top hole next to the elevator servo.",
   "FBL-Platte einsetzen": "Position FBL tray",

@@ -171,8 +171,11 @@ const phaseData = {
   ],
   escFrame: [
     ["", "Reglerplatte"],
+    ["2 × M3 × 6 mm", "2 × M3 × 6 mm", "Loctite 243"],
+    ["", "Rahmendistanz"],
+    ["M3 × 6 mm", "M3 × 6 mm", "Loctite 243"],
+    ["", "Querstrebe am Haubenhalter"],
     ["M3 × 12 mm", "M3 × 12 mm", "Loctite 243"],
-    ["3 × M3 × 6 mm", "3 × M3 × 6 mm", "Loctite 243"],
   ],
   frontPost: [
     ["M3 × 12 mm", "M3 × 12 mm", "Loctite 243"],

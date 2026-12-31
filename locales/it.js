@@ -1,4 +1,10 @@
 ManualLanguages.register("it", "Italiano", {
+  "Setze die Querstrebe innen an der Bohrung für den vorderen Haubenhalter an.": "Posiziona la traversa all’interno in corrispondenza del foro del supporto anteriore della capottina.",
+  "Querstrebe am Haubenhalter": "Traversa della capottina",
+  "Gib Loctite 243 auf das Gewinde und verschraube das Distanzstück von aussen.": "Applica Loctite 243 sul filetto e fissa il distanziale dall’esterno.",
+  "Distanzstück sichern": "Fissa il distanziale",
+  "Setze das Distanzstück zwischen den beiden Querstreben der Reglerplatte an.": "Posiziona il distanziale tra le due traverse del vassoio ESC.",
+  "Scheibe aufschieben": "Infila la rondella",
   "Obere Querstrebe": "Traversa superiore",
   "Setze die Querstrebe innen an der obersten Bohrung neben dem Nickservo an.": "Posiziona la traversa all’interno sul foro più alto accanto al servo elevatore.",
   "FBL-Platte einsetzen": "Posiziona il vassoio FBL",

@@ -194,6 +194,7 @@ function createThreadlock(
           mesh.matrixAutoUpdate = false;
           mesh.matrix.multiplyMatrices(inverse, part.matrix);
           mesh.userData.doseId = object.userData.id;
+          if (track.washerId) mesh.userData.seat = mesh.matrix.clone();
           bolt.add(mesh);
         }
       }
@@ -279,7 +280,8 @@ function createThreadlock(
     const start = reverse ? 0.26 : 0,
       finish = reverse ? 0.68 : doseEnd;
     const phase = (u - start) / (finish - start);
-    if (phase > 0 && u < 0.9999) active.push({ track, phase });
+    if (track.fittingWasher) active.push({ track, phase: 0 });
+    else if (phase > 0 && u < 0.9999) active.push({ track, phase });
     if (u < start) return reverse ? 1 - u / start : 0;
     return insertion(u, finish);
   }
@@ -369,7 +371,7 @@ function createThreadlock(
     const { batch, index } = track.dose;
     const caption = document.createElement("span");
     badge.replaceChildren(caption);
-    caption.textContent =
+    caption.textContent = track.fittingWasher ? tr("Scheibe aufschieben") :
       (object.userData.type === 116 ? "" : "Loctite 243 · ") +
       (object.userData.type === 116
         ? tr("Nur ganz wenig · vorne")
@@ -424,6 +426,16 @@ function createThreadlock(
     for (const part of bolt.children) {
       part.visible = part.userData.doseId === object.userData.id;
       if (!part.visible) continue;
+      if (part.userData.seat) {
+        const at = distance => part.userData.seat.clone().setPosition(
+          new V().setFromMatrixPosition(part.userData.seat).addScaledVector(local, -distance));
+        part.matrix.copy(at(track.washerTravel));
+        part.matrixWorldNeedsUpdate = true;
+        part.material = mat(track.fittingWasher ? -1 : 61);
+        // Keep the framing steady as the washer slides up the shank.
+        const start = at(Math.abs(object.geometry.boundingBox.min.z) + 7);
+        bounds.union(part.geometry.boundingBox.clone().applyMatrix4(view.clone().multiply(start)));
+      }
       bounds.union(part.geometry.boundingBox.clone().applyMatrix4(view.clone().multiply(part.matrix)));
     }
     const mid = bounds.getCenter(new V());

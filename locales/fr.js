@@ -1,4 +1,10 @@
 ManualLanguages.register("fr", "Français", {
+  "Setze die Querstrebe innen an der Bohrung für den vorderen Haubenhalter an.": "Positionne la traverse à l’intérieur au niveau du trou du support avant de bulle.",
+  "Querstrebe am Haubenhalter": "Traverse du support de bulle",
+  "Gib Loctite 243 auf das Gewinde und verschraube das Distanzstück von aussen.": "Applique du Loctite 243 sur le filetage et visse l’entretoise depuis l’extérieur.",
+  "Distanzstück sichern": "Fixer l’entretoise",
+  "Setze das Distanzstück zwischen den beiden Querstreben der Reglerplatte an.": "Place l’entretoise entre les deux traverses de la platine du contrôleur.",
+  "Scheibe aufschieben": "Enfiler la rondelle",
   "Obere Querstrebe": "Traverse supérieure",
   "Setze die Querstrebe innen an der obersten Bohrung neben dem Nickservo an.": "Place la traverse à l’intérieur au niveau du trou supérieur près du servo de profondeur.",
   "FBL-Platte einsetzen": "Poser la platine FBL",

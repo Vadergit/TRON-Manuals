@@ -1,4 +1,10 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Setze die Querstrebe innen an der Bohrung für den vorderen Haubenhalter an.": "将横撑放在前头罩支架安装孔的内侧。",
+  "Querstrebe am Haubenhalter": "头罩支架横撑",
+  "Gib Loctite 243 auf das Gewinde und verschraube das Distanzstück von aussen.": "在螺纹上涂 Loctite 243，从外侧固定隔柱。",
+  "Distanzstück sichern": "固定隔柱",
+  "Setze das Distanzstück zwischen den beiden Querstreben der Reglerplatte an.": "将隔柱安装在电调托盘的两根横撑之间。",
+  "Scheibe aufschieben": "套上垫圈",
   "Obere Querstrebe": "上横撑",
   "Setze die Querstrebe innen an der obersten Bohrung neben dem Nickservo an.": "将横撑放在升降舵机旁最上方孔的内侧。",
   "FBL-Platte einsetzen": "安装 FBL 托盘",

@@ -1209,31 +1209,17 @@ const assemblies = {
     ],
   },
   escFrame: {
-    frontMount: [56, 57, 58], // holder, set screw, catch
-    view: [-0.92, 0.38],
+    guidedFrame: true, fixedFrame: true,
+    frontMount: [56, 57, 58],
+    view: [-.92, .38],
+    views: [[-.83,.42,-155,305],[-1.1,.31,-155,305],[-.85,.4,-162,280],[-1.09,.34,-162,280],[-.89,.38,-115,280],[-1.09,.32,-115,280]],
     stages: [
-      [
-        "Reglereinheit",
-        "Setze die montierte Reglerplatte mit den Querstreben innen an.",
-        {
-          "47-53": "x62",
-        },
-      ],
-      [
-        "Rahmendistanzen",
-        "Gib Loctite 243 auf das freie Gewinde der Madenschraube am vorderen Haubenhalter. Setze die Distanzstücke innen an und schraube den Halter von aussen in die Querstrebe.",
-        {
-          "54 55": "x48",
-          "56-58": "x-40",
-        },
-      ],
-      [
-        "Von aussen verschrauben",
-        "Setze die drei M3 × 6 mm von der Aussenseite ein.",
-        {
-          "59-61": "s52",
-        },
-      ],
+      ["Reglereinheit", "Setze die montierte Reglerplatte mit den Querstreben innen an.", {"47-53":"x62"}],
+      ["Reglerplatte befestigen", "Trage Loctite 243 auf das Gewinde auf und drehe die Schrauben einzeln ein.", {"59 60":"s52"}],
+      ["Rahmendistanz", "Setze das Distanzstück zwischen den beiden Querstreben der Reglerplatte an.", {54:"x48"}],
+      ["Distanzstück sichern", "Gib Loctite 243 auf das Gewinde und verschraube das Distanzstück von aussen.", {61:"s52"}],
+      ["Querstrebe am Haubenhalter", "Setze die Querstrebe innen an der Bohrung für den vorderen Haubenhalter an.", {55:"x48"}],
+      ["Haubenhalter vorne", "Gib Loctite 243 auf das freie Gewinde der Madenschraube. Schraube den Haubenhalter von aussen in die Querstrebe.", {"56-58":"x-40"}],
     ],
   },
   joinLeft: {
@@ -1335,7 +1321,7 @@ const assemblies = {
     guidedFrame: true, fixedFrame: true,
     view: [-1.01, .32],
     washers: {144:142,145:143,146:140,147:141,150:139,151:138},
-    views: [[-0.88, 0.45, 8, 288], [-1.1, 0.32, 8, 288], [-0.84, 0.45, -68, 288], [-1.01, 0.32, -56, 288], [-1.1, 0.32, -71, 288], [-1.1, 0.32, -32, 288], [-1.1, 0.32, -72, 288], [-0.86, 0.45, 0, 288], [-1.1, 0.32, 0, 288], [-1.04, -0.65, 44, 288]],
+    views: [[-0.88, 0.45, 8, 288], [-1.1, 0.32, 8, 288], [-0.84, 0.45, -68, 288], [-1.01, 0.32, -56, 288], [-1.1, 0.32, -71, 288], [-1.1, 0.32, -32, 288], [-1.1, 0.32, -72, 288], [-0.86, 0.45, 0, 288], [-1.1, 0.32, 0, 288], [-.85, -1.07, 44, 288]],
     stages: [
       ["Servorahmen einsetzen",
         "Setze die Baugruppe von innen an die Seitenplatte. Richte die Bohrungen aus.",

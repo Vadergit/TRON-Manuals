@@ -623,7 +623,7 @@ el("bladeRoot").onchange = () => {
 // Group boundaries follow the work on the bench. Keep absolute indices so
 // playback, search results and the printed phase links use the same addresses.
 const phaseBreaks = {
-  joinLeft: [3,5], driveFrame: [2,5,7], closeFrame: [3,7,9,12],
+  escFrame: [2,4], joinLeft: [3,5], driveFrame: [2,5,7], closeFrame: [3,7,9,12],
   capOut: [2,5], capFit: [3], driverOne: [4], driverTwo: [4], swash: [2],
   tail: [2], slider: [3,5], beltPusher: [3], tailIdler: [3], boomGuide: [2,6],
   tailRod: [3], elevator: [4], latch: [3], tailBracket: [2,6],
@@ -999,6 +999,7 @@ function seek(x, navigate = false) {
       hardwareText(tr(["Hauptzahnrad und Nabe", "Vorderes Riemenrad", "", "Hauptwelle"][index]));
     else if (row[4] === "springPreload" && index < 2) hardwareText("I · M4 × 12 mm · "+tr("Inbus 2,5 mm"));
     else if (seq.remove && seq.gripTool && index < 2) hardwareText("TR732-103 · Ø 2,5 mm");
+    else if (seq.guidedFrame && data?.[1] === label) hardwareText("");
     else hardwareText(fastener || data?.[1] || row[6], data?.[2], fastener || data?.[3]);
     el("next").textContent =
       optionalService(row) || index + 1 === seq.stages.length

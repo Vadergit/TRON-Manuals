@@ -4109,7 +4109,7 @@ const Viewer = (() => {
           u = (u - bearingLead) / (1 - bearingLead);
         const washer = pieces.get(plan.washers?.[o.userData.id]);
         let washerTravel = 0;
-        if ((mode === "motorFit" || mode === "escFrame") && kind === "s") {
+        if (mode === "motorFit" && kind === "s") {
           u = u * total - index;
           o.visible = slot <= phase && (!index || u >= 0) || highlightIds.has(o.userData.id);
         } else if (plan.guidedFrame) {
@@ -4118,10 +4118,13 @@ const Viewer = (() => {
           const lead = slot === 0 ? .23 : .16;
           u = (u - lead) / (1 - lead - (slot === count-1 ? .11 : .035));
           if (kind === "s") u = u * total - index;
-          o.visible = slot <= phase && (kind !== "s" || !index || u >= 0) || highlightIds.has(o.userData.id);
+          o.visible = (slot <= phase && (kind !== "s" || !index || u >= 0)) || highlightIds.has(o.userData.id);
           if (washer) {
             washer.visible = o.visible || highlightIds.has(washer.userData.id);
             washerTravel = (Math.abs(o.geometry.boundingBox.min.z) + 7) * (1 - ease(u / .3));
+            // Start the detail lens before the applicator arrives.
+            track.fittingWasher = u >= 0 && u <= .33;
+            track.washerTravel = washerTravel;
             u = (u - .33) / .67;
           }
         } else if (kind === "N") {
@@ -5043,15 +5046,16 @@ const Viewer = (() => {
         axis[step[0]] = Math.sign(distance);
         gap = Math.abs(distance);
       }
+      const serial = active === "154-158" || active === "99 100";
       tracks.push({
         object: o,
         axis,
         gap,
         rotation: screw && path !== "inspect",
         relock: +page === 52 && [489, 490].includes(id),
-        serial: active === "154-158" || active === "99 100",
-        slot: screw || active === "154-158" || active === "99 100" ? selected.indexOf(id) : 0,
-        count: screw || active === "154-158" || active === "99 100" ? selected.length : 1,
+        serial,
+        slot: screw || serial ? selected.indexOf(id) : 0,
+        count: screw || serial ? selected.length : 1,
       });
     }
     // Keep the seated loop for the remaining page 52 operations.
@@ -5736,7 +5740,6 @@ const Viewer = (() => {
     stageDuration: () => mode === "motor" && progress >= .5 ? 6500
       : (mode === "lower43" || mode === "lower44") && progress * plan.stages.length < 2 ? 7700
       : mode === "motorFit" && Math.floor(progress * 4) === 1 ? 8500
-      : mode === "escFrame" && Math.floor(progress * 3) === 2 ? 9200
       : plan?.guidedFrame
       ? plan.durations[Math.min(plan.stages.length - 1, Math.floor(progress * plan.stages.length))]
       : mode === "greaseGrip" ? 4600 : mode === "armLock" ? 6800 : mode === "rodCheck" ? 6200 : mode === "boomFeed" ? 4800 : mode === "tail" ? 5600 : mode === "springPreload" ? 5200 : mode === "boomTension" ? 4000 : plan?.gripTool ? 3600 : directionCheck() ? 6400 : bladeMode()
