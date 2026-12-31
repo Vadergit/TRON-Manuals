@@ -518,7 +518,7 @@ const Maintenance = (() => {
      <div class="tourCount"><b id="counter"></b><span id="score"></span></div>
      <progress id="tourProgress"></progress>
      <select id="picker" aria-label="${title()}"></select>
-     <div class="checkText"><div id="how" aria-live="polite"></div><button id="guideDetail" hidden></button><div id="warn"></div></div>
+     <div class="checkText"><div id="how" aria-live="polite"></div><button id="guideDetail" hidden></button><button id="runout" aria-haspopup="dialog" hidden></button><div id="warn"></div></div>
      <div class="tourActs"><button id="prevCheck" aria-label="${t("Zurück|Back|上一项")}">←</button>${btn("pass", "In Ordnung|OK|正常")}${btn("fail", "Auffällig|Issue|异常")}<button id="nextCheck" aria-label="${t("Weiter|Next|下一项")}">→</button></div>
      <div id="outcome" role="status"></div>
     </div>
@@ -607,6 +607,8 @@ const Maintenance = (() => {
       : hardware && zoneIndex ? t(zones[zoneIndex][4]) : how;
     for (const button of get("tourZone").children)
       button.setAttribute("aria-pressed", Number(button.dataset.zone) === zoneIndex);
+    get("runout").hidden = page !== 9 || data[current][3] !== "368";
+    get("runout").textContent = "▶  " + SpindleDemo.label();
     get("guideDetail").hidden = !hardware || zoneIndex !== 3;
     get("guideDetail").textContent = guideDetail
       ? t("Zur Heckeinheit|Tail assembly|尾部总成")
@@ -697,6 +699,7 @@ const Maintenance = (() => {
       render();
       focus();
     };
+    get("runout").onclick = SpindleDemo.open;
     get("guideDetail").onclick = () => {
       guideDetail = !guideDetail;
       wide = false;
