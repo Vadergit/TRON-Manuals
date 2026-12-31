@@ -185,7 +185,8 @@ function createThreadlock(
       if (pinion || track.studHolder) {
         object.updateMatrix();
         const inverse = object.matrix.clone().invert();
-        for (const id of pinion ? [124, 125] : [track.studHolder]) {
+        const previewParts = pinion ? [124, 125] : [track.studHolder, plan.frontMount[2]];
+        for (const id of previewParts) {
           const part = pieces.get(id);
           part.updateMatrix();
           const type = part.userData.type;
