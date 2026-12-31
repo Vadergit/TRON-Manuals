@@ -471,7 +471,7 @@ function createThreadlock(
       Math.floor(t * plan.stages.length),
     );
     const size = batches.get(slot)?.length;
-    if (plan.driver) return [3400, 3200, 3000, 4500][slot];
+    if (plan.driver) return [3400, 6000, 3000, 4500][slot];
     if (plan.frontMount && slot === 1) return 6000;
     if (mode === "tailBracket" && slot === 1) return 6000;
     if (mode === "tailFit" && slot >= 2) return 5200;

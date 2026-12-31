@@ -4191,6 +4191,10 @@ const Viewer = (() => {
         if (mode === "mainGear" && kind === "s")
           u = ((t * count - slot - 0.32) / 0.68) * total - index;
         if (kind === "r") u = u * total - index;
+        if (plan.driver && slot === 1) {
+          // Keep C seated while B travels over the same exposed thread.
+          u = o.userData.id === plan.driver.shim ? u / .44 : (u - .54) / .42;
+        }
         // Keep the coating on the screw during the following insertion stage.
         if (plan.driver && track.dose) u /= 2;
         const currentDose = track.dose && u >= 0 && u < 1;
@@ -4476,6 +4480,12 @@ const Viewer = (() => {
       }
       if (plan.driver) {
         const shim = pieces.get(plan.driver.shim);
+        const washer = pieces.get(plan.driver.washer);
+        washer.visible = t * plan.stages.length >= 1.5 || highlightIds.has(plan.driver.washer);
+        if (washer.visible && t < 1)
+          washer.userData.normal = materials.driverWasher ??= new T.MeshStandardMaterial({
+            color: 0x8355dc, metalness: .2, roughness: .4,
+          });
         shim.visible = phase >= 1 || highlightIds.has(plan.driver.shim);
         if (phase >= 1 && t < 1)
           shim.userData.normal = materials.driverShim ??= new T.MeshStandardMaterial({

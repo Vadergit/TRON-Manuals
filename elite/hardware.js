@@ -49,7 +49,7 @@ function screwGroup(letter, count, size) {
 const gearFasteners = ["A · M3 × 12 mm", "B · M3 × 8 mm"];
 const driverFitHardware = [
   ["M3 × 28 mm", "A · M3 × 28 mm"],
-  ["3 × 5,5 × 0,15 mm", "C · 3 × 5,5 × 0,15 mm"],
+  ["C → B", "C · 3 × 5,5 × 0,15 mm → B"],
   ["Loctite 243", "A · M3 × 28 mm", "Loctite 243"],
   ["", "A · M3 × 28 mm · Noch nicht anziehen"],
 ];

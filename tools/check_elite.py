@@ -477,6 +477,20 @@ with sync_playwright() as w:
       if(el("cut").getAttribute("aria-pressed")!=="true")throw Error("swash cut toggle")
       const mesh=id=>testScene.children.find(o=>o.userData.id===id)
       const gap=id=>mesh(id).position.distanceTo(mesh(id).userData.home)
+      for (const [index,c,b,screw] of [[2,432,431,433],[3,435,434,448]]) {
+        Viewer.open(at(14,index))
+        Viewer.seek(.36)
+        if(!mesh(c).visible || mesh(b).visible || Math.abs(gap(c)-gap(screw))>.001)
+          throw Error("Expected only C on driver screw "+screw)
+        Viewer.seek(.44)
+        if(!mesh(b).visible || gap(b)<=0 || gap(b)>=gap(c))
+          throw Error("B must slide on after C "+screw)
+        for(const moment of [.5,.67,.85,.96,1]){
+          Viewer.seek(moment)
+          for(const id of [b,c]) if(!mesh(id).visible || Math.abs(gap(id)-gap(screw))>.001)
+            throw Error("Washer "+id+" detached from screw "+screw)
+        }
+      }
       Viewer.open(at(16,2))
       for (const moment of [.5,.575,.65]){
         Viewer.seek(moment)

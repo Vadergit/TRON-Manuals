@@ -123,17 +123,17 @@ function gripCapSequence(remove) {
 function fitDriver(second) {
   const screw = second ? 448 : 433, shim = second ? 435 : 432;
   const side = second ? -1 : 1;
-  // Washer B (431/434) stays against the hub. Only C rides on the screw.
-  const group = second ? "435-448" : "419-430 432 433";
+  const washer = second ? 434 : 431;
+  const group = second ? "434-448" : "419-433";
   return {
-    driver: { screw, shim, side },
+    driver: { screw, shim, washer, side },
     view: [second ? .48 : .48 - Math.PI, -.18],
     focus: [20 + 62 * side, 63, -9.25 * side, 78],
     stages: [
       ["Schraube A durchstecken", "Stecke Schraube A von aussen durch den Mitnehmer. Das Gewinde zeigt zum Zentralstück.", { [screw]: "x" + 36 * side }],
-      ["Passscheibe C aufschieben", "Schiebe die dünne Passscheibe C auf das herausstehende Gewinde der Schraube A. Sie sitzt später zwischen Mitnehmer und Zentralstück.", { [shim]: "x" + -31 * side }],
-      ["Loctite 243 auftragen", "Gib einen Tropfen Loctite 243 auf die freie Gewindespitze der Schraube A. Die Passscheibe C bleibt auf der Schraube.", { [screw]: "s0" }],
-      ["Mitnehmer anschrauben", "Setze den Mitnehmer mit der Passscheibe C am Zentralstück an. Drehe Schraube A nur lose ein. Ziehe beide Schrauben A erst nach dem Einbau von Hauptwelle und Querbolzen fest.", { [group]: "x" + 52 * side }],
+      ["Scheiben C und B aufschieben", "Schiebe zuerst die kleine Passscheibe C und dann die grössere Scheibe B auf das Gewinde der Schraube A. C liegt am Mitnehmer, B zeigt zum Zentralstück.", { [shim]: "x" + -31 * side, [washer]: "x" + -31 * side }],
+      ["Loctite 243 auftragen", "Lass beide Scheiben auf der Schraube A. Gib einen Tropfen Loctite 243 auf die freie Gewindespitze.", { [screw]: "s0" }],
+      ["Mitnehmer anschrauben", "Setze den Mitnehmer mit beiden Scheiben am Zentralstück an. Drehe Schraube A nur lose ein. Ziehe beide Schrauben A erst nach dem Einbau von Hauptwelle und Querbolzen fest.", { [group]: "x" + 52 * side }],
     ],
   };
 }
