@@ -56,6 +56,18 @@ const Viewer = (() => {
       .applyQuaternion(o.userData.q)
       .add(o.position)
       .sub(offset);
+    // Lead directly to the mating face, not the midpoint of a long spacer.
+    if ((mode === "braceFix" && o.userData.type === 28) ||
+        (mode === "joinLeft" && o.userData.id === 81) ||
+        (mode === "escFrame" && o.userData.id === 55)) center.x = 0;
+    if (mode === "joinLeft" && o.userData.id === 8) {
+      for (const id of [36,37]) {
+        const hole = pieces.get(id).userData.home.clone();
+        hole.x = 0;
+        points.push(hole, hole.clone().add(offset));
+      }
+      return;
+    }
     points.push(center, center.clone().add(offset));
   }
   function lines(points) {
@@ -2319,6 +2331,18 @@ const Viewer = (() => {
       target.add(next.clone().sub(pivot));
       pivot.copy(next);
       const size = bounds.getSize(new V());
+      if (mode === "lower44" && progress < .25) {
+        // Follow the five temporary screws from front to rear, then pull back.
+        const t = progress * 4, slide = Math.max(0, (t - .05) * 5.6);
+        const i = Math.min(4, Math.floor(slide));
+        const focus = pieces.get(265+i).userData.home.clone();
+        if (i < 4) focus.lerp(pieces.get(266+i).userData.home, ease((slide-i-.67)/.33));
+        const approach = ease(t/.13) * (1-ease((t-.84)/.16));
+        const shift = focus.sub(pivot).multiplyScalar(approach);
+        target.add(shift);
+        pivot.add(shift);
+        size.lerp(new V(230,145,0),approach);
+      }
       const prepArm = mode === "gripArms" && progress < 0.5;
       width = size.x * (prepArm ? 1.35 : 1.13);
       height = size.y * (prepArm ? 1.65 : mode === "slider" ? 1.42 : 1.16);
@@ -4027,8 +4051,8 @@ const Viewer = (() => {
         if (mode === "lower44" && o.userData.id === 255) o.visible = phase > 0;
         if (removing) {
           const out = (u - .05) * 5.6 - index;
-          u = 1 - out;
-          o.visible = out < 1 || highlightIds.has(o.userData.id);
+          u = 1 - out / .72;
+          o.visible = out < .72 || highlightIds.has(o.userData.id);
         }
         if (series || (mode === "motor" && slot === 1)) {
           const order = series ? index : [114,117,118].indexOf(o.userData.id);
@@ -4309,7 +4333,7 @@ const Viewer = (() => {
         if (mode === "guard" && slot === 1)
           o.rotateZ((-Math.min(4.6, distance) * 2 * Math.PI) / 0.45);
         if (
-          !(removing && (u > 1 || u < 0)) &&
+          !(removing && (u > 1.4 || u < 0) && t > .0125) &&
           !(mode === "braceFix" && kind === "b" && u >= 1) &&
           !((series || mode === "motor") && distance <= 0) &&
           !(plan.guidedFrame && (t === 1 || (kind === "s" && distance <= 0))) &&
@@ -5780,7 +5804,7 @@ const Viewer = (() => {
     spread,
     mark,
     stageDuration: () => mode === "braceFix" ? 7600
-      : mode === "lower44" && progress < .25 ? 9700
+      : mode === "lower44" && progress < .25 ? 12400
       : mode === "motor" && progress >= .5 ? 6500
       : (mode === "lower43" || mode === "lower44") && progress * plan.stages.length < (mode === "lower44" ? 3 : 2) ? 7700
       : mode === "motorFit" && Math.floor(progress * 4) === 1 ? 8500

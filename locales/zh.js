@@ -1,4 +1,5 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Ziehe die Ritzelmutter leicht nach. Für das Zahnflankenspiel wird später der gesamte Motorträger verschoben. Ziehe seine seitlichen Befestigungsschrauben erst auf Seite 56 fest.": "轻轻拧紧小齿轮螺母。后续将移动整个电机座调整齿隙，电机座侧面固定螺钉到第 56 页再拧紧。",
   "Schiebe die Unterlegscheibe auf, trage Loctite 243 auf das freie Gewinde auf und drehe die Schraube nur leicht ein. Wiederhole das an der zweiten Schraube. Der Motorträger muss verschiebbar bleiben. Ziehe beide erst nach dem Einstellen des Zahnflankenspiels auf Seite 56 fest.": "套上垫圈，在露出的螺纹上涂 Loctite 243，轻轻旋入螺钉。第二颗同样操作。电机座必须能滑动，待第 56 页调好齿隙后再拧紧。",
   "Die fünf Schrauben halten die Querverbinder beim Schliessen des Rahmens in Position. Lass sie bis zur Montage der gegenüberliegenden unteren Rahmenplatte auf Seite 44 eingesetzt.": "五颗螺钉在合拢机架时固定隔柱。保留至第 44 页安装另一侧下框板时再拆除。",
   "Halte den Querverbinder innen an die markierte Bohrung. Drehe von aussen eine M3 × 8 mm ohne Loctite ein. Sie hält den Querverbinder beim Schliessen des Rahmens in Position.": "从内侧将隔柱对准标记孔。从外侧临时拧入一颗 M3 × 8 mm 螺钉，不涂 Loctite，以便合拢机架时保持隔柱位置。",

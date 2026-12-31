@@ -1304,7 +1304,7 @@ const assemblies = {
       ],
       [
         "Ritzelmutter nachziehen",
-        "Ziehe die bereits montierte Ritzelmutter nach dem Befestigen des Motors leicht nach.",
+        "Ziehe die Ritzelmutter leicht nach. Für das Zahnflankenspiel wird später der gesamte Motorträger verschoben. Ziehe seine seitlichen Befestigungsschrauben erst auf Seite 56 fest.",
         {
           126: "tighten",
         },
