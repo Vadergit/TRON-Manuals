@@ -4,55 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TRON · Montagehandbuch</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="workshop.css" />
     <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="library.css?v=models1" />
+    <link rel="stylesheet" href="locales/language.css?v=zh1" />
   </head>
-  <body>
+  <body class="library">
     <header>
-      <button
-        class="mobile"
-        onclick="menu()"
-        aria-label="Kapitel"
-        data-i="menu"
-      ></button
-      ><img src="logo.png" alt="TRON Helicopters" /><b
-        >TRON Manuals <em>Testversion</em></b
-      >
-      <button
-        class="search"
-        aria-label="Handbuch durchsuchen"
-        onclick="search()"
-      >
-        <i data-i="search"></i><span>Mitnehmer, Heckrotor, TR-Nummer …</span
-        ><kbd>⌘ K</kbd>
-      </button>
-      <button
-        class="maint"
-        onclick="service()"
-        aria-label="Wartung"
-        title="Wartung"
-        data-i="tool"
-      ></button
-      ><a id="print" target="_blank"
-        ><i data-i="print"></i><span>Druckversion</span></a
-      >
-      <button onclick="help()" data-i="help" aria-label="Hilfe"></button>
+      <img src="logo.png" alt="TRON Helicopters" />
+      <b>TRON Manuals</b>
+      <label class="language-picker" data-language="DE"
+        ><select id="language" aria-label="Sprache"></select
+      ></label>
     </header>
-    <div id="shade" onclick="menu()"></div>
-    <aside></aside>
     <main></main>
-    <dialog><div id="popup"></div></dialog>
-    <script src="assets/H.js"></script>
-    <script src="assets/N.js"></script>
-    <script src="assets/locations.js"></script>
-    <script src="steps.js"></script>
-    <script src="app.js"></script>
-    <script src="parts.js"></script>
-    <script src="assets/shop.js"></script>
-    <script src="workshop.js"></script>
-    <script src="vendor/three.min.js"></script>
-    <script src="mechanics.js"></script>
-    <script src="guide.js"></script>
+    <script src="locales/language.js?v=zh1"></script>
+    <script src="locales/en.js?v=models1"></script>
+    <script src="locales/zh.js?v=models1"></script>
+    <script src="locales/it.js?v=latin1"></script>
+    <script src="locales/fr.js?v=latin1"></script>
+    <script src="library.js?v=public38"></script>
   </body>
 </html>

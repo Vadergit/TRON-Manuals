@@ -1,0 +1,946 @@
+// Each check has one shared result, whether found by interval or by assembly.
+// Interval, assembly, manual page, CAD selection, camera [azimuth, elevation, x, y, z, width, height], Micro override, DE / EN / ZH.
+const Maintenance = (() => {
+  const data = [
+    [
+      20,
+      0,
+      16,
+      "227",
+      [0.39, 0.2, 0, 41.5, 0, 92, 73],
+      null,
+      "Gestänge am Rotorkopf|Prüfe, ob beide Gestänge an allen vier Kugeln vollständig eingerastet sind. Bewege jede Pfanne leicht, ohne sie abzuhebeln.|Schwenken ist normal. Spürbares Spiel auf der Kugel erfordert eine neue Pfanne. Bei Verdacht sofort die Detailprüfung durchführen.",
+      "Head links|Check that both links are seated on all four balls. Gently move each socket without prying it off.|Pivoting is normal. Replace any socket with play on its ball. Do the detailed check immediately if in doubt.",
+      "旋翼头连杆|检查两根连杆的四个球头扣是否完全扣好。轻轻活动球头扣，勿撬开。|正常摆动是允许的。球头扣如有间隙应更换。有疑问立即详细检查。",
+    ],
+    [
+      20,
+      0,
+      57,
+      "215 216",
+      [0.08, 0.98, 0, 60, 0, 950, 390],
+      null,
+      "Hauptrotorblätter|Prüfe beide Seiten bei gutem Licht. Streiche vorsichtig mit der flachen Hand über die intakten Flächen. Kontrolliere Blattwurzeln, Kanten und Spitzen.|Bei Kerben, Rissen, losen Schichten oder abstehenden Fasern nicht weiter darüberstreichen. Beschädigte Blätter ersetzen.",
+      "Main blades|Inspect both sides in good light. Gently run a flat hand over intact surfaces. Check roots, edges and tips.|Stop touching the surface if you see chips, cracks, delamination or exposed fibres. Replace damaged blades.",
+      "主桨|在光线充足处查看两面，用手掌轻触完好的表面。检查桨根、边缘及桨尖。|如有缺口、裂纹、分层或纤维外露，请勿再触摸。更换损坏的桨叶。",
+    ],
+    [
+      1,
+      1,
+      59,
+      "136 138",
+      [3.02, 0.17, 570, -55.5, -36, 177, 151],
+      null,
+      "Heckrotorblätter|Prüfe Wurzeln, Spitzen und Kanten beider Heckblätter. Achte auf Spuren von Bodenkontakt.|Beschädigte Blätter ersetzen. Nach Kontakt auch Welle, Nabe, Lager und Halter prüfen lassen.",
+      "Tail blades|Check roots, tips and edges of both blades. Look for signs of ground contact.|Replace damaged blades. After a strike have the shaft, hub, bearings and grips checked too.",
+      "尾桨|检查两片尾桨的桨根、桨尖和边缘，看是否触地。|更换损坏的桨叶。触地后还需检查尾轴、桨毂、轴承和桨夹。",
+    ],
+    [
+      1,
+      0,
+      57,
+      "209 210",
+      [0.3, 0.5, 0, 60, 0, 142, 94],
+      null,
+      "Blattbolzen und Stoppmuttern|Prüfe Schraubenköpfe, Blattscheiben und Muttern an beiden Hauptblättern. Wiederhole die Kontrolle am Heck.|Wird ein Blatt wiederholt locker, kann der Nyloneinsatz verschlissen sein. Stoppmutter ersetzen, Bolzen und Sitz prüfen. Einfaches Nachziehen reicht nicht.",
+      "Blade bolts and locknuts|Check bolt heads, spacers and locknut seats on both main blades. Repeat at the tail.|If a blade repeatedly loosens, the nylon insert may be worn. Replace the locknut and inspect the bolt and seat. Retightening alone is insufficient.",
+      "桨叶螺栓与防松螺母|检查两片主桨的螺栓头、垫片和螺母座，尾桨也要检查。|桨叶反复松动可能是尼龙圈磨损。更换防松螺母并检查螺栓和安装座，不可只拧紧。",
+    ],
+    [
+      20,
+      2,
+      52,
+      "142 143 144",
+      [2.61, 0.35, 564, -55.5, 0, 65, 49],
+      null,
+      "Heckriemen|Bei ungewohnten Geräuschen, Abrieb oder sichtbaren Schäden sofort prüfen. Prüfe Spannung und Lauf. Sieh dir Zähne und Kanten am ganzen Riemen an. Kontrolliere auch die beiden Führungsrollen.|Leicht gerundete Kanten können durch Gebrauch entstehen. Bei Fransen, herausstehenden Fasern, fehlenden Zähnen oder ausgebrochenen Stücken den Riemen ersetzen und die Führung prüfen.",
+      "Tail belt|Inspect immediately for unusual noise, wear debris or visible damage. Check tension and tracking. Inspect the teeth and edges along the entire belt. Only sections are shown.|Slight rounding can occur in use. Replace a belt with fraying, protruding fibres, missing teeth or chunks. Check its guides.",
+      "尾皮带|如有异响、磨屑或可见损伤请立即检查。检查张力和走向，查看整条皮带的齿和边缘。模型仅显示部分皮带。|使用后边缘可能略微变圆。如起毛、露丝、缺齿或掉块，应更换皮带并检查导向。",
+    ],
+    [
+      50,
+      3,
+      54,
+      "34 42 24 85 263 265",
+      null,
+      null,
+      "Kabel und Antennen|Prüfe die Flybarless-Einheit, alle Antennenleitungen, Servo- und Reglerkabel sowie die Leitungen vom Regler zum Motor und zum Akku. Suche an Rahmenkanten, Durchführungen und unter Schutzschläuchen nach Abrieb.|Bei Scheuerspuren sofort die Ursache beseitigen. Beschädigte Leitungen ersetzen. Kanten schützen und Kabel so verlegen und fixieren, dass sie weder scheuern noch bewegliche Teile berühren.",
+      "Cables and antennas|Inspect the flybarless unit, antenna leads, servo and ESC signal cables and the wiring from the ESC to the motor and battery. Check frame edges, openings and under sleeves for abrasion.|Address chafing immediately. Replace damaged leads, protect edges and reroute and secure wiring clear of rubbing points and moving parts.",
+      "线缆与天线|检查飞控、天线、舵机线、电调信号线及电调至电机和电池的电线。重点检查机架边缘、穿线孔和护套下方有无磨损。|发现磨损立即消除原因。更换损坏的线缆，保护锐边，重新布线并固定，避免摩擦和接触活动部件。",
+    ],
+    [
+      1,
+      3,
+      53,
+      "243 42",
+      [0.37, 0.58, -110, -34, 0, 165, 98],
+      null,
+      "Warme Stecker und Litzen|Achte auf ungewöhnliche Wärme, Geruch oder Verfärbung an Akku- und Reglersteckern. Erst stromlos und abgekühlt Kontakte, Kabelausgang und Lötstelle prüfen. Markiert ist der Reglerbereich.|Verbogene Kontakte, schlechter Sitz oder gebrochene Litzen können den Widerstand erhöhen. Die Wärme kann sogar Lötstellen lösen. Vor erneutem Betrieb fachgerecht instand setzen lassen.",
+      "Hot connectors and strands|Watch for unusual heat, odour or discolouration at battery and ESC plugs. Disconnect and allow to cool before checking contacts, wire exits and solder joints. The ESC area is shown.|Bent or loose contacts and broken strands can raise resistance. Heat may even melt solder joints. Have faults repaired before use.",
+      "插头发热与断股|注意电池和电调插头是否异常发热、有异味或变色。断电冷却后检查触点、出线处和焊点。图示为电调区域。|触点弯曲、接触不良或断股会增大电阻，发热甚至可能导致脱焊。修复后才能使用。",
+    ],
+    [
+      -1,
+      4,
+      47,
+      "249",
+      [2.67, -0.53, -51, -75, 0, 270, 163],
+      null,
+      "Akkuträger und Entriegelung|Bei schwergängiger oder unsicherer Verriegelung sowie nach einem Crash prüfen. Prüfe den entnommenen Akku auf Schäden. Betätige den Entriegelungsknopf am leeren Träger und prüfe, ob er selbstständig zurückkehrt und sicher einrastet.|Beschädigte oder aufgeblähte Akkus nicht laden oder einsetzen. Schwergängigen Knopf reinigen, bei Bedarf die Gleitstelle sparsam mit geeignetem Schmierstoff behandeln und erneut prüfen.",
+      "Battery tray and release|Check after impact or if the release sticks or fails to latch. Inspect the removed battery. Operate the release button on the empty tray and check that it returns and latches securely.|Never use or charge damaged or swollen batteries. Clean a stiff button, lightly lubricate its sliding surface with a compatible lubricant if needed and retest.",
+      "电池托盘与解锁按钮|撞击后或卡滞、锁定异常时检查。检查取出的电池。按动空托盘的解锁按钮，确认自动回位并可靠锁定。|禁止使用或充电损伤、鼓包的电池。按钮发涩时清洁，必要时在滑动处少量使用适用润滑剂，再次检查。",
+    ],
+    [
+      -2,
+      4,
+      58,
+      "175 176",
+      [0.35, 0.27, -4, -43, 0, 248, 155],
+      null,
+      "Haubenhalter|Beim Aufsetzen und Abnehmen alle Halter und Verschlüsse auf festen Sitz prüfen.|Bei Rissen, Spiel oder unsicherem Halt nicht starten.",
+      "Canopy posts|Check all posts and latches when fitting or removing canopy.|No flight with cracks, play or insecure catches.",
+      "头罩柱|装卸时检查支柱及锁扣。|破裂、松动或锁止不可靠不得起飞。",
+    ],
+    [
+      20,
+      5,
+      45,
+      "fasteners",
+      null,
+      null,
+      "Alle Schrauben am Heli|Prüfe alle Schrauben am Heli. Schau besonders genau auf bewegliche Teile wie Taumelscheibe und Mitnehmer sowie auf die Verschraubungen an Rahmen und Heck. Achte auf vorstehende Köpfe, Abrieb und ausgefranste Bohrungsränder. Prüfe verdächtige Stellen mit passendem Werkzeug, ohne pauschal nachzuziehen.|Bei losen Schrauben Sitz und Gewinde prüfen. Nur dort, wo die Montageanleitung es verlangt, die Schraube herausnehmen, reinigen und mit frischem Loctite neu einsetzen. Aushärtezeit einhalten. Kufen-Madenschrauben bleiben ohne Loctite.",
+      "All helicopter fasteners|Check all screws, especially at moving parts such as the swashplate and followers, on the frame and at the tail. Look for protruding screws, wear dust and frayed hole edges. Use the correct tool to check suspect spots without overtightening.|Check loose fasteners and threads. Only where specified, remove, clean and reinstall with fresh threadlocker. Observe curing time. No threadlocker on skid set screws.",
+      "整机螺丝|检查所有螺丝，特别注意十字盘、随动臂等活动件以及机架和尾部。检查整机是否有螺丝突出、磨屑或孔边起毛。用合适工具检查可疑处，切勿盲目拧紧。|检查松动螺丝和螺纹。仅在装配说明要求处拆出清洁，重新涂螺纹胶并按要求固化。滑橇紧定螺丝不上胶。",
+    ],
+    [
+      20,
+      1,
+      22,
+      "89 91",
+      [2.31, 0.2, 570, -55, -22, 138, 95],
+      null,
+      "Heckrotorwelle pflegen|Wische die freie Lauffläche der Heckwelle mit einem fusselfreien Tuch ab. Trage hauchdünn geeignetes Maschinenöl auf. Bei Staub früher reinigen.|Überschuss abwischen. Öl vom Riemen fernhalten. Bei Riefen oder klemmender Hülse die Ursache abklären.",
+      "Tail shaft care|Wipe the exposed sliding surface with a lint-free cloth. Apply a thin film of suitable machine oil. Clean sooner in dusty conditions.|Wipe off excess. Keep oil off the belt. Investigate scoring or a binding sleeve.",
+      "尾轴保养|用无绒布清洁尾轴外露的滑动面，薄涂适用的机械油。灰尘多时提前清洁。|擦去余油，勿污染皮带。检查划痕或滑套卡滞的原因。",
+    ],
+    [
+      20,
+      0,
+      16,
+      "240",
+      [0.29, 0.15, 0, -9, 0, 165, 129],
+      null,
+      "Hauptrotorwelle pflegen|Reinige die freie Gleitfläche der Hauptwelle an der Taumelscheibe mit einem fusselfreien Tuch. Trage einen dünnen Film geeignetes Maschinenöl auf.|Bei Staub früher reinigen. Überschuss abwischen und Öl von Klemmflächen und Riemen fernhalten.",
+      "Main shaft care|Clean the exposed sliding area at the swashplate with a lint-free cloth. Apply a thin film of suitable machine oil.|Clean sooner in dust. Remove excess oil. Keep clamping faces and the belt dry.",
+      "主轴保养|用无绒布清洁十字盘处主轴外露的滑动面，薄涂适用的机械油。|灰尘多时提前清洁。擦去余油，夹紧面和皮带保持干燥。",
+    ],
+    [
+      20,
+      0,
+      16,
+      "190-193 211-214 217-226 234 235",
+      [0.25, 0.38, 0, 36, 0, 73, 52],
+      null,
+      "Mitnehmer und Kopfschrauben|Zentralstück festhalten. Beide Mitnehmer leicht bewegen. Die beiden M3 × 18 sowie Querbolzen und Mutter auf festen Sitz prüfen.|Bei Spiel Gelenke, Lager und Schraubensitze kontrollieren. Die Sicherung der Mitnehmer ist auf Seite 16 beschrieben.",
+      "Drivers and head fasteners|Hold the hub and move both drivers gently. Check both M3 × 18 screws, the cross bolt and the nut.|If there is play, inspect joints, bearings and seats. See page 16 for securing the drivers.",
+      "随动臂和旋翼头螺钉|握住中央座，轻动两侧随动臂，检查两颗 M3 × 18 螺钉、横栓和螺母。|有松动时检查关节、轴承和螺钉座。随动臂锁固见第16页。",
+    ],
+    [
+      20,
+      2,
+      24,
+      "150 151 162",
+      [Math.PI / 2, 0, 569.194, -48.05, 0, 23, 16],
+      null,
+      "Abstand am Niederhalter|Schau von hinten auf den Spalt zwischen den beiden Lagern und dem Heckriemen. Die Lager müssen knapp darüber stehen.|Wiederkehrende starke schwarze Abriebspuren können auf Kontakt hindeuten. Abstand und Riemenlauf prüfen. Die Lager dürfen den Riemen nicht berühren.",
+      "Belt guide clearance|Look from behind at the gap between the two bearings and the tail belt. The bearings must sit just above it.|Persistent heavy black deposits can indicate rubbing. Check clearance and tracking. The bearings must not touch the belt.",
+      "压带轮间隙|从后方观察两只轴承与尾皮带之间的间隙。轴承应略高于皮带。|反复出现大量黑色磨屑可能表示摩擦。检查间隙和走向，轴承不能接触皮带。",
+    ],
+    [
+      50,
+      0,
+      16,
+      "227",
+      [0.29, 0.12, 0, 41.5, 0, 91, 69],
+      null,
+      "Kugelpfannen am Rotorkopf|Prüfe beide Enden der zwei Blatthaltergestänge bei gutem Licht von allen Seiten. Halte den Arm fest und bewege die Pfanne leicht quer zur Kugel. Nach Crash sofort prüfen.|Suche feine Risse am Rand und am Schaft, aufgeweitete oder ovale Öffnungen und Spiel. Verdächtige oder lose Pfannen ersetzen. Die häufige kurze Kontrolle bleibt wichtig.",
+      "Ball links · rotor head|Inspect both ends of both grip links from all sides in good light. Hold the arm and gently rock the socket across the ball. Check immediately after a crash.|Look for hairline cracks at rim or stem, stretched or oval openings and play. Replace suspect or loose sockets. Continue frequent quick checks.",
+      "仔细检查球头扣|在良好光线下从各角度检查两根桨夹连杆的两端。固定摇臂，轻轻横向晃动球头扣。炸机后立即检查。|查看边缘和柄部是否有细裂纹、孔口扩大、变椭圆或有间隙。更换可疑或松动的球头扣，平时仍需经常检查。",
+    ],
+    [
+      50,
+      2,
+      56,
+      "78",
+      [0.39, 0.42, -15, -52, 0, 142, 102],
+      null,
+      "Ritzel und Hauptzahnrad|Bei getrenntem Antrieb das Hauptzahnrad von Hand eine volle Umdrehung drehen. Finger vom Zahneingriff fernhalten. Alle Zähne und das Flankenspiel prüfen.|Bei Spänen, ausgebrochenen Zähnen oder Klemmen die Ursache klären. Beschädigte Teile ersetzen.",
+      "Pinion and main gear|Disconnect power and turn the main gear one full revolution by hand. Keep fingers out of the mesh. Check every tooth and the backlash.|Investigate debris, chipped teeth or binding. Replace damaged parts.",
+      "马达齿和主齿轮|断电后手转主齿轮一整圈，手指远离啮合处。检查每颗齿和齿隙。|发现碎屑、缺齿或卡滞需查明原因，更换损坏件。",
+    ],
+    [
+      50,
+      0,
+      32,
+      "0 1-4",
+      [0.39, 0.48, 0, -22, 0, 81, 62],
+      null,
+      "Hauptwellenlager|Rahmen halten und Kopf vorsichtig anheben und absenken. Welle am Lager beobachten.|Axialspiel oder Rauheit vor dem nächsten Flug klären.",
+      "Main bearings|Support frame. Gently lift and lower head while watching shaft at bearings.|Investigate end play or roughness before flight.",
+      "主轴承|固定机架，轻提放旋翼头，观察轴承处。|排除轴向间隙或卡涩。",
+    ],
+    [
+      100,
+      0,
+      11,
+      "180 199",
+      [0.34, 0.3, 0, 55, 0, 168, 107],
+      null,
+      "Blatthalterlager unter Zug|Lass Rotorblätter und Hebel montiert. Hänge nur die beiden Kugelpfannen an den Blatthalterarmen aus. Ziehe jeden Halter leicht nach aussen und drehe ihn dabei von Hand. Danach beide Pfannen wieder vollständig einrasten und prüfen.|Rattern oder Rastpunkte unter Zug erfordern einen Lagerwechsel. Unpräzises Pitch oder Schwierigkeiten beim Halten der Höhe sind Anlass für eine frühere Kontrolle.",
+      "Grip bearings under load|Leave blades and arms installed. Disconnect only the ball links at both grip arms with a link tool. Pull each grip lightly outwards while rotating it by hand. Fully reconnect both links and check seating afterwards.|Replace bearings that rumble or feel notchy under load. Check early if collective feels imprecise or holding altitude becomes difficult.",
+      "受力检查桨夹轴承|保留桨叶和摇臂，仅用球头钳脱开两个桨夹臂的球头扣。轻轻向外拉各桨夹并用手转动。检查后完全扣回并确认牢固。|受拉时有异响或卡点需换轴承。总距不精准或难以保持高度时应提前检查。",
+    ],
+    [
+      100,
+      0,
+      14,
+      "234 235",
+      [0.32, 0.44, 0, 23, 0, 62, 43],
+      null,
+      "Kugelköpfe der Mitnehmer|Bewege beide Mitnehmer behutsam. Kontrolliere die Kugeln und Pfannen auf beiden Seiten auf sicheren Sitz und Spiel.|Bei ovalen, rissigen oder losen Pfannen ersetzen. Auch Kugelbolzen auf Verschleiss prüfen.",
+      "Swash driver ball joints|Gently move both drivers. Check both sets of balls and sockets for seating and play.|Replace oval, cracked or loose sockets. Check ball studs for wear too.",
+      "随动臂球头|轻动两个随动臂，检查两边球头和球头扣是否到位、有无间隙。|更换变椭圆、开裂或松动的球头扣，并检查球头螺栓磨损。",
+    ],
+    [
+      100,
+      0,
+      31,
+      "257-261 264 266-269",
+      [0.45, 0.26, 11, 0, 0, 145, 103],
+      null,
+      "Servogestänge und Hebel|Prüfe alle drei Gestänge vom Servohebel bis zur Taumelscheibe an beiden Enden. Kontrolliere Kugelköpfe, Pfannen, Front- und Klemmschrauben. Keine Kraft gegen die Servos ausüben.|Ausgeschlagene Pfannen ersetzen. Gelöste Kugelbolzen oder verschobene Hebel vor dem nächsten Flug korrigieren.",
+      "Servo links and arms|Inspect both ends of all three links from servo arms to swashplate. Check balls, sockets, centre and clamp screws. Do not force servos.|Replace worn sockets. Correct loose studs or shifted arms before flight.",
+      "舵机连杆与舵臂|检查三根舵机连杆两端的球头、球头扣、中心和夹紧螺丝。勿强扭舵机。|更换磨损球头扣，飞行前修复松动的球头或移位的舵臂。",
+    ],
+    [
+      100,
+      0,
+      15,
+      "188 194 195 228-235",
+      [0.47, 0.43, 5, 18, 0, 92, 54],
+      null,
+      "Spiel der Taumelscheibe|Halte den Kopf am Blatthalter fest. Bewege den Aussenring leicht auf und ab. Beobachte, ob er gegenüber dem Innenring kippt oder klackt. Bei deutlichem Spiel zuerst auf gelöste Teile prüfen.|Kratzen, Klacken oder Spiel abklären. Keine Vorspannung nach Gefühl einstellen.",
+      "Swashplate play|Hold the head by a grip. Gently rock the outer ring up and down relative to the inner ring. If it tilts or clicks noticeably, check for loose parts first.|Investigate scraping, clicking or play. Do not guess preload.",
+      "十字盘间隙|握住桨夹固定旋翼头，轻轻上下晃动外环。观察内外环之间有无明显晃动或敲击声。先检查部件是否松动。|排查异响或间隙，勿凭感觉预紧。",
+    ],
+    [
+      100,
+      2,
+      30,
+      "252-255 63-66 69 70",
+      [2.85, 0.4, 46, -62, 0, 63, 42],
+      null,
+      "Riemenrollen|Vordere Rollen und hintere Umlenkung kontrollieren. Nur frei zugängliche Rollen stromlos drehen.|Achte auf Rauheit, Rattern, Schwergang oder seitliches Spiel. Defekte Lager vor dem Weiterflug ersetzen.",
+      "Idlers|Check front and rear guides. Turn accessible rollers with power off.|Look for roughness, rumbling, drag or sideways play. Replace faulty bearings before flight.",
+      "导轮|断电检查前后导轮。|检查粗糙感、异响、卡滞及侧向间隙。更换损坏的轴承后再飞。",
+    ],
+    [
+      100,
+      1,
+      55,
+      "91-96 102-107 112 123 124 132 163 168",
+      [2.65, 0.23, 567, -62, -21, 91, 66],
+      null,
+      "Heckanlenkung und Kugelköpfe|Prüfe die Stange und beide Pfannen vom Heckservo bis zum Heckhebel. Kontrolliere Führung, Gelenke und Schiebehülse. Nicht gegen das Servo drücken.|Ausgeschlagene oder rissige Pfannen ersetzen. Scheuern, Klemmen oder lockere Anlenkungen sofort abklären.",
+      "Tail linkage and ball joints|Check the rod and sockets at the servo and bellcrank. Inspect the guide, joints and slider. Do not force the servo.|Replace worn or cracked sockets. Investigate rubbing, binding and loose links immediately.",
+      "尾连杆及球头|检查尾舵机至尾摇臂的连杆和两端球头扣、导向、关节及滑套。勿强扭舵机。|更换开裂或磨损的球头扣。立即排查摩擦、卡滞或松动。",
+    ],
+    [
+      100,
+      1,
+      20,
+      "89 97-107 123-131 134-141 145",
+      [3.84, 0.47, 570, -55, -26, 104, 72],
+      null,
+      "Heckblatthalter und Nabe|Vergleiche beide Blatthalter auf freien Lauf und Spiel an der Nabe. Kontrolliere Blattbolzen und Sitz der Stoppmuttern.|Rauer Lauf oder neues Spiel erfordern eine Lagerprüfung. Bei wiederholt lockeren Blättern Stoppmuttern ersetzen.",
+      "Tail grips and hub|Compare both grips for free movement and play at the hub. Check blade bolts and locknut seating.|Roughness or new play requires a bearing check. Replace locknuts if blades repeatedly loosen.",
+      "尾桨夹与桨毂|比较两侧桨夹的顺畅度和间隙。检查螺栓及防松螺母。|转动粗糙或出现间隙应检查轴承。桨叶反复松动时更换防松螺母。",
+    ],
+    [
+      200,
+      0,
+      9,
+      "178 179",
+      [0.42, 0.3, 0, 60, 0, 58, 35],
+      null,
+      "Kopfdämpfung|Ab etwa 200 Flügen den Zustand der Dämpfer je nach Flugstil beurteilen. Bei ungewohntem Schwingen schon früher kontrollieren.|Kein pauschaler Wechseltermin. Auch andere Ursachen für Schwingungen prüfen. Verschlissene Dämpfer ersetzen.",
+      "Head dampers|Assess damper condition at around 200 flights depending on flying style. Check earlier if unusual oscillations appear.|No automatic replacement deadline. Check other causes of oscillation too. Replace worn dampers.",
+      "旋翼头阻尼|约200次飞行时根据飞行风格评估阻尼件。出现异常振荡时提前检查。|不必按固定次数更换。也要排查其他振荡原因。磨损后更换。",
+    ],
+    [
+      -1,
+      4,
+      47,
+      "39 249",
+      [2.81, -0.53, -62, -73, 0, 266, 167],
+      null,
+      "Akkuführungen und Schiene|Besonders nach Crash, Schlag oder schwergängigem Einschieben die POM-Führungen an den Verschraubungen am Carbonrahmen auf feine Risse prüfen. Die hintere Schienenkante längs anpeilen.|Gerissene Führungen ersetzen. Eine leicht verbogene Schiene nur fachgerecht und bei intaktem Material richten lassen. Im Zweifel ersetzen. Leeren Träger ohne Gewalt einschieben und Verriegelung prüfen.",
+      "Battery guides and rail|After impact or difficult insertion inspect the POM guides at their frame screws for fine cracks. Sight along the rear end of the rail.|Replace cracked guides. Only have a slightly bent rail straightened if the material is sound. Replace if unsure. Slide in the empty tray without force and verify locking.",
+      "电池导轨|撞击、炸机或推入困难后，检查碳机架螺丝处的 POM 导轨有无细裂纹。沿导轨观察后端是否弯曲。|开裂导轨必须更换。仅在材料完好且轻微弯曲时由专业人员校正，不确定则更换。勿强推空托盘，并验证锁定。",
+    ],
+    [
+      100,
+      1,
+      22,
+      "90",
+      [-0.57, -0.62, 569, -56, -3, 81, 55],
+      null,
+      "Heckriemenrad · Gewindestift|Spätestens nach den ersten 20 Flügen, danach bei 100, 200, 300 … Flügen den radialen M3 × 4 auf festen Sitz prüfen, ohne ihn zu lösen. Welle und Rad auf Relativbewegung kontrollieren.|Bei Lockerung nicht fliegen. Sitz und Sicherung mit TRON klären.",
+      "Tail pulley set screw|By flight 20 and then at flights 100, 200, 300 … inspect the radial M3 × 4 without loosening. Check for movement relative to shaft.|Do not fly if loose. Confirm retention with TRON.",
+      "尾轮紧定螺钉|最迟在第20次飞行后，再在第100、200、300次等飞行后检查径向M3 × 4及轮轴相对位移，勿松开。|松动禁止飞行。向TRON核实锁固。",
+    ],
+    [
+      0,
+      1,
+      51,
+      "146",
+      [Math.PI / 2, 0.17, 304, -58, 0, 174, 131],
+      null,
+      "Heckrohr · von hinten peilen|Schau vom Heck aus knapp über das Rohr in Richtung Rahmen. Folge den beiden Längskanten bis zum Rahmeneintritt. Prüfe auch von der Seite, ob das Rohr gerade verläuft.|Achte auf einen Knick, eine seitliche Abweichung oder eine Wölbung. Bei Verdacht auf Verformung nicht fliegen.",
+      "Tail boom · sight from behind|From the tail, sight just over the boom towards the frame. Follow both edges to the frame and check the profile from the side too.|Look for a kink, sideways bend or bow. Do not fly if deformation is suspected.",
+      "尾管 · 从后方观察|从尾部沿尾管上方朝机架看，沿两侧边缘检查至机架入口，再从侧面观察是否平直。|注意折痕、侧弯或拱起。怀疑变形时禁止飞行。",
+    ],
+    [
+      0,
+      1,
+      29,
+      "146",
+      [0.38, 0.32, 85, -58, 0, 119, 78],
+      null,
+      "Heckrohr · Rahmeneintritt|Schau rund um die Stelle, an der das Heckrohr in die hintere Rahmenklemmung eintritt. Prüfe besonders die Kante direkt neben der Klemme.|Schon eine kleine Beule oder Falte kann auf ein verbogenes Heckrohr hinweisen. Beschädigtes Rohr ersetzen.",
+      "Tail boom · frame entry|Inspect the entire circumference where the boom enters the rear frame clamp, especially along the clamp edge.|Even a small dent or crease can indicate a bent boom. Replace a damaged boom.",
+      "尾管 · 机架入口|检查尾管进入机架后夹座处的整个圆周，尤其是夹座边缘附近。|小凹痕或褶皱也可能表明尾管弯曲。更换受损尾管。",
+    ],
+    [
+      0,
+      0,
+      9,
+      "196",
+      [0.3, 0.27, 0, 60, 0, 105, 69],
+      null,
+      "Blattlagerwelle am Hauptrotor|Prüfe die quer durch das Zentralstück verlaufende Welle auf Verzug. Kontrolliere beide Enden an den Blatthaltern.|Eine Sichtprüfung allein schliesst Verzug nicht aus. Im Zweifel Rundlauf fachgerecht prüfen lassen. Verbogene Wellen ersetzen.",
+      "Main rotor spindle|Check the spindle through the head block for bending. Inspect both ends at the grips.|A visual check alone cannot rule out bending. If in doubt, have runout checked professionally. Replace bent shafts.",
+      "主旋翼横轴|检查穿过主旋翼头的横轴是否弯曲，检查两侧桨夹处的轴端。|仅靠目视不能排除弯曲。如有疑问，请专业人员检测跳动。弯曲的轴必须更换。",
+    ],
+    [
+      0,
+      0,
+      16,
+      "240",
+      [0.44, 0.19, 0, -9, 0, 217, 161],
+      null,
+      "Hauptrotorwelle|Prüfe die senkrechte Welle vom Rotorkopf bis zum Hauptantrieb auf Verzug. Achte auch auf die Bereiche an den Lagersitzen.|Eine Sichtprüfung allein schliesst Verzug nicht aus. Im Zweifel Rundlauf fachgerecht prüfen lassen. Verbogene Wellen ersetzen.",
+      "Main shaft|Check the vertical shaft from the rotor head to the main drive for bending, including the bearing seats.|A visual check alone cannot rule out bending. If in doubt, have runout checked professionally. Replace bent shafts.",
+      "主轴|检查从旋翼头到主传动的主轴是否弯曲，包括轴承配合处。|仅靠目视不能排除弯曲。如有疑问，请专业人员检测跳动。弯曲的轴必须更换。",
+    ],
+    [
+      0,
+      1,
+      22,
+      "89",
+      [2.12, 0.33, 570, -55, -14, 74, 53],
+      null,
+      "Heckrotorwelle|Prüfe die Welle vom Heckriemenrad bis zur Heckrotornabe auf Verzug. Achte besonders auf den Abschnitt neben dem Gehäuselager.|Eine Sichtprüfung allein schliesst Verzug nicht aus. Im Zweifel Rundlauf fachgerecht prüfen lassen. Verbogene Wellen ersetzen.",
+      "Tail rotor shaft|Check the shaft from the tail pulley to the hub for bending, especially next to the case bearing.|A visual check alone cannot rule out bending. If in doubt, have runout checked professionally. Replace bent shafts.",
+      "尾旋翼轴|检查从尾皮带轮至尾桨毂的尾轴是否弯曲，特别注意尾箱轴承旁的部位。|仅靠目视不能排除弯曲。如有疑问，请专业人员检测跳动。弯曲的轴必须更换。",
+    ],
+    [
+      0,
+      1,
+      18,
+      "101",
+      [2.88, 0.27, 570, -55, -36, 57, 41],
+      null,
+      "Heckblattlagerwelle|Prüfe die kurze Querwelle zwischen den beiden Heckblatthaltern auf Verzug. Kontrolliere beide Seiten der Nabe.|Eine Sichtprüfung allein schliesst Verzug nicht aus. Im Zweifel Rundlauf fachgerecht prüfen lassen. Verbogene Wellen ersetzen.",
+      "Tail rotor spindle|Check the short spindle between the tail grips for bending. Inspect both sides of the hub.|A visual check alone cannot rule out bending. If in doubt, have runout checked professionally. Replace bent shafts.",
+      "尾桨横轴|检查两侧尾桨夹之间的短横轴是否弯曲，检查桨毂两侧。|仅靠目视不能排除弯曲。如有疑问，请专业人员检测跳动。弯曲的轴必须更换。",
+    ],
+    [
+      0,
+      0,
+      52,
+      "259 260",
+      [0.84, 0.27, 7, 0, 0, 146, 103],
+      null,
+      "Kugelpfannen · Taumelscheibenservos|Prüfe alle sechs Pfannen an den drei Servogestängen. Gehe jede Stange vom Servohebel bis zur Taumelscheibe durch.|Prüfe den Rand und den Schaft auf Haarrisse, die Öffnung auf Aufweitung oder ovale Form und den Sitz auf Spiel. Beschädigte oder lockere Pfannen ersetzen.",
+      "Ball links · cyclic servos|Inspect all six sockets on the three pushrods. Follow each rod from servo horn to swashplate.|Check the rim and stem for hairline cracks, the opening for stretching or ovality and the fit for play. Replace damaged or loose sockets.",
+      "球头扣 · 十字盘舵机|从舵臂到十字盘逐一检查三根连杆上的六个球头扣。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
+    ],
+    [
+      0,
+      1,
+      41,
+      "86 167",
+      [0.53, 0.27, 69, -76, -4, 39, 31],
+      [2.55, 0.27, 69, -76, 6, 39, 31],
+      "Kugelpfanne · Heckservo|Prüfe die Pfanne am vorderen Ende der Heckanlenkung direkt am Servohebel. Kontrolliere auch den Kugelbolzen.|Prüfe den Rand und den Schaft auf Haarrisse, die Öffnung auf Aufweitung oder ovale Form und den Sitz auf Spiel. Beschädigte oder lockere Pfannen ersetzen.",
+      "Ball link · tail servo|Inspect the front socket of the tail pushrod at the servo horn. Check the ball stud too.|Check the rim and stem for hairline cracks, the opening for stretching or ovality and the fit for play. Replace damaged or loose sockets.",
+      "球头扣 · 尾舵机|检查尾连杆前端舵臂处的球头扣及球头螺栓。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
+    ],
+    [
+      0,
+      1,
+      21,
+      "102 105 168",
+      [2.61, 0.27, 566, -61, -19, 94, 65],
+      null,
+      "Kugelpfannen · Heckrotor|Prüfe das hintere Gestängeende am Heckhebel und beide Anlenkungen vom Pitchschieber zu den Heckblatthaltern. Kontrolliere jede Kugelverbindung.|Prüfe den Rand und den Schaft auf Haarrisse, die Öffnung auf Aufweitung oder ovale Form und den Sitz auf Spiel. Beschädigte oder lockere Pfannen ersetzen.",
+      "Ball links · tail rotor|Inspect the rear socket at the bellcrank and both links from the pitch slider to the tail grips. Check every ball joint.|Check the rim and stem for hairline cracks, the opening for stretching or ovality and the fit for play. Replace damaged or loose sockets.",
+      "球头扣 · 尾旋翼|检查尾摇臂处的连杆后端及从滑套到两个尾桨夹的所有球头连接。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
+    ],
+  ];
+  const pinCheck = 26;
+  // Keep the crash-only inspections together, followed by shared checks.
+  const impactChecks = data.flatMap((row, i) => (row[0] === 0 ? [i] : []));
+  const headHardware = "185-187 198 205 208-210 214 217 218 221 232-239";
+  const frameHardware =
+    "6-8 10 11 13 14 17 18 20-23 26 27 29-31 36-38 40 41 45-48 51-62 67-70 80 83 248 270 273 274 277 278";
+  const tailHardware =
+    "90 103 104 106 107 111 115 118 121-124 128 131 133 140 141 152-155 163";
+  const guideHardware = "147";
+  const zones = [
+    [
+      "Ganzer Heli|Whole helicopter|整机",
+      [headHardware, frameHardware, guideHardware, tailHardware].join(" "),
+    ],
+    [
+      "Taumelscheibe und Mitnehmer|Swashplate and followers|十字盘与随动臂",
+      headHardware,
+      "Prüfe die Kugelbolzen und beide Befestigungsschrauben an jedem Blatthalterarm. Kontrolliere auch die Kugelpfannen, Mitnehmerschrauben und alle Anlenkpunkte der Taumelscheibe auf festen Sitz.|Check ball studs and fasteners on each grip arm. Check that sockets, follower screws and all swashplate linkage points are secure.|检查每个桨夹臂的球头螺栓及两颗固定螺丝，确认球头扣、随动臂螺丝及十字盘各连接点牢固。",
+    ],
+    [
+      "Rahmen und Kufen|Frame and skids|机架与起落架",
+      frameHardware,
+      "Prüfe beide Rahmenseiten von vorne nach hinten. Achte besonders auf die Lagerböcke, die Heckrohrklemmung, die Kufenhalter und die Schrauben unter den Kufenbügeln.|Inspect both frame sides from front to rear, especially bearing blocks, boom clamps, skid mounts and screws under the struts.|从前到后检查机架两侧，特别是轴承座、尾管夹、起落架固定座及支架底部螺丝。",
+    ],
+    [
+      "Heck|Tail|尾部",
+      tailHardware,
+      "Prüfe die Kugelköpfe beider Heckblatthalter und am Heckhebel. Kontrolliere Anlenkungen, Führungsstifte, Schrauben am Heckgehäuse, Riemenführung und Finne. Prüfe auch die Schrauben der Gestängeführung am Heckrohr. Vormontierte Teile zur Sichtprüfung eingebaut lassen.|Check both tail grip ball studs and the bellcrank ball. Inspect links, guide pins, tail case fasteners, belt guide, fin and pushrod guide screws on the boom. Keep preassembled components in place during inspection.|检查两侧尾桨夹及摇臂球头、连杆、导销、尾箱、皮带导向、尾翼和尾管连杆导向座螺丝。目检无需拆卸。",
+    ],
+  ];
+  let zoneIndex = 0;
+  let guideDetail = false;
+  const lang = () => ({ de: 0, en: 1, zh: 2 })[ManualLanguages.code] ?? 0;
+  const t = L;
+  const title = () => t("Nachflugkontrolle|Post-flight checks|飞行后检查");
+  const times = [1, 20, 50, 100, 200, -2, -1, 0];
+  const when = (n) =>
+    n === -2
+      ? t("Bei Bedienung|When used|每次使用")
+      : n === -1
+        ? t("Bei Auffälligkeiten|If abnormal|出现异常")
+        : n === 0
+          ? t("Nach Crash oder Schlag|After impact|撞击后")
+          : n === 1
+            ? t("Nach jedem Flug|After each flight|每次飞行后")
+            : n === 200
+              ? t("Ab 200 Flügen|From 200 flights|满200次起")
+              : t(
+                  "Alle " +
+                    n +
+                    " Flüge|Every " +
+                    n +
+                    " flights|每" +
+                    n +
+                    "次飞行",
+                );
+  const areas = [
+    "Hauptrotor|Main rotor|主旋翼",
+    "Heck|Tail|尾部",
+    "Antrieb|Drive|传动",
+    "Elektronik|Electronics|电子设备",
+    "Rahmen & Haube|Frame & canopy|机架与头罩",
+    "Ganzer Heli|Whole helicopter|整机",
+  ];
+  const timing = (i) => {
+    const [interval] = data[i];
+    if (interval === -1)
+      return t(
+        "Bei Auffälligkeiten oder nach Crash|If abnormal or after impact|出现异常或撞击后",
+      );
+    if (i === pinCheck)
+      return t(
+        "Bis Flug 20, dann alle 100 Flüge|By flight 20, then every 100 flights|第20次前，之后每100次",
+      );
+    if (i === 15)
+      return t("Alle 50–100 Flüge|Every 50–100 flights|每50–100次飞行");
+    if (i === 21)
+      return t("Alle 100–200 Flüge|Every 100–200 flights|每100–200次飞行");
+    return when(interval);
+  };
+  const fields = (i) => data[i][6 + lang()].split("|").map(field => language() > 2 ? tr(field) : field);
+  const by = (row, mode) => (mode === "area" ? row[1] : row[0]);
+  const all = data.map((_, i) => i);
+  const results = new Map();
+  let mode = "time",
+    filter = null,
+    current = 0,
+    wide = false,
+    mounted = false,
+    timer;
+  const panel = document.getElementById("tour");
+  const get = (id) => panel.querySelector("#" + id);
+  const btn = (id, label) =>
+    '<button id="' + id + '">' + t(label) + "</button>";
+  const ids = () => {
+    if (mode === "time" && filter === 0)
+      return [
+        ...impactChecks,
+        14,
+        18,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        17,
+        22,
+        23,
+        25,
+        pinCheck,
+      ];
+    return all.filter((i) => {
+      const [period] = data[i];
+      if (
+        i === pinCheck &&
+        filter === 20 &&
+        (mode === "due" || mode === "time")
+      )
+        return true;
+      if (mode === "due")
+        return (
+          period > 0 && (period === 200 ? filter >= 200 : filter % period === 0)
+        );
+      if (filter === null) return true;
+      if (mode === "time" && filter === -1)
+        return period === -1 || [4, 6, 8].includes(i);
+      return by(data[i], mode) === filter;
+    });
+  };
+  function layout() {
+    panel.innerHTML = `<div class="tourWrap">
+   <div class="tourFilters">${btn("byTime", "Intervall|Interval|按周期")}${btn("byArea", "Baugruppe|Assembly|按部件")}
+    <select id="compactRange" aria-label="${t("Prüfpunkte filtern|Filter checks|筛选检查项目")}"></select>
+    <form id="flightForm"><label>${t("Flug Nr.|Flight no.|飞行次数")} <input id="flights" type="number" min="1" max="99999" required placeholder="100" inputmode="numeric"></label>${btn("due", "Was ist fällig?|Due now|应检查")}</form>
+   </div><div id="ranges"></div>
+   <div id="explain"></div>
+   <div class="tourGrid">
+    <div class="tourModel">
+     <div class="modelBar">${btn("near", "Detail|Detail|局部")}${btn("wide", "Ganzer Heli|Whole model|全机")}<strong id="zone"></strong></div>
+     <select id="tourCable" aria-label="${t("Kabelweg|Cable route|走线")}" hidden></select>
+     <div id="cadSpot"><span>${tr("3D-Modell wird geladen …")}</span></div>
+     <div class="modelBar lower"><span>${t("Ziehen zum Drehen · Mit zwei Fingern zoomen|Drag to rotate · Pinch to zoom|拖动旋转 · 双指缩放")}</span>
+     <button id="minus" aria-label="Zoom −">−</button><button id="plus" aria-label="Zoom +">+</button><button id="reframe" aria-label="${t("Zentrieren|Centre|居中")}">↺</button></div>
+     <div id="tourZone" role="group" aria-label="${t("Prüfbereich|Inspection area|检查区域")}" hidden>
+       ${zones.map(([label], i) => `<button data-zone="${i}">${t(label)}</button>`).join("")}
+     </div>
+    </div>
+    <div class="tourInfo">
+     <div class="tourCount"><b id="counter"></b><span id="score"></span></div>
+     <progress id="tourProgress"></progress>
+     <select id="picker" aria-label="${title()}"></select>
+     <div class="checkText"><div id="how" aria-live="polite"></div><button id="guideDetail" hidden></button><div id="warn"></div></div>
+     <div class="tourActs"><button id="prevCheck" aria-label="${t("Zurück|Back|上一项")}">←</button>${btn("pass", "In Ordnung|OK|正常")}${btn("fail", "Auffällig|Issue|异常")}<button id="nextCheck" aria-label="${t("Weiter|Next|下一项")}">→</button></div>
+     <div id="outcome" role="status"></div>
+    </div>
+   </div>
+   <div class="tourListTitle"><h3>${t("Prüfliste|Checklist|检查表")}</h3><span>${t("Ergebnisse gelten bis zum Neuladen.|Results last until reload.|刷新页面后清空结果。")}</span>${btn("clearTour", "Neue Prüfung ↺|New check ↺|重新检查 ↺")}</div>
+   <div id="checklist"></div>
+   <details id="evidence"><summary>${t("Hinweise zu den Intervallen|About these intervals|周期说明")}</summary>
+   <p>${t("Die Flugzahlen sind Prüfempfehlungen für dieses Manual. Die Liste ersetzt weder die Vorflugkontrolle noch die vollständige Inspektion nach einem Crash. Bei Staub, hoher Belastung oder Auffälligkeiten früher prüfen. Bei Unsicherheit fachkundige Hilfe holen.|Flight counts are suggested inspection intervals for this guide. This list cannot replace preflight checks or a full post-crash inspection. Check sooner in dust, under high loads or if anything seems wrong. Seek expert help when unsure.|飞行次数为本手册建议的检查周期。本清单不能代替飞行前检查及炸机后的全面检查。多尘、重载或异常时提前检查。有疑问请寻求专业帮助。")}</p>
+   <p class="advice">${t("Prüfintervalle aus dem Elite als Entwurf. Antrieb stromlos machen. Bei fehlenden CAD-Teilen ist der Anschlussbereich markiert.|Provisional Elite intervals. Isolate drive power. For missing parts the attachment area is marked.|暂用Elite检查周期。断开动力。未建模零件显示连接区域。")}</p>
+   </details></div>`;
+  }
+  function fitZones() {
+    if (panel.hidden || get("tourZone").hidden) return;
+    const grid = panel.querySelector(".tourGrid");
+    const top = grid.getBoundingClientRect().top + window.scrollY;
+    grid.style.setProperty(
+      "--zone-height",
+      Math.floor(innerHeight - top - 14) + "px",
+    );
+  }
+  function focus(instant = false) {
+    if (!mounted) return;
+    const item = data[current];
+    const zone = item[3] === "fasteners" && zones[zoneIndex];
+    Viewer.tour(
+      zone && guideDetail ? guideHardware : zone ? zone[1] : item[3],
+      wide,
+      current,
+      Number(get("tourCable").value),
+      zone ? (guideDetail ? 4 : zoneIndex) : null,
+      instant,
+      tailId() === 174 && item[5] ? item[5] : item[4],
+    );
+    get("near").classList.toggle("chosen", !wide);
+    get("wide").classList.toggle("chosen", wide);
+  }
+  function render() {
+    const list = ids(),
+      pos = list.indexOf(current),
+      [interval, area, page] = data[current];
+    const [, how, warn] = fields(current);
+    const keys = mode === "area" ? areas.map((_, i) => i) : times;
+    const label = (k) => (mode === "area" ? t(areas[k]) : when(k));
+    const allLabel = t("Alle|All|全部");
+    get("ranges").innerHTML =
+      mode === "due"
+        ? "<b>" +
+          t("Fällig nach Flug |Due after flight |本次检查 ") +
+          filter +
+          " · " +
+          list.length +
+          " " +
+          t("Punkte|checks|项") +
+          "</b>"
+        : [null, ...keys]
+            .map(
+              (k) =>
+                `<button data-filter="${k}" aria-pressed="${filter === k}">${k === null ? allLabel : label(k)}</button>`,
+            )
+            .join("");
+    const compact = get("compactRange");
+    compact.hidden = mode === "due";
+    compact.replaceChildren(
+      ...[null, ...keys].map(
+        (k) =>
+          new Option(
+            k === null ? allLabel : label(k),
+            String(k),
+            false,
+            k === filter,
+          ),
+      ),
+    );
+    get("byTime").setAttribute("aria-pressed", mode === "time");
+    get("byArea").setAttribute("aria-pressed", mode === "area");
+    get("explain").textContent =
+      mode === "due"
+        ? t(
+            "Auswahl nach Flugzahl. Frühere Prüfungen werden nicht gespeichert. Bei Zeitspannen gilt der frühere Termin.|Based on flight number only. Previous checks are not stored. Ranges use the earlier interval.|仅按飞行次数计算，不保存检查历史。范围取较早周期。",
+          )
+        : mode === "time" && filter === 0
+          ? t(
+              "Nach einem Crash zwingend alle Kugelpfannen prüfen. Bei alten Häkchen zuerst «Neue Prüfung» wählen. Die Liste ersetzt keine vollständige Crash-Inspektion.|After a crash, check every ball link. Select “New check” first if previous results remain. This list does not replace a full crash inspection.|炸机后必须检查全机所有球头扣。如有旧记录，请先选择“重新检查”。本清单不能替代全面检查。",
+            )
+          : "";
+    el("tailChoice").hidden = ![5, 22, 34].includes(current);
+    get("tourCable").hidden = current !== 5;
+    get("tourZone").hidden = data[current][3] !== "fasteners";
+
+    get("zone").innerHTML =
+      '<a href="#' + page + '">' + tr("S. {0}", page) + " ↗</a>";
+    get("counter").textContent =
+      t(areas[area]) +
+      " · " +
+      (mode === "time" && filter === 0 ? when(0) : timing(current));
+    const count = list.filter((i) => results.has(i)).length;
+    get("score").textContent = count + " / " + list.length;
+    get("tourProgress").max = list.length;
+    get("tourProgress").value = count;
+    get("picker").innerHTML = list
+      .map((i) => `<option value="${i}">${fields(i)[0]}</option>`)
+      .join("");
+    get("picker").value = current;
+    const hardware = data[current][3] === "fasteners";
+    get("wide").hidden = get("near").hidden = hardware;
+    panel.querySelector(".checkText").scrollTop = 0;
+    get("how").textContent = guideDetail
+      ? t(
+          "Schau von unten auf die Gestängeführung am Heckrohr. Prüfe den Sitz und achte auf Abrieb an der Führung.|Look underneath the boom. Check the pushrod guide for security and inspect the guide for wear.|从尾管下方检查连杆导向座的固定处是否牢固，注意导向座磨损。",
+        )
+      : hardware && zoneIndex
+        ? t(zones[zoneIndex][2])
+        : how;
+    for (const button of get("tourZone").children)
+      button.setAttribute(
+        "aria-pressed",
+        Number(button.dataset.zone) === zoneIndex,
+      );
+    get("guideDetail").hidden = !hardware || zoneIndex !== 3;
+    get("guideDetail").textContent = guideDetail
+      ? t("Zur Heckeinheit|Tail assembly|尾部总成")
+      : t("Gestängeführung ansehen|Show pushrod guide|查看连杆导向座");
+    if (hardware)
+      get("zone").textContent = tr(
+        "S. {0}",
+        guideDetail ? 26 : [59, 16, 45, 24][zoneIndex],
+      );
+    get("warn").innerHTML =
+      "<b>" + t("Worauf achten?|What to look for|注意事项") + "</b>" + warn;
+    get("prevCheck").disabled = pos === 0;
+    get("nextCheck").disabled = pos === list.length - 1;
+    if (tailId() === 174 && data[current][3] === "86 167")
+      get("how").textContent += " " + L(microNote);
+    get("pass").setAttribute("aria-pressed", results.get(current) === true);
+    get("fail").setAttribute("aria-pressed", results.get(current) === false);
+    const issues = all.filter((i) => results.get(i) === false);
+    get("outcome").classList.toggle("danger", !!issues.length);
+    get("outcome").innerHTML = issues.length
+      ? t(
+          "Nicht fliegen. Zuerst klären|Do not fly. Resolve first|暂停飞行，先排查",
+        ) +
+        " · " +
+        issues
+          .map((i) => `<button data-issue="${i}">${fields(i)[0]} ↗</button>`)
+          .join(" ")
+      : count === list.length
+        ? t(
+            "Auswahl geprüft. Vorflugkontrolle bleibt erforderlich.|Selection checked. Preflight still required.|已检查所选项目。仍须进行飞行前检查。",
+          )
+        : t(
+            "Antrieb stromlos lassen. Bei unklarer Funktion nicht fliegen.|Isolate power. Do not fly if unsure.|断开动力。有疑问时不要飞行。",
+          );
+    const groupMode = mode === "area" ? "area" : "time";
+    const event = mode === "time" && (filter === 0 || filter === -1);
+    const firstPinCheck = filter === 20 && groupMode === "time";
+    get("checklist").innerHTML = (event ? [filter] : keys)
+      .map((k) => {
+        const part = list.filter(
+          (i) =>
+            event ||
+            (firstPinCheck && i === pinCheck
+              ? k === 20
+              : by(data[i], groupMode) === k),
+        );
+        if (!part.length) return "";
+        return (
+          "<section><h4>" +
+          label(k) +
+          "</h4>" +
+          part
+            .map(
+              (i) =>
+                `<button data-point="${i}" class="${current === i ? "active" : ""}"><b>${String(i + 1).padStart(2, "0")}</b><span>${fields(i)[0]}<small>${groupMode === "area" || (!event && i === pinCheck) ? timing(i) : t(areas[data[i][1]])}</small></span><i>${results.has(i) ? (results.get(i) ? "✓" : "!") : ""}</i></button>`,
+            )
+            .join("") +
+          "</section>"
+        );
+      })
+      .join("");
+    fitZones();
+  }
+  function show(i, instant = false) {
+    current = i;
+    wide = false;
+    zoneIndex = 0;
+    guideDetail = false;
+    get("tourCable").value = "0";
+    render();
+    focus(instant);
+  }
+  function choose(m, k) {
+    mode = m;
+    filter = k;
+    const items = ids();
+    show(items.find((i) => !results.has(i)) ?? items[0]);
+  }
+  function bind() {
+    const cableNames = [
+      t("Alle Kabel · Beispiel|All leads · example|全部线缆 · 示例"),
+      "Flybarless",
+      tr("Nickservo"),
+      tr("Rollservo links"),
+      tr("Rollservo rechts"),
+      tr("Heckservo"),
+      tr("Reglersignal"),
+      t("Antennen · Einbaubereich|Antennas · mounting area|天线安装区域"),
+      t("Regler → Motor|ESC → motor|电调 → 电机"),
+      t("Regler → Akku|ESC → battery|电调 → 电池"),
+    ];
+    cableNames.forEach((s, i) =>
+      get("tourCable").add(
+        new Option(i > 1 && i <= 6 ? Wiring.port(i - 2) + " · " + s : s, i),
+      ),
+    );
+    get("tourCable").onchange = () => {
+      wide = false;
+      focus();
+    };
+    get("tourZone").onclick = (e) => {
+      const key = e.target.closest("[data-zone]")?.dataset.zone;
+      if (key === undefined) return;
+      zoneIndex = Number(key);
+      guideDetail = wide = false;
+      render();
+      focus();
+    };
+    get("guideDetail").onclick = () => {
+      guideDetail = !guideDetail;
+      wide = false;
+      render();
+      focus();
+    };
+    get("byTime").onclick = () => choose("time", null);
+    get("byArea").onclick = () => choose("area", null);
+    get("flightForm").onsubmit = (e) => {
+      e.preventDefault();
+      choose("due", +get("flights").value);
+    };
+    get("compactRange").onchange = (e) =>
+      choose(mode, e.target.value === "null" ? null : +e.target.value);
+    get("ranges").onclick = (e) => {
+      const key = e.target.dataset.filter;
+      if (key !== undefined) choose(mode, key === "null" ? null : +key);
+    };
+    get("picker").onchange = (e) => show(+e.target.value);
+    get("checklist").onclick = (e) => {
+      const button = e.target.closest("[data-point]");
+      if (button) {
+        show(+button.dataset.point);
+        panel.querySelector(".tourGrid").scrollIntoView({ block: "start" });
+      }
+    };
+    get("outcome").onclick = (e) => {
+      if (e.target.dataset.issue !== undefined) {
+        mode = "time";
+        filter = null;
+        show(+e.target.dataset.issue);
+      }
+    };
+    get("pass").onclick = () => {
+      results.set(current, true);
+      const list = ids(),
+        pos = list.indexOf(current);
+      const next = [...list.slice(pos + 1), ...list.slice(0, pos)].find(
+        (i) => !results.has(i),
+      );
+      if (next === undefined) render();
+      else show(next);
+    };
+    get("fail").onclick = () => {
+      results.set(current, false);
+      render();
+    };
+    get("clearTour").onclick = () => {
+      if (
+        !results.size ||
+        confirm(
+          t("Alle Prüfergebnisse löschen?|Clear all results?|清空所有结果？"),
+        )
+      ) {
+        results.clear();
+        show(ids()[0]);
+      }
+    };
+    get("prevCheck").onclick = () => {
+      const a = ids();
+      show(a[a.indexOf(current) - 1]);
+    };
+    get("nextCheck").onclick = () => {
+      const a = ids();
+      show(a[a.indexOf(current) + 1]);
+    };
+    get("near").onclick = () => {
+      wide = false;
+      focus();
+    };
+    get("wide").onclick = () => {
+      wide = true;
+      focus();
+    };
+    get("reframe").onclick = () => focus();
+    get("plus").onclick = () => {
+      if (mounted) {
+        Viewer.stopTour();
+        Viewer.adjust(1.25);
+      }
+    };
+    get("minus").onclick = () => {
+      if (mounted) {
+        Viewer.stopTour();
+        Viewer.adjust(0.8);
+      }
+    };
+    get("cadSpot").addEventListener("pointerdown", Viewer.stopTour, true);
+    get("cadSpot").addEventListener("wheel", Viewer.stopTour, true);
+    get("cadSpot").ondblclick = () => focus(true);
+  }
+  function start() {
+    pause();
+    if (!get("picker") || panel.lang !== ManualLanguages.code) {
+      panel.lang = ManualLanguages.code;
+      layout();
+      bind();
+    }
+    render();
+    for (let i = 2; i <= 6; i++) {
+      const opt = get("tourCable").options[i];
+      opt.text = Wiring.port(i - 2) + " · " + opt.text.split(" · ").at(-1);
+    }
+    if (mode === "due") get("flights").value = filter;
+    document.body.classList.add("inTour");
+    panel.hidden = false;
+    fitZones();
+    requestModel();
+    function mount() {
+      if (panel.hidden) return;
+      if (err) {
+        get("cadSpot").firstElementChild.textContent = t(
+          "3D nicht verfügbar|3D unavailable|无法显示三维模型",
+        );
+        return;
+      }
+      if (!ready) {
+        timer = setTimeout(mount, 100);
+        return;
+      }
+      get("cadSpot").append(el("space"));
+      el("space").hidden = false;
+      Viewer.classic(false);
+      const assembly = configured(completeModel);
+      Viewer.open({
+        ...assembly,
+        ids: assembly.ids.filter((i) => i !== 280),
+        service: true,
+      });
+      mounted = true;
+      focus();
+    }
+    mount();
+  }
+  function exit() {
+    clearTimeout(timer);
+    Viewer.stopTour();
+    if (mounted) {
+      mounted = false;
+      el("space").hidden = true;
+      el("stage").prepend(el("space"));
+    }
+    document.body.classList.remove("inTour");
+    panel.hidden = true;
+  }
+  window.addEventListener("resize", () => {
+    if (mounted) {
+      fitZones();
+      Viewer.resize();
+      focus(true);
+    }
+  });
+  function changeServo() {
+    data.forEach((r, i) => {
+      if (
+        i === 22 ||
+        (r[3] !== "fasteners" &&
+          range(r[3]).some((id) => [85, ...miniHardware].includes(id)))
+      )
+        results.delete(i);
+    });
+  }
+  return { start, exit, title, data, timing, fields, changeServo };
+})();

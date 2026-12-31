@@ -1,0 +1,122 @@
+#innoOpen,#inno{--fire:#ff641f;--night:#101c2d;font-family:inherit}
+#viewport .controls{container-type:inline-size}
+#innoOpen:not([hidden]){
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;
+  white-space:nowrap;margin-left:auto;padding:0 12px;height:36px;
+  font-size:13px;font-weight:650;color:#28374a;background:#fff0e6;
+  border:0;border-radius:8px;box-shadow:none;
+  cursor:pointer;
+}
+#innoOpen img{display:block;flex:none;width:38px;height:auto}
+#innoOpen:not([hidden]):hover{background:#ffdfca;color:#8f330d}
+#innoOpen:not([hidden]):focus-visible{outline:2px solid #065b92;outline-offset:2px}
+#innoOpen:not([hidden]):active{background:#ffd1b2}
+@container (max-width:508px){
+  #innoOpen:not([hidden]) ~ #printView span{display:none}
+  #innoOpen:not([hidden]){padding:0 7px;gap:6px}
+  #innoOpen img{width:31px}
+}
+@media(max-width:760px){
+  #innoOpen:not([hidden]){height:34px}
+  @container (max-width:340px){#innoOpen img{width:27px}#innoOpen span{display:none}#innoOpen:not([hidden]){width:34px;padding:0}}
+}
+@media(min-width:761px){
+  @container (max-width:418px){#innoOpen img{width:27px}#innoOpen span{display:none}#innoOpen:not([hidden]){width:36px;padding:0}}
+}
+#inno .iBrand{color:#ff8845;font-size:10px;letter-spacing:.15em;font-weight:850}
+#inno{width:min(880px,95vw);max-width:96vw;max-height:96dvh;padding:0;border:0;background:white;border-radius:21px;box-shadow:0 30px 100px #0006;color:var(--night);overflow:auto;overscroll-behavior:contain}
+#inno[open]{animation:iRise .28s ease-out}
+@keyframes iRise{from{opacity:0;transform:translateY(12px) scale(.985)}}
+#inno::backdrop{background:#060e1bb8;backdrop-filter:blur(6px)}
+#inno .iStage{background:radial-gradient(ellipse at 48% 55%,#324767 0%,#16253b 53%,#0a1320 100%);position:relative;color:white;isolation:isolate;overflow:hidden}
+#inno .iStage::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  --grid:20px;
+  --major:calc(5 * var(--grid));
+  --fine:rgba(172,211,249,.057) 1px,transparent 1px;
+  --bold:rgba(172,211,249,.092) 1px,transparent 1px;
+  background-image:
+    linear-gradient(90deg,var(--bold)),linear-gradient(var(--bold)),
+    linear-gradient(90deg,var(--fine)),linear-gradient(var(--fine));
+  background-size:var(--major) var(--major),var(--major) var(--major),
+    var(--grid) var(--grid),var(--grid) var(--grid);
+  background-position:center;
+  mask-image:linear-gradient(#0003,#000 28%,#000 80%,#0004);
+}
+@media(max-width:620px){#inno .iStage::before{--grid:16px}}
+#inno .iHead,#inno .iFoot,#inno .iControl,#inno .iBottom,#inno button,#inno .iBrand{display:flex;align-items:center;justify-content:space-between}
+#inno .iHead{padding:24px 30px 0;position:relative;z-index:2}
+#inno .iBrand{justify-content:start;gap:9px;letter-spacing:.19em;font-size:11px}
+#inno .iBrand img{display:block;width:43px;height:auto;filter:brightness(0) invert(1)}
+#inno h2,#inno h3,#inno p{margin:0;color:inherit;line-height:1.18;padding:0;text-align:left;letter-spacing:-.035em}
+#inno h2{font-size:clamp(24px,3vw,33px);margin-top:4px;color:white}
+#inno button{font:inherit;font-weight:680;gap:7px;margin:0;cursor:pointer;transition:background .18s;border:none;justify-content:center}
+#inno .iClose,#inno .iPlay{border-radius:50%;width:42px;height:42px;padding:0;flex:none;color:white}
+#inno .iClose{background:#ffffff12;border:1px solid #ffffff38;align-self:start}
+#inno .iClose:hover{background:#ffffff30}
+#inno .iScene{height:clamp(236px,44dvh,425px);position:relative}
+#inno .iScene canvas,#inno .iLine{display:block;position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#inno .iLine path{fill:none;stroke:#ff8c48;stroke-width:1.6;filter:drop-shadow(0 1px 1px #10192a)}
+#inno .iLine circle{fill:var(--fire);stroke:white;stroke-width:2}
+#inno .iLabel{position:absolute;width:max-content;max-width:95%;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:680;background:#101d2ff2;color:white;border:1px solid #ff9855;letter-spacing:.01em}
+#inno .iFoot{padding:0 30px 18px;color:#acbfd7;font-weight:600;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+#inno .iPaper{padding:19px 30px 13px}
+#inno .iControl{gap:20px}
+#inno .iPlay{background:#eb4c08}
+#inno .iPlay:hover{background:#ca3d04}
+#inno .iChapters{display:flex;gap:14px;flex:1}
+#inno .iChapters button{flex:1;justify-content:start;position:relative;padding:6px 0 12px;border-radius:0;color:#546379;font-size:14px;white-space:nowrap}
+#inno .iChapters span{font-size:11px;font-variant-numeric:tabular-nums}
+#inno .iChapters i{position:absolute;bottom:0;height:4px;background:#e6ebf2;overflow:hidden;width:100%;border-radius:5px}
+#inno .iChapters i:after{content:"";display:block;height:100%;background:var(--fire);transform-origin:left;transform:scaleX(var(--progress))}
+#inno .iChapters button:is([aria-pressed=true],:hover){color:#bc3e05}
+#inno h3{font-size:clamp(20px,2vw,25px);font-weight:780}
+#inno .iCopy{padding:21px 0 16px;min-height:147px}
+#inno .iCopy p{margin-top:8px;font-size:16px;line-height:1.48;color:#36485e;letter-spacing:0}
+#inno .iBottom{border-top:1px solid #dfe5ed;padding-top:9px;gap:8px}
+#inno .iBottom button{font-size:14px;padding:7px 0;color:#40556f}
+#inno .iBottom button:hover{color:#bb3e08}
+#inno .iBottom svg{width:17px;height:17px}
+#inno .iOther svg{color:#e34e09}
+#inno .iForces{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #0007)}
+@media(max-width:620px){
+ #inno .iHead{padding:17px 16px 0}#inno .iFoot{padding:0 16px 15px;font-size:8px}
+ #inno .iPaper{padding:14px 16px 8px}#inno .iChapters,#inno .iControl{gap:9px}
+ #inno .iChapters button{font-size:clamp(10px,3vw,14px);justify-content:center}
+ #inno .iChapters span{display:none}#inno .iCopy{min-height:184px;padding:16px 0}
+ #inno .iCopy p{font-size:14px}#inno .iBottom button{font-size:12px}
+ #inno .iScene{height:clamp(200px,34dvh,310px)}
+ #inno .iPlay,#inno .iClose{width:35px;height:35px}
+ #inno .iLabel{font-size:11px;padding:4px 7px}
+}
+@media(max-height:690px){#inno .iScene{height:36dvh}#inno .iHead{padding-top:13px}#inno .iCopy{min-height:0}}
+@media(prefers-reduced-motion:reduce){#inno[open]{animation:none}}
+#inno .iScene canvas{z-index:0}
+#inno .iScene .iLine,#inno .iScene .iForces{z-index:2}
+#inno .iScene .iLabel{z-index:3}
+#inno .iScene .iLine path{stroke-width:2;filter:drop-shadow(0 1px 1.5px #10192a)}
+
+#inno .iSizes:not([hidden]){
+  position:absolute;top:3%;left:50%;transform:translateX(-50%);
+  display:grid;grid-template-columns:1fr 1fr;width:min(100%,144.44cqh);
+  text-align:center;color:#c7d9ed;font-size:clamp(11px,1.6vw,14px);font-weight:600;
+}
+#inno .iScene{container-type:size}
+#inno .iSizes b{display:block;color:white;font-size:1.2em;margin-top:3px}
+#inno .iSizes div+div b{color:#ff9855}
+@media(max-width:480px){
+  #inno .iChapters:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+  #inno .iChapters:has(button:nth-child(4)) button{font-size:12px}
+}
+
+@media(max-height:690px){#inno .iSizes:not([hidden]){font-size:10px;top:0}}
+
+#inno .iChapters.iGrouped{display:grid;grid-template-columns:repeat(4,1fr);row-gap:3px}
+#inno .iGrouped strong{grid-column:span 2;color:#546379;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#inno .iGrouped strong.active{color:#b53b05}
+@media(max-width:620px){
+  #inno .iChapters.iGrouped{grid-template-columns:repeat(2,1fr)}
+  #inno .iGrouped strong{text-align:center;font-size:11px}
+  #inno .iGrouped strong:nth-child(2){grid-row:3;margin-top:6px}
+  #inno .iChapters.iGrouped button{font-size:12px;padding:2px 0 8px}
+}

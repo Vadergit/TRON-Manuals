@@ -1,0 +1,145 @@
+﻿CAD-Typ;Bauteil / Nennbezeichnung;Mass oder Kennwert;Innen-Ø / Lauf-Ø (mm);Aussen-Ø max. (mm);Breite max. (mm);Anzahl STEP, keine Bestellmenge;STEP-Instanzen;Manual-Seiten;Abweichende Bezeichnung / Prüfpunkt;Bemerkung
+0;Hauptlagerbock;;;;;1;#0;32 / 33 / 34 / 37 / 38 / 52 / 54;;
+1;Kugellager MR148;8 × 14 × 4 mm;8;14;4;4;#1 #2 #3 #4;32 / 33 / 34 / 37 / 38;;
+2;Servoträger oben;;;;;1;#5;33 / 34 / 37 / 38;;
+3;M2,5 × 4;;;;;5;#6 #7 #8 #21 #186;12 / 14 / 33 / 34 / 37 / 38 / 52 / 57;;
+4;Servohalter unten;;;;;2;#9 #12;33 / 34 / 37 / 38;;
+5;M2,5 × 8;;;;;8;#10 #11 #13 #14 #22 #23 #80 #277;33 / 34 / 37 / 38 / 49 / 50 / 52;;
+6;Nickservoträger;;;;;1;#15;38;;
+7;Führungsträger;;;;;1;#16;38;;
+8;M2,5 × 6;;;;;13;#17 #18 #20 #47 #48 #60 #61 #62 #133 #187 #273 #274 #278;12 / 14 / 23 / 33 / 34 / 37 / 38 / 39 / 51 / 52 / 57 / 59;;
+9;Verdrehsicherung;;;;;1;#19;52;;
+10;Servo SV12-12;32 × 12 × 31 mm;;;;2;#24 #174;37 / 38 / 40 / 41 / 42 / 43 / 54;;SV12-12 bei #174 ist die Alternative zu #85
+11;Motorträgerleiste;;;;;1;#25;44 / 45;;
+12;M3 × 6 · Linsenkopf;;;;;9;#26 #37 #38 #55 #56 #59 #67 #68 #270;27 / 42 / 43 / 45;;
+13;M3 × 8;;;;;5;#27 #29 #30 #31 #45;36 / 44 / 45 / 56;;
+14;Motorplatte;48 × 38,5 × 6 mm;;;;1;#28;35 / 36 / 44 / 52 / 53 / 56;;
+15;Distanzbolzen;Ø5 × 48 mm;;;;2;#32 #33;28 / 42 / 43 / 53;;
+16;FBL-Platte;59 × 47 × 1,6 mm;;;;1;#34;29 / 39 / 52 / 54;;
+17;Reglerplatte;56 × 40 × 1,6 mm;;;;1;#35;28 / 42 / 43 / 53;;
+18;M2,5 × 6 · Senkkopf;;;;;5;#36 #51 #52 #53 #54;28 / 29 / 39 / 42 / 43;M2,5 × 6 → 7,5 mm;7,5 mm gesamt
+19;Akkuführung POM;100 × 8 × 3 mm;;;;1;#39;42 / 43 / 45 / 47;;
+20;M3 × 5 · Linsenkopf;;;;;3;#40 #41 #248;42 / 43 / 45 / 46 / 47;;
+21;HW ESC 80 A;62 × 33 × 17,5 mm;;;;1;#42;53 / 54;;Gegenüber STEP um 180° gedreht · drei Ausgänge zum Motor
+22;Gegenlagerbock;;;;;1;#43;35 / 36 / 44 / 56;;
+23;Kugellager;5 × 11 × 4 mm;5;11;4;5;#44 #181 #184 #200 #201;10 / 11 / 12 / 14 / 35 / 36 / 44 / 52 / 56 / 57;;
+24;M3 × 6;;;;;1;#46;36 / 44;;
+25;Heckrohrklemme;;;;;2;#49 #50;29 / 39 / 52;;
+26;M3 × 15 · Linsenkopf;;;;;2;#57 #58;29 / 39 / 52;;
+27;Rollenhalter;;;;;1;#63;30 / 42 / 43;;
+28;Passscheibe;2 × 3,2 × 0,5 mm;2;3,2;0,5;3;#64 #65 #219;13 / 14 / 30 / 42 / 43 / 52;2 × 3,2 × 1;
+29;Rollenbrücke;;;;;1;#66;30 / 42 / 43;;
+30;M2 × 16;;;;;2;#69 #70;30 / 42 / 43;;
+31;Freilaufhülse;Ø12 / 13,5 × 30,25 mm;;;;1;#71;48 / 49 / 50 / 52;;
+32;POM-Scheibe;12 × 16 × 0,75 mm;12;16;0,75;2;#72 #77;48 / 49 / 50 / 52;;
+33;Freilaufnabe;;;;;1;#73;48 / 49 / 50 / 52;;
+34;Freilauf HF1216;12 × 18 × 16 mm;12;18;16;1;#74;48 / 49 / 50 / 52;;12 mm Laufhülse · 12,4 mm Gehäusebohrung
+35;Distanzscheibe;12 × 20 × 1,5 mm;12;20;1,5;2;#75 #76;48 / 49 / 50 / 52;;
+36;Hauptzahnrad;110T · m 0,7;;;;1;#78;49 / 50 / 52 / 54 / 56;;
+37;Zahnraddeckel;;;;;1;#79;49 / 50 / 52 / 56;;
+38;Riemenrad vorn;80T · HTD 2M;;;;1;#81;50 / 52;;
+39;Bordscheibe vorn;;;;;1;#82;50 / 52;;
+40;M2 × 6;;;;;6;#83 #118 #121 #152 #153 #155;17 / 24 / 50 / 51 / 52 / 59;;
+41;Rahmen · X15-Seite;1,6 mm;;;;1;#84;45 / 47 / 58;;
+42;KST X15;47,5 × 15 × 39,5 mm;;;;1;#85;40 / 41 / 45 / 54;;Alternative zu #174 · Klemmplatten und Scheiben fehlen im STEP
+43;Servokugel;Ø4,5 · M2 mm;;;;4;#86 #257 #258 #267;31 / 37 / 38 / 41 / 45 / 55;;#86 nur Mini · X15. M2-Mutter je Hebel ergänzend dargestellt, im STEP nicht enthalten.
+44;Heckgehäuse;;;;;1;#87;17 / 26 / 51 / 59;;
+45;Passscheibe;4 × 7 × 0,15 mm;4;7;0,15;1;#88;22 / 51 / 59;;
+46;Heckrotorwelle mit Nabe;Ø4 × 53,5 mm;;;;1;#89;18 / 20 / 21 / 22 / 26 / 51 / 59;;
+47;M3 × 4 · Gewindestift;;;;;1;#90;22 / 51 / 59;;
+48;Schiebehülse;Ø4 / 5 × 10,2 mm;;;;1;#91;21 / 22 / 51 / 59;;
+49;Kugellager MR85;5 × 8 × 2 mm;5;8;2;2;#92 #95;21 / 22 / 51 / 59;;
+50;Lagerring;6,5 × 13 × 6 mm;;;;1;#93;21 / 22 / 51 / 59;;
+51;Distanzhülse;5 × 6,2 × 2 mm;5;6,2;2;1;#94;21 / 22 / 51 / 59;5 × 6,5 × 2;
+52;Pitchplatte;;;;;1;#96;21 / 22 / 51 / 59;;
+53;Heckdämpfer;4 × 8 × 4 mm;4;8;4;2;#97 #98;18 / 20 / 21 / 22 / 51 / 59;;
+54;Bundbuchse;3 × 7,8 × 4,6 mm;3;7,8;4,6;2;#99 #100;18 / 20 / 21 / 22 / 51 / 59;;Bund-Ø 7,8 · Schaft-Ø 4 mm
+55;Heckblattlagerwelle;Ø3 × 39 mm;;;;1;#101;18 / 20 / 21 / 22 / 51 / 59;;
+56;Hecksteuerlink;;;;;2;#102 #105;21 / 22 / 51 / 59;;
+57;Gelenkstift;Ø2 / 3 × 8,5 mm;;;;2;#103 #106;21 / 22 / 51 / 59;;
+58;E-Ring;0,25 mm;;;;2;#104 #107;21 / 22 / 51 / 59;;
+59;Heckhebelträger;;;;;1;#108;17 / 51 / 59;;
+60;Kugellager 694ZZ;4 × 11 × 4 mm;4;11;4;2;#109 #110;17 / 26 / 51 / 59;;
+61;M2 × 4;;;;;2;#111 #115;17 / 51 / 59;;
+62;Heckhebel;;;;;1;#112;17 / 22 / 51 / 59;;
+63;Mitnehmerstift;Ø1,98 / 3,5 × 6,8 mm;;;;2;#113 #114;17 / 22 / 51 / 59;;
+64;Kugellager MR52;2 × 5 × 2,5 mm;2;5;2,5;4;#116 #120 #150 #151;17 / 24 / 51 / 59;;
+65;Distanzhülse;2 × 3,2 × 1,5 mm;2;3,2;1,5;2;#117 #119;17 / 51 / 59;;
+66;M2 × 20;;;;;1;#122;24 / 51 / 59;;
+67;Kugelbolzen;Ø4,5 mm;;;;11;#123 #124 #163 #232 #233 #234 #235 #236 #237 #238 #239;12 / 14 / 15 / 16 / 19 / 20 / 21 / 22 / 23 / 51 / 52 / 55 / 59;;
+68;Drucklager F3-6M;3 × 6 × 2,8 mm;3;6;2,8;2;#125 #129;19 / 20 / 21 / 22 / 51 / 59;;Bohrungen 3,2 mm innen und 3 mm aussen
+69;Passscheibe;3 × 5,5 × 0,15 mm;3;5,5;0,15;4;#126 #130 #189 #222;13 / 14 / 19 / 20 / 21 / 22 / 51 / 52 / 59;;
+70;Unterlegscheibe;2 × 4,9 × 0,5 mm;2;4,9;0,5;2;#127 #145;20 / 21 / 22 / 51 / 59;2 × 4 × 0,5;
+71;Stoppmutter M2;;;;;2;#128 #131;20 / 21 / 22 / 51 / 59;;
+72;Hebelarm;;;;;1;#132;23 / 51 / 59;;
+73;Kugellager MR83;3 × 8 × 3 mm;3;8;3;4;#134 #135 #137 #139;19 / 20 / 21 / 22 / 51 / 59;;
+74;Heckblatthalter;;;;;2;#136 #138;19 / 20 / 21 / 22 / 51 / 59;;
+75;M2,5 × 15;;;;;1;#140;59;;
+76;Stoppmutter M2,5;;;;;1;#141;59;;
+77;Heckriemenrad mit Bordscheiben · verpresst;20T · HTD 2M;;;;1;#142;22 / 24 / 51 / 52 / 59;;#142–144 ab Werk verpresst
+78;Bordscheibe · verpresst;;;;;2;#143 #144;22 / 24 / 51 / 59;;Teil der verpressten Einheit #142–144
+79;Achtkant-Heckrohr;15 × 21 × 497 mm;;;;1;#146;26 / 51 / 52;;
+80;Gestängeführung;;;;;1;#147;26 / 51 / 55;;Bohrungen Ø 2,1 / 1,6 mm. Klemmschraube M2 × 12 nur Vorschlag, fehlt im STEP.
+81;Lagerabdeckung;;;;;1;#148;24 / 26 / 51 / 59;;
+82;Sechskantstütze;9,25 mm;;;;1;#149;24 / 51 / 59;;
+83;M2 × 10;;;;;2;#154 #221;13 / 14 / 24 / 51 / 52 / 59;;
+84;Riemenführung;Ø9 × 8,5 mm;;;;3;#156 #252 #253;24 / 30 / 42 / 43 / 51 / 59;MR63 → MR62;
+85;Kugellager MR62;2 × 6 × 2,5 mm;2;6;2,5;4;#157 #159 #254 #255;24 / 30 / 42 / 43 / 51 / 59;;Für die zwei Rahmenrollen je ein unteres MR62 zusätzlich dargestellt. Im STEP fehlen diese zwei Instanzen.
+86;Distanzhülse innen;2 × 3,2 × 3,5 mm;2;3,2;3,5;1;#158;24 / 51 / 59;;Zwei weitere Hülsen analog zur Heckrolle in der 3D-Ansicht ergänzt. 3,5 mm am Kit bestätigen.
+87;Distanzhülse aussen;2 × 3,45 × 3,75 mm;2;3,45;3,75;2;#160 #161;24 / 51 / 59;2 × 3,5 × 3,75;
+88;Passscheibe;2 × 3,5 × 0,5 mm;2;3,5;0,5;1;#162;24 / 51 / 59;;
+89;Finnenunterlage CFK;18 × 7 × 1,6 mm;;;;1;#164;26 / 51;;
+90;Gehäusestütze;;;;;1;#165;26 / 51;;
+91;Heckfinne;1,6 mm;;;;1;#166;26 / 51;;
+92;Kugelpfanne;Ø4,5 mm;;;;7;#167 #168 #191 #226 #227 #259 #260;13 / 14 / 16 / 25 / 26 / 51 / 52 / 55 / 59;;#167 nur Mini · X15
+93;Endstück;Ø3,8 × 32 mm;;;;2;#169 #171;25 / 26 / 51 / 55;;
+94;CFK-Heckstange;2 × 3 × 463 mm;;;;1;#170;25 / 26 / 51 / 55;;Gerade STEP-Stange im Manual mit ca. 1,93 mm Durchbiegung in der Öse dargestellt
+95;Heckservohebel;10 / 13,5 mm;;;;1;#172;41 / 45;13 → 10 / 13,5 mm;Nur Mini · X15
+96;Rahmen · Micro-Seite;1,6 mm;;;;2;#173 #275;42 / 43 / 47 / 58;;#275 deckungsgleich mit #173
+97;Haubenhalter hinten;;;;;1;#175;27 / 43 / 45 / 58;;
+98;Haubenhalter vorn;;;;;1;#176;42 / 43 / 45 / 58;;
+99;Zentralstück;;;;;1;#177;9 / 11 / 12 / 14 / 52 / 57;;
+100;Kopfdämpfer;5 × 11 × 5,5 mm;5;11;5,5;2;#178 #179;9 / 11 / 12 / 14 / 52 / 57;;
+101;Blatthalter;;;;;2;#180 #199;10 / 11 / 12 / 14 / 52 / 57;;
+102;Drucklager F5-10M;5 × 10 × 4 mm;5;10;4;2;#182 #202;10 / 11 / 12 / 14 / 52 / 57;;Bohrungen 5,2 mm innen und 5 mm aussen
+103;Passscheibe;5 × 8 × 0,15 mm;5;8;0,15;2;#183 #203;10 / 11 / 12 / 14 / 52 / 57;;
+104;Gewindehülse;M2,5 · 13,95 mm;;;;2;#185 #208;12 / 14 / 52 / 57;;
+105;Innenring;;;;;1;#188;15 / 16 / 52;;
+106;Mitnehmer;;;;;2;#190 #224;13 / 14 / 52;;
+107;Mitnehmergelenk;;;;;2;#192 #225;13 / 14 / 52;;
+108;Kugellager MR52;2 × 5 × 2,5 mm;2;5;2,5;2;#193 #220;13 / 14 / 52;;
+109;Gelenkkugel GE8C;8 × 13 × 8 mm;;;;1;#194;15 / 16 / 52;;
+110;Gelenkring GE8C;Ø16 × 5 mm;;;;1;#195;15 / 16 / 52;;
+111;Blattlagerwelle;Ø5 × 73,3 mm;;;;1;#196;9 / 11 / 12 / 14 / 52 / 57;Ø5 × 66,3;
+112;Unterlegscheibe;3 × 6 × 0,8 mm;3;6;0,8;2;#197 #204;11 / 12 / 14 / 52 / 57;;
+113;Stoppmutter M3;;;;;4;#198 #205 #210 #217;11 / 12 / 14 / 16 / 52 / 57;;
+114;Dämpferscheibe;5 × 10 × 1 mm;5;10;1;2;#206 #207;11 / 12 / 14 / 52 / 57;;
+115;M3 × 18 HD;;;;;1;#209;57;;
+116;Kugellager 683ZZ;3 × 7 × 3 mm;3;7;3;3;#211 #213 #223;13 / 14 / 52;;
+117;Distanzring;3 × 4,5 × 1 mm;3;4,5;1;1;#212;13 / 14 / 52;;
+118;M3 × 18 · Linsenkopf;;;;;1;#214;14 / 16 / 52;;
+119;Blattscheibe · Profil;3,05 × 16 × 2,81 mm;3,05;16;2,81037;2;#215 #216;57;3 × 15 × 1,5;Profilhöhe maximal
+120;M3 × 15 HD;;;;;1;#218;16 / 52;M3 × 15 HD → 17 mm;17 mm unter Kopf
+121;Aussenring;;;;;1;#228;15 / 16 / 52;;
+122;Kugellager 6705ZZ;25 × 32 × 4 mm;25;32;4;1;#229;15 / 16 / 52;;
+123;Unterring;;;;;1;#230;15 / 16 / 52;;
+124;Führungsstift;Ø4,5 × 29,5 mm;;;;1;#231;15 / 16 / 52;;
+125;Hauptrotorwelle;Ø8 × 130 mm;;;;1;#240;16 / 52;;
+126;Blatthalterarm;;;;;2;#241 #242;12 / 14 / 52 / 57;;
+127;XT60 · Kabelversion;;;;;1;#243;53 / 54;;Im Manual durch Kabelstecker ohne Laschen ersetzt
+128;Kufenhalter;;;;;4;#244 #245 #246 #247;46;;
+129;Akkuplatte CFK;176 × 46 × 1,6 mm;;;;1;#249;47;;Entriegelung TR730-420 aus dem TRON 7 Elite. Elite-Raststück rechts, Sitzhöhe im Modell um 0,22 mm angepasst. Passung und Schraubenmasse am 3.8-Kit prüfen.
+130;6S · 2600 mAh;130 × 42 × 45 mm;;;;1;#250;7;;
+131;Landegestell;;;;;1;#251;46 / 47;;
+132;Haubenhalterplatte;1,6 mm;;;;1;#256;27 / 43 / 45 / 58;;
+133;Nickgestänge;;;;;1;#261;52;;
+134;M2,5 × 10 · Senkkopf;;;;;1;#262;52;;
+135;GDW 20G;32 × 12 × 31,5 mm;;;;2;#263 #265;37 / 38 / 54;;
+136;Gelenkblock Nick;;;;;1;#264;52;;
+137;Servohebel KST;CAD 13,5 mm;;;;1;#266;31 / 37 / 38;;
+138;Servohebel GDW;13 mm;;;;2;#268 #269;31 / 37 / 38;;
+139;Mittelplatte;79,5 × 48 × 6 mm;;;;1;#271;33 / 34 / 37 / 38 / 43 / 45 / 54;;
+140;Servostütze;1,6 mm;;;;1;#272;34 / 37 / 38;;
+141;Distanzbolzen;33,75 mm;;;;1;#276;34 / 37 / 38;;
+142;Rahmenbolzen;48 mm;;;;1;#279;42 / 43 / 58;;
+143;Haube TRON 3.8;348 × 83,6 × 145,39 mm;;;;1;#280;58;;TRON 3.8 Canopy.stp · Länge × Breite × Höhe

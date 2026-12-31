@@ -1,0 +1,1 @@
+const edition = {"revision": "1fa0c609b03d291cd69de2f0", "material": "dy27XkPzOPCnoUYxyZWfl/41coORbT+KFt89G0YHGnU=", "integrity": "sha384-NUDD2XNxkznqPEin0Yd1guv9f7h3XNFzk2goSWanznk5i8MDRKXpD5aUxWCkiQ06"};

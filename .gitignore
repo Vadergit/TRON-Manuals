@@ -3,3 +3,8 @@ TRON-Web.zip
 __pycache__/
 *.pyc
 .venv/
+*.[sS][tT][pP]
+*.[sS][tT][eE][pP]
+TRON-7-Elite-Offline.html
+elite/model.js
+TRON-7-Elite-Classic-*.pdf

@@ -1,0 +1,788 @@
+#jumpLinks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  color: #bb410d;
+  font-size: 13px;
+}
+#parts,
+#measurements {
+  padding: 20px;
+}
+.inventory,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.item {
+  border: 1px solid #dae3ec;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  min-width: 0;
+  font-size: 14px;
+}
+.item span,
+.advice,
+#parts p {
+  font-size: 13px;
+  color: #485972;
+}
+.item em,
+.advice {
+  color: #a73b0e;
+  font-size: 13px;
+  font-style: normal;
+  background: #fff4ed;
+  padding: 6px;
+  border-radius: 6px;
+}
+.item button {
+  color: #076998;
+  background: #ebf6fd;
+  margin: 2px;
+  font-size: 12px;
+}
+#phases button span {
+  overflow-wrap: anywhere;
+}
+.cards img {
+  width: 100%;
+}
+#plates #platePages {
+  padding: 20px;
+}
+#plates .cards {
+  grid-template-columns: repeat(2, 1fr);
+}
+#plates .cards button {
+  border: 1px solid #dbe1eb;
+}
+#intro .calc {
+  display: block;
+  border: 0;
+  box-shadow: none;
+}
+.calc form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 6px;
+}
+.calc form label {
+  display: grid;
+  gap: 6px;
+  font-weight: bold;
+}
+.calc input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 6px;
+  border: 1px solid #cfdae5;
+  border-radius: 7px;
+}
+.calc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  margin: 10px 0;
+}
+.calc td,
+.calc th {
+  padding: 7px 4px;
+  border-bottom: 1px solid #dee4ec;
+}
+.calc th {
+  color: #fff;
+  background: #243142;
+}
+.calc td:first-child {
+  color: #ba400c;
+  font-weight: bold;
+}
+.calc tr:hover {
+  background: #fff2ea;
+}
+#intro.reading.page60:not(:has(.hero)) {
+  display: block;
+  padding: 16px;
+}
+#intro.page5 section {
+  flex-wrap: wrap;
+}
+#intro.page5 article {
+  min-width: 0;
+}
+body:not(.full) #viewport:has(.reading:not([hidden])) #stage {
+  flex: auto;
+  height: auto;
+}
+body:not(.full) #viewport:has(.reading:not([hidden])) #intro {
+  position: relative;
+  overflow: visible;
+}
+#camera button[aria-pressed="true"] {
+  background: #ffe3d5;
+  color: #ac3d0b;
+}
+#parts .item {
+  overflow-wrap: anywhere;
+}
+#flow:empty {
+  display: none;
+}
+#flow a.current {
+  background: #fff0e9;
+}
+#flow a {
+  font-size: 13px;
+}
+#selection {
+  max-width: 94%;
+}
+@media (max-width: 760px) {
+  .controls {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  .switch button {
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+  #paper {
+    display: inline-block;
+  }
+  #camera #tip {
+    display: none;
+  }
+  header #spares {
+    display: none;
+  }
+  #intro .calc {
+    font-size: 12px;
+  }
+  .calc td,
+  .calc th {
+    padding-inline: 2px;
+  }
+  #chapter {
+    letter-spacing: 0.2px;
+  }
+  #plates .cards {
+    grid-template-columns: 1fr;
+  }
+  .desk {
+    min-width: 0;
+  }
+  #printView span {
+    display: none;
+  }
+}
+@media print {
+  #printSheet {
+    display: block !important;
+  }
+  #printSheet button {
+    display: block;
+  }
+  body > dialog {
+    display: none !important;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+#individual:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+#individual button {
+  color: #056790;
+  background: #e9f5fc;
+  font-size: 12px;
+  padding: 6px 9px;
+  min-width: 48px;
+  width: auto;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+.register > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.register a {
+  display: inline-block;
+  padding: 7px;
+  background: #fff1e9;
+  color: #b9420a;
+  border-radius: 5px;
+}
+@media (max-width: 600px) {
+  .register > div {
+    grid-template-columns: 1fr 1fr;
+    font-size: 13px;
+  }
+  .register > div > div {
+    grid-column: span 2;
+  }
+  #chapter {
+    max-width: 100%;
+  }
+}
+#intro .calc label {
+  cursor: text;
+  min-width: 0;
+}
+#intro .calc label input {
+  height: 40px;
+  width: 100%;
+  font-size: 16px;
+  margin: 0;
+}
+#intro .calc form {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@container (max-width:540px) {
+  #intro .calc form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#options:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 10px 14px 0;
+  font-size: 12px;
+}
+#options span {
+  font-weight: 650;
+  margin-right: 6px;
+}
+#options button {
+  background: white;
+  box-shadow: 0 0 0 1px #cedae4;
+}
+#options button[aria-pressed="true"] {
+  background: #253b50;
+  color: white;
+}
+#tailChoice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+#tailChoice strong {
+  margin-right: 8px;
+}
+#tailChoice button,
+#shellSwitch,
+#bladeSwitch {
+  font-size: 13px;
+  background: #e8eef5;
+  color: #203449;
+  padding: 8px 10px;
+}
+#tailChoice button[aria-pressed="true"] {
+  background: #253449;
+  color: #fff;
+  box-shadow: inset 0 -3px #ff6b1a;
+}
+#tailChoice.required {
+  outline: 2px solid #e35717;
+  outline-offset: 4px;
+}
+#modelOptions small {
+  display: block;
+  margin: 10px 0;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.electronics article {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dfe6eb;
+}
+.electronics img {
+  width: 22%;
+  max-width: 106px;
+  height: 78px;
+  object-fit: contain;
+}
+.electronics p {
+  margin: 3px 0;
+  color: #46556b;
+  line-height: 1.4;
+}
+.electronics a,
+.fitGuide a {
+  color: #075984;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.9em;
+}
+.electronics small,
+.sectionView small {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #715338;
+}
+.sectionView {
+  align-self: center;
+  text-align: center;
+}
+.sectionView img {
+  width: 100%;
+  display: block;
+}
+#intro.page6:not([hidden]) {
+  display: block;
+  padding: 15px 24px;
+}
+#intro.page6 .electronics article {
+  flex-direction: row;
+  align-items: center;
+}
+#intro.page6 .electronics img {
+  width: 22%;
+  height: 78px;
+}
+#intro.page7 .sectionView img {
+  width: 100%;
+  height: auto;
+}
+#intro.page7 .batteryFit {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+}
+@media (max-width: 1100px) {
+  #intro.page7 .batteryFit {
+    grid-template-columns: 1fr;
+  }
+  .sectionView img {
+    max-width: 460px;
+    margin: auto;
+  }
+}
+
+#options button i {
+  display: inline-block;
+  width: 0.76em;
+  height: 0.76em;
+  border-radius: 50%;
+  margin-right: 0.38em;
+  box-shadow: 0 0 0 1px #8885;
+  vertical-align: baseline;
+}
+#supply span.lock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#supply .doseSymbol {
+  width: 35px;
+  flex: none;
+}
+#phases button:not(.current) em.lock {
+  color: #07589d;
+}
+#phases button:not(.current) em.caution {
+  color: #98410d;
+}
+#supply span.caution {
+  margin-top: 3px;
+}
+#phases .current em {
+  opacity: 1;
+}
+#flow:has(a) {
+  container-type: normal;
+  flex: 0 0 auto;
+}
+#flow:has(a) a {
+  height: auto;
+  min-height: 29px;
+}
+@media (min-width: 960px) {
+  .task:has(#phases:not([hidden])) #phases {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  #phases.stepList button {
+    padding: 7px;
+    align-items: start;
+    min-height: 35px;
+  }
+  #phases.stepList button span em {
+    line-height: 1.3;
+  }
+}
+.task #flow:not(.stepList):has(a) {
+  container-type: normal;
+  flex: none;
+}
+.cards button em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.cards button em.lock {
+  color: #095ca5;
+}
+.beltGuide {
+  position: absolute;
+  bottom: 2.5%;
+  left: 2%;
+  width: min(46%, 318px);
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px #15304c15);
+}
+.beltGuide svg {
+  display: block;
+}
+@media (max-width: 480px) {
+  .beltGuide {
+    width: min(57%, 210px);
+  }
+  #camera #orbit {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+}
+.flight .tails .fixedTail {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  background: var(--warm);
+  border: 1px solid #f7844f;
+  border-radius: 9px;
+  padding: 12px 15px;
+  color: var(--hot);
+}
+.flight .fixedTail small.tailSpeed {
+  font-size: 16px;
+  color: var(--hot);
+  font-weight: 730;
+}
+#intro.page60 .flight .rpmGroup {
+  display: block;
+}
+#intro.page60 .flight .inputs label {
+  display: block;
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  #viewport .controls {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  #viewport .switch button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  #printView span {
+    display: none;
+  }
+}
+#individual #inspectThread {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: none;
+  background: #075887;
+  color: white;
+}
+#threadDetail {
+  width: min(760px, 94vw);
+  padding: clamp(14px, 3vw, 26px);
+  box-sizing: border-box;
+  color: #193349;
+  border-radius: 16px;
+}
+#threadDetail header,
+#threadDetail .inspectLabels {
+  display: flex;
+  position: static;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  color: inherit;
+  padding: 0;
+  height: auto;
+  gap: 8px;
+  box-shadow: none;
+}
+#threadDetail h2 {
+  font-size: clamp(16px, 4vw, 22px);
+  margin: 0;
+  color: inherit;
+}
+#threadDetail button {
+  font-size: 13px;
+  padding: 8px 12px;
+  width: auto;
+}
+#threadDetail select {
+  width: 100%;
+  margin: 18px 0 12px;
+  max-width: 100%;
+  font-size: 14px;
+  padding: 8px;
+  border-radius: 7px;
+  background: #fff;
+  color: #163954;
+  border: 1px solid #b0c6d7;
+}
+#threadDetail canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #edf4fa, #d7e2ee);
+}
+#threadDetail .inspectLabels {
+  font-size: clamp(12px, 3vw, 15px);
+  margin: 12px 0;
+}
+#threadDetail .inspectLabels b {
+  width: 50%;
+  text-align: center;
+}
+#threadDetail p {
+  font-size: 13px;
+  color: #4b677d;
+  margin: 16px 0 0;
+}
+
+#space canvas.thrustLabels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+#space canvas.thrustLabels[hidden] {
+  display: none;
+}
+
+#space .pushLabel {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  max-width: 94%;
+  white-space: nowrap;
+  padding: 7px 11px;
+  background: #184966;
+  color: white;
+  font-weight: 650;
+  font-size: clamp(10px, 1.25vw, 13px);
+  border-radius: 7px;
+  pointer-events: none;
+}
+#space .pushLabel.gold {
+  background: #8a5002;
+}
+#space canvas.wireLabels {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+#space canvas.wireLabels[hidden] {
+  display: none;
+}
+.wiring #flow .wireLinks a {
+  font-size: 12px;
+}
+.wiring #jumpLinks button {
+  font-size: 12px;
+  padding: 5px 7px;
+  margin: 3px 3px 0 0;
+}
+.wiring #tailChoice {
+  margin: 14px 0;
+}
+.wiring #wirePorts a {
+  text-decoration: none;
+}
+.wiring #ticks a {
+  cursor: pointer;
+}
+.wiring #jumpLinks:empty {
+  display: none;
+}
+@media (min-width: 761px) {
+  .wiring .task .actions {
+    padding-top: 0;
+  }
+  .wiring .task #flow {
+    padding-bottom: 8px;
+  }
+}
+
+#stepDetails {
+  flex: none;
+  margin: 5px 0;
+  font-size: 13px;
+  color: #405671;
+}
+#stepDetails summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding-block: 4px;
+}
+#stepDetails[open] #individual {
+  max-height: 92px;
+  overflow: auto;
+  margin: 4px 0;
+}
+#jumpLinks:empty {
+  display: none;
+}
+
+#taskBody {
+  display: contents;
+}
+#taskBody #tailChoice:not([hidden]), #taskBody #options:not([hidden]) {
+  margin: 5px 1px 9px;
+  gap: 5px;
+}
+#taskBody #tailChoice button {font-size:12px;padding:7px;}
+#taskBody #tailChoice strong {flex-basis:100%;}
+#taskBody #options button {min-height:34px;}
+#taskBody .wireLinks [hidden] {display:none !important;}
+#stepGroups button {min-width:0; font-variant-numeric:tabular-nums;}
+#taskBody #phases:not([hidden]) {
+  margin:5px 0;
+  gap:3px;
+  overflow:visible;
+  max-height:none;
+  flex:none;
+}
+#taskBody #phases button {white-space:normal; overflow-wrap:anywhere; text-align:left;}
+@media screen and (min-width:761px) and (min-height:541px) {
+  #taskBody #phases:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr);}
+  #taskBody #phases button {min-height:33px;height:auto;padding:5px 6px;font-size:13px;line-height:1.25;}
+}
+@media screen and (max-width:760px), screen and (orientation:landscape) and (max-height:540px) {
+  #camera #gestureHelp {flex:none;}
+  #viewport #camera .row {width:auto; min-width:0; flex:1;justify-content:flex-end;gap:3px;}
+  #camera .row button {padding-inline:5px;}
+  #taskBody #phases:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #taskBody #phases button {padding:5px;height:auto;min-height:42px;}
+  #taskBody #phases button b {flex:none;}
+}
+@media screen and (max-width:760px) and (orientation:portrait) {
+  #chapter {max-width:calc(100% - 138px);}
+}
+@media (min-width:761px) {
+  .task:has(#phases:not([hidden])) #title {
+    font-size: clamp(18px, 1.54vw, 25px);
+    line-height: 1.14;
+    margin: 10px 0 8px;
+  }
+  .task:has(#phases:not([hidden])) #supply {
+    padding: 7px 10px;
+    line-height: 1.35;
+    font-size: 13px;
+  }
+  .task:has(#phases:not([hidden])) #text {
+    margin: 8px 0;
+    line-height: 1.4;
+    font-size: 14px;
+  }
+  .task:has(#phases:not([hidden])) #jumpLinks {
+    margin: 2px 0 8px;
+  }
+  #phases.stepList button {
+    padding: 6px 7px;
+    line-height: 1.25;
+    font-size: 13px;
+  }
+  #phases.stepList button span em {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}
+
+
+#intro.page5 .toolShop {
+  display: inline-block;
+  color: #005c8c;
+  font-weight: 700;
+  margin-top: 5px;
+}
+@media (max-width: 760px) {
+  header a[href="#60-preflight"] { display: none; }
+}
+@media print {
+  .toolShop { display: none !important; }
+}
+
+/* Reserve two title lines so the model and Next stay still. */
+@media screen and (max-width:760px) and (orientation:portrait) {
+  body:not(.full) main .heading:has(+ #tour[hidden]) {min-height:82px;}
+  .heading h1 {line-height:1.13;font-size:clamp(17px,5vw,21px);}
+  .heading #chapter {line-height:1.2;letter-spacing:.4px;}
+}
+@media screen and (max-width:360px) and (orientation:portrait) {
+  body:not(.full) main .heading:has(+ #tour[hidden]) {min-height:78px;}
+  body:not(.introPage) main .heading h1 {margin-top: 4px;}
+  .heading #chapter {display:block;min-height:32px;}
+  .heading #chapter {max-width:calc(100% - 120px);}
+}
+#camera #orbit {white-space:nowrap;}
+@container (max-width:640px) {
+  #camera #gestureHelp .wide {display:none;}
+  #camera #gestureHelp .brief {display:inline;}
+}
+@container (max-width:435px) {
+  #camera #orbit {font-size:0;min-width:33px;}
+  #camera #orbit::after {content:"↻";font-size:19px;line-height:1;}
+  #viewport #camera .row button {min-width:30px;padding-inline:4px;white-space:nowrap;}
+  #camera #gestureHelp b {display:none;}
+}
+@container (max-width:380px) {
+  #camera #gestureHelp .brief {display:none;}
+  #camera #gestureHelp {padding-inline:5px;min-width:32px;}
+  #camera #gestureHelp b {display:inline-flex;}
+}
+@container (max-width:326px) {
+  #camera #gestureHelp b {display:none;}
+  #viewport #camera .row button {padding-inline:3px;}
+}
+@media screen and (min-width:761px) and (min-height:541px) and (max-height:820px) {
+  .desk .task {padding:12px;}
+  #taskBody #phases:not([hidden]) {padding:0;margin:3px 0;gap:1px;}
+  #taskBody #phases button {min-height:30px;padding:3px 5px;}
+  #taskBody #stepGroups {margin:3px 0;}
+  #taskBody #title {margin-block:6px;}
+  #taskBody #supply .doseSymbol {width:26px;}
+}
+@media screen and (min-width:761px) and (min-height:541px) {
+  .heading #chapter {display:block;line-height:18px;}
+  .heading h1 {line-height:1.2;}
+}

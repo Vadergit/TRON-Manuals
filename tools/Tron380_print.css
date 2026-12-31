@@ -1,0 +1,505 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    10.5pt/1.44 -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  color: #1a2737;
+  print-color-adjust: exact;
+}
+article.page {
+  width: 210mm;
+  height: 296.8mm;
+  padding: 13mm 15mm 17mm;
+  position: relative;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+article.page:last-child {
+  break-after: auto;
+}
+header,
+footer,
+.line,
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+}
+header {
+  border-bottom: 0.42mm solid #172537;
+  padding-bottom: 3mm;
+  font-size: 9pt;
+  font-weight: 650;
+}
+header img {
+  width: 22mm;
+  filter: brightness(0);
+}
+header b {
+  margin-right: auto;
+  font-size: 12pt;
+}
+header span,
+small,
+h3 {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  color: #bc430e;
+  letter-spacing: 0.85pt;
+  font-weight: 750;
+}
+footer {
+  position: absolute;
+  left: 15mm;
+  right: 15mm;
+  bottom: 8mm;
+  font-size: 8pt;
+  color: #485a70;
+  border-top: 0.3mm solid #ced6df;
+  padding-top: 2.5mm;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1 {
+  font-size: 22pt;
+  letter-spacing: -0.8pt;
+  line-height: 1.09;
+  margin: 6mm 0 4mm;
+}
+h2 {
+  font-size: 15pt;
+  letter-spacing: -0.4pt;
+}
+h3 {
+  margin: 0 0 2mm;
+}
+p {
+  margin-bottom: 2mm;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.lead,
+.risk,
+.advice {
+  border-left: 1mm solid #f45112;
+  background: #fff3ed;
+  padding: 3.5mm 4mm;
+  margin-bottom: 4mm;
+}
+.figure {
+  position: relative;
+  width: 100%;
+  height: 105mm;
+  margin-bottom: 3mm;
+}
+.figure img,
+.figure svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.figure svg text {
+  fill: white;
+  font-size: 30px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.lower {
+  display: grid;
+  grid-template-columns: 1fr 63mm;
+  gap: 6mm;
+}
+.row {
+  display: flex;
+  border-top: 0.25mm solid #dce3eb;
+  align-items: center;
+  gap: 3mm;
+  padding: 2.3mm 0;
+  font-size: 10pt;
+  line-height: 1.3;
+}
+.row b {
+  border-radius: 50%;
+  background: #e54d10;
+  color: white;
+  flex: none;
+  text-align: center;
+  width: 6mm;
+  line-height: 6mm;
+}
+.row span {
+  font-weight: 610;
+}
+.note {
+  font-size: 9pt;
+  color: #566b7e;
+  margin: 3mm 0;
+}
+.fitted {
+  background: #f3f6f9;
+  padding: 3mm;
+  align-self: start;
+  border-radius: 3mm;
+}
+.fitted img {
+  width: 100%;
+  display: block;
+  margin-top: 1mm;
+}
+.fitted p {
+  margin: 2mm 0 0;
+  font-size: 9pt;
+}
+.problem {
+  margin-top: 3mm;
+  font-size: 9pt;
+  color: #a8390b;
+}
+.cover h1 {
+  font-size: 51pt;
+  letter-spacing: -2.6pt;
+  margin: 11mm 0 0;
+}
+.cover > img {
+  width: 100%;
+  height: 100mm;
+  object-fit: contain;
+}
+.index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 7mm;
+  margin-top: 4mm;
+}
+.index p {
+  border-top: 0.25mm solid #cdd7e3;
+  padding: 2mm 0;
+}
+.index b {
+  color: #ba4310;
+  display: inline-block;
+  width: 17mm;
+}
+.reading {
+  font-size: 11pt;
+}
+.reading article,
+.tests label,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  padding: 4mm 0;
+  border-bottom: 0.25mm solid #d5dfe8;
+}
+.reading article b,
+.tests b {
+  display: block;
+  font-size: 12pt;
+}
+.reading svg {
+  width: 7mm;
+  flex: none;
+  color: #d84e15;
+}
+.teamHero {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+.teamHero img {
+  width: 85mm;
+}
+.techGrid section {
+  margin: 4mm 0 6mm;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  margin: 0;
+}
+dt,
+dd {
+  padding: 2mm 0;
+  border-bottom: 0.2mm solid #dfe4ea;
+}
+dd {
+  font-weight: bold;
+  text-align: right;
+}
+.reading article img {
+  height: 17mm;
+  width: 32mm;
+  object-fit: contain;
+}
+.reading section h3 {
+  margin-top: 3mm;
+}
+.reading .teamGrid article {
+  display: block;
+}
+.calc form,
+.calc label {
+  display: flex;
+  gap: 3mm;
+}
+.calc form {
+  margin: 8mm 0;
+}
+.calc label {
+  flex-direction: column;
+}
+.calc input {
+  font: inherit;
+  width: 31mm;
+  border: 0;
+  font-weight: bold;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+}
+td,
+th {
+  padding: 2.2mm;
+  border-bottom: 0.24mm solid #dce3eb;
+  text-align: left;
+}
+th {
+  background: #1b293c;
+  color: white;
+}
+.calc table {
+  font-size: 12pt;
+  margin-bottom: 6mm;
+}
+.calc td {
+  padding: 4mm;
+}
+td:first-child {
+  font-weight: 650;
+}
+.check {
+  display: block;
+  font-size: 10pt;
+  padding: 3mm 0;
+  break-inside: avoid;
+}
+.check h2 {
+  font-size: 11.5pt;
+}
+.check p {
+  margin: 1mm 0 0;
+}
+.check p:last-child {
+  color: #48596e;
+}
+.check h2:before {
+  content: "";
+  display: inline-block;
+  width: 3mm;
+  height: 3mm;
+  border: 0.35mm solid #8795a5;
+  margin-right: 2mm;
+}
+.check small {
+  font-size: 7.5pt;
+}
+.techGrid section {
+  margin: 3mm 0 4mm;
+}
+dt,
+dd {
+  padding: 1.45mm 0;
+}
+.reading article:has(img) {
+  padding: 3mm 0;
+}
+.reading .risk div span {
+  display: block;
+}
+.reading .risk div b {
+  display: block;
+}
+.alternatives {
+  text-align: center;
+}
+.alternatives h3 {
+  background: #f0f4f7;
+  padding: 2mm;
+  color: #223344;
+}
+.alternatives img {
+  display: block;
+  height: 67mm;
+  width: 100%;
+  object-fit: contain;
+}
+.alternatives b {
+  display: block;
+  text-transform: uppercase;
+  margin: 2mm;
+  color: #c2430d;
+}
+.electronics article {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dfe6eb;
+}
+.electronics img {
+  width: 22%;
+  max-width: 106px;
+  height: 78px;
+  object-fit: contain;
+}
+.electronics p {
+  margin: 3px 0;
+  color: #46556b;
+  line-height: 1.4;
+}
+.electronics a,
+.fitGuide a {
+  color: #075984;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.9em;
+}
+.electronics small,
+.sectionView small {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #715338;
+}
+.sectionView {
+  align-self: center;
+  text-align: center;
+}
+.sectionView img {
+  width: 100%;
+  display: block;
+}
+.electronics article {
+  padding: 4mm 5mm;
+  gap: 9mm;
+}
+.electronics img {
+  height: 28mm;
+}
+.electronics b {
+  font-size: 14pt;
+}
+.fitGuide {
+  display: grid;
+  gap: 5mm;
+  grid-template-columns: 1fr 1fr;
+}
+.fitGuide :is(figure, figcaption) {
+  padding: 4mm;
+  border: 1px solid #d9e1ee;
+  border-radius: 3mm;
+}
+.fitGuide svg {
+  display: block;
+  width: 100%;
+}
+.fitGuide h2,
+.fitGuide strong {
+  display: block;
+  margin: 2mm 0;
+}
+.fitGuide h3 {
+  margin-top: 5mm;
+}
+.batteryFit {
+  display: block;
+}
+.batteryFit img {
+  width: 118mm;
+  margin: 0 auto;
+}
+.sectionView {
+  margin-bottom: 5mm;
+}
+.row em {
+  display: block;
+  font-size: 8.8pt;
+  line-height: 1.24;
+  font-weight: 500;
+  font-style: normal;
+  color: #445a73;
+}
+.row em.lock {
+  color: #095ca5;
+}
+.row em.caution {
+  color: #9a3606;
+}
+.compact .figure {
+  height: 88mm;
+}
+.compact .row {
+  padding: 1mm 0;
+  font-size: 9pt;
+}
+.compact .row em {
+  font-size: 8.4pt;
+}
+.reading > section > article:has(img) {
+  padding: 1.85mm 0;
+}
+.figure img {object-fit: contain}
+.spread, .paired {display:grid; gap:5mm; grid-template-columns: minmax(0,1fr) 58mm}
+.spread {align-items:center;margin-bottom:4mm}
+.spread .figure {height:69mm; margin:0}
+.spread .fitted {align-self:center;padding:2.2mm}
+.spread .fitted p {font-size:8pt;line-height:1.2}
+.paired {grid-template-columns:1fr 1fr}
+.paired .row {gap:2mm;padding:1.45mm 0}
+.paired .row em {line-height:1.18}
+.fitted svg {display:block;width:100%;margin-top:2mm}
+.flight .styles,.flight .inputs,.flight .calcLine,.flight .fixedTail,.flight .kitTitle,.flight .settings h3 { display:flex;align-items:center;justify-content:space-between;gap:3mm }
+.flight .settings,.flight .results {display:grid;gap:3mm}
+.flight button,.flight .inputs label {padding:2mm;border-radius:2mm;background:#f2f5f9;border:0;flex:1;font-size:10pt}
+.flight button[aria-pressed=true],.flight .gear.best,.flight .fixedTail {background:#fff1e8;color:#a53500}
+.flight .fixedTail {padding:3mm}
+.flight button small,.flight .inputs label div{display:block}
+.flight .inputs input,.flight select{width:24mm;font-size:12pt;font-weight:650;border:none;background:transparent}
+.flight .choices {display:none}
+.flight .gear,.flight .gearHead {display:grid;grid-template-columns:repeat(4,1fr);border-bottom:.2mm solid #cbd6df;padding:1.5mm 3mm;font-size:11pt}
+.flight small {font-size:9pt}
+.flight .results {margin-top:5mm}
+.flight .gearHead,.flight .limit{background:#eff4f9;padding:3mm}
+
+.servoPair {display:grid;grid-template-columns:1fr 1fr;gap:3mm;font-size:9pt;color:#355271;font-weight:600;margin-bottom:2mm}
+.servoPair img {height:52mm;min-width:0;width:100%;object-fit:cover}
+:is(:lang(it), :lang(fr)).reading .risk { font-size: 9.5pt; line-height: 1.22; }
+.reading .toolShop { display: none; }
+html:is([lang=it], [lang=fr]) .lead { padding-block: 2.5mm; }
+html:is([lang=it], [lang=fr]) .reading:has(.risk) article { padding-block: 1.5mm; margin-block: 1.5mm; }
+.techGrid dt,
+.techGrid dd {
+  padding: 1.08mm 0;
+}

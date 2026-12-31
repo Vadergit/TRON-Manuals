@@ -1,0 +1,567 @@
+body.inTour main > :is(.desk, .links, #parts, #measurements, footer) {
+  display: none !important;
+}
+#tour {
+  color: #192330;
+  font:
+    15px/1.48 system-ui,
+    sans-serif;
+}
+#tour button,
+.startTour {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #d7dfe8;
+  color: #22364c;
+}
+#tour button:hover {
+  box-shadow: inset 0 0 0 1px #e45a22;
+}
+#tour button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.modelBar,
+.tourCount,
+.tourActs,
+.tourListTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.tourWrap {
+  padding-bottom: 24px;
+}
+#tour .overline,
+#counter {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #b33b04;
+  font-weight: 750;
+}
+#tour h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+#tour #clearTour {
+  font-size: 13px;
+}
+.tourGrid,
+#checklist {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+}
+.tourModel,
+.tourInfo,
+#checklist section,
+#evidence {
+  background: white;
+  border: 1px solid #d7dfe8;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.tourModel {
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse, #fff, #f2f6fa);
+}
+.modelBar {
+  padding: 14px;
+  justify-content: flex-start;
+  font-size: 13px;
+  color: #526279;
+}
+#tour .modelBar .chosen {
+  background: #1d354c;
+  color: white;
+}
+.modelBar strong,
+.lower button:first-of-type {
+  margin-left: auto;
+}
+#cadSpot {
+  flex: 1;
+  position: relative;
+  min-height: 340px;
+}
+#cadSpot > span {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+  color: #566a7f;
+}
+#cadSpot:has(canvas) > span,
+#cadSpot #space:after {
+  display: none;
+}
+.tourInfo {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#score {
+  font-size: 13px;
+  color: #526279;
+  white-space: nowrap;
+}
+#tourProgress {
+  width: 100%;
+  height: 5px;
+  margin: 0;
+  accent-color: #e74b07;
+}
+#tour #picker {
+  font: 750 20px system-ui;
+  letter-spacing: -0.5px;
+  width: 100%;
+  color: #162539;
+  padding: 10px 5px;
+  background: #f5f7fb;
+  border: 1px solid #d8e0eb;
+  border-radius: 7px;
+}
+#how {
+  font-size: 16px;
+  line-height: 1.55;
+}
+#warn {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #fff2e9;
+  color: #783011;
+}
+#warn b {
+  display: block;
+  margin-bottom: 4px;
+}
+.tourActs {
+  margin-top: auto;
+}
+#tour .tourActs button {
+  padding: 10px;
+  min-height: 44px;
+  font-size: 14px;
+}
+#tour #pass,
+.startTour {
+  flex: 1;
+  background: #df4607;
+  border-color: #df4607;
+  color: white;
+}
+#tour #pass[aria-pressed="true"] {
+  background: #176849;
+  border-color: #176849;
+}
+#tour #fail[aria-pressed="true"] {
+  background: #992c20;
+  color: white;
+}
+#outcome {
+  font-size: 13px;
+  color: #506078;
+}
+#outcome.danger {
+  color: #a02513;
+  font-weight: 700;
+}
+.tourListTitle {
+  margin: 22px 0 12px;
+  flex-wrap: wrap;
+}
+.tourListTitle span {
+  color: #526279;
+  font-size: 13px;
+}
+#tour h3,
+#tour h4 {
+  margin: 0;
+}
+#tour h4 {
+  padding: 14px 16px;
+}
+#checklist {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+#tour #checklist button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 15px;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #edf0f4;
+  padding: 11px 16px;
+  font-size: 14px;
+}
+#checklist b {
+  color: #687a8f;
+  font-size: 12px;
+}
+#checklist i {
+  margin-left: auto;
+  font-weight: bold;
+  font-style: normal;
+}
+#tour #checklist .active {
+  background: #fff0e7;
+  color: #b63800;
+  box-shadow: inset 4px 0 #f65712;
+}
+#evidence {
+  margin-top: 18px;
+  padding: 16px;
+  overflow: visible;
+  font-size: 14px;
+}
+#evidence summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#evidence a {
+  color: #005892;
+  text-decoration: underline;
+}
+.startTour {
+  width: 100%;
+  margin: 10px 0;
+}
+@media (max-width: 930px) {
+  .tourGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tourInfo {
+    padding: 15px;
+  }
+  .tourWrap {
+    padding: 14px 2%;
+  }
+  .tourActs {
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .tourGrid,
+  #checklist {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #cadSpot {
+    min-height: clamp(165px, 48vw, 280px);
+  }
+  .modelBar {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .lower span {
+    font-size: 11px;
+  }
+  .tourInfo {
+    gap: 9px;
+    padding: 12px;
+  }
+  #tour .tourActs button,
+  #how,
+  #warn {
+    font-size: 14px;
+  }
+  #tour .tourActs button {
+    padding: 7px;
+  }
+  #tour #picker {
+    font-size: 16px;
+  }
+  #tour #clearTour {
+    font-size: 11px;
+    padding: 6px;
+  }
+  #tour .overline,
+  #counter {
+    font-size: 10px;
+  }
+  #tour .modelBar button {
+    padding: 7px 12px;
+  }
+  #tour h2 {
+    font-size: 21px;
+  }
+  .tourWrap {
+    padding: 12px 9px 40px;
+  }
+}
+#tour .tourWrap {
+  width: 100%;
+}
+#tour .tourListTitle {
+  flex-wrap: wrap;
+}
+#tour #clearTour {
+  padding: 6px 10px;
+}
+#compactRange, #explain:empty {
+  display: none;
+}
+#tour .tourFilters,
+#ranges,
+#flightForm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#flightForm {
+  margin-left: auto;
+  font-size: 14px;
+}
+#flightForm input {
+  width: 76px;
+  padding: 5px;
+  font: inherit;
+  border-radius: 6px;
+  border: 1px solid #b2c2d3;
+}
+#tour .tourFilters button,
+#ranges button {
+  font-size: 13px;
+  padding: 5px 10px;
+}
+#tour .tourFilters [aria-pressed="true"],
+#tour #due {
+  color: white;
+  background: #1c364e;
+}
+#ranges {
+  margin: 6px 0 9px;
+}
+#ranges button[aria-pressed="true"] {
+  background: #ffede4;
+  border-color: #f58f62;
+  color: #a03100;
+}
+#explain {
+  color: #4c6176;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+#tour .tourInfo {
+  gap: 12px;
+  padding: 17px;
+}
+#tour #picker {
+  font-size: 18px;
+}
+#tour #counter {
+  letter-spacing: 0.5px;
+}
+#tour #checklist {
+  align-items: start;
+  gap: 14px;
+}
+#tour #checklist section {
+  border-radius: 10px;
+}
+#tour #checklist small {
+  display: block;
+  font-weight: 500;
+  color: #4e6074;
+}
+#tour #checklist button {
+  padding: 7px 16px;
+}
+#tour #outcome button {
+  padding: 1px 5px;
+  color: #992c20;
+}
+#tour .tourActs {
+  flex-wrap: wrap;
+}
+#tour #cadSpot {
+  min-height: 330px;
+}
+#tour .modelBar {
+  flex-wrap: wrap;
+  padding: 9px 12px;
+}
+#tour #space {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+#tour #space canvas {
+  height: 100%;
+  width: 100%;
+}
+.preflight .startTour {
+  display: block;
+  text-align: center;
+  margin: 0 0 16px;
+  background: #c33c05;
+  color: white;
+}
+@media (max-width: 760px) {
+  #tour #cadSpot {
+    min-height: clamp(180px, 54vw, 260px);
+  }
+  #tour .tourFilters button,
+  #ranges button {
+    font-size: 12px;
+    padding: 7px 8px;
+    min-height: 36px;
+  }
+  #tour #picker {
+    font-size: 16px;
+  }
+  #tour .tourInfo {
+    padding: 12px;
+    gap: 9px;
+  }
+  #flightForm {
+    margin-left: 0;
+  }
+  #tour #how,
+  #tour #warn {
+    font-size: 14px;
+  }
+  #tour .tourWrap {
+    padding: 0 0 24px;
+  }
+  #explain {
+    font-size: 12px;
+  }
+  #tour .tourGrid {
+    scroll-margin-top: 62px;
+  }
+}
+#tour #tourCable {
+  min-width: 0;
+  margin: 0 14px 6px;
+  background: white;
+  border: 1px solid #bdc9d9;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: 650 14px system-ui;
+  color: #243a53;
+}
+#tour .lower span {
+  flex: 1;
+  min-width: 0;
+}
+#tour .lower button {
+  flex-shrink: 0;
+}
+#tour .tourCount b {
+  line-height: 1.25;
+}
+#tour .tourModel {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  #tour .lower {
+    gap: 4px;
+  }
+  #tour .lower span {
+    font-size: 11px;
+  }
+  #tour #tourCable {
+  min-width: 0;
+    margin: 0 9px;
+  }
+  #tour #ranges:has(button) {
+    display: none;
+  }
+  #tour #compactRange:not([hidden]) {
+    display: block;
+    flex: 1;
+    min-width: min(100%, 192px);
+    height: 36px;
+    border: 1px solid #bdc9d9;
+    background: white;
+    color: #192330;
+    border-radius: 7px;
+    font-size: 16px;
+  }
+  #tour .tourFilters {
+    margin-bottom: 7px;
+  }
+  #tour #flightForm {
+    flex-basis: 100%;
+  }
+  #tour .tourListTitle span {
+    order: 3;
+    width: 100%;
+  }
+}
+
+#tourZone:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+#tour #tourZone button, #tour #guideDetail {
+  padding: 7px 4px;
+  font-size: 13px;
+  line-height: 1.25;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+#tour #tourZone [aria-pressed="true"] {
+  color: #a03100;
+  background: #ffede4;
+  border-color: #f58f62;
+}
+@media (max-width: 1190px) {
+  #tourZone:not([hidden]) { grid-template-columns: 1fr 1fr; }
+}
+
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+@media (min-width: 761px) {
+  #tour .tourGrid:has(#tourZone:not([hidden])) {
+    grid-template-rows: clamp(390px, var(--zone-height, 540px), 560px);
+    grid-template-columns: 1.25fr 1fr;
+  }
+  #tour .tourModel:has(#tourZone:not([hidden])) #cadSpot {
+    min-height: 0;
+  }
+  #tour .tourGrid:has(#tourZone:not([hidden])) .tourInfo {
+    padding: 12px;
+    gap: 8px;
+  }
+  #tour .tourGrid:has(#tourZone:not([hidden])) .checkText {
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #tour .checkText > * {
+    flex: none;
+  }
+  #tour .tourGrid:has(#tourZone:not([hidden])) #how {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  #tour .tourGrid:has(#tourZone:not([hidden])) #warn {
+    padding: 8px 10px;
+  }
+  #tour .tourGrid:has(#tourZone:not([hidden])) #outcome {
+    max-height: 48px;
+    overflow: auto;
+    flex: none;
+  }
+}
