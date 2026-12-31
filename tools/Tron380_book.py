@@ -43,6 +43,13 @@ def book(b, lang):
         let reading="";
         if([2,3,4,6,7,8].includes(p))reading=guidePage();
         if(p===5)reading=toolsGuide();
+        if(p===6){
+            const box=document.createElement("section");box.className="electronics";box.innerHTML=reading;
+            for(const card of Array.from(box.children)){
+                const item=document.createElement("article");item.innerHTML=card.innerHTML;card.replaceWith(item);
+            }
+            reading=box.outerHTML;
+        }
         if(p===60)reading=calculator();
         const groups=k.phases.map(g=>workshopRow(p,phaseIds(g)));
         const notes=byType(k.number===1?[]:indexIds(k)).filter(t=>conflicts[t]).map(t=>part(t)+' · '+decimal(conflicts[t]));

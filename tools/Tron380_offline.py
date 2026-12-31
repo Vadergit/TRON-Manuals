@@ -32,6 +32,7 @@ images = {
     for p in [
         base / "preview.png",
         *Path("elite/intro").glob("kit*.jpg"),
+        Path("elite/intro/kit-syringe.png"),
         base / "bay.png",
         base / "motor3220.png",
         *(

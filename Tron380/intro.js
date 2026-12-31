@@ -67,7 +67,7 @@ const team = [
   ],
 ];
 function kitImage(id) {
-  const file = "kit" + id + ".jpg";
+  const file = typeof id === "string" ? "kit-" + id + ".png" : "kit" + id + ".jpg";
   return typeof offlineImages === "undefined"
     ? "../elite/intro/" + file
     : offlineImages[file];
@@ -75,6 +75,10 @@ function kitImage(id) {
 function guidePage() {
   const body = (name, desc) =>
     "<b>" + tr(name) + "</b><span>" + tr(desc) + "</span>";
+  if (p === 1) {
+    const image = typeof offlineImages === "undefined" ? "preview.png" : offlineImages["preview.png"];
+    return `<strong class="cover38">TRON <em>3.8</em></strong><img class="hero" src="${image}" alt="TRON 3.8">`;
+  }
   if (p === 2) {
     const links = {
       2: ["#60-preflight", "Vorflugcheck"],
@@ -204,9 +208,18 @@ function technicalData() {
       ],
     ],
   ];
+  const [motor, elect, rotor, drive] = data;
+  const groups = [
+    [16, tr("Abmessungen"), [rotor[2][4], rotor[2][2], rotor[2][3]]],
+    [6, elect[1], elect[2].slice(0,3)],
+    [8, rotor[1], rotor[2].slice(0,2)],
+    [7, tr("Akku und Einbauraum"), [elect[2][3], ["CAD · L × B × H", "130 × 42 × 45 mm"], [tr("Einbauraum"), L("Siehe Seite 7|See page 7|见第7页|Vedi pagina 7|Voir page 7")]]],
+    motor,
+    [60, drive[1], drive[2]],
+  ];
   return (
     '<section class="techGrid">' +
-    data
+    groups
       .map(
         ([page, name, vals]) =>
           `<section><h3><a href="#${page}">${L(name)} →</a></h3><dl>${vals.map(([k, v]) => `<dt>${L(k)}</dt><dd>${decimal(v)}</dd>`).join("")}</dl></section>`,
@@ -221,7 +234,7 @@ function toolsGuide() {
   const items = [
     [4, "Innensechskant", "M2 · M2,5 · M3"],
     [3, "Steckschlüssel", "M2 · M2,5 · M3"],
-    [5, "Spezialschlüssel", "TRON · 5.5 / 4 mm · " + L(provisional)],
+    [7, "Rollgabelschlüssel", tr("Verstellbare Maulweite")],
     [1, "Loctite 243", "Schraubensicherung · Metallgewinde|Threadlocker · metal threads|螺纹胶 · 金属螺纹"],
     [
       0,
@@ -230,19 +243,22 @@ function toolsGuide() {
     ],
     [2, "Lagerfett", "Drucklager|Thrust bearings|推力轴承"],
     [6, "Freilauffett", "HF1216 · " + L(provisional)],
+    ["syringe", "Fettspritze", tr("Drucklager"), "TR731-520", "syringe-tr731-520"],
+    [5, "Steckschlüsselpaar", "5,5 mm · " + L(provisional), "TR501-518", "nut-wrench-for-tail"],
   ];
   return (
     [
       [0, 3, "Werkzeug"],
       [3, 7, "Kleben und Schmieren"],
+      [7, items.length, "Optionales Zubehör"],
     ]
       .map(
         ([a, b, h]) =>
           `<section><h3>${tr(h)}</h3>${items
             .slice(a, b)
             .map(
-              ([n, k, v]) =>
-                `<article><img src="${kitImage(n)}" alt=""><div><b>${tr(k)}</b><span>${L(v)}</span>${n === 5 || n === 2 ? `<a class="toolShop" href="https://tronhelicopters.com/produkt/${n === 5 ? "nut-wrench-for-tail" : "syringe-tr731-520"}/" target="_blank" rel="noopener">${n === 5 ? tr("Steckschlüsselpaar") : tr("Fettspritze")} · ${tr("Shop ↗")}</a>` : ""}</div></article>`,
+              ([n, k, v, sku, product]) =>
+                `<article class="${sku ? "kitProduct" : ""}"><img src="${kitImage(n)}" alt=""><div><b>${tr(k)}</b><span>${L(v)}</span>${sku ? `<div class="kitLink"><span>${sku}</span><a href="https://tronhelicopters.com/produkt/${product}/" target="_blank" rel="noopener">${tr("Shop ↗")}</a></div>` : ""}</div></article>`,
             )
             .join("")}</section>`,
       )

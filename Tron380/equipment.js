@@ -4,7 +4,7 @@ function equipment(n) {
   const link = (i, label) => `<a href="#${i}">${L(label)} →</a>`;
   if (n === 6)
     return (
-      '<section class="electronics">' +
+
       [
         [
           "swash",
@@ -29,20 +29,24 @@ function equipment(n) {
       ]
         .map(
           ([file, name, spec, i]) =>
-            `<article><img alt="" src="${file === "motor" ? asset("motor3220.png","") : asset(file + ".jpg")}"><div><b>${L(name)}</b><p>${L(spec)}</p>${link(i, pages[i].title)}</div></article>`,
+            `<div><img alt="" src="${file === "motor" ? asset("motor3220.png","") : asset(file + ".jpg")}"><div><strong>${L(name)}</strong><span>${L(spec)}</span>${file === "motor" ? `<a class="motorCalc" href="#60">${tr("RPM-Rechner")} →</a>` : file === "fbl" ? `<a class="motorCalc" href="#54-2">${tr("Kabelwege ansehen")} →</a>` : ""}</div></div>`,
         )
-        .join("") +
-      "<small>* " +
-      L(provisional) +
-      "</small></section>"
+        .join("")
     );
   if (n === 7)
     return `<figure class="fitGuide batteryFit"><div class="sectionView"><img src="${asset("bay.png", "")}" alt="${L("Vorderansicht des Akkufachs|Battery bay, front view|电池舱正视图")}"><small>${L("Vorn · Blick entlang der Schiene|Front · View along rail|正面 · 沿导轨观察")}</small></div><figcaption><small>${L("Akkufach ohne Gurte|Battery bay without straps|未含绑带的电池舱")}</small><h2>6S LiPo · 2600 mAh</h2><strong>${L("48 mm zwischen den Seitenplatten|48 mm between frame plates|侧板内距 48 mm")}</strong>
  <p>${L("Am vorderen Kufensteg bleiben 50,9 mm unter dem Träger. Bis zur Unterkante des Stegs sind es 57,1 mm. Die Kufenhalter begrenzen die Breite unten auf 41 mm.|The front skid crossbar leaves 50.9 mm below the tray. Its lower edge is 57.1 mm below the tray. Mounts narrow the lower opening to 41 mm.|托板下至前横梁上缘50.9毫米，下缘57.1毫米。支座下部净宽41毫米。")}</p>
  <h3>${L("Akkugrösse prüfen|Check pack fit|检查电池尺寸")}</h3>
  <p>${L("Das STEP-Muster misst 130 × 42 × 45 mm. Seine unteren Ecken können die Halter berühren. Bei 130 mm Länge und 41 mm Breite bleiben im Modell bis zur Haube rund 49 mm Höhe. Für einen eckigen Akku kleiner planen und Platz für Gurte und Kabel abziehen.|The STEP example is 130 × 42 × 45 mm. Its lower corners can touch the mounts. At 130 mm length and 41 mm width, the canopy leaves about 49 mm height. Choose a smaller rectangular pack and allow for straps and wires.|STEP电池示例130 × 42 × 45毫米，下角可能触及支座。长130毫米、宽41毫米时至头罩约49毫米。方形电池应选更小尺寸并预留绑带和导线空间。")}</p>${link(45, pages[45].title)}</figcaption></figure>`;
-  return (
-    '<div class="fitGuide bladeFit">' +
+  const prep = [
+    ["Warum wir vormontieren", "Wir montieren die Baugruppen vor, um jedes Gewinde und jede Passung zu prüfen. So sehen wir auch, ob alle Teile an ihrem Platz sind."],
+    ["Weniger Verpackung", "Die Baugruppen bleiben für den Versand zusammen. Wir verschweissen sie in Folie und verzichten auf Schaumstoff. So fällt beim Auspacken weniger Abfall an."],
+    ["Was du lösen musst", "Lass Rotorkopf und Heckrotor so weit wie möglich zusammen. Eine komplette Demontage zur Kontrolle ist unnötig. Nimm nur die Teile ab, die der jeweilige Schritt nennt."],
+    ["Schrauben sichern", "Löse die angegebenen Schrauben einzeln und setze sie wieder ein. Sichere Metallgewinde in Metall mit Loctite 243, sofern der Montageschritt nichts anderes vorgibt. Beachte besonders «Kein Loctite»."],
+  ];
+  return `<section class="kitPrep"><h2>${tr("Vormontierte Baugruppen")}</h2>
+    <div>${prep.map(([heading,body]) => `<article><h3>${tr(heading)}</h3><p>${tr(body)}</p></article>`).join("")}</div>
+  </section>` + '<div class="fitGuide bladeFit">' +
     [false, true]
       .map((tail) => {
         const i = tail ? 59 : 57;
@@ -51,8 +55,7 @@ function equipment(n) {
  <h3>${L("Blattwurzel|Blade root|桨根")} · ${tail ? 3 : 5} mm</h3><p>${L(tail ? "Blattbolzen M2,5 × 15. Die 3-mm-Wurzel sitzt direkt zwischen den Gabelarmen. Beide Blätter müssen frei schwenken.|M2.5 × 15 blade bolt. The 3 mm root sits directly between the grip arms. Check free movement of both blades.|M2.5 × 15桨栓。3毫米桨根直接装在桨夹两臂之间。核实两片尾桨活动自如。" : "Blattbolzen M3 × 18. Zwischen den beiden eingesetzten Blattscheiben bleiben 5 mm. Dicke der Blattwurzel mit den Scheiben abgleichen.|M3 × 18 blade bolt. The fitted spacers leave a 5 mm gap. Check the root thickness against the spacers.|M3 × 18桨栓。两垫片间距5毫米。核对桨根与垫片厚度。")}</p>${link(i, pages[i].title)}</figure>`;
       })
       .join("") +
-    "</div>"
-  );
+    "</div>";
 }
 
 // Resolution-independent plan and side views. Only root thickness is dimensioned.

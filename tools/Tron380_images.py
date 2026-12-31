@@ -17,6 +17,7 @@ with sync_playwright() as pw:
     p.on("console", lambda e: errors.append(e.text) if e.type == "error" else None)
     p.add_init_script("localStorage.setItem('Tron380Manual',JSON.stringify({auto:false,autoChosen:true}))")
     p.goto(Path("Tron380/index.html").resolve().as_uri() + "#1")
+    p.evaluate("requestModel()")
     p.wait_for_function("ready||err", timeout=60000)
     assert p.evaluate("ready")
     Path("Tron380/bay.png").write_bytes(

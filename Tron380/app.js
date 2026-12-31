@@ -944,7 +944,10 @@ function render() {
       title: "Gesamtmodell|Full model|整机",
       copy: "Wähle oben ein Heckservo. Blende die Haube aus, um die Mechanik zu sehen. Klicke ein Teil und danach seinen Namen an, um es zu zentrieren.|Choose one tail servo above. Hide the canopy to inspect the mechanics. Select a part and then its name to centre it.|显示已有STEP几何。上方选择尾舵机。点零件后再点名称居中。",
     };
-  const full = key === "59-model" || (!repair && p === 1);
+  const full = key === "59-model";
+  const introPage = p <= 8 && !repair && !full;
+  document.body.classList.toggle("introPage", introPage);
+  if (introPage && p === 1) page = { ...page, ids: [] };
   if (full && !shellVisible)
     page = { ...page, ids: page.ids.filter((i) => i !== 280) };
   modelOptions(full, full);
@@ -953,7 +956,6 @@ function render() {
       pre ||
       tour ||
       tailPages.includes(p) ||
-      p === 3 ||
       (repair && group === "frame"),
   );
   if (!pre && hash !== "60-maintenance") Flight.leave();
@@ -989,7 +991,7 @@ function render() {
   }
   nav();
   const name = tour ? Maintenance.title() : L(page.title);
-  $("h1").textContent = name;
+  $("h1").textContent = introPage && p === 1 ? tr("Montagehandbuch") : name;
   document.title = "TRON 3.8 · " + name;
   el("chapter").textContent =
     String(chapters.indexOf(chapter(p)) + 1).padStart(2, "0") +
@@ -1090,10 +1092,11 @@ function render() {
   el("intro").hidden = cad;
   el("intro").innerHTML = "";
   el("intro").className =
-    "reading page" + p + (p === 60 && !pre && !tour ? " wideGuide" : "");
+    introPage && [1,6].includes(p) ? "" :
+    "reading page" + p + ((introPage && [2,3,4,7,8].includes(p)) || (p === 60 && !pre && !tour) ? " wideGuide" : "");
   $(".switch").hidden = !cad;
   el("camera").hidden = !cad;
-  el("introHelp").hidden = !cad || p !== 1 || repair;
+  el("introHelp").hidden = !introPage || p !== 1;
   el("introHelp").querySelector("strong").textContent = tr("3D-Modell bedienen");
   el("introHelp").querySelector("span").textContent = tr("Ab Seite 9 kannst du die 3D-Modelle drehen, vergrössern und bewegliche Teile selbst an ihren Platz ziehen.");
   el("gestureHelp").title = tr("3D-Modell bedienen");
@@ -1209,13 +1212,7 @@ function render() {
   el("stepGroups").hidden = true;
   el("taskBody").scrollTop = 0;
   el("jumpLinks").hidden = false;
-  el("flow").innerHTML =
-    p === 1 && !repair
-      ? [1, 2, 4, 5].map(i => {
-          const [number, , label] = chapters[i];
-          return `<a href="#${number}">${String(i + 1).padStart(2, "0")} · ${L(label)} →</a>`;
-        }).join("")
-      : "";
+  el("flow").innerHTML = "";
   cue(page.wiring ? Wiring.index() : 0);
   partsList();
   if (cad) {
@@ -1229,6 +1226,25 @@ function render() {
       el("intro").innerHTML = calculator();
       updateRPM();
     } else el("intro").innerHTML = p === 5 ? toolsGuide() : guidePage();
+    if (introPage) {
+      el("parts").hidden = true;
+      const next = ["Zur Sicherheit|Safety|安全|Sicurezza|Sécurité", ...pages.slice(3,9).map(k => k.title), "Zur Montage|Start assembly|开始组装|Montaggio|Montage"];
+      el("next").textContent = L(next[p-1]) + " →";
+      if (p === 1) {
+        el("flow").innerHTML = [1,2,4].map(i => {
+          const [number, , label] = chapters[i];
+          return `<a href="#${number}">${String(i+1).padStart(2,"0")} · ${L(label)} →</a>`;
+        }).join("");
+        el("title").textContent = tr("Vor dem Aufbau");
+        el("supply").textContent = "TRON 3.8 · " + L(draft);
+        el("jumpLinks").innerHTML = link("59-model", tr("Gesamtmodell"));
+
+      }
+      if (p === 6) {
+        el("title").textContent = tr("Elektronik im Überblick");
+        el("supply").textContent = tr("4 Servos · Regler · Motor · FBL");
+      }
+    }
   }
 }
 function plate() {
