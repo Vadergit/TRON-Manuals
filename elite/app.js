@@ -623,7 +623,7 @@ el("bladeRoot").onchange = () => {
 // Group boundaries follow the work on the bench. Keep absolute indices so
 // playback, search results and the printed phase links use the same addresses.
 const phaseBreaks = {
-  escFrame: [2,4], joinLeft: [3,5], driveFrame: [2,5,7], closeFrame: [3,7,9,12],
+  escFrame: [2,4], joinLeft: [3,5,7], driveFrame: [3,5,8], closeFrame: [3,7,9,11],
   capOut: [2,5], capFit: [3], driverOne: [4], driverTwo: [4], swash: [2],
   tail: [2], slider: [3,5], beltPusher: [3], tailIdler: [3], boomGuide: [2,6],
   tailRod: [3], elevator: [4], latch: [3], tailBracket: [2,6],
