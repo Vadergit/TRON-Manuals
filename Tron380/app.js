@@ -160,7 +160,7 @@ function nav() {
               entry(
                 "60-maintenance",
                 Maintenance.title(),
-                location.hash === "#60-maintenance",
+                location.hash.startsWith("#60-maintenance"),
               )
             : "";
         return `<details ${open ? "open" : ""}><summary><b>${String(j + 1).padStart(2, "0")}</b><span>${L(label)}</span></summary>${links}${more}</details>`;
@@ -407,7 +407,15 @@ const references = (i) =>
         .map((k) => k.number);
 function results() {
   const q = normal(el("query").value);
+  const serviceHits = [
+    ["60-maintenance/wear",L(Maintenance.wearLabel),"Verschleißteile"],
+    ["60-preflight",tr("Vorflugcheck"),"preflight FBL Steuerung 3D"],
+    ["1-radio",RadioImages.title(),"RadioMaster EdgeTX Senderbilder TX16S"],
+    ["1-splash",RadioImages.bootTitle(),"Splash"],
+    ...Maintenance.data.map((r,i)=>["60-maintenance/"+i,Maintenance.fields(i)[0],[...Maintenance.fields(i),i===24?"Resonanz Wobbeln Spurlauf":"",Maintenance.timing(i)].join(" ")])
+  ];
   el("hits").innerHTML =
+    (q ? serviceHits.filter(r=>normal(r.join(" ")).includes(q)).map(([key,name])=>link(key,name)).join("") : "") +
     pages
       .slice(1)
       .map((k) => configured(k))
@@ -972,8 +980,12 @@ function render() {
   const repair = key === "explosion",
     pre = key === "60-preflight",
     tour = key === "60-maintenance";
+  el("controlCheck").close();
+  RadioImages.close();
+
   p = repair ? 1 : parseInt(key) || 1;
   if (!pages[p]) p = 1;
+  RadioImages.update(repair ? 0 : p, ["1-radio","1-splash"].includes(key) && hash);
   page = configured(pages[p]);
   if (p === 54) page = Wiring.scenes(page);
   const details = {
@@ -1055,6 +1067,8 @@ function render() {
     );
   scrollTo(0, 0);
   if (tour) {
+    if (group === "wear") Maintenance.wear();
+    else if (group != null && Maintenance.data[+group]) Maintenance.select(+group);
     Maintenance.start();
     return;
   }
@@ -1184,7 +1198,8 @@ function render() {
   el("individual").hidden = !n;
   el("phases").hidden = el("ticks").hidden = $(".autoplayControl").hidden = !n;
   el("autoplay").checked = state.auto;
-  $(".skip").hidden = special() || !!page.optional;
+  $(".skip").hidden = special();
+  $(".skip").style.visibility = page.optional ? "hidden" : "";
   el("paper").hidden = !n;
   el("count").textContent = p < 9 && !repair
     ? L(chapters[0][2]) + " · " + p + " / 8"
@@ -1414,6 +1429,13 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if ($("dialog[open]") || e.target.isContentEditable || e.target.matches("input:not(#seek):not(#autoplay),select,textarea")) return;
+  if (!el("tour").hidden) {
+    if (["ArrowLeft","ArrowUp","ArrowRight","ArrowDown"].includes(e.key)) {
+      e.preventDefault();
+      el(["ArrowLeft","ArrowUp"].includes(e.key) ? "prevCheck" : "nextCheck").click();
+    }
+    return;
+  }
   if (e.target === el("autoplay") && e.code === "Space") return;
   if (e.code === "Space" && !el("time").hidden && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
     e.preventDefault();

@@ -258,7 +258,7 @@ const Maintenance = (() => {
     [
       100,
       1,
-      50,
+      18,
       "89 97-107 123-131 134-141 145",
       [3.84, 0.47, 570, -55, -26, 104, 72],
       null,
@@ -366,7 +366,7 @@ const Maintenance = (() => {
       "尾桨横轴|检查两侧尾桨夹之间的短横轴是否弯曲，检查桨毂两侧。|仅靠目视不能排除弯曲。如有疑问，请专业人员检测跳动。弯曲的轴必须更换。",
     ],
     [
-      0,
+      50,
       0,
       52,
       "259 260",
@@ -377,7 +377,7 @@ const Maintenance = (() => {
       "球头扣 · 十字盘舵机|从舵臂到十字盘逐一检查三根连杆上的六个球头扣。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
     ],
     [
-      0,
+      50,
       1,
       41,
       "86 167",
@@ -388,7 +388,7 @@ const Maintenance = (() => {
       "球头扣 · 尾舵机|检查尾连杆前端舵臂处的球头扣及球头螺栓。|检查边缘和柄部有无细裂纹，孔口有无扩大或变椭圆，连接有无间隙。更换损坏或松动的球头扣。",
     ],
     [
-      0,
+      50,
       1,
       21,
       "102 105 168",
@@ -404,7 +404,18 @@ const Maintenance = (() => {
       "Tail lever and pivots|Check for play and inspect the upper and lower pivot screws without loosening them.|If loose, correct the mounting as shown on page 17 before flying.",
       "尾摇臂和转轴|检查间隙及上下转轴螺钉，不要松开。|如有松动，飞行前请按第17页重新固定。"
     ],
+    ...CablePoints.map(({name,how,shot,micro,channel}) => [
+      100,3,54,channel === 2 ? "263 34" : "85 174 34",shot,micro,
+      ...[0,1,2].map(i => [name,how,"Bei Kerben, Abrieb oder offenen Litzen das beschädigte Kabel ersetzen und die Scheuerstelle beseitigen.|Replace any damaged lead and eliminate the rubbing point before flying.|如有磨损、切口或裸露导线，请更换线缆并消除摩擦点。"].map(s=>s.split("|")[i]).join("|"))
+    ]),
+    [20,0,15,"236 237",[1.14,.49,0,22,0,88,64],null,
+      "Lange Kugelbolzen der Taumelscheibe|Prüfe nach den ersten 20 Flügen beide langen Kugelbolzen am Innenring der Taumelscheibe auf festen Sitz. Von ihnen führen die Gestänge nach oben zu den Blatthaltern.|Prüfe beide Seiten einzeln. Sichere lose Kugelbolzen vor dem nächsten Flug wie auf Seite 15 beschrieben.",
+      "Long swashplate ball studs|After the first 20 flights, check that both long ball studs on the inner swashplate ring are secure. Their links run up to the blade grips.|Check each side separately. Secure loose studs as shown on page 15 before flying again.",
+      "十字盘长球头螺栓|首次飞满20次后，检查十字盘内圈上的两颗长球头螺栓是否牢固。两根连杆从这里向上连接至桨夹。|逐侧检查。下次飞行前按第15页说明固定松动的球头螺栓。",
+    ],
   ];
+  const damperCheck = 24;
+  const isLink = i => [14,18,33,34,35].includes(i);
   const pinCheck = 26;
   // Keep the crash-only inspections together, followed by shared checks.
   const impactChecks = data.flatMap((row, i) => (row[0] === 0 ? [i] : []));
@@ -453,6 +464,8 @@ const Maintenance = (() => {
           : lang() === 0 && ManualLanguages.code !== "de"
             ? tr("Alle {0} Flüge", n)
             : t("Alle " + n + " Flüge|Every " + n + " flights|每" + n + "次飞行");
+  const wearParts = [4,7,8,10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,33,34,35,36,37,38,39,40];
+  const wearLabel = "Verschleissteile|Wear parts|易损件|Parti soggette a usura|Pièces d’usure";
   const areas = [
     "Hauptrotor|Main rotor|主旋翼",
     "Heck|Tail|尾部",
@@ -460,7 +473,9 @@ const Maintenance = (() => {
     "Elektronik|Electronics|电子设备",
     "Rahmen & Haube|Frame & canopy|机架与头罩",
     "Ganzer Heli|Whole helicopter|整机",
+    wearLabel,
   ];
+  const wearGroup = areas.indexOf(wearLabel);
   const timing = (i) => {
     const [interval] = data[i];
     if (interval === -1)
@@ -473,7 +488,27 @@ const Maintenance = (() => {
       );
     return when(interval);
   };
-  const fields = (i) => data[i][6 + lang()].split("|").map(field => language() > 2 ? tr(field) : field);
+  const fields = (i) => {
+    const parts = data[i][6 + lang()].split("|");
+    const result = lang() === 0 ? parts.map(field => tr(field)) : parts;
+    if (isLink(i)) {
+      result[1] += " " + BallLinks.direction();
+      result[2] += " " + BallLinks.replaceNow();
+      if (data[i][3] === "227") result[2] += " " + tr("Ersetze auch rissige oder oval verformte Pfannen.");
+    }
+    const [interval, , , shaft] = data[i];
+    if (interval === 0 && ["196", "240", "89", "101"].includes(shaft)) {
+      const grips = shaft === "196" || shaft === "101";
+      const location = grips ? t("Prüfe bei ausgebauten Blatthaltern die Lager beider Seiten einzeln.|With the grips removed, check each bearing on both sides.|拆下桨夹后，逐一检查两侧桨夹的轴承。")
+        : shaft === "240" ? t("Bei ausgebauter Hauptrotorwelle prüfe alle Wellenlager, besonders das obere Domlager.|With the main shaft removed, check all shaft bearings, especially the top one.|拆下主轴后，检查所有主轴轴承，尤其是顶部轴承。")
+        : t("Bei ausgebauter Heckrotorwelle prüfe die Lager im Heckrotorgehäuse.|With the tail shaft removed, check the bearings in the tail rotor case.|拆下尾轴后，检查尾箱内的轴承。");
+      result[1] += " " + location + " " + t("Drücke mit der Fingerkuppe leicht auf den Innenring und drehe ihn langsam.|Press lightly on the inner ring with a fingertip and turn it slowly.|用指尖轻压轴承内圈并缓慢转动。");
+      result[2] += " " + t("Ersetze Lager, die rattern, haken oder rau laufen.|Replace bearings that rattle, catch or feel rough.|如有异响、卡顿或粗糙感，请更换轴承。");
+      if (grips) result[2] += " " + t("Schwergängige Blatthalter erschweren die präzise Steuerung.|Stiff blade grips make precise control harder.|桨夹转动不畅会影响操控精度。");
+      if (shaft === "240") result[2] += " " + t("Beschädigte Lager können Vibrationen verursachen, die Mechanik und Elektronik belasten.|Damaged bearings can cause vibration that stresses mechanical parts and electronics.|损坏的轴承可能引起振动，增加机械部件和电子设备的负担。");
+    }
+    return result;
+  };
   const by = (row, mode) => (mode === "area" ? row[1] : row[0]);
   const all = data.map((_, i) => i);
   const results = new Map();
@@ -487,21 +522,27 @@ const Maintenance = (() => {
   const get = (id) => panel.querySelector("#" + id);
   const btn = (id, label) =>
     '<button id="' + id + '">' + t(label) + "</button>";
+  const resonanceTitle = () => t("Leichtes Wobbeln bei bestimmter Kopfdrehzahl|Slight wobble at a particular head speed|特定主旋翼转速下的轻微摆动");
+  const resonanceCause = () => t("Leichtes Wobbeln kann je nach Setup durch eine Resonanz entstehen, auch wenn der Heli korrekt zusammengebaut ist. Prüfe zuerst, ob ein Bauteil der Mechanik ungewöhnlich viel Spiel hat.|Depending on your setup, resonance can cause a slight wobble even when the helicopter is assembled correctly. First check the mechanical parts for excessive play.|即使直升机装配正确，也可能因配置不同而产生共振，引起轻微摆动。先检查各机械部件是否存在过大的间隙。");
+  const resonanceExample = () => t("Wenn du kein ungewöhnliches Spiel feststellst und der Spurlauf stimmt, kann es schon helfen, die Kopfdrehzahl leicht zu erhöhen oder zu senken. Wobbelt der Heli bei 1 300 U/min, teste zum Beispiel 1 250 oder 1 350 U/min. Die 50 U/min sind ein Richtwert. Auch kleinere Schritte können genügen. Bleib im zulässigen Drehzahlbereich deines Setups.|If there is no excessive play and the blades track correctly, slightly raising or lowering the head speed may be enough to stop the wobble. If it occurs at 1,300 rpm, try 1,250 or 1,350 rpm. The 50 rpm step is a guide. Smaller changes may work too. Stay within the permitted speed range for your setup.|若无异常间隙且主桨轨迹一致，略微提高或降低主旋翼转速就可能消除摆动。例如，在 1,300 转/分时出现摆动，可试用 1,250 或 1,350 转/分。50 转/分仅供参考，更小的调整也可能有效。请保持在当前配置允许的转速范围内。");
   const initialNote = () => t("Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.|Inspect the whole helicopter once after the first 20 flights. Look for loose screws, incorrect settings, play and unusual wear.|完成最初20次飞行后，对整机进行一次全面检查。特别注意螺丝松动、设置不当、间隙和异常磨损。");
   const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli. Kontrolliere alle Kugelpfannen und prüfe die Blatthalterlager am Haupt- und Heckrotor unter Zug. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight. Check all ball links and test the main and tail blade grip bearings under tension. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机。检查所有球头扣，并在向外拉动桨夹时检查主旋翼和尾旋翼的桨夹轴承。本清单不能替代完整的炸机后检查。如有旧记录，请先选择“重新检查”。");
   const initial = () => mode !== "area" && filter === 20;
   const ids = () => {
+    if (mode === "area" && filter === wearGroup) return wearParts;
     if (mode === "time" && filter === 0)
-      return [...impactChecks, ...all.filter(i => data[i][0] !== 0)];
-    if (initial()) return all.filter(i => data[i][0] !== 0);
+      return [...impactChecks, ...all.filter(isLink), ...all.filter(i => data[i][0] !== 0 && !isLink(i))];
+    if (mode === "time" && filter === -1)
+      return [damperCheck, ...all.filter(i => data[i][0] === -1 || [4, 6, 8].includes(i))];
+    if (initial()) return all.filter(i => data[i][0] !== 0)
+      .sort((a,b) => Number(data[b][0] === 20) - Number(data[a][0] === 20));
     return all.filter((i) => {
       const [period] = data[i];
-      if (mode === "due") return period > 0 && filter % period === 0;
+      if (mode === "due") return period !== 20 && period > 0 && filter % period === 0;
       if (filter === null) return true;
-      if (mode === "time" && filter === -1)
-        return period === -1 || [4, 6, 8].includes(i);
       return by(data[i], mode) === filter;
-    });
+    }).sort((a,b) => mode === "area" ? data[a][1] - data[b][1]
+      : times.indexOf(data[a][0]) - times.indexOf(data[b][0]));
   };
   function layout() {
     panel.innerHTML = `<div class="tourWrap">
@@ -509,6 +550,13 @@ const Maintenance = (() => {
     <select id="compactRange" aria-label="${t("Prüfpunkte filtern|Filter checks|筛选检查项目")}"></select>
     <form id="flightForm"><label>${t("Flug Nr.|Flight no.|飞行次数")} <input id="flights" type="number" min="1" max="99999" required placeholder="100" inputmode="numeric"></label>${btn("due", "Was ist fällig?|Due now|应检查")}</form>
    </div><div id="ranges"></div>
+   <dialog id="resonanceDialog" aria-labelledby="resonanceHeading">
+     <form method="dialog"><strong id="resonanceHeading">${resonanceTitle()}</strong>
+       <button aria-label="${tr("Schliessen")}">×</button></form>
+     <p>${resonanceCause()}</p>
+     <p class="tracking"><strong>${t("Spurlauf der Hauptrotorblätter prüfen|Check main blade tracking|检查主桨轨迹")}</strong>${t("Beide Blattspitzen sollen auf derselben Höhe laufen. Ein ungenauer Spurlauf kann die Schwingungen verstärken und den Drehzahlbereich vergrössern, in dem der Heli wobbelt. Korrigiere den Spurlauf, bevor du die Kopfdrehzahl änderst.|Both blade tips should track at the same height. Poor tracking can intensify oscillations and widen the speed range in which the helicopter wobbles. Correct the tracking before changing head speed.|两片主桨的桨尖应在同一高度运行。桨叶轨迹不一致可能加剧振荡，并扩大出现摆动的转速范围。调整主旋翼转速前，先校正桨叶轨迹。")}</p>
+     <p>${resonanceExample()}</p>
+   </dialog>
    <div id="explain"></div>
    <div class="tourGrid">
     <div class="tourModel">
@@ -525,7 +573,7 @@ const Maintenance = (() => {
      <div class="tourCount"><b id="counter"></b><span id="score"></span></div>
      <progress id="tourProgress"></progress>
      <select id="picker" aria-label="${title()}"></select>
-     <div class="checkText"><div id="how" aria-live="polite"></div><button id="guideDetail" hidden></button><button id="runout" hidden></button><div id="warn"></div></div>
+     <div class="checkText"><div id="how" aria-live="polite"></div><button id="resonanceInfo" aria-haspopup="dialog" aria-controls="resonanceDialog" hidden>${t("Wobbeln und Spurlauf|Wobble and blade tracking|摆动与桨叶轨迹")}</button><button id="linkExamples" class="ballLinkButton" aria-haspopup="dialog" hidden>${BallLinks.label()}</button><button id="guideDetail" hidden></button><button id="runout" hidden></button><div id="warn"></div></div>
      <div class="tourActs"><button id="prevCheck" aria-label="${t("Zurück|Back|上一项")}">←</button>${btn("pass", "In Ordnung|OK|正常")}${btn("fail", "Auffällig|Issue|异常")}<button id="nextCheck" aria-label="${t("Weiter|Next|下一项")}">→</button></div>
      <div id="outcome" role="status"></div>
     </div>
@@ -553,9 +601,9 @@ const Maintenance = (() => {
     Viewer.tour(
       zone && guideDetail ? guideHardware : zone ? zone[1] : item[3],
       wide,
-      current,
-      Number(get("tourCable").value),
-      zone ? (guideDetail ? 4 : zoneIndex) : null,
+      CablePoints[current-37] ? 5 : current,
+      CablePoints[current-37]?.channel ?? Number(get("tourCable").value),
+      zone ? (guideDetail ? 4 : zoneIndex) : CablePoints[current-37] ? current-37 : null,
       instant,
       tailId() === 174 && item[5] ? item[5] : item[4],
     );
@@ -604,7 +652,17 @@ const Maintenance = (() => {
     get("explain").textContent = initial() ? initialNote()
       : mode === "time" && filter === 0 ? impactNote()
       : mode === "due" ? t("Auswahl nach Flugzahl. Frühere Prüfungen werden nicht gespeichert.|Based on flight count. Previous results are not saved.|按飞行次数选择，不保存历史结果。") : "";
-    el("tailChoice").hidden = ![5, 22, 34].includes(current);
+    get("resonanceInfo").hidden = current !== damperCheck;
+    if (mode === "time" && filter === 0) {
+      const examples = get("linkExamples").cloneNode(true);
+      examples.removeAttribute("id");
+      examples.hidden = false;
+      examples.onclick = BallLinks.open;
+      get("explain").append(document.createElement("br"), examples);
+    }
+    get("linkExamples").hidden = !isLink(current);
+    get("linkExamples").disabled = !mounted;
+    el("tailChoice").hidden = ![5,22,34,38,39].includes(current);
     get("tourCable").hidden = current !== 5;
     get("tourZone").hidden = data[current][3] !== "fasteners";
 
@@ -679,7 +737,7 @@ const Maintenance = (() => {
     const event = initial() || (mode === "time" && (filter === 0 || filter === -1));
     get("checklist").innerHTML = (event ? [filter] : keys)
       .map((k) => {
-        const part = list.filter(i => event || by(data[i], groupMode) === k);
+        const part = mode === "area" && filter === wearGroup ? (k === wearGroup ? list : []) : list.filter(i => event || by(data[i], groupMode) === k);
         if (!part.length) return "";
         return (
           "<section><h4>" +
@@ -749,6 +807,8 @@ const Maintenance = (() => {
       focus();
     };
     get("byTime").onclick = () => choose("time", null);
+    get("resonanceInfo").onclick = () => get("resonanceDialog").showModal();
+    get("linkExamples").onclick = BallLinks.open;
     get("byArea").onclick = () => choose("area", null);
     get("flightForm").onsubmit = (e) => {
       e.preventDefault();
@@ -872,12 +932,14 @@ const Maintenance = (() => {
         service: true,
       });
       mounted = true;
-      get("runout").disabled = false;
+      get("runout").disabled = get("linkExamples").disabled = false;
       focus();
     }
     mount();
   }
   function exit() {
+    get("resonanceDialog")?.close();
+    document.getElementById("ballLinkGuide")?.close();
     document.getElementById("spindleDemo")?.close();
     clearTimeout(timer);
     Viewer.stopTour();
@@ -899,7 +961,7 @@ const Maintenance = (() => {
   function changeServo() {
     data.forEach((r, i) => {
       if (
-        i === 22 ||
+        [22,38,39].includes(i) ||
         (r[3] !== "fasteners" &&
           range(r[3]).some((id) => [85, ...miniHardware].includes(id)))
       )
@@ -913,7 +975,15 @@ const Maintenance = (() => {
     zoneIndex = 0;
     guideDetail = wide = false;
   }
-  return { start, exit, title, data, timing, fields, changeServo, prepare, when };
+  function select(i) {
+    mode="time"; filter=null; current=i; zoneIndex=0; guideDetail=wide=false;
+  }
+  function wear() {
+    select(wearParts[0]);
+    mode = "area";
+    filter = wearGroup;
+  }
+  return { wear, wearLabel, select, start, exit, title, data, timing, fields, changeServo, prepare, when };
 })();
 
 // Motion is deliberately exaggerated, not a tolerance gauge.

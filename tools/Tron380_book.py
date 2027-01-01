@@ -94,7 +94,7 @@ def book(b, lang):
                 + idx
                 + '</div><p class="note">'
                 + l(
-                    "61–67 · Vorflugcheck und Wartung &nbsp; / &nbsp; 68–69 · CAD-Massliste|61–67 · Preflight and service &nbsp; / &nbsp; 68–69 · CAD dimensions|61–67 · 飞行前检查和维护 &nbsp; / &nbsp; 68–69 · CAD尺寸表"
+                    "61–72 · Vorflugcheck und Wartung &nbsp; / &nbsp; 73–74 · CAD-Massliste|61–72 · Preflight and service &nbsp; / &nbsp; 73–74 · CAD dimensions|61–72 · 飞行前检查和维护 &nbsp; / &nbsp; 73–74 · CAD尺寸表"
                 )
                 + "</p>",
                 "cover",
@@ -255,17 +255,17 @@ def book(b, lang):
         + checks
         + '<img style="width:105mm;align-self:center" src="../../Tron380/preview.png">',
     )
-    for i in range(0, 36, 6):
+    for i in range(0, len(content["checks"]), 4):
         lead = l(
             "Antrieb stromlos machen. Intervalle vom Elite als Entwurf. Bei Auffälligkeiten früher prüfen.|Disconnect drive power. Provisional Elite intervals. Check sooner if abnormal.|断开动力。暂用Elite周期。有异常应提前检查。"
         )
         body = "".join(
             f'<div class="check"><div class="line"><h2>{name}</h2><small>{period} · {ref:02d}</small></div><p>{how}</p><p>{what}</p></div>'
-            for period, ref, name, how, what in content["checks"][i : i + 6]
+            for period, ref, name, how, what in content["checks"][i : i + 4]
         )
         add(
             service,
-            l("Nachflugkontrolle|Post-flight checks|飞行后检查") + f"  /  {i // 6 + 1}",
+            l("Nachflugkontrolle|Post-flight checks|飞行后检查") + f"  /  {i // 4 + 1}",
             f'<p class="lead">{lead}</p>' + body,
         )
     for j in range(2):
@@ -307,7 +307,7 @@ def book(b, lang):
     data = page.pdf(prefer_css_page_size=True, print_background=True)
     book = pymupdf.open(stream=data, filetype="pdf")
     print(len(book), flush=True)
-    assert len(book) == len(seq) == 69
+    assert len(book) == len(seq) == 63 + (len(content["checks"])+3)//4
     book.set_toc(toc)
     book.set_metadata({"title": f"TRON 3.8 · {lang.upper()} · CAD 0.1"})
     book.save(out / f"TRON-3.8-Classic-{lang}.pdf", garbage=3, deflate=True)

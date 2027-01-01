@@ -47,7 +47,14 @@ books = {
     for lang in ("de", "en", "zh", "fr", "it")
 }
 payload = (base / "elite.tron3d.js").read_text().split('"')[1]
+radio = Path("elite/radio")
+radio_assets = {
+    str(path.relative_to(radio)): uri(path)
+    for pattern in ("boot/*/*/splash.png", "TX*/splash.png", "widgets/*.bmp", "TRON-*.zip")
+    for path in radio.glob(pattern)
+}
 assets = (
+    "const offlineRadio=" + json.dumps(radio_assets) + ";" +
     'const offlinePayload="'
     + payload
     + '";const offlineImages='
@@ -60,6 +67,8 @@ assets = (
 
 def inline(m):
     code = (base / m[1]).read_text().replace('link("../index.html#manuals")', '"#1"')
+    if m[1] == "radio.js":
+        code = (base / "radio-images.js").read_text() + code
     if m[1] == "app.js":
         code = assets + code
     return "<script>" + code.replace("</script", "<\\/script") + "</script>"

@@ -1180,6 +1180,7 @@ const Viewer = (() => {
     return true;
   }
   function reset() {
+    if (model?.wiring) delete model.edge;
     stopOrbit();
     autoCut = section = false;
     el("cut").setAttribute("aria-pressed", false);
@@ -1448,6 +1449,20 @@ const Viewer = (() => {
     return out;
   }
   function inspectionMarks(bg) {
+    const point = model.service && model.inspection === 5 && model.zone != null
+      ? model.zone : model.wiring ? model.edge : null;
+    if (point != null && !model.wide && !proofing && selected == null) {
+      const tag=CablePoints[point], shot=tailId()===174 && tag.micro || tag.shot;
+      const pos=new V(...shot.slice(2,5)).project(camera);
+      const w=host.clientWidth,h=host.clientHeight,d=Math.min(devicePixelRatio,2);
+      armCanvas.width=w*d;armCanvas.height=h*d;armCanvas.hidden=false;
+      const c=armCanvas.getContext("2d"); c.scale(d,d);
+      c.translate(w*(1+pos.x)/2,h*(1-pos.y)/2);
+      c.beginPath(); c.arc(0,0,Math.min(w,h)*.096,0,Math.PI*2);
+      c.lineWidth=6;c.strokeStyle="#fff";c.stroke();
+      c.lineWidth=3;c.strokeStyle="#ef510b";c.stroke();
+      return bg;
+    }
     if (model.number === 22 && current * model.phases.length >= 3.3 && selected === null && !proofing && !model.service && !model.repair && !section && directed) {
       // Local section through the pulley boss and blind seat. The shaft
       // remains solid below the recess. Movement is synced to the 3D screw.
@@ -2873,13 +2888,14 @@ const Viewer = (() => {
       zone = model.zone;
     const saved = [];
     const role = new Map();
-    const rear = check === 10 || check === 13 || zone === 3 || zone === 4;
-    const head = check === 17 || zone === 1;
+    const rear = check !== 5 && (check === 10 || check === 13 || zone === 3 || zone === 4);
+    const head = check === 17 || (check !== 5 && zone === 1);
     const electric = check === 5 || check === 6;
     const drivers = check === 12,
       swash = check === 20;
     const pin = check === 26 && !model.wide;
     function partRole(id) {
+      if (check === 5 && zone != null && [84,173,34].includes(id)) return "fog";
       if (check === 2 && (id === 136 || id === 138)) return "fog";
       if (check === 10 && id === 89) return "shaft";
       if (active.has(id)) {
@@ -3031,6 +3047,7 @@ const Viewer = (() => {
         [2.6, 0.37, 560, -58, -18, 115, 86],
         [1.2, -0.74, 305, -73, 1, 42, 32],
       ][zone];
+    if (check === 5 && zone != null) return framing;
     if (check === 5 && channel === 0) return [0, 1.28, -24, -41, 0, 356, 195];
     if (check === 5)
       return channel <= 6
@@ -3063,7 +3080,7 @@ const Viewer = (() => {
     });
     touring = true;
     selected = null;
-    if (check === 5)
+    if (check === 5 && zone == null)
       ids = [
         "42 243",
         "34",
@@ -3694,7 +3711,23 @@ const Viewer = (() => {
     return out.toDataURL();
   }
   return {
-    rotorSource: () => ({pieces,blades:displayBlades, copies:extras.extraFixings.entries}),
+    ballLinkGeometry: () => pieces.get(227).geometry.clone().center().rotateX(Math.PI/2),
+    ballLinkJoint() {
+      // Align the real 3.8 stud with the local Z axis of the shared inspection studio.
+      const anchor=pieces.get(238).userData.origin;
+      const socket=extras.extraFixings.links.find(l=>l.a===237).parts[0][0];
+      return [pieces.get(241),pieces.get(238),socket].map((src,i)=>{
+        const o=new T.Mesh(src.geometry.clone(),src.material.clone());
+        o.material.transparent=false;o.material.opacity=1;o.material.depthWrite=true;
+        if(i<2) o.material.color.copy(src.userData.base);
+        o.position.copy(i===2?anchor:src.userData.origin).sub(anchor);
+        o.quaternion.copy(i===2?src.quaternion:src.userData.rest);
+        o.applyMatrix4(new T.Matrix4().makeRotationY(-Math.PI/2));
+        o.position.add(new V(51.5,99,0));
+        return o;
+      });
+    },
+    rotorSource: () => ({pieces,links:extras.extraFixings.links,blades:displayBlades, copies:extras.extraFixings.entries}),
     fixingCount: k => runs[k]?.count || runs[k]?.bolts.length || 0,
     fixingLabel: () => {
       const run = slot(current * model.phases.length);
@@ -3706,6 +3739,14 @@ const Viewer = (() => {
     },
     wireView,
     wireExit,
+    cablePoint(i) {
+      if (!model?.wiring) return;
+      reset();
+      model.edge=i;
+      const point=CablePoints[i],shot=tailId()===174 && point.micro || point.shot;
+      directed=false;angle=shot[0];elevation=shot[1];target.set(...shot.slice(2,5));
+      frameSize=shot.slice(5);scale=1;project();
+    },
     bay,
     routes: () => extras.routes,
     init,

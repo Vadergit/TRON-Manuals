@@ -1,3 +1,9 @@
+// Shared inspection targets on the actual Mini and Micro lead paths.
+const CablePoints = [
+  {channel:2,shot:[.48,-.35,52,-32,22,60,44],name:"Nickservo · Kabelausgang|Elevator servo · lead exit|升降舵机出线口",how:"Prüfe am unteren Ausschnitt des Nickservos die Isolierung rund um den Kabelausgang und an der CFK-Kante.|Inspect the insulation at the lower lead exit and along the carbon edge.|检查升降舵机下方出线口和碳板边缘的绝缘层。"},
+  {channel:5,shot:[2.72,-.38,91,-72,-29,71,55],micro:[.45,-.38,91,-72,29,71,55],name:"Heckservo · äussere Seitenplatte|Tail servo · outer frame|尾舵机外侧板",how:"Folge der Schlaufe bis zur Seitenplatte. Kontrolliere die Unterseite des Kabels und beide Kanten der Durchführung.|Follow the loop to the side frame. Inspect its underside and both edges of the opening.|检查尾舵机线环下方和侧板开口两侧。"},
+  {channel:5,shot:[2.3,.32,119,-50,-21,68,52],micro:[.7,.32,119,-50,21,68,52],name:"Heckservo · innere Rahmenkante|Tail servo · inner frame edge|尾舵机内侧板",how:"Prüfe den Bogen zur FBL-Platte. Achte besonders auf die Isolierung zur inneren Carbonkante hin.|Inspect the bend towards the FBL tray, especially the insulation facing the inner carbon edge.|检查通往飞控板的弯曲处，特别是朝向内碳板边缘的绝缘层。"},
+];
 // Same logical channel presets as elite/wiring.js. No physical pin assignments.
 const Wiring = (() => {
   // Logical outputs from the Elite with the elevator linkage at the rear.
@@ -79,7 +85,7 @@ const Wiring = (() => {
     for (const id of ["fblBar", "wirePorts"]) el(id).hidden = !on;
     if (!on) el("wirePorts").replaceChildren();
     document.body.classList.toggle("wiring", on);
-    if (location.hash === "#60-maintenance") el("tour").before(el("tailChoice"));
+    if (location.hash.startsWith("#60-maintenance")) el("tour").before(el("tailChoice"));
     else el("ticks").after(el("tailChoice"));
   }
   function links(k, compact) {
@@ -177,6 +183,13 @@ const Wiring = (() => {
               )
               .join("")
           : "";
+    CablePoints.forEach(({channel,name},i)=>{
+      if(channel!==k) return;
+      const button=document.createElement("button");
+      button.textContent=i===0 ? L("Scheuerstelle prüfen|Check for chafing|检查磨损|Verifica sfregamento|Vérifier le frottement") : L(name).split(" · ").at(-1);
+      button.onclick=()=>Viewer.cablePoint(i);
+      el("jumpLinks").append(button);
+    });
     el("ticks").innerHTML = labels
       .map(
         (_, i) =>

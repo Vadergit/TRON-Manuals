@@ -149,6 +149,8 @@ const Flight = (() => {
   return {
     show() {
       el("intro").innerHTML = checklist();
+      ControlCheck.attach($("#intro .preflight"));
+      RadioImages.addPreflightCard($("#intro .preflight"));
       count();
     },
     check(input) {
