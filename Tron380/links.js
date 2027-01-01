@@ -593,6 +593,7 @@ function hornHardware(T, pieces, scene, host) {
     cv,
     update,
     measure,
+    tailNut: list.find(o => o.arm === 172).nut,
     measuring: () => lines.length > 0,
     audit: () =>
       list

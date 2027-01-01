@@ -1902,12 +1902,17 @@ const Viewer = (() => {
     const focus = new Set([...extras.wiringParts, ...extras.leads.map(l => l.g)]);
     for (const id of [42, 243]) focus.add(pieces.get(id));
     const servos = new Set([263, 24, 265, 85, 174].map(id => pieces.get(id)));
+    return renderFocus(view, focus, servos, cableContext);
+  }
+  // A focus root keeps its complete assembly. A surface keeps only its own
+  // calibrated opacity, so attached threads cannot float in front of it.
+  function renderFocus(view, focus, surfaces, background) {
     const faded = [];
     function visit(node) {
       if (!node.visible || focus.has(node)) return;
-      if (node.isMesh && !servos.has(node)) {
+      if (node.isMesh && !surfaces.has(node)) {
         faded.push([node, node.material]);
-        node.material = cableContext;
+        node.material = background;
       }
       for (const child of node.children) visit(child);
     }
@@ -1923,19 +1928,38 @@ const Viewer = (() => {
       u = current * model.phases.length;
     if (model.wiring && !model.service && !model.repair &&
         !proofing && selected === null && !section) return renderCables(view);
+    if (proofing || model.service || model.repair || selected !== null)
+      return renderer.render(scene, view);
+    const meshCheck = n === 56 && (u < 1 || u >= 2);
+    const tailLink = (n === 55 && u < 1) || (n === 52 && u >= 8 && u < 9);
+    const skidMount = n === 46 && u < 2;
+    if (meshCheck || tailLink || skidMount) {
+      const focus = new Set(), surfaces = new Set();
+      if (meshCheck) {
+        focus.add(extras.motor);
+        focus.add(extras.belt.root);
+        focus.add(pieces.get(78));
+        for (const id of [28, 43, 44]) surfaces.add(pieces.get(id));
+      } else if (tailLink) {
+        focus.add(extras.microBall.parent);
+        focus.add(horns.tailNut);
+        for (const id of [85, 174, 86, 172, 167, 169, 170]) focus.add(pieces.get(id));
+        if (n === 52) focus.add(pieces.get(146));
+      } else {
+        for (const id of [244, 245, 246, 247, 248]) focus.add(pieces.get(id));
+        for (const id of [84, 173]) surfaces.add(pieces.get(id));
+        for (const {id, item} of extras.extraFixings.entries)
+          if (id >= 244 && id <= 248) focus.add(item);
+      }
+      return renderFocus(view, focus, surfaces, cableContext);
+    }
     const clamps = n === 52 && u >= 5.18 && u < 7;
     const latch = n === 47 && u >= 2 && (u < 7.25 || u >= 7.84);
     // Keep the same isolated drive through both fasteners and the pullback.
     // Added hardware lives outside the CAD hierarchy and needs its own mask.
     const fastening = n === 52 && u >= 2 && u < 4.2;
     const belt = n === 51 || (n === 52 && (u < 1 || (u >= 7 && u < 8)));
-    if (
-      (!latch && !belt && !fastening && !clamps) ||
-      proofing ||
-      model.service ||
-      model.repair ||
-      selected !== null
-    )
+    if (!latch && !belt && !fastening && !clamps)
       return renderer.render(scene, view);
 
     const keep = new Set(
@@ -1962,49 +1986,27 @@ const Viewer = (() => {
     }
     // Ghost installed surroundings as one neutral layer, including generated
     // screws, servo horns and links. Never mutate shared production materials.
-    const faded = [];
-    const masked = [];
-    const deemphasize = (o) => {
-      if (o.visible) {
-        if (n === 52) {
-          o.traverseVisible((child) => {
-            if (!child.isMesh || child.material === contextMaterial) return;
-            faded.push([child, child.material]);
-            child.material = contextMaterial;
-          });
-          return;
-        }
-        o.visible = false;
-        masked.push(o);
-      }
-    };
-    for (const o of extras.root.children) if (!keep.has(o)) deemphasize(o);
-    deemphasize(horns.root);
+    const surfaces = new Set();
     for (const i of model.ids) {
+      const part = pieces.get(i);
+      let retain;
       if (latch) {
-        if (i !== 84 && i !== 249 && !(u >= 7 && i === 39))
-          deemphasize(pieces.get(i));
+        retain = i === 84 || i === 249 || (u >= 7 && i === 39);
       } else if (clamps) {
-        if (![34, 49, 50, 57, 58, 84, 146, 173].includes(i))
-          deemphasize(pieces.get(i));
+        retain = [34, 49, 50, 57, 58, 84, 146, 173].includes(i);
       } else if (fastening) {
         const gear = i >= 71 && i <= 82 && i !== 80;
-        if (!gear && i !== 240 && i > 4) deemphasize(pieces.get(i));
+        retain = gear || i === 240 || i <= 4;
       } else {
         const frame = [0, 28, 34, 49, 50, 63, 66, 84, 173, 271].includes(i);
         const guide = i >= 252 && i <= 255;
-        const tail =
-          i === 146 || (n === 51 && i >= 87 && i <= 166 && i !== 147);
+        const tail = i === 146 || (n === 51 && i >= 87 && i <= 166 && i !== 147);
         const drive = n === 52 && ((i >= 71 && i <= 83) || i === 240);
-        if (!frame && !guide && !tail && !drive) deemphasize(pieces.get(i));
+        retain = frame || guide || tail || drive;
       }
+      if (retain) (part.material.opacity < 0.5 ? surfaces : keep).add(part);
     }
-    try {
-      renderer.render(scene, view);
-    } finally {
-      for (const [child, material] of faded) child.material = material;
-      for (const o of masked) o.visible = true;
-    }
+    return renderFocus(view, keep, surfaces, n === 52 ? contextMaterial : cableContext);
   }
   function paint() {
     if (!model) return;
