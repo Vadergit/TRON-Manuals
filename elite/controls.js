@@ -93,7 +93,13 @@ const ControlCheck = (() => {
       <div class="ccDirs"><button data-sign="-1"></button><button data-sign="1"></button></div>
       <div aria-live="polite"><strong id="ccInput"></strong><p id="ccResponse"></p></div>
       <p id="ccHint"></p><button id="ccReplay">↻ ${t("Wiederholen","Replay","Rejouer","Ripeti","重播")}</button></div></div>
-      <footer>${t("Am Modell den Motor vor der Prüfung vom Regler trennen. FBL initialisieren lassen. Bei falscher oder unklarer Reaktion nicht starten. Die 3D-Ansicht zeigt Richtungen, keine Einstellwerte.","Disconnect the motor from the ESC before testing. Let the FBL initialise. Do not fly if the response is wrong or unclear. Directions only, not setup values.","Débranche le moteur du contrôleur avant le test. Laisse le FBL s’initialiser. Ne décolle pas en cas de doute ou de réponse incorrecte. Sens uniquement, sans valeurs de réglage.","Scollega il motore dall’ESC prima della prova. Attendi l’inizializzazione FBL. Non volare se la risposta è errata o incerta. Solo direzioni, nessun valore di regolazione.","检查前断开电机与电调，等待 FBL 初始化。反应错误或不明确时请勿起飞。仅示意方向，不代表设定值。")}</footer>`;
+      <footer>${t(
+        "Warte, bis das FBL-System vollständig initialisiert ist. Neigst du den Heli, muss die Taumelscheibe gegensteuern. Drehst du die Nase, muss sich die Heckpitchhülse wie gezeigt bewegen. Bei fehlender, falscher oder unklarer Reaktion nicht starten. Die 3D-Ansicht zeigt Richtungen, keine Einstellwerte.",
+        "Wait for the FBL system to finish initialising. Tilt the heli and check that the swashplate compensates as shown. Turn the nose and check the tail pitch slider’s response. Do not fly if the response is missing, incorrect or unclear. The 3D view shows directions only, not setup values.",
+        "Attends la fin de l’initialisation du FBL. Quand tu inclines l’hélico, le plateau doit compenser comme indiqué. Quand tu tournes le nez, vérifie la compensation du coulisseau d’anticouple. Ne décolle pas si la réaction est absente, incorrecte ou ambiguë. La vue 3D montre le sens des mouvements, sans valeurs de réglage.",
+        "Attendi che il sistema FBL completi l’inizializzazione. Quando inclini il modello, il piatto deve compensare come mostrato. Quando ruoti il muso, verifica la compensazione del cursore di coda. Non volare se la risposta è assente, errata o incerta. La vista 3D indica le direzioni, senza valori di regolazione.",
+        "等待 FBL 系统完成初始化。倾斜机身时，十字盘应如图所示进行补偿。转动机头时，检查尾桨变距滑套的补偿方向。若无反应、反应错误或方向不明确，请勿起飞。三维视图仅示意方向，不代表设定值。"
+      )}</footer>`;
     $("#ccMode").onchange=e=>{mode=+e.target.value; renderUI()};
     dialog.onclick=e=>{
       const d=e.target.dataset;
