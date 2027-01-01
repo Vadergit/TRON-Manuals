@@ -1098,14 +1098,15 @@ const Viewer = (() => {
       if (overlay.hidden) return;
       overlay.setAttribute("aria-label", tr("Heckrohr zurückziehen"));
       const start = new V(20,-74,190).project(camera);
-      overlay.style.transformOrigin = `${(1+start.x)*50}% ${(1-start.y)*50}%`;
-      const end = new V(20,-74,220).project(camera);
-      const x = (end.x-start.x)*w, y = (start.y-end.y)*h;
-      if (Math.hypot(x,y) < 8) return;
+      // Project a fixed 21 mm arrow along the boom at every zoom level.
+      const end = new V(20,-74,211).project(camera);
+      const x = (end.x-start.x)*w/2, y = (start.y-end.y)*h/2;
+      const scale = Math.hypot(x,y)/57;
+      if (!scale) return;
       ctx.save();
       ctx.translate((1+start.x)*w/2, (1-start.y)*h/2);
       ctx.rotate(Math.atan2(y,x));
-      ctx.scale(Math.min(1,w/440), Math.min(1,w/440));
+      ctx.scale(scale, scale);
       ctx.beginPath();
       ctx.moveTo(0,0); ctx.lineTo(57,0);
       ctx.moveTo(45,-10); ctx.lineTo(57,0); ctx.lineTo(45,10);

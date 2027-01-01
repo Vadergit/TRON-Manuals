@@ -2866,8 +2866,8 @@ body:not(.full) .desk:has(.wideGuide:not([hidden])) #viewport,
   pointer-events: none;
 }
 @keyframes boomPullPulse {
-  0%, 100% { transform: scale(1); opacity: .72; }
-  50% { transform: scale(1.14); opacity: 1; }
+  0%, 100% { opacity: .58; }
+  50% { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #space .rodSize.boomPull:not([hidden]) {
