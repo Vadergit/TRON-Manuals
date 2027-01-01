@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="elite.css?v=boomScale52" />
     <link rel="stylesheet" href="../locales/language.css?v=locks1" />
     <link rel="stylesheet" href="repair.css?v=frames1" />
-    <link rel="stylesheet" href="mobile.css?v=phone1" />
+    <link rel="stylesheet" href="mobile.css?v=carbon54" />
     <link rel="stylesheet" href="maintenance.css?v=runoutTail1" />
     <link rel="stylesheet" href="themes.css?v=frames1" />
     <script src="themes.js?v=paper2"></script>
@@ -122,9 +122,17 @@
             <b id="figureId"></b><span id="figureName"></span>
             <button onclick="Plates.show()">Montageblatt ↗</button>
           </div>
-          <label id="fblBar" hidden>Flybarless <select id="fbl" aria-label="Flybarless"></select></label>
+          <div id="fblBar" hidden><label for="fbl">Flybarless</label><select id="fbl" aria-label="Flybarless"></select>
+            <button id="edgeToggle" type="button" hidden aria-controls="edgePanel" aria-expanded="false"></button>
+          </div>
           <div id="stage">
             <div id="space" hidden></div>
+            <div id="edgeMarker" hidden aria-hidden="true"></div>
+            <div id="edgePanel" hidden>
+              <button id="edgePrev" type="button">‹</button>
+              <div aria-live="polite"><strong id="edgeName"></strong><span id="edgeHint"></span></div>
+              <button id="edgeNext" type="button">›</button>
+            </div>
             <div id="modelStatus" hidden>
               <span id="spinner" aria-hidden="true"></span>
               <strong
@@ -356,10 +364,10 @@
       <div id="hits"></div>
     </dialog>
     <script src="../locales/language.js?v=locks1"></script>
-    <script src="../locales/en.js?v=tailRear54b"></script>
-    <script src="../locales/zh.js?v=tailRear54b"></script>
-    <script src="../locales/it.js?v=tailRear54b"></script>
-    <script src="../locales/fr.js?v=tailRear54b"></script>
+    <script src="../locales/en.js?v=carbon54"></script>
+    <script src="../locales/zh.js?v=carbon54"></script>
+    <script src="../locales/it.js?v=carbon54"></script>
+    <script src="../locales/fr.js?v=carbon54"></script>
     <script>
       ManualLanguages.init(true);
     </script>
@@ -372,12 +380,12 @@
     <script src="edition.js?v=lock23"></script>
     <script src="ink.js?v=v455"></script>
     <script src="threadlock.js?v=driverPair1"></script>
-    <script src="wiring.js?v=tailRear54c"></script>
+    <script src="wiring.js?v=carbon54"></script>
     <script src="canopy.js?v=sidecurve"></script>
     <script src="cap-tool.js?v=pins26"></script>
     <script src="tail-tools.js?v=tail31"></script>
     <script src="grease.js?v=flood3"></script>
-    <script src="view.js?v=boomScale52"></script>
+    <script src="view.js?v=carbon54"></script>
     <script src="hardware.js?v=driverSizes1"></script>
     <script src="articles.js?v=customer2"></script>
     <script src="intro.js?v=sku26"></script>

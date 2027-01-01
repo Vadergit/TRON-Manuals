@@ -1,4 +1,9 @@
 ManualLanguages.register("en", "English", {
+  "Carbonkanten": "Carbon edges",
+  "Scharfe Carbonkante. Kabel vor Scheuern schützen.": "Sharp carbon edge. Protect the lead from chafing.",
+  "Nickservo · Ausschnitt": "Elevator servo · cutout",
+  "Heckservo · äussere Platte": "Tail servo · outer plate",
+  "Heckservo · innere Platte am Distanzhalter": "Tail servo · inner plate at the spacer",
   "Die fünf Schrauben sind provisorisch.": "The five screws are temporary.",
   "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44.": "They hold the spacers in position. Remove the screws on page 44.",
   "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "Insert the preassembled release knob through the frame plate from outside. Leave the cap and screw C in place.",

@@ -602,3 +602,29 @@ summary::-webkit-details-marker{display:none}
   body:not(.full) #viewport #time { padding-block:2px; }
   .desk:not(:has(.wideGuide:not([hidden]))) .task { height:calc(100svh - 82px) !important; }
 }
+
+#edgeToggle {
+  font-size: 13px; font-weight: 700; line-height:1.2; padding:7px 10px;
+  color:#96360c; background:#fff4e8; border:1px solid #ecab7f; border-radius:8px;
+}
+#edgeToggle[aria-expanded="true"] { background:#96360c; color:white; }
+#edgePanel:not([hidden]) {
+  position:absolute; z-index:6; top:7px; left:50%; transform:translateX(-50%);
+  width:max-content; max-width:calc(100% - 14px); box-sizing:border-box;
+  display:flex; align-items:center; gap:6px; padding:6px 9px; border-radius:10px;
+  background:#fff6ec; border:1px solid #eaa575; color:#743014;
+  font-size:13px; line-height:1.3; text-align:center;
+}
+#edgePanel span { display:block; }
+#edgePanel button { min-width:32px; height:32px; padding:0; background:white; color:#96360c; border:1px solid #eaa575; border-radius:7px; font-size:22px; }
+#edgeMarker:not([hidden]) {
+  position:absolute; z-index:4; pointer-events:none; width:42px; height:42px;
+  border-radius:50%; border:3px solid #e34408; transform:translate(-50%,-50%);
+  box-shadow:0 0 0 2px white,inset 0 0 0 2px white;
+}
+#space[hidden] ~ :is(#edgeMarker,#edgePanel) { display:none!important; }
+@media(max-width:600px) {
+  #viewport #fblBar:has(#edgeToggle:not([hidden])) label {display:none}
+  #viewport #edgeToggle {font-size:12px; padding:6px;}
+  #edgePanel:not([hidden]) { font-size:11px; padding:4px; }
+}

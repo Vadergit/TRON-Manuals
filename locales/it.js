@@ -1,4 +1,9 @@
 ManualLanguages.register("it", "Italiano", {
+  "Carbonkanten": "Bordi carbonio",
+  "Scharfe Carbonkante. Kabel vor Scheuern schützen.": "Bordo tagliente. Proteggi il cavo dallo sfregamento.",
+  "Nickservo · Ausschnitt": "Servo elevatore · intaglio",
+  "Heckservo · äussere Platte": "Servo di coda · piastra esterna",
+  "Heckservo · innere Platte am Distanzhalter": "Servo di coda · piastra interna presso il distanziale",
   "Die fünf Schrauben sind provisorisch.": "Le cinque viti sono provvisorie.",
   "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44.": "Tengono le traverse in posizione. Rimuovi le viti a pagina 44.",
   "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "Inserisci il pulsante di sgancio premontato dall’esterno attraverso la fiancata. Lascia montati il coperchio e la vite C.",

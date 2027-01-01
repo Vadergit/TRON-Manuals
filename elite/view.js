@@ -1121,6 +1121,7 @@ const Viewer = (() => {
       drawRotation(ctx, w, h);
       return;
     }
+    if (edgeCheck) return;
     if (wiringView?.overview) {
       const small = w < 510;
       ctx.font = "bold " + (small ? 10 : 12) + "px system-ui";
@@ -2452,7 +2453,7 @@ const Viewer = (() => {
       }
       for (const [id, o] of pieces) {
         if (wiringView && !highlightIds.size) {
-          if (wiringView.keep.has(id)) continue;
+          if (edgeCheck ? edgeCheck[5].includes(id) : wiringView.keep.has(id)) continue;
         } else if (!highlightIds.size) {
           // Only ghost the frame plates. The tray bracket and latch housing
           // stay solid as the pin slides home.
@@ -2518,6 +2519,12 @@ const Viewer = (() => {
       repeatBadge.style.left = besideLens ? (parseFloat(lens.style.width) + 19) + "px" : "";
     }
     if (!beltOverview && !driverSpacerId && host.querySelector(".rodSize")) linkageDimension();
+    if (edgeCheck && wiringView) {
+      const point = new V(...edgeCheck[1]).project(camera);
+      const marker = document.getElementById("edgeMarker");
+      marker.style.left = (1 + point.x) * 50 + "%";
+      marker.style.top = (1 - point.y) * 50 + "%";
+    }
     if (guide) guide.visible = guideShown;
     for (const [o, m] of changed) o.material = m;
     inspection?.hooks.project(project);
@@ -4843,6 +4850,62 @@ const Viewer = (() => {
   let tensionSetup = false,
     bowedTube, fittedSpring;
   let harness, wiringView, capTool, greaseDemo;
+  // CAD locations on the frame edges, in assembly coordinates.
+  const edgeChecks = [
+    ["Nickservo · Ausschnitt", [-.9,-44.5,70], -1.14, -.18, 72, [0,29]],
+    ["Heckservo · äussere Platte", [51,-123.8,147.4], 1.35, .06, 77, [232,161]],
+    ["Heckservo · innere Platte am Distanzhalter", [40,-124.8,150.5], -1.22, -.34, 68, [159,158,161]],
+  ];
+  let edgeCheck;
+  function setupEdges(index) {
+    const toggle = document.getElementById("edgeToggle");
+    if (!toggle) return;
+    const panel = document.getElementById("edgePanel");
+    const marker = document.getElementById("edgeMarker");
+    const prev = document.getElementById("edgePrev"), next = document.getElementById("edgeNext");
+    const checks = index === 0 ? edgeChecks : index === 2 ? edgeChecks.slice(0,1)
+      : index === 5 ? edgeChecks.slice(1) : [];
+    edgeCheck = null;
+    panel.hidden = marker.hidden = true;
+    toggle.hidden = !checks.length;
+    toggle.setAttribute("aria-expanded","false");
+    toggle.textContent = "⚠ " + tr("Carbonkanten");
+    if (!checks.length) return;
+    prev.hidden = next.hidden = checks.length === 1;
+    prev.setAttribute("aria-label",tr("Zurück"));
+    next.setAttribute("aria-label",tr("Weiter"));
+    document.getElementById("edgeHint").textContent = tr("Scharfe Carbonkante. Kabel vor Scheuern schützen.");
+    let pos = 0;
+    function show(i) {
+      pos = (i + checks.length) % checks.length;
+      edgeCheck = checks[pos];
+      const [label, point, a, e, span] = edgeCheck;
+      document.getElementById("edgeName").textContent =
+        (checks.length > 1 ? (pos+1) + "/" + checks.length + " · " : "") + tr(label);
+      panel.hidden = marker.hidden = false;
+      toggle.setAttribute("aria-expanded","true");
+      toggle.textContent = "× " + tr("Carbonkanten");
+      base = [a,e];
+      pivot.set(...point);
+      width = span;
+      height = span * .72;
+      reset();
+    }
+    prev.onclick = () => show(pos-1);
+    next.onclick = () => show(pos+1);
+    toggle.onclick = () => {
+      if (!edgeCheck) return show(0);
+      edgeCheck = null;
+      panel.hidden = marker.hidden = true;
+      toggle.setAttribute("aria-expanded","false");
+      toggle.textContent = "⚠ " + tr("Carbonkanten");
+      base = wiringView.view;
+      pivot.set(wiringView.x,wiringView.y,wiringView.z);
+      width = wiringView.width;
+      height = width * .65;
+      reset();
+    };
+  }
   const driverSlack = 0.25; // Small visual clearance before final tightening.
   const driverEngagement = 10.7;
   let swashWarning = false;
@@ -4857,6 +4920,7 @@ const Viewer = (() => {
     const wired = installed && +row[0] > 54 && parts.includes(127);
     if (installed || wiringIndex >= 0) harness ??= Wiring.create(T, scene);
     wiringView = harness?.(wiringIndex, false, wired, installed);
+    setupEdges(wiringIndex);
 
     const [page, , ids, active, path] = row;
     // Reuse the five M3 × 8 screws from the second lower frame. Without the

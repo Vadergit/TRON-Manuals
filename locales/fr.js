@@ -1,4 +1,9 @@
 ManualLanguages.register("fr", "Français", {
+  "Carbonkanten": "Bords carbone",
+  "Scharfe Carbonkante. Kabel vor Scheuern schützen.": "Bord tranchant. Protégez le câble contre le frottement.",
+  "Nickservo · Ausschnitt": "Servo de profondeur · encoche",
+  "Heckservo · äussere Platte": "Servo anticouple · flanc extérieur",
+  "Heckservo · innere Platte am Distanzhalter": "Servo anticouple · flanc intérieur près de l’entretoise",
   "Die fünf Schrauben sind provisorisch.": "Les cinq vis sont provisoires.",
   "Sie halten die Querverbinder in Position. Entferne die Schrauben auf Seite 44.": "Elles maintiennent les entretoises en place. Retire les vis à la page 44.",
   "Führe den vormontierten Entriegelungsknopf von aussen durch die Rahmenplatte. Lass den Deckel und die Schraube C montiert.": "Insère le bouton de déverrouillage prémonté de l’extérieur à travers le flanc. Laisse le couvercle et la vis C en place.",
