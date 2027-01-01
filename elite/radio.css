@@ -19,3 +19,4 @@
 .radioViews button:hover {border-color:#80a9c9}
 .radioViews button[aria-pressed=true] {border-color:#d94b08;color:#ad3704;background:#fff2e9}
 @media(max-width:480px){.radioViews button{font-size:12px}}
+.radioViews small {display:block;margin-top:3px;font-size:12px;font-weight:500}

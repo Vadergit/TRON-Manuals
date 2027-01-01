@@ -27,7 +27,8 @@ Original = Dateien im Hauptordner / files at the top level
 angle = Schrägansicht / angled view (3D)
 sideSB = Seitenansicht / side view (SB)
 angleSB = Schrägansicht / angled view (SB3D)
-SB = SpinBlades Black Belt inspired rendering from the manual.
+SB = Mit Blättern / With blades
+Original, angle = Ohne Blätter / Without blades
 
 VBar* = VBar Control
 TR7L* = EdgeTX Model Manager

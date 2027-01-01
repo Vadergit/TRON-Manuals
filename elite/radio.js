@@ -8,18 +8,20 @@ const RadioImages = (() => {
   function open() {
     const side = text("Seite","Side","Profil","Lato","侧面");
     const angle = text("Schräg","Angled","Trois-quarts","Obliqua","斜视");
+    const withoutBlades = text("Ohne Blätter","Without blades","Sans pales","Senza pale","无桨叶");
+    const withBlades = text("Mit Blättern","With blades","Avec pales","Con pale","带桨叶");
     const views = [
-      ["", "", "Original"],
-      ["angle", "3D", angle + " · 3D"],
-      ["sideSB", "SB", side + " · SpinBlades"],
-      ["angleSB", "SB3D", angle + " · SpinBlades"]
+      ["", "", withoutBlades, side],
+      ["angle", "3D", withoutBlades, angle],
+      ["sideSB", "SB", withBlades, side],
+      ["angleSB", "SB3D", withBlades, angle]
     ];
     dialog.innerHTML = `
       <form method="dialog"><strong id="radioTitle">${title()}</strong><button aria-label="${tr("Schliessen")}">×</button></form>
       <div class="radioBody">
-        <div class="radioViews">${views.map(([dir,id,label],i) =>
-          `<button type="button" aria-pressed="${!i}"><img src="radio/${dir ? dir + "/" : ""}VBar${id}.png" alt="">${label}</button>`).join("")}</div>
-        <div class="radioCover"><strong aria-live="polite">Original</strong><a href="radio/TR7radio.zip" download>${text("Alle Bilder","All images","Toutes les images","Tutte le immagini","全部图片")} · ZIP ↓</a></div>
+        <div class="radioViews">${views.map(([dir,id,label,perspective],i) =>
+          `<button type="button" aria-pressed="${!i}"><img src="radio/${dir ? dir + "/" : ""}VBar${id}.png" alt="">${label}<small>${perspective}</small></button>`).join("")}</div>
+        <div class="radioCover"><strong aria-live="polite">${withoutBlades} · ${side}</strong><a href="radio/TR7radio.zip" download>${text("Alle Bilder","All images","Toutes les images","Tutte le immagini","全部图片")} · ZIP ↓</a></div>
         <section><h3>VBar Control Touch / EVO</h3>
           <p>${text("In der VStabi Cloud beim Modell hochladen und den Sender synchronisieren. Beide Dateien sind im Querformat 16:9.","Upload to the model in VStabi Cloud and sync your radio. Both files use 16:9.","Ajoute l’image au modèle dans VStabi Cloud et synchronise la radio. Format 16:9.","Carica l’immagine nel modello su VStabi Cloud e sincronizza la radio. Formato 16:9.","在 VStabi Cloud 中将图片上传到对应模型，然后同步遥控器。两种文件均为 16:9。")}</p>
           ${file("VBar.jpg","960 × 540")}${file("VBar.png","960 × 540")}
@@ -39,9 +41,9 @@ const RadioImages = (() => {
     const links = [...dialog.querySelectorAll("section a")];
     const paths = links.map(a => a.getAttribute("href").slice(6));
     buttons.forEach((button,i) => button.onclick = () => {
-      const [dir,id,label] = views[i];
+      const [dir,id,label,perspective] = views[i];
       buttons.forEach(b => b.setAttribute("aria-pressed",String(b === button)));
-      dialog.querySelector(".radioCover strong").textContent = label;
+      dialog.querySelector(".radioCover strong").textContent = label + " · " + perspective;
       const files = {"TR7elite":"TR7","TR7list":"TR7L","TR7jeti":"Jeti","TR7ethos":"Ethos","VBar":"VBar"};
       links.forEach((a,j) => {
         const path = paths[j];
