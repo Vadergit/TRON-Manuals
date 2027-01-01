@@ -1094,7 +1094,7 @@ const Viewer = (() => {
       return;
     }
     if (mode === "boomTension") {
-      overlay.hidden = progress < .25 || progress >= .5;
+      overlay.hidden = progress < .25;
       if (overlay.hidden) return;
       overlay.setAttribute("aria-label", tr("Heckrohr zurückziehen"));
       const start = new V(20,-74,190).project(camera);

@@ -507,6 +507,13 @@ with sync_playwright() as w:
         if(Math.abs(head.x)>.9 || Math.abs(head.y)>.9 || hit?.object !== mesh(id))
           throw Error("Obstructed driver screw "+id+" at "+moment)
       }
+      Viewer.open(at(52,3))
+      for(const moment of [.2,.25,.51,.62,.74,.79,.95,1,.1]){
+        Viewer.seek(moment)
+        const pull = el("space").querySelector(".rodSize")
+        if (!pull || pull.hidden !== (moment < .25))
+          throw Error("Heckrohr pull arrow at "+moment)
+      }
       Viewer.open(at(52))
       Viewer.seek(0)
       const overview=testCamera.right-testCamera.left
