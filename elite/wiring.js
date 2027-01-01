@@ -114,7 +114,7 @@ const Wiring = (() => {
       [
         [58, -114.5, 139.5],
         // Keep the exit boot, then tuck through the lower notch in plate
-        // 232 (X=50..52) before climbing between the two frame plates.
+        // 232 (X=50..52) and pass below the inner plate towards the horn.
         [58, -112, 142],
         [58, -112.5, 145],
         [58, -117, 147],
@@ -122,13 +122,20 @@ const Wiring = (() => {
         [54, -123.8, 147.4],
         [51, -123.8, 147.4],
         [48.5, -123.8, 147.4],
-        [47.7, -121, 147.4],
-        [47.7, -115, 148],
-        [47, -106, 147],
-        [46, -95, 143],
-        [45, -86, 139],
-        [43, -80, 136],
-        [37, -78, 133],
+        [46, -124.5, 148],
+        [42, -126, 149.5],
+        [38.9, -128, 154],
+        [38.9, -130, 161],
+        [38.9, -127, 168],
+        [38.9, -119, 171.5],
+        [38.9, -102, 171.5],
+        [38.9, -79, 171.5],
+        [38.9, -66, 171],
+        [38.9, -59, 167],
+        [38.9, -57, 160.5],
+        [38.9, -57.5, 154],
+        [38, -60, 144],
+        [38, -65, 130],
         [38, -68, 116],
         [38, -63, 114],
         [38, -60.2, 116],
@@ -305,7 +312,7 @@ const Wiring = (() => {
       const entryRoll = Math.atan2(Math.sin(turn), Math.cos(turn));
       // Lay the four ribbons flat against one another through the tie.
       const tieIndex = i === 3 ? -1 : centers.findIndex(p => p.x > 37 && p.z >= 58);
-      const rearIndex = centers.findIndex(p => p.x > 37 && p.y > -61 && p.z >= 122.5);
+      const rearIndex = centers.findIndex(p => p.x > 37 && p.y > -61 && p.z >= 122.5 && p.z < 124);
       for (const core of [-1, 0, 1]) {
         const points = centers.map((point, k) => {
           // Turn the elevator ribbon edge-on in the narrow side opening.
@@ -323,7 +330,14 @@ const Wiring = (() => {
             : T.MathUtils.smoothstep(k, tieIndex - 28, tieIndex - 7) *
               (1 - T.MathUtils.smoothstep(k, rearIndex + 8, rearIndex + 24));
           const target = angle(k, new T.Vector3(1, 0, 0)) - theta;
-          const aligned = theta + flat * Math.atan2(Math.sin(target), Math.cos(target));
+          let aligned = theta + flat * Math.atan2(Math.sin(target), Math.cos(target));
+          // Keep the tail ribbon flat against the inside of the rear frame.
+          if (i === 3 && point.z > 150) {
+            const width = new T.Vector3(1, 0, 0).cross(frames.tangents[k]);
+            const twist = angle(k, width) - aligned;
+            aligned += T.MathUtils.smoothstep(point.z, 150, 158) *
+              Math.atan2(Math.sin(twist), Math.cos(twist));
+          }
           const offset =
             core * (1.09 + 1.45 * T.MathUtils.smoothstep(k, n - 13, n));
           return point
@@ -402,6 +416,16 @@ const Wiring = (() => {
         ].map((v) => new T.Vector3(...v)),
       );
       ribbon(g, path, color, i);
+      if (name === "TAIL") {
+        // Turn the strap across the vertical slots, then over the web
+        // between the upper slot and the octagonal window.
+        for (const [y, edge] of [[-102, 168], [-79, 167.4]]) {
+          const tie = frameTie(0, edge, 175, "Tail tie " + y, g, true);
+          tie.rotation.x = Math.PI / 2;
+          tie.position.y = y;
+        }
+        frameTie(160.5, -61.25, -52.45, "Tail upper tie", g, true);
+      }
       if (name === "ESC") {
         // Thread a flat tie through the two slots in frame plate 159.
         const tie = group(g, 0, 0, -37.25);
@@ -424,24 +448,26 @@ const Wiring = (() => {
     });
     // Plate 159 spans X=40..41.8. The lower slot and the octagonal
     // window share Z=58. Wrap around the web between them and the loom.
-    function frameTie(z, bottom, top, name) {
-      const tie = group(root, 0, 0, z);
+    function frameTie(z, bottom, top, name, parent = root, single = false) {
+      const tie = group(parent, 0, 0, z);
+      const inside = single ? 37.7 : 35.8;
+      const shoulder = inside + 2.2;
       tie.name = name;
       const loop = new T.Shape();
       loop.moveTo(42.3, bottom - .25);
-      loop.lineTo(38, bottom - .25);
-      loop.quadraticCurveTo(35.8, bottom - .25, 35.8, bottom + 1.7);
-      loop.lineTo(35.8, top - 2.05);
-      loop.quadraticCurveTo(35.8, top + .25, 38, top + .25);
+      loop.lineTo(shoulder, bottom - .25);
+      loop.quadraticCurveTo(inside, bottom - .25, inside, bottom + 1.7);
+      loop.lineTo(inside, top - 2.05);
+      loop.quadraticCurveTo(inside, top + .25, shoulder, top + .25);
       loop.lineTo(42.3, top + .25);
       loop.closePath();
       const inner = new T.Path();
       inner.moveTo(41.85, bottom + .25);
       inner.lineTo(41.85, top - .25);
-      inner.lineTo(38, top - .25);
-      inner.quadraticCurveTo(36.3, top - .25, 36.3, top - 2.05);
-      inner.lineTo(36.3, bottom + 1.7);
-      inner.quadraticCurveTo(36.3, bottom + .25, 38, bottom + .25);
+      inner.lineTo(shoulder, top - .25);
+      inner.quadraticCurveTo(inside + .5, top - .25, inside + .5, top - 2.05);
+      inner.lineTo(inside + .5, bottom + 1.7);
+      inner.quadraticCurveTo(inside + .5, bottom + .25, shoulder, bottom + .25);
       inner.closePath();
       loop.holes.push(inner);
       mesh(tie, new T.ExtrudeGeometry(loop, {depth: 2.5, bevelEnabled: false}),
