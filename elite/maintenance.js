@@ -163,9 +163,9 @@ const Maintenance = (() => {
       "472-477",
       -1.28,
       0.12,
-      "Kugelpfannen am Rotorkopf|Prüfe beide Enden der zwei Blatthaltergestänge bei gutem Licht von allen Seiten. Halte den Arm fest und bewege die Pfanne leicht quer zur Kugel. Nach Crash sofort prüfen.|Suche feine Risse am Rand und am Schaft, aufgeweitete oder ovale Öffnungen und Spiel. Verdächtige oder lose Pfannen ersetzen. Die häufige kurze Kontrolle bleibt wichtig.",
-      "Ball links · rotor head|Inspect both ends of both grip links from all sides in good light. Hold the arm and gently rock the socket across the ball. Check immediately after a crash.|Look for hairline cracks at rim or stem, stretched or oval openings and play. Replace suspect or loose sockets. Continue frequent quick checks.",
-      "仔细检查球头扣|在良好光线下从各角度检查两根桨夹连杆的两端。固定摇臂，轻轻横向晃动球头扣。炸机后立即检查。|查看边缘和柄部是否有细裂纹、孔口扩大、变椭圆或有间隙。更换可疑或松动的球头扣，平时仍需经常检查。",
+      "Kugelpfannen am Rotorkopf|Prüfe beide Enden der zwei Blatthaltergestänge bei gutem Licht von allen Seiten. Halte den Hebel fest und drücke und ziehe die Pfanne vorsichtig in Längsrichtung des Gestänges. Nach einem Crash sofort prüfen.|Suche feine Risse am Rand und am Schaft, aufgeweitete oder ovale Öffnungen und Spiel. Verdächtige oder lose Pfannen ersetzen. Die häufige kurze Kontrolle bleibt wichtig.",
+      "Ball links · rotor head|Inspect both ends of both grip links from all sides in good light. Hold the arm still and gently push and pull the socket along the rod axis. Check immediately after a crash.|Look for hairline cracks at rim or stem, stretched or oval openings and play. Replace suspect or loose sockets. Continue frequent quick checks.",
+      "仔细检查球头扣|在良好光线下从各角度检查两根桨夹连杆的两端。固定摇臂，沿连杆轴向轻轻推拉球头扣。炸机后立即检查。|查看边缘和柄部是否有细裂纹、孔口扩大、变椭圆或有间隙。更换可疑或松动的球头扣，平时仍需经常检查。",
     ],
     [
       50,
@@ -421,6 +421,7 @@ const Maintenance = (() => {
   const leverCheck = data.findIndex(row => row[3] === "522 523");
   const pinCheck = data.findIndex(row => row[3] === "562 563");
   // Keep the crash-only inspections together, followed by shared checks.
+  const isLink = i => /^(Kugelpfannen? |Kugelköpfe der Mitnehmer\|)/.test(data[i][6]);
   const impactChecks = data.flatMap((row, i) => row[0] === 0 ? [i] : []);
   const headHardware = "412-414 416-418 425 426 430 433 442 443 447 448 453 457-459 463-473 475 476";
   const frameHardware = "2-7 86-93 119-122 144 145 219 220 245-253 265-273 275 276 278 279";
@@ -509,7 +510,7 @@ const Maintenance = (() => {
   const initial = () => mode !== "area" && filter === 20;
   const ids = () => {
     if (mode === "time" && filter === 0)
-      return [...impactChecks, ...all.filter(i => data[i][0] !== 0)];
+      return [...impactChecks, ...all.filter(isLink), ...all.filter(i => data[i][0] !== 0 && !isLink(i))];
     if (initial()) return all.filter(i => data[i][0] !== 0);
     return all.filter((i) => {
       const [period] = data[i];
@@ -542,7 +543,7 @@ const Maintenance = (() => {
      <div class="tourCount"><b id="counter"></b><span id="score"></span></div>
      <progress id="tourProgress"></progress>
      <select id="picker" aria-label="${title()}"></select>
-     <div class="checkText"><div id="how" aria-live="polite"></div><button id="guideDetail" hidden></button><button id="runout" aria-haspopup="dialog" hidden></button><div id="warn"></div></div>
+     <div class="checkText"><div id="how" aria-live="polite"></div><button id="linkExamples" class="ballLinkButton" aria-haspopup="dialog" hidden>${BallLinks.label()}</button><button id="guideDetail" hidden></button><button id="runout" aria-haspopup="dialog" hidden></button><div id="warn"></div></div>
      <div class="tourActs"><button id="prevCheck" aria-label="${t("Zurück|Back|上一项")}">←</button>${btn("pass", "In Ordnung|OK|正常")}${btn("fail", "Auffällig|Issue|异常")}<button id="nextCheck" aria-label="${t("Weiter|Next|下一项")}">→</button></div>
      <div id="outcome" role="status"></div>
     </div>
@@ -611,6 +612,14 @@ const Maintenance = (() => {
       : mode === "time" && filter === 0 ? impactNote()
       : mode === "due" ? t("Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.|The list includes all checks due at this flight count. Previous checks are not stored.|清单列出该飞行次数应做的所有检查。系统不保存以往检查记录。")
       : mode === "time" && filter === null ? initialNote() : "";
+    if (mode === "time" && filter === 0) {
+      const examples = get("linkExamples").cloneNode(true);
+      examples.removeAttribute("id");
+      examples.hidden = false;
+      examples.onclick = BallLinks.open;
+      get("explain").append(document.createElement("br"), examples);
+    }
+    get("linkExamples").hidden = !isLink(current);
     get("tourZone").hidden = data[current][3] !== "fasteners";
     get("tourCable").hidden = data[current][3] !== "wires" || data[current][9] != null;
     get("zone").textContent = tr("S. {0}", page);
@@ -726,6 +735,7 @@ const Maintenance = (() => {
       render();
       focus();
     };
+    get("linkExamples").onclick = BallLinks.open;
     get("guideDetail").onclick = () => {
       guideDetail = !guideDetail;
       wide = false;
