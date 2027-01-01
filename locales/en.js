@@ -651,8 +651,7 @@ ManualLanguages.register("en", "English", {
   "Führe das Kabel unten aus dem rechten Rollservo durch die Aussparung im Servoträger. Lege es rechts innen unter der FBL-Platte hindurch.":
     "Pass the lead from the bottom of the right aileron servo through the carrier opening. Keep it inside the right frame and route it under the FBL tray.",
   Heckservo: "Tail servo",
-  "Führe das Kabel vom Heckservo durch die rechte Rahmenöffnung nach innen. Ziehe es neben dem Heckrohr hoch und unter der FBL-Platte. Halte das Heckgestänge frei.":
-    "Feed the tail servo lead through the right frame opening. Bring it up beside the boom and under the FBL tray. Keep the tail linkage clear.",
+  "Führe das Heckservokabel durch den kleinen Ausschnitt links unten am Servo nach innen. Lege es erst hinter der Seitenplatte nach oben und dann unter die FBL-Platte. Halte das Heckgestänge frei.": "Route the tail servo lead inward through the small cutout at the lower left of the servo. Only turn upwards behind the side plate, then route the lead under the FBL tray. Keep the tail linkage clear.",
   Reglersignal: "ESC signal",
   "Führe das Reglerkabel in einer kleinen Schlaufe nach unten und dann oben auf den Motorträger. Lege es parallel zur Verstärkung aussen am rechten Rahmen entlang. Befestige es mit einem Kabelbinder durch beide Schlitze. Führe es ab dem Servo mit dem Servokabel unter die FBL-Platte. Halte Abstand zu Motor, Ritzel und Hauptzahnrad.": "Loop the ESC lead down, then onto the top of the motor mount. Run it parallel to the brace outside the right frame. Secure it with a cable tie through both slots. At the servo, follow the servo lead under the FBL tray. Keep clear of the motor, pinion and main gear.",
   "3D-Hilfe": "3D help",
