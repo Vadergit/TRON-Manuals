@@ -348,17 +348,18 @@ const Wiring = (() => {
       box(g, color, x, -27.45, 90, 2.48, 7.8, 2);
       // Bundle along the RH frame. Fold back beneath the deck, then
       // rise at its front edge, leaving the USB-C end clear.
-      const lane = 22 + 3.4 * i;
+      // Keep the return runs on the connector side of the X=20 centreline.
+      const returnX = 21.8 + (4 - i) * 2.1;
       const tieY = -42.7 - 1.32 * (i === 4 ? 3 : i);
       // The tail servo joins below the other four leads at the rear slot.
       const rearY = -54.35 - 1.32 * [0, 1, 2, 4, 3][i];
-      const radius = (38 - (39 - lane)) / 2;
+      const radius = (38 - returnX) / 2;
       // Nest the returns in connector order so the ribbons never swap sides.
       const bend = Array.from({ length: 13 }, (_, k) => {
         const t = (Math.PI * k) / 12;
         return [
           38 - radius * (1 - Math.cos(t)),
-          rearY + (-45 - rearY) * T.MathUtils.smoothstep(k, 0, 12),
+          rearY + (-45 - rearY) * T.MathUtils.smoothstep(k + 2, 0, 9),
           128 + radius * Math.sin(t),
         ];
       });
@@ -380,13 +381,13 @@ const Wiring = (() => {
           [38, rearY, 122.5],
           [38, rearY, 125],
           ...bend,
-          [39 - lane + 1, -45, 118 - i * 2],
-          [x - 5, -45, 99 - i * 2],
-          [x, -42, 87 - i],
-          [x, -39, 82 - i],
-          [x, -34, 80 - i],
-          [x, -29, 81 - i * 0.65],
-          [x, -27.45, 85],
+          [returnX, -45, 114],
+          [returnX, -45, 97],
+          [returnX, -44, 89],
+          [x + (returnX - x) * .65, -40, 85],
+          [x, -34, 84],
+          [x, -29, 85],
+          [x, -27.45, 87],
           [x, -27.45, 89],
         ].map((v) => new T.Vector3(...v)),
       );
