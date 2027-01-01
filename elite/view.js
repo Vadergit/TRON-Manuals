@@ -5867,6 +5867,19 @@ const Viewer = (() => {
     frame(start);
   }
   return {
+    // Separate poses share the manual's CAD buffers without moving the active assembly.
+    controlParts(parent) {
+      const parts = new Map();
+      placements.forEach((p,id) => {
+        const type = kitType(id), mesh = new T.Mesh(geometries[type], mat(type));
+        mesh.applyMatrix4(new T.Matrix4().set(...p.slice(1),0,0,0,1));
+        parts.set(id,mesh);
+        parent.add(mesh);
+      });
+      addBlades(true,670,parts,parent);
+      addBlades(false,660,parts,parent);
+      return parts;
+    },
     innovationSection: capGeometry,
     innovationThread: (material,id) => shade(material,kitType(id)),
     // Independent poses, shared CAD buffers. Never move the checklist model.

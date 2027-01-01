@@ -327,6 +327,7 @@ function route() {
     el("washerDialog").onclose = null;
     el("washerDialog").close();
   }
+  el("controlCheck").close();
   RadioImages.close();
   if (!el("tour").hidden) Maintenance.exit();
   if (el("gestures").open) {
@@ -1244,7 +1245,7 @@ el("query").oninput = () => {
 };
 document.onkeydown = (e) => {
 
-  if (el("radioImages").open || el("cageDialog").open || el("designs").open || el("plates").open || el("gestures").open || el("washerDialog").open) return;
+  if (el("controlCheck").open || el("radioImages").open || el("cageDialog").open || el("designs").open || el("plates").open || el("gestures").open || el("washerDialog").open) return;
   if (e.key === "Escape" && shown) return clearArticle();
   if (el("finder").open) {
     if (e.key === "Enter") {
