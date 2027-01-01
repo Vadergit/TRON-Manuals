@@ -80,7 +80,7 @@ const operations = {
   55: "Heckrohrklemmen am Rahmen|Boom clamps to frame|尾管夹座与侧板",
   67: "Rollenhalter am Rahmen|Idler mount to frame|导轮座与侧板",
   248: "Kufenhalter seitlich|Skid mounts from sides|侧装起落架座",
-  80: "Deckel auf der Nabe|Cover to hub|轮毂上盖",
+  80: "Deckelschrauben über Kreuz sichern|Secure cover screws in a cross pattern|交叉锁固上盖螺钉|Serrare le viti a croce|Serrer les vis en croix",
   83: "Bordscheibe befestigen|Secure flange|固定挡片",
   20: "Führung · lange Schraube|Guide · long screw|导板 · 长螺钉",
   21: "Führung · kurze Schraube|Guide · short screw|导板 · 短螺钉",
@@ -114,12 +114,8 @@ function instruction(n, ids) {
   if (n === 24 && id === 149) return info("Sechskantstütze anlegen|Position hex support|放置六角支柱|Posizionare il supporto esagonale|Positionner le support hexagonal", "#149");
   if (n === 36 && axis === "C" && id === 43) return info("Ritzel bis zum Anschlag absenken|Press pinion down to its stop|将齿轮下压到底|Premere il pignone a battuta|Pousser le pignon en butée","18T");
   if (n === 36 && axis === "C" && id === 45) return info("Ritzel am Anschlag sichern|Secure pinion at the stop|在止挡位置锁紧齿轮|Bloccare il pignone in battuta|Bloquer le pignon en butée","M3 × 4 mm",threadlocker,"lock");
-  if (n === 48 && axis === "Y")
+  if (n === 50 && axis === "Y")
     return info("Aufbau des Hauptantriebs|Main drive layout|主传动结构|Componenti della trasmissione|Composition de la transmission","110T · HF1216 · 80T");
-  if (n === 48 && id === 78)
-    return info("Vormontierten Antrieb prüfen|Check preassembled drive|检查预装传动|Controllare il gruppo premontato|Contrôler le groupe préassemblé","110T + 80T");
-  if (n === 48 && axis === "C")
-    return info("Freilauf von Hand prüfen|Check clutch by hand|手动检查单向轴承|Verificare a mano la ruota libera|Vérifier la roue libre à la main", "HF1216 · Ø 12 mm");
   if (n === 55) {
     if (id === 167)
       return info(
@@ -1042,9 +1038,6 @@ function phaseNote(p, k, optional) {
       "Sichere beide Schrauben dieses Halters, bevor du zur Gegenseite wechselst.|Secure both screws before moving to the opposite side.|固定两颗螺钉后再换到另一侧。",
       "Richte den zweiten unteren Halter so aus, dass der senkrechte Schenkel aussen steht. Die beiden Befestigungsbohrungen zeigen zur Mitte der Platte.|Position this lower mount with the upright leg on the outside and the two mounting holes towards the centre.|下支架竖边朝外，两固定孔朝中间。|Posiziona il lato verticale all’esterno e i due fori verso il centro.|Placer le côté vertical à l’extérieur et les deux trous vers le centre.",
       "Befestige auch diesen Halter mit zwei Schrauben.|Secure this mount with two screws as well.|同样用两颗螺钉固定。"
-    ],
-    48: [
-      "Der Antrieb ist vormontiert. Lass ihn zusammen. Prüfe, ob der Deckel oben und die Bordscheibe am unteren Riemenrad rundum plan anliegen.|Leave the preassembled drive intact. Check that the top cover and lower pulley flange sit flush all around.|无需拆卸。检查上盖与下皮带轮挡片是否平贴。|Non smontare il gruppo. Controlla che il coperchio e la flangia inferiore appoggino in piano.|Ne démonte pas le groupe. Vérifie que le couvercle et le flasque inférieur reposent bien à plat."
     ],
     14: [
       "An beiden Hebeln gleich vorgehen. Die Schraube von aussen gerade durch die Lager schieben. Das Gewinde steht auf der Innenseite zum Zentralstück hin über.|Repeat on both arms. Push the screw straight through the bearings from outside. The thread projects on the hub side.|两侧相同。从外侧将螺钉穿过轴承，螺纹朝中心座伸出。|Ripetere su entrambe le leve. Inserire la vite dall’esterno attraverso i cuscinetti. Il filetto sporge verso il mozzo.|Répéter sur les deux bras. Passer la vis dans les roulements depuis l’extérieur. Le filetage dépasse côté moyeu.",

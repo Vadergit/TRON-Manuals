@@ -164,7 +164,7 @@ def book(b, lang):
                 54: "Schlaufe und Kabelbinder|Loop and cable tie|线环与扎带",
                 55: "Führungsöse|Guide eye|导向孔",
             }.get(i, "Einbaulage|Installed view|安装位置")
-            if i in (10, 19, 32, 48):
+            if i in (10, 19, 32):
                 detail = "Schnittansicht|Section view|剖视图"
             if i==24:
                 detail="Blick von hinten|Rear view|后视图"

@@ -97,6 +97,11 @@ if (state.order === 2) {
     .filter((n) => (source[n] || [n]).every((i) => done.has(i)));
   state.order = 3;
 }
+// Preserve completed screw operations when the separate check is retired.
+if (state.order === 3) {
+  state.done = state.done.filter(n => n !== 48).map(n => n === 49 || n === 50 ? n-1 : n);
+  state.order = 4;
+}
 let p = 1,
   row,
   page,
@@ -170,9 +175,9 @@ function nav() {
   $("nav").innerHTML =
     '<div class="eyebrow">' + tr("Bauanleitung") + "</div>" + html;
   el("workNav").innerHTML = html;
-  $("progress").max = 60;
+  $("progress").max = pages.slice(1).filter(k => !k.optional).length;
   $("progress").value = state.done.length;
-  el("progress").textContent = state.done.length + " / 60";
+  el("progress").textContent = state.done.length + " / " + $("progress").max;
   $(".skip").textContent = state.done.includes(p)
     ? L("Erledigt|Completed|已完成") + " ✓"
     : L("Als erledigt markieren|Mark complete|标记完成");
@@ -198,7 +203,9 @@ function go(n) {
   location.hash = String(n);
 }
 function jump(d) {
-  go(Math.min(60, Math.max(1, p + d)));
+  let dest = p + d;
+  while (pages[dest]?.optional) dest += d;
+  go(Math.min(60, Math.max(1, dest)));
 }
 function move(d) {
   if (d < 0 && step > 0 && !page.repair) single(step - 1);
@@ -354,7 +361,7 @@ function batchPanel(k) {
   el("taskBody").scrollTop = 0;
 }
 function complete() {
-  if (page.optional && step + 1 >= page.phases.length) return go(p);
+  if (page.optional && step + 1 >= page.phases.length) return go(page.returnPage ?? p);
   if (page.repair) {
     go(page.source);
     return;
@@ -714,9 +721,8 @@ function play(end) {
         end,
         t +
           (elapsed * rate) /
-            ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 4800 : p === 56 ? 2400 : [49,50].includes(p) ? 5600 : 3650)
+            ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 4800 : p === 56 ? 2400 : [48,49].includes(p) ? 5600 : 3650)
               : p === 22 ? [5400,4100,3700,4000,4700,4900,3900][step]
-              : p === 48 ? 4700
               : p === 51 && step >= 2
               ? step === 2
                 ? 5900
@@ -960,6 +966,7 @@ function render() {
   Maintenance.exit();
   document.body.classList.remove("full");
   placeOptions();
+  if (location.hash === "#48-detail") history.replaceState(null, "", "#50");
   const hash = location.hash.slice(1) || "1",
     [key, group, id] = hash.split("/");
   const repair = key === "explosion",
@@ -974,7 +981,7 @@ function render() {
     21: sliderDetail,
     24: tailRollerDetail,
     30: frameRollerDetail,
-    48: driveDetail,
+
   };
   if (key === p + "-detail" && details[p]) page = details[p];
   Wiring.mount(!!page.wiring);
@@ -1145,13 +1152,13 @@ function render() {
   $("#gestureHelp .brief").textContent = tr("3D-Hilfe");
   $("#gestureHelp .wide").textContent = tr("Drehen · Zoomen · Auswählen");
   el("time").hidden = el("sequenceBar").hidden = !animated;
-  const serviceDriver = [13, 30, 48, 49, 50].includes(p) && !page.optional;
+  const serviceDriver = [13, 30, 48, 49].includes(p) && !page.optional;
   $("#sequenceBar button").textContent = serviceDriver
     ? L("Vormontiert|Preassembled|预装")
     : p === 55
       ? L("Servo|Servo|舵机")
       : tr("Explodiert");
-  el("run").textContent = p === 48 && !page.optional ? L("Prüfen ▶|Check ▶|检查 ▶|Verifica ▶|Vérifier ▶") : serviceDriver
+  el("run").textContent = serviceDriver
     ? L("Schrauben sichern ▶|Secure screws ▶|锁固螺钉 ▶")
     : batch(0).total > 1
       ? L("Abschnitt ▶|Section ▶|本段 ▶")
@@ -1232,11 +1239,11 @@ function render() {
           "</button>",
       )
       .join("");
-  if (details[p] && !repair)
+  if ((details[p] || p === 48 || p === 50) && !repair)
     el("jumpLinks").innerHTML = page.optional
-      ? link(p, L("Zur Montage|Back to assembly|返回装配"))
+      ? link(page.returnPage ?? p, L("Zur Montage|Back to assembly|返回装配"))
       : link(
-          p + "-detail",
+          p === 48 ? 50 : p + "-detail",
           L(
             "Optional · Explosionsansicht|Optional · exploded view|可选 · 分解图",
           ),

@@ -841,7 +841,7 @@ body:not(.full) #viewport:has(.reading:not([hidden])) #intro {
   font-size:clamp(16px,1.25vw,21px); line-height:1.22;
 }
 
-#jumpLinks a[href="#48-detail"], #jumpLinks a[href="#48"] {
+#jumpLinks a[href="#50"], #jumpLinks a[href="#48"] {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -852,6 +852,6 @@ body:not(.full) #viewport:has(.reading:not([hidden])) #intro {
   color: #a93304;
   font-weight: 700;
 }
-#jumpLinks a[href="#48-detail"]:hover, #jumpLinks a[href="#48"]:hover {
+#jumpLinks a[href="#50"]:hover, #jumpLinks a[href="#48"]:hover {
   background: #ffe3d1;
 }

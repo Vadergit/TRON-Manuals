@@ -435,37 +435,31 @@ sheet(
   "Knopf und Raststück in Flugrichtung rechts montieren. Keil nach hinten, Schrauben von oben. Gehäuse von aussen einsetzen, innen mit Federscheibe und Mutter sichern. Deckelschraube herausdrehen, sichern und wieder einsetzen. Knopf ziehen und Träger einschieben. Loslassen und Zugprobe machen. Elite-Keil im Modell um 0,22 mm in der Höhe angepasst. Passung und Schrauben am Kit prüfen.|Fit the release and catch on the aircraft’s right. Wedge aft, screws from above. Insert housing from outside, secure with spring washer and nut inside. Remove, secure and refit the cap screw. Pull the knob and slide the tray in. Release and pull-test. Elite catch seat adjusted by 0.22 mm for illustration. Check fit and screws on kit.|旋钮和锁座装在机体右侧，楔尖朝后，从上方拧紧。由外装入锁体，内装弹垫和螺母。取下盖螺钉，防松后装回。拉出旋钮后插入托板，松手并轻拉检查。图中 Elite 锁座高度调整了 0.22 mm，请核对实物配合和螺钉。",
   "front",
 );
-// One axial reference view, independent of the factory-assembled workflow.
 sheet(
   48,
-  "Hauptantrieb · Explosionsansicht|Main drive · exploded view|主传动分解图|Trasmissione · esploso|Transmission · vue éclatée",
-  "73",
-  "Y84 71,Y46 72,Y38 75,y24 74,y39 76,y47 77,Y15 78,Y28 79,Y53 80,y15 81,y30 82,y57 83",
-  "Nur zur Orientierung. Verschiebe den Regler, um die Lage der Teile zu sehen. Beidseits der Nabe liegt innen die Distanzscheibe (12 × 20 × 1,5 mm) und aussen die POM-Scheibe (12 × 16 × 0,75 mm).|For reference only. Drag the slider to inspect the stack. On each side of the hub the spacer (12 × 20 × 1.5 mm) lies inside the POM washer (12 × 16 × 0.75 mm).|仅供参考。拖动滑块查看零件。轮毂两侧内为隔圈，外为POM垫圈。|Solo per consultazione. Muovi il cursore per vedere i pezzi. Su ogni lato del mozzo il distanziale è interno e la rondella in POM esterna.|Vue de référence. Déplace le curseur pour voir les pièces. De chaque côté du moyeu, la cale est à l’intérieur et la rondelle en POM à l’extérieur.",
-);
-const driveDetail = { ...pages[48], optional: true };
-sheet(
-  48,
-  "Hauptzahnrad prüfen|Check main gear|检查主齿轮|Controllare la corona|Contrôler la couronne",
-  "71-83",
-  "C0 78;C0 71",
-  "Der Hauptantrieb ist vormontiert. Lass ihn zusammen. Halte das Hauptzahnrad fest und drehe die Hülse von Hand in beide Richtungen. Sie muss in einer Richtung frei laufen und in der anderen sperren.|The drive comes preassembled. Leave it intact. Hold the main gear and turn the sleeve by hand both ways. It must turn freely one way and lock the other.|主传动已预装，无需拆开。握住主齿轮，手动转动轴套，应单向自由转动，反向锁止。|Lascia montata la trasmissione. Tieni ferma la corona e ruota a mano la boccola nei due sensi. Deve girare libera in un senso e bloccarsi nell’altro.|Garde la transmission assemblée. Tiens la couronne et tourne la douille à la main dans les deux sens. Elle doit tourner librement dans un sens et se bloquer dans l’autre.",
-);
-sheet(
-  49,
   "Deckelschrauben sichern|Secure cover screws|锁固上盖螺钉|Bloccare le viti del coperchio|Freiner les vis du couvercle",
   "71-83",
   "S0 80",
-  "Lass den Deckel auf dem Hauptzahnrad. Drehe nur die markierte Schraube heraus. Gib wenig Loctite 243 auf das Gewinde und ziehe sie wieder fest. Erst dann folgt die nächste Schraube.|Leave the cover in place. Remove only the highlighted screw. Apply a little Loctite 243 to its threads and retighten it before moving to the next screw.|保持上盖就位。只取出高亮螺钉，在螺纹上涂少量Loctite 243并拧紧，再处理下一颗。|Lascia il coperchio in sede. Svita solo la vite evidenziata, applica poco Loctite 243 sul filetto e serrala prima di passare alla successiva.|Laisse le couvercle en place. Retire uniquement la vis indiquée, applique un peu de Loctite 243 sur le filetage et resserre-la avant de passer à la suivante.",
+  "Der Hauptantrieb ist vormontiert. Lass den Deckel auf dem Hauptzahnrad. Drehe nur die markierte Schraube heraus. Gib wenig Loctite 243 auf das Gewinde und ziehe sie wieder fest. Wechsle dann zur gegenüberliegenden Schraube. Prüfe zum Schluss den Freilauf von Hand.|Leave the cover in place. Remove only the highlighted screw. Apply a little Loctite 243 to its threads and retighten it before moving to the opposite screw. Check the clutch by hand afterwards.|保持上盖就位。只取出高亮螺钉，在螺纹上涂少量Loctite 243并拧紧，再处理对侧螺钉。最后手动检查单向轴承。|Lascia il coperchio in sede. Svita solo la vite evidenziata, applica poco Loctite 243 sul filetto e serrala prima di passare a quella opposta. Verifica a mano la ruota libera.|Laisse le couvercle en place. Retire uniquement la vis indiquée, applique un peu de Loctite 243 sur le filetage et resserre-la avant de passer à la vis opposée. Vérifie la roue libre à la main.",
 );
 sheet(
-  50,
+  49,
   "Unteres Riemenrad sichern|Secure lower pulley|锁固下皮带轮|Bloccare la puleggia inferiore|Freiner la poulie inférieure",
   "71-83",
   "S0 83",
   "Drehe den Antrieb um. Lass die Bordscheibe am Riemenrad. Drehe jede Schraube einzeln heraus, gib wenig Loctite 243 auf das Gewinde und ziehe sie wieder fest. Prüfe zum Schluss den Rundlauf.|Turn the drive over. Leave the flange on the pulley. Remove one screw at a time, apply a little Loctite 243 to its threads and retighten it. Check for wobble afterwards.|翻转传动组件，保持挡片就位。逐颗取出螺钉，涂少量Loctite 243再拧紧。最后检查转动是否平稳。|Capovolgi il gruppo senza rimuovere la flangia. Svita una vite alla volta, applica poco Loctite 243 sul filetto e serrala. Controlla la rotazione.|Retourne la transmission sans retirer le flasque. Retire une vis à la fois, applique un peu de Loctite 243 sur le filetage puis resserre-la. Vérifie la rotation.",
   "low",
 );
+// One axial reference view, independent of the factory-assembled workflow.
+sheet(
+  50,
+  "Hauptantrieb · Explosionsansicht (optional)|Main drive · exploded view|主传动分解图|Trasmissione · esploso|Transmission · vue éclatée",
+  "73",
+  "Y84 71,Y46 72,Y38 75,y24 74,y39 76,y47 77,Y15 78,Y28 79,Y53 80,y15 81,y30 82,y57 83",
+  "Nur zur Orientierung. Verschiebe den Regler, um die Lage der Teile zu sehen. Beidseits der Nabe liegt innen die Distanzscheibe (12 × 20 × 1,5 mm) und aussen die POM-Scheibe (12 × 16 × 0,75 mm).|For reference only. Drag the slider to inspect the stack. On each side of the hub the spacer (12 × 20 × 1.5 mm) lies inside the POM washer (12 × 16 × 0.75 mm).|仅供参考。拖动滑块查看零件。轮毂两侧内为隔圈，外为POM垫圈。|Solo per consultazione. Muovi il cursore per vedere i pezzi. Su ogni lato del mozzo il distanziale è interno e la rondella in POM esterna.|Vue de référence. Déplace le curseur pour voir les pièces. De chaque côté du moyeu, la cale est à l’intérieur et la rondelle en POM à l’extérieur.",
+);
+pages[50].optional = true;
+pages[50].returnPage = 48;
 sheet(
   51,
   "Riemen einziehen und prüfen|Thread and check the belt|穿入并检查皮带",
