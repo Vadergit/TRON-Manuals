@@ -422,7 +422,8 @@ p {
 .actions button {
   height: 46px !important;
 }
-#next {
+#next,
+.radioZip {
   background: #ee4e11;
   color: white;
   flex: 1;
@@ -478,7 +479,8 @@ footer {
   font-size: 18px;
   margin-bottom: 8px;
 }
-#parts a {
+#parts a,
+.radioFile {
   display: inline-block;
   border-radius: 8px;
   background: #f1f4f7;

@@ -4,7 +4,7 @@ const RadioImages = (() => {
   const dialog = document.getElementById("radioImages");
   const button = document.getElementById("radioOpen");
   const file = (path, size, use = "") =>
-    `<a href="radio/${path}" download="${path.split("/").pop()}">${use ? use+" · " : ""}${size} ${path.split(".").pop().toUpperCase()} ↓</a>`;
+    `<a class="radioFile" href="radio/${path}" download="${path.split("/").pop()}">${use ? use+" · " : ""}${size} ${path.split(".").pop().toUpperCase()} ↓</a>`;
   const bootTitle = () => text("Startbilder","Splash screens","Écrans de démarrage","Schermate iniziali","开机画面");
   function setupBoot(start) {
     const screens = [
@@ -24,7 +24,7 @@ const RadioImages = (() => {
       </label>
       <p>${text("Wähle deinen Sender und tippe zum Herunterladen auf ein Bild. Sichere das bisherige Startbild und speichere die neue Datei als","Select the radio and tap an image to download. Back up the old image and save the new one as","Sélectionne la radio et touche une image. Sauvegarde l’ancienne image et enregistre la nouvelle sous","Seleziona la radio e tocca un’immagine. Salva una copia della precedente e usa il nome","选择遥控器，点击图片下载。备份原图，将新图片保存为")} <b>IMAGES/splash.png</b></p>
       <div class="radioViews"></div>
-      <a href="radio/TRON-EdgeTX.zip" download>EdgeTX · ${text("Alle Formate","All sizes","Tous les formats","Tutti i formati","全部尺寸")} · ZIP ↓</a>`;
+      <a class="radioZip" href="radio/TRON-EdgeTX.zip" download>EdgeTX · ${text("Alle Formate","All sizes","Tous les formats","Tutti i formati","全部尺寸")} · ZIP ↓</a>`;
     const select = boot.querySelector("select");
     select.onchange = () => {
       boot.querySelector(".radioViews").innerHTML = designs.map(k => {
@@ -55,13 +55,13 @@ const RadioImages = (() => {
       ["angleSB", "SB3D", withBlades, angle]
     ];
     dialog.innerHTML = `
-      <form method="dialog"><strong id="radioTitle">${title()}</strong><button aria-label="${tr("Schliessen")}">×</button></form>
+      <form method="dialog" class="row"><h2 id="radioTitle">${title()}</h2><button autofocus aria-label="${tr("Schliessen")}">✕</button></form>
       <div class="radioTabs"><button type="button">${text("Modellbilder","Model images","Modèles","Modelli","模型图片")}</button><button type="button">${bootTitle()} · EdgeTX</button></div>
       <div class="radioBoot" hidden></div>
       <div class="radioBody">
         <div class="radioViews">${views.map(([dir,id,label,perspective],i) =>
-          `<button type="button" aria-pressed="${!i}"><img src="radio/${dir ? dir + "/" : ""}VBar${id}.png${dir === "sideSB" ? "?v=level" : ""}" alt="">${label}<small>${perspective}</small></button>`).join("")}</div>
-        <div class="radioCover"><strong aria-live="polite">${withoutBlades} · ${side}</strong><a href="radio/TR7radio.zip?v=level" download>${text("Alle Bilder","All images","Toutes les images","Tutte le immagini","全部图片")} · ZIP ↓</a></div>
+          `<button type="button" class="${i ? "" : "current"}" aria-pressed="${!i}"><img src="radio/${dir ? dir + "/" : ""}VBar${id}.png${dir === "sideSB" ? "?v=level" : ""}" alt="">${label}<small>${perspective}</small></button>`).join("")}</div>
+        <div class="radioCover"><strong aria-live="polite">${withoutBlades} · ${side}</strong><a class="radioZip" href="radio/TR7radio.zip?v=level" download>${text("Alle Bilder","All images","Toutes les images","Tutte le immagini","全部图片")} · ZIP ↓</a></div>
         <section><h3>VBar Control Touch / EVO</h3>
           <p>${text("In der VStabi Cloud beim Modell hochladen und den Sender synchronisieren. Beide Dateien sind im Querformat 16:9.","Upload to the model in VStabi Cloud and sync your radio. Both files use 16:9.","Ajoute l’image au modèle dans VStabi Cloud et synchronise la radio. Format 16:9.","Carica l’immagine nel modello su VStabi Cloud e sincronizza la radio. Formato 16:9.","在 VStabi Cloud 中将图片上传到对应模型，然后同步遥控器。两种文件均为 16:9。")}</p>
           ${file("VBar.jpg","960 × 540")}${file("VBar.png","960 × 540")}
@@ -82,7 +82,10 @@ const RadioImages = (() => {
     const paths = links.map(a => a.getAttribute("href").slice(6));
     buttons.forEach((button,i) => button.onclick = () => {
       const [dir,id,label,perspective] = views[i];
-      buttons.forEach(b => b.setAttribute("aria-pressed",String(b === button)));
+      buttons.forEach(b => {
+        b.setAttribute("aria-pressed",String(b === button));
+        b.classList.toggle("current", b === button);
+      });
       dialog.querySelector(".radioCover strong").textContent = label + " · " + perspective;
       const files = {"TR7elite":"TR7","TR7list":"TR7L","TR7jeti":"Jeti","TR7ethos":"Ethos","VBar":"VBar"};
       links.forEach((a,j) => {
