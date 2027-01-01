@@ -634,7 +634,7 @@ ManualLanguages.register("it", "Italiano", {
   "Flugcontroller": "Controllore di volo",
   "Das Beispiel zeigt die Stecker vorne. Führe die Kabel unter der FBL-Platte im Bogen zurück. Prüfe Einbaurichtung und Steckplätze am eigenen Gerät. Die Beschriftung zeigt die Funktion der Ausgänge.": "Qui le spine sono rivolte in avanti. Riportare i cavi sotto il vassoio FBL. Controlla l'orientamento e le posizioni della porta sulla tua unità. Le etichette indicano le funzioni di output.",
   "Nickservo": "Servo elevatore",
-  "Führe das Flachbandkabel unten am Nickservo durch die Öffnung vor dem Servo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.": "Passare il nastro dal fondo del servo elevatore attraverso l'apertura di fronte ad esso. Attraversare a destra all'interno del telaio e correre sotto il vassoio FBL.",
+  "Führe das Flachbandkabel durch den kleinen Ausschnitt rechts unten am Nickservo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.": "Fai passare il cavo piatto nel telaio attraverso il piccolo intaglio in basso a destra del servo elevatore. Portalo verso destra sotto la piastra FBL.",
   "Rollservo links": "Servo alettoni sinistro",
   "Führe das Kabel unten aus dem linken Rollservo durch die Aussparung im Servoträger. Lege es innen nach rechts und unter der FBL-Platte hindurch.": "Guidare il cavo dal basso del servo alettoni sinistro attraverso l'apertura del vettore. Attraversare a destra all'interno del telaio e passare sotto il vassoio FBL.",
   "Rollservo rechts": "Servo alettoni destro",

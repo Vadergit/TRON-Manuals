@@ -643,8 +643,7 @@ ManualLanguages.register("zh", "简体中文", {
   "Das Beispiel zeigt die Stecker vorne. Führe die Kabel unter der FBL-Platte im Bogen zurück. Prüfe Einbaurichtung und Steckplätze am eigenen Gerät. Die Beschriftung zeigt die Funktion der Ausgänge.":
     "示例中插头朝前，线缆在飞控板下方绕回。请在自己的设备上核对安装方向和插口位置。标签表示输出功能。",
   Nickservo: "升降舵机",
-  "Führe das Flachbandkabel unten am Nickservo durch die Öffnung vor dem Servo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.":
-    "升降舵机底部的扁线从舵机前方开口穿入机架，向右走线，经飞控板下方。",
+  "Führe das Flachbandkabel durch den kleinen Ausschnitt rechts unten am Nickservo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.": "将扁平线缆从升降舵机右下角的小缺口穿入机架，向右布线并从飞控板下方穿过。",
   "Rollservo links": "左横滚舵机",
   "Führe das Kabel unten aus dem linken Rollservo durch die Aussparung im Servoträger. Lege es innen nach rechts und unter der FBL-Platte hindurch.":
     "左横滚舵机底部的线从舵机支架开口穿过，在机架内引至右侧，经飞控板下方。",

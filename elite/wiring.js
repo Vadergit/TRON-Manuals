@@ -59,13 +59,17 @@ const Wiring = (() => {
       [
         [-23, -47.5, 58],
         [-23, -51, 58],
-        [-21, -51, 43],
-        [-13, -47, 36],
-        [-5, -44, 35],
-        [4, -44, 35],
-        [11, -45, 38],
-        [19, -46, 43],
-        [28, -42, 48],
+        [-23, -53, 62],
+        [-22, -51, 68],
+        [-18, -46, 70],
+        // Lower rear notch in the left frame, between servo Z=68 and Z=72.
+        [-12, -44.5, 70],
+        [-2, -44.5, 70],
+        [6, -44.5, 70],
+        [13, -44.5, 70],
+        [20, -44, 71],
+        [26, -43, 74],
+        [26, -45, 80],
       ],
     ],
     [
@@ -285,17 +289,21 @@ const Wiring = (() => {
       const delta = angle(n, new T.Vector3(0, 1, 0)) - start;
       const roll = Math.atan2(Math.sin(delta), Math.cos(delta));
       const centers = path.getSpacedPoints(n);
+      // Set the ribbon width upright where S1 crosses the frame plate.
+      const crossing = i === 0 ? centers.findIndex(p => p.x >= -1) : -1;
+      const turn = i === 0 ? angle(crossing, new T.Vector3(0, 1, 0)) - start : 0;
+      const entryRoll = Math.atan2(Math.sin(turn), Math.cos(turn));
       for (const core of [-1, 0, 1]) {
         const points = centers.map((point, k) => {
           // Turn the elevator ribbon edge-on in the narrow side opening.
           const entry =
             i === 0
-              ? T.MathUtils.smoothstep(k, 0, 46) *
-                (1 - T.MathUtils.smoothstep(k, 85, 135))
+              ? T.MathUtils.smoothstep(k, 0, crossing - 8) *
+                (1 - T.MathUtils.smoothstep(k, crossing + 18, crossing + 64))
               : 0;
           const theta =
             start +
-            (entry * Math.PI) / 2 +
+            entry * entryRoll +
             roll * T.MathUtils.smoothstep(k, n - 118, n - 62);
           const offset =
             core * (1.09 + 1.45 * T.MathUtils.smoothstep(k, n - 13, n));
@@ -347,7 +355,7 @@ const Wiring = (() => {
           ...(i === 3
             ? []
             : [
-                ...[54, 61, 69].map((z) => [
+                ...(i === 0 ? [] : [54, 61, 69]).map((z) => [
                   30 + 2 * (i === 4 ? 3 : i),
                   -42 - 2 * (i === 4 ? 3 : i),
                   z,

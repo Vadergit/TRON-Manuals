@@ -634,7 +634,7 @@ ManualLanguages.register("fr", "Français", {
   "Flugcontroller": "Contrôleur de vol",
   "Das Beispiel zeigt die Stecker vorne. Führe die Kabel unter der FBL-Platte im Bogen zurück. Prüfe Einbaurichtung und Steckplätze am eigenen Gerät. Die Beschriftung zeigt die Funktion der Ausgänge.": "Ici les bouchons font face à l'avant. Retournez les cordons sous le plateau FBL. Vérifiez les emplacements d'orientation et de port sur votre unité. Les étiquettes indiquent les fonctions de sortie.",
   "Nickservo": "Servo de profondeur",
-  "Führe das Flachbandkabel unten am Nickservo durch die Öffnung vor dem Servo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.": "Passez le ruban du bas du servo de profondeur à travers l'ouverture devant. Traversez vers la droite à l'intérieur du châssis et passez sous le plateau FBL.",
+  "Führe das Flachbandkabel durch den kleinen Ausschnitt rechts unten am Nickservo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.": "Passe la nappe dans le cadre par la petite encoche en bas à droite du servo de profondeur. Guide-la vers la droite sous la platine FBL.",
   "Rollservo links": "Servo d’aileron gauche",
   "Führe das Kabel unten aus dem linken Rollservo durch die Aussparung im Servoträger. Lege es innen nach rechts und unter der FBL-Platte hindurch.": "Guidez le plomb depuis le bas du servo d’aileron gauche à travers l'ouverture du support. Traversez à droite à l'intérieur du châssis et passez sous le plateau FBL.",
   "Rollservo rechts": "Servo d’aileron droit",

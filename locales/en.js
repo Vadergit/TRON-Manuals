@@ -643,8 +643,7 @@ ManualLanguages.register("en", "English", {
   "Das Beispiel zeigt die Stecker vorne. Führe die Kabel unter der FBL-Platte im Bogen zurück. Prüfe Einbaurichtung und Steckplätze am eigenen Gerät. Die Beschriftung zeigt die Funktion der Ausgänge.":
     "Here the plugs face forward. Loop the leads back under the FBL tray. Check orientation and port locations on your unit. Labels indicate output functions.",
   Nickservo: "Elevator servo",
-  "Führe das Flachbandkabel unten am Nickservo durch die Öffnung vor dem Servo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.":
-    "Pass the ribbon from the bottom of the elevator servo through the opening in front of it. Cross to the right inside the frame and run under the FBL tray.",
+  "Führe das Flachbandkabel durch den kleinen Ausschnitt rechts unten am Nickservo ins Rahmeninnere. Lege es nach rechts und unter der FBL-Platte hindurch.": "Feed the ribbon cable through the small cutout at the lower right corner of the elevator servo into the frame. Route it to the right and under the FBL tray.",
   "Rollservo links": "Left aileron servo",
   "Führe das Kabel unten aus dem linken Rollservo durch die Aussparung im Servoträger. Lege es innen nach rechts und unter der FBL-Platte hindurch.":
     "Guide the lead from the bottom of the left aileron servo through the carrier opening. Cross to the right inside the frame and pass under the FBL tray.",
