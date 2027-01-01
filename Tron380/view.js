@@ -909,15 +909,20 @@ const Viewer = (() => {
     16:[[0, -0.49, 0.13, 0, -42, 0, 172, 280], [0.4, -0.49, 0.13, 0, -42, 0, 172, 280], [1, -0.45, 0.28, 0, 22, 0, 160, 125], [1.61, -0.57, 0.17, 0, 35, 0, 113, 83], [1.86, -0.57, 0.17, 0, 35, 0, 113, 83], [2, -0.57, 0.17, 0, 35, 0, 119, 87], [5, 0.52, 0.18, 0, 41, 0, 97, 85], [5.82, 0.25, 0.1, 0, 41, 0, 90, 75], [6, -0.45, 0.29, 0, 35, 0, 145, 111]],
     17:[[0,1.05,.73,569,-49,-1,51,41],[.48,1.23,.83,569,-54,-2,42,35],[.93,1.17,.39,569,-56,-8,39,32],[1.35,.54,.38,569,-56,9,45,37],[1.95,.54,.38,569,-56,9,45,37],[2.48,2.53,.32,558,-56,-16,52,39],[2.98,2.53,.32,558,-56,-16,52,39],[3.5,.52,.28,558,-56,-8,37,32],[5,1.98,.19,562,-56,-17,53,42],[7,2.16,.27,559,-56,-17,54,72],[8,2.49,.08,565,-56,-18,53,55],[8.43,2.69,.09,570,-56,-21,42,57],[9,2.57,.17,570,-55,-21,36,40]],
     21:[[0,1.99,.2,570,-55,-9,105,76],[.28,1.95,.18,570,-55,-9,108,77],[.95,2.39,.24,570,-55,-29,52,43],[1.96,2.89,.26,570,-55,-30,44,37],[2.9,2.29,.57,570,-55,-27,51,39]],
-    22:[[0,1.12,-.54,565,-63,-6,65,62],[.85,1.21,-.36,565,-59,-4,60,56],[1.15,1.34,.14,566,-56,-32,119,82],[1.89,1.66,.45,565,-56,-23,82,62],[2.24,1.95,.65,565,-56,-23,60,47],[2.91,1.59,.56,567,-56,-20,59,43],[3.38,-.92,-.88,569,-58,6,41,29],[3.65,-1.57,-1.076,570,-55.5,6,23,17],
-      [4,-1.57,-1.076,570,-55.5,6,23,17],[4.37,-1.53,-.43,566,-61,6,36,26],[4.99,-1.53,-.58,568,-59,6,26,19],
-      [5.32,-.5,-.46,569,-55,-15,89,63],[5.92,-.5,-.46,569,-55,-15,89,63],
-      [6.34,-1.58,-.62,569,-58,6,25,18],[6.94,-1.58,-.62,569,-58,6,25,18]],
+    22:[[0,1.12,-.45,565,-63,-6,69,63],[.84,1.21,-.24,565,-59,-4,72,62],
+      [1.15,1.34,.14,566,-56,-32,119,91],[1.89,1.66,.45,565,-56,-23,89,72],
+      [2.49,1.83,.61,565,-56,-23,70,54],[3,1.59,.56,567,-56,-17,73,54],
+      [3.58,1.57,1.39,570,-55.5,6,29,22],[3.86,1.57,1.39,570,-55.5,6,29,22],
+      [4.15,1.57,.47,570,-49,6,44,34],[4.53,1.57,.36,570,-49,6,44,34],
+      [4.93,1.57,.34,570,-54,6,33,25],[5.32,1.23,.41,570,-55,-14,94,73],
+      [5.87,1.23,.41,570,-55,-14,94,73],[6.34,1.57,.45,570,-54,6,32,24],
+      [6.81,1.57,.5,570,-54,6,32,24],[7,1.48,.43,570,-55,-9,88,70]],
     23:[[0,2.57,-.51,564,-87,-4,61,62],[1.8,2.28,-.34,563,-66,-11,60,58],[2.53,2.73,-.86,564,-72,-14,56,48]],
-    24:[[0,.69,.37,559,-52,1,69,48],[.6,.74,.34,558,-49,9,72,53],[1,.88,.34,559,-43,4,73,61],
-      [1.48,.71,.37,570,-55,0,71,53],[1.95,.71,.37,570,-55,0,65,50],[2.18,1.04,.34,561,-46,0,66,53],[2.99,.79,.47,562,-53,0,57,43],
-      [3.35,.64,.52,558,-52,0,69,50],[4,.87,.48,569,-49,1,57,43],
-      [5,.96,.36,569,-47,5,51,42],[6,.32,.32,568,-53,6,52,46],[8,.32,.32,568,-53,6,52,46],
+    24:[[0,.96,.36,569,-47,5,69,52],[1,.96,.36,569,-47,5,51,42],
+      [2,.32,.32,568,-53,6,52,46],[3.88,.32,.32,568,-53,6,52,46],
+      [4.24,.69,.37,559,-52,1,69,48],[4.6,.74,.34,558,-49,9,72,53],[5,.88,.34,559,-43,4,73,61],
+      [5.48,.71,.37,570,-55,0,71,53],[5.95,.71,.37,570,-55,0,65,50],[6.18,1.04,.34,561,-46,0,66,53],[6.99,.79,.47,562,-53,0,57,43],
+      [7.35,.64,.52,558,-52,0,69,50],[8,.87,.48,569,-49,1,57,43],
       [8.36,2.49,.36,569,-42,0,57,46],[9.83,2.61,.29,569,-48,-3,49,39],
       [10.24,2.53,.25,568,-54,-8,116,87],[10.57,Math.PI/2,0,569.194,-53,-14,116,87],[10.93,Math.PI/2,0,569.194,-48.05,0,12,9.5]],
     25:[[0,3.12555,.01,314,-76,0,730,150],[.78,3.12555,0,49,-76,-4,95,45],
@@ -937,8 +942,8 @@ const Viewer = (() => {
       [6,-1.12,-.35,-4,-30,0,104,85],[6.32,-2.32,.41,-7,-34,-22,63,49],[6.92,-2.55,.28,-7,-34,-17,49,40],
       [7.87,-2.55,-.66,-7,-35,-16,63,49],[8,-1.63,-.48,-3,-28,0,104,83]],
     35:[[0,-.72,.62,-49,-54,0,51,47],[1.23,-.51,.35,-48,-37,0,90,88]],
-    36:[[0,-.8,.14,-49,13,0,88,100],[.32,-.97,.13,-49,-4,0,52,56],[.94,-1.05,.05,-49,4,0,41,46],[1.27,-.44,.09,-49,-4,0,131,148],[1.93,-.46,.01,-49,-31,0,99,96],[2,-.46,.01,-49,-31,0,99,96],[2.28,-.63,-.86,-49,-44,0,86,76],[2.98,-.63,-1.1,-49,-44,0,69,60],[3.31,.46,-1.14,-49,-44,0,76,64],[4,.46,-1.14,-49,-44,0,72,60],[4.36,.84,-.05,-49,-49,0,57,43],
-      [4.93,.94,.04,-49,-49,0,41,32],[5.32,1.16,-.17,-45,-45,0,41,32],[5.85,1.16,-.17,-45,-45,0,41,32],[6,-.81,.13,-49,-34,0,91,73]],
+    36:[[0,-.8,.14,-49,13,0,88,100],[.32,-.97,.13,-49,-4,0,52,56],[.94,-1.05,.05,-49,4,0,41,46],[1.27,-.44,.09,-49,-4,0,131,148],[1.93,-.46,.01,-49,-31,0,99,96],[2,-.46,.01,-49,-31,0,99,96],[2.28,-.63,-.86,-49,-44,0,86,76],[2.98,-.63,-1.1,-49,-44,0,69,60],[3.31,.46,-1.14,-49,-44,0,76,64],[4,.46,-1.14,-49,-44,0,72,60],[4.36,.84,-.05,-47,-45,0,43,33],
+      [4.93,.88,.04,-47,-47,0,39,31],[5.32,.78,-.08,-44,-46,0,36,29],[5.89,.89,-.08,-44,-46,0,36,29],[6,-.81,.13,-49,-34,0,91,73]],
     37:[[0,.56,.25,0,-19,25,98,85],[1.33,1.3,.13,0,-17,16,65,60],[1.94,1.32,.14,0,-17,16,65,60],[2.42,2.35,.24,0,-18,-23,95,78],[3.31,1.84,.11,0,-17,-17,64,59],[3.94,1.84,.11,0,-17,-17,64,59],[3.96,1.84,.11,0,-17,-17,64,59],[4.25,3.14,.55,-8,-18,0,122,99],[4.56,4.38,.16,-14,-21,23,57,46],[5.32,4.64,.08,-14,-21,23,51,41],[5.96,4.64,.08,-14,-21,23,51,41],[6.21,4.71,.15,-13,-21,0,101,66],[6.47,5.05,.16,-14,-21,-23,57,46],[7.34,4.79,.08,-14,-21,-23,51,41],[7.96,4.79,.08,-14,-21,-23,51,41],[8.24,4.712389,0,-13,-18,0,91,58],[9,4.712389,0,-13,-18,0,91,58]],
     38:[[0,2.38,.24,118,-17,-6,94,77],[.94,2.77,.18,118,-17,2,74,64],[1.36,3.04,.1,119,-17,4,58,54],[1.98,3.04,.1,119,-17,4,58,54],[2.37,2.46,.24,116,-21,-4,58,50],[3.28,3.0,.11,116,-21,-4,54,42],[3.93,3,.11,116,-21,-4,54,42],[4.36,1.89,.44,118,0,5,79,63],[5.34,.51,.28,119,2,17,70,56],[5.97,.29,.19,119,2,12,59,44],[6.18,2.73,.35,58,-19,0,184,105],[6.55,2.73,.35,50,-19,0,156,101],[6.99,2.68,.26,24,-19,0,133,98],[7.37,2.54,-1.19,48,-42,11,76,60],[7.98,2.54,-1.19,48,-42,11,76,60]],
     39:[[0,-.51,.26,43,-46,0,191,152],[.94,-.31,.04,44,-32,0,175,125],[1.37,.42,-1.13,57,-47,18,84,68],[1.98,.42,-1.13,57,-47,18,84,68],[2.39,2.63,-1.19,56,-47,-18,84,68],[2.98,2.63,-1.19,56,-47,-18,84,68]],
@@ -1440,7 +1445,8 @@ const Viewer = (() => {
   }
   function inspectionMarks(bg) {
     if (model.number === 22 && current * model.phases.length >= 3.3 && selected === null && !proofing && !model.service && !model.repair && !section && directed) {
-      // Schematic axial section. The blue centre line marks the shaft bore.
+      // Local section through the pulley boss and blind seat. The shaft
+      // remains solid below the recess. Movement is synced to the 3D screw.
       const out=bg ? document.createElement("canvas") : gapCanvas;
       const w=bg ? bg.width : host.clientWidth, h=bg ? bg.height : host.clientHeight;
       const d=bg ? 1 : Math.min(devicePixelRatio || 1,2);
@@ -1449,23 +1455,42 @@ const Viewer = (() => {
       c.scale(d,d);
       if(bg) c.drawImage(bg,0,0);
       const u=current*model.phases.length, ease=(a,b)=>T.MathUtils.smoothstep(u,a,b);
-      const scale=Math.min(w/510,h/320,2.6);
-      c.translate(6,6); c.scale(scale,scale);
-      c.fillStyle="rgba(255,255,255,.97)"; c.strokeStyle="#a7bcd2";
-      c.beginPath(); c.roundRect(0,0,158,111,10); c.fill(); c.stroke();
-      c.font="bold 13px system-ui"; c.textAlign="center"; c.fillStyle="#18344a";
-      c.fillText(L("Querbohrung|Cross hole|横孔|Foro trasversale|Trou transversal"),79,17,145);
-      const x=79+24*(1-ease(3.38,3.8));
-      c.fillStyle="#91a9bf"; c.fillRect(10,67,57,30); c.fillRect(91,67,57,30);
-      c.fillStyle="#294361";c.fillRect(x-59,49,49,17);c.fillRect(x+10,49,49,17);
-      c.strokeStyle="#007bc1";c.setLineDash([4,3]);c.lineWidth=2;
-      c.beginPath();c.moveTo(79,24);c.lineTo(79,104);c.stroke();c.setLineDash([]);
-      if(u>=4) {
-        const y=43+31*ease(4.49,4.86)+9*ease(6.39,6.93);
-        c.save();c.beginPath();c.rect(0,22,158,84);c.clip();c.fillStyle="#ef580c";c.fillRect(70,y-34,18,34);
-        c.strokeStyle="#963809";c.lineWidth=1.4;
-        for(let j=1;j<8;j++){c.beginPath();c.moveTo(70,y-j*4);c.lineTo(88,y-j*4-3);c.stroke()} c.restore();
+      const scale=Math.min(w/555,h/365,2.7);
+      c.translate(7,7); c.scale(scale,scale);
+      c.globalAlpha=ease(3.3,3.51)*(1-ease(6.84,7));
+      c.fillStyle="#fbfdff"; c.strokeStyle="#a7bcd2";
+      c.beginPath(); c.roundRect(0,0,176,139,11); c.fill(); c.stroke();
+      c.font="bold 14px system-ui"; c.textAlign="center"; c.fillStyle="#18344a";
+      c.fillText(L("Schnitt · Sackloch|Blind bore · section|盲孔剖面|Sezione · foro cieco|Coupe · trou borgne"),88,20,162);
+      c.save(); c.beginPath(); c.rect(9,28,158,102); c.clip();
+      function hatch(path,fill,edge,sign) {
+        c.fillStyle=fill; c.fill(path); c.save(); c.clip(path);
+        c.strokeStyle=edge; c.lineWidth=.85; c.beginPath();
+        for(let x=-145;x<310;x+=8){c.moveTo(x,0);c.lineTo(x+sign*135,135)}
+        c.stroke(); c.restore(); c.strokeStyle="#354e68"; c.lineWidth=1.4; c.stroke(path);
       }
+      const x=88+23*(1-ease(3.42,3.83));
+      c.save();c.translate(x,0);
+      hatch(new Path2D("M-72 78V48H-21L-17 52V78Z M72 78V48H21L17 52V78Z"),"#526982","#91a6ba",1);
+      c.restore();
+      const seat=88+3*(ease(5.26,5.43)-2*ease(5.46,5.69)+ease(5.74,5.94));
+      c.save();c.translate(seat,0);
+      hatch(new Path2D("M-82 80H-18L-12 87V103L-8 107H8L12 103V87L18 80H82V127H-82Z"),"#dae5ef","#91aac4",-1);
+      c.strokeStyle="#007cbf"; c.lineWidth=2.4;
+      c.stroke(new Path2D("M-18 80L-12 87V103L-8 107H8L12 103V87L18 80"));
+      c.restore();
+      c.strokeStyle="#2283ba";c.setLineDash([4,3]);c.lineWidth=1.4;
+      c.beginPath();c.moveTo(88,29);c.lineTo(88,123);c.stroke();c.setLineDash([]);
+      if(u>=4) {
+        const y=24+70*ease(4.39,4.94)+12*ease(6.31,6.81);
+        c.translate(88,y);
+        const metal=c.createLinearGradient(-16,0,16,0);
+        metal.addColorStop(0,"#c34708");metal.addColorStop(.42,"#ffa55d");metal.addColorStop(1,"#dd500a");
+        const pin=new Path2D("M-15 -58H15V-25L8 -18V-2L6 0H-6L-8 -2V-18L-15 -25Z");
+        c.fillStyle=metal;c.fill(pin);c.strokeStyle="#923b0a";c.stroke(pin);
+        for(let j=0;j<8;j++){c.beginPath();c.moveTo(-15,-26-j*4);c.lineTo(15,-29-j*4);c.stroke()}
+      }
+      c.restore();
       return out;
     }
     if (model.number === 14) return driverMarks(bg);
@@ -1802,7 +1827,7 @@ const Viewer = (() => {
         classicMode ||
         !host.clientWidth
         ? null
-        : currentBolt || applicator,
+        : model.number === 36 && doseId === 45 && current*model.phases.length >= 5 ? extras.setBolt : currentBolt || applicator,
       dosePhase,
     );
   }
@@ -2236,24 +2261,25 @@ const Viewer = (() => {
       }
     }
     if (n === 24) {
-      const lift = model.optional ? 1-ease(6,7) : ease(.59,.96)-ease(2.14,2.95);
+      const rollerTime = u - 4;
+      const lift = model.optional ? 1-ease(6,7) : ease(4.59,4.96)-ease(6.14,6.95);
       for (const id of [156,157,158,159,160,161]) {
         const part = pieces.get(id);
         if (!model.optional) {
           part.position.copy(part.userData.origin);
           part.userData.pending = false;
-          if (u >= .59 && u < 1 || u >= 2 && u < 3) active.add(id);
+          if (rollerTime >= .59 && rollerTime < 1 || rollerTime >= 2 && rollerTime < 3) active.add(id);
         }
         part.position.y += 20 * lift;
       }
-      if (!model.optional && u < 3) {
+      if (!model.optional && rollerTime < 3) {
         const bolt = pieces.get(122);
         bolt.position.copy(bolt.userData.origin);
         bolt.quaternion.copy(bolt.userData.rest);
-        bolt.position.z += 3*ease(.04,.27)+20*ease(.27,.58);
-        bolt.rotateZ(10*Math.PI*ease(.04,.27));
-        bolt.userData.pending = u >= .59;
-        if (u < .59) active.add(122);
+        bolt.position.z += 3*ease(4.04,4.27)+20*ease(4.27,4.58);
+        bolt.rotateZ(10*Math.PI*ease(4.04,4.27));
+        bolt.userData.pending = rollerTime >= .59;
+        if (rollerTime >= 0 && rollerTime < .59) active.add(122);
       }
     }
     if (n === 30 && !model.optional) {
@@ -2377,21 +2403,28 @@ const Viewer = (() => {
         slide,
       );
     }
-    if (n === 22) {
-      if (!proofing) {
-        const screw = pieces.get(90), hub = new V(570,-55.5,0);
-        const axis = direction(90,"s");
-        const align = .63 * (1-ease(3.38,3.8));
-
-        rotate([142,143,144],hub,new V(0,0,1),align);
+    // Index the rotating assembly so the radial seat faces up. Keep the
+    // stationary slider race in the fork. Use the same clocking on the next sheets.
+    if ([22,23,24].includes(n) && !model.optional) {
+      const pivot = new V(570,-55.5,0), z = new V(0,0,1);
+      const bore = direction(90,"s");
+      const up = Math.atan2(bore.x,bore.y);
+      const fitting = n === 22 && !proofing;
+      const align = fitting ? .54 * (1-ease(3.42,3.83)) : 0;
+      rotate([142,143,144],pivot,z,up+align);
+      const screw = pieces.get(90);
+      rotate([90],pivot,z,up);
+      if (fitting) {
         screw.userData.pending = u < 4;
-        screw.position.copy(screw.userData.origin).addScaledVector(axis,11* (1-ease(4.49,4.86)) + 1.05*(1-ease(6.39,6.93)));
-        screw.quaternion.copy(screw.userData.rest);
-        screw.rotateOnWorldAxis(axis,-Math.PI*(6*ease(4.7,4.96)+4*ease(6.39,6.93)));
-
+        screw.position.y += 10*(1-ease(4.39,4.94)) + .74*(1-ease(6.31,6.81));
+        screw.rotateOnWorldAxis(new V(0,1,0),-Math.PI*(6*ease(4.68,4.94)+3*ease(6.31,6.81)));
         if (u >= 4) active.add(90);
         if (u >= 5 && u < 6) active.add(89);
       }
+      const rock = fitting ? .07*(ease(5.26,5.43)-2*ease(5.46,5.69)+ease(5.74,5.94)) : 0;
+      rotate(pages[22].phases[1][0].ids.filter(i=>i!==93),pivot,z,up+rock);
+    }
+    if (n === 22) {
       // The pressed pulley and shim enter together, without the belt.
       for (const id of [142, 143, 144, 88]) {
         const o = pieces.get(id);
@@ -2411,12 +2444,7 @@ const Viewer = (() => {
       rotate([112, 113, 114], pivot, new V(0, 1, 0), angle);
       for (const i of model.phases[1][0].ids) {
         const o = pieces.get(i);
-        o.position.copy(o.userData.origin);
         o.position.z -= axial;
-        if (u >= 5 && !proofing) {
-          const spin = .07 * (ease(5.31,5.46)-2*ease(5.5,5.73)+ease(5.78,5.94));
-          rotate([i], new V(570,-55.5,0),new V(0,0,1),spin);
-        }
       }
     }
     if (n === 23) {
@@ -2472,11 +2500,12 @@ const Viewer = (() => {
       k = Math.min(n - 1, Math.floor(t * n));
     doseId = doseSchedule[k];
     dosePhase =
-      model.number === 14 && k === 2 ? (t * n - k) / .36 : model.number === 26
+      model.number === 22 && k === 4 ? (t*n-k-.1)/.29 : model.number === 14 && k === 2 ? (t * n - k) / .36 : model.number === 26
         ? (t * n - k) / 0.4
         : [13, 30].includes(model.number) && !model.optional
           ? (t * n - k - 0.32) / 0.32
           : (t * n - k) / 0.49;
+    if (model.number === 36 && k === 5) dosePhase = (t*n-5.25)/.34;
     if (model.number === 47 && k === 6) dosePhase = (t*n-6)/.45;
     active = new Set();
     for (const [i, { index, delta }] of motion) {

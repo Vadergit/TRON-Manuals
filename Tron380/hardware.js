@@ -409,7 +409,9 @@ function fittings(T, scene, pieces, latch, driveCAD) {
   const setBody = new T.CylinderGeometry(1.5, 1.5, 4, 48, 1, true);
   setBody.rotateX(Math.PI / 2);
   ThreadForm.prepare(setBody, [[3, 4, [0,0,0], [0,0,1], [0,setBody.attributes.position.count], 0]]);
+  setBody.computeBoundingBox();
   const setBolt = new T.Mesh(setBody, mat(0x475462));
+  setBolt.userData.illustratedDiameter = 3;
   setBolt.name = "M3 × 4";
   ThreadForm.attach(setBolt);
   const rim = new T.Shape(), setSocket = new T.Path();
@@ -1019,7 +1021,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
     additional(model, step, sel, proof);
     rollers(n === 30 && !model.optional ? 0 : n, step, proof);
     if (n === 24 && model.optional) belt.root.visible = false;
-    else belt.update(n, n === 24 ? step + 4 : step, sel, proof);
+    else belt.update(n, step, sel, proof);
     if (
       model.wiring ||
       (model.service && ![4, 13, 26].includes(model.inspection))
@@ -1052,11 +1054,13 @@ function fittings(T, scene, pieces, latch, driveCAD) {
           : 0,
       );
     }
-    const tighten = fitting ? ease((step - 5.31) / .56) : 1;
-    setBolt.visible = !fitting || step >= 5;
-    setBolt.position.set(-4.5 - 7 * (1 - tighten), 0, 9);
-    setBolt.rotation.set(0, -Math.PI / 2, (1 - tighten) * 8 * Math.PI);
-    setBolt.material.emissive.set(tighten < 1 ? 0x994009 : 0);
+    // The loose screw travels with the collar, then comes out for threadlocker.
+    const withdraw = fitting ? ease((step - 5.02) / .22) : 0;
+    const tighten = fitting ? ease((step - 5.59) / .32) : 1;
+    const offset = (1.4 + 5.6 * withdraw) * (1 - tighten);
+    setBolt.position.set(-4.5 - offset, 0, 9);
+    setBolt.rotation.set(0, -Math.PI / 2, Math.min(4,offset) * 4 * Math.PI);
+    setBolt.material.emissive.set(fitting && step >= 4 && step < 5.96 ? 0xb64100 : 0);
     motor.position.set(0, raised, 0);
     if (n === 44 || n >= 56 || (n === 1 && model.ids.includes(28)))
       motor.position
@@ -1169,6 +1173,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
     bay,
     microBall,
     motor,
+    setBolt,
     wiringParts: [fbl, motor, power, phases, tie, frontTie, escStrap],
     rollerParts,
     belt,

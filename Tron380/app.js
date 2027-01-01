@@ -214,7 +214,7 @@ const assemblyGroups = {
   16: [2, 4],
   17: [4, 3, 3],
   19: [4, 2],
-  22: [3, 3, 1],
+  22: [3, 4],
   24: [4, 4, 3],
   25: [3, 2, 2],
   36: [2, 2, 2],
@@ -364,7 +364,7 @@ function complete() {
     return;
   }
   if (step + 1 < page.phases.length) {
-    if (!page.wiring && step + 1 === batch().stop) startGroup(step + 1);
+    if (!page.wiring && (step + 1 === batch().stop || (state.auto && [22, 23].includes(p)))) startGroup(step + 1);
     else single(step + 1);
     return;
   }
@@ -698,7 +698,8 @@ function play(end) {
         t +
           (elapsed * rate) /
             ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 4800 : p === 56 ? 2400 : 3650)
-              : (p === 22 && step === 0 || p === 48 && step === 2) ? 6500
+              : p === 22 ? [5400,4100,3700,4000,4700,4900,3900][step]
+              : p === 48 && step === 2 ? 6500
               : p === 51 && step >= 2
               ? step === 2
                 ? 5900
@@ -708,11 +709,10 @@ function play(end) {
                 : p === 13 && !page.optional ? 7800
                 : p === 14 ? [7400, 6300, 8800, 5600, 7300, 7400][step]
                 : p === 15 ? [5400, 4900, 4200, 4200, 4700, 4400, 5100, 5300, 7500, 3300][step]
-                : p === 22 && step >= 3 ? 6200
                 : p === 25 ? [5200,7200,5300,8500,5300,4900,6400][step]
-                : p === 24 && !page.optional && step === 0 ? 6900
+                : p === 24 && !page.optional && step === 4 ? 6900
                 : p === 33 && [4,6].includes(step) ? 6400
-                : p === 36 && step >= 4 ? 5400
+                : p === 36 && step >= 4 ? (step === 5 ? 7600 : 5400)
                 : p === 16 && step <= 1 ? 6100
                 : (p === 12 && [0, 5].includes(step)) ||
                     ([51, 52].includes(p) && step === 0) ||
@@ -899,7 +899,7 @@ function display() {
       specific < page.phases.length
     ) {
       if (state.auto && !(p === 16 && page.phases[specific][0].axis === "L"))
-        single(specific);
+        [22, 23].includes(p) ? startGroup(specific) : single(specific);
       else
         seek(
           (specific +
