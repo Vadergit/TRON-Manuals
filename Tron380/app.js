@@ -224,8 +224,8 @@ const assemblyGroups = {
   37: [4, 2, 3],
   38: [4, 4],
   41: [2, 3],
-  42: [2, 3, 3],
-  45: [3, 4, 4],
+  42: [2, 2, 3, 2],
+  45: [3, 4, 3, 3],
   47: [2, 3, 2, 2],
   48: [3, 4],
   52: [4, 4, 1, 4],
@@ -649,11 +649,23 @@ function cue(k) {
 }
 function seek(x) {
   t = Math.max(0, Math.min(x, 1));
-  el("seek").value = Math.round(t * 1000);
+
   Viewer.seek(t);
   const n = page.phases.length,
     k = Math.min(n - 1, Math.floor(t * n + 1e-9));
   if (n && step !== k) cue(k);
+  // Display the same interval as the assembly panel. Viewer time stays page-relative.
+  const group = batch(k);
+  const grouped = group.total > 1 && !page.wiring && !page.repair;
+  el("seek").value = Math.round(1000 * (grouped ? (t*n-group.start)/(group.stop-group.start) : t));
+  if (grouped) {
+    const done = t >= group.end;
+    const label = L("Abschnitt|Section|分段|Sezione|Section") + " " + (group.index+1) + "/" + group.total;
+    el("run").textContent = label + (done ? " ✓" : " ▶");
+    el("seek").setAttribute("aria-valuetext", label + " · " + Math.round(el("seek").value/10) + " %");
+    if (done && group.stop < n) el("next").textContent = L("Nächster Abschnitt|Next section|下一段|Sezione successiva|Section suivante") + " →";
+    else if (step+1 < n) el("next").textContent = tr("Weiter")+" →";
+  } else el("seek").removeAttribute("aria-valuetext");
   const counter = el("fixingCount");
   const label = Viewer.fixingLabel();
   if (counter.textContent !== label) counter.textContent = label;
@@ -681,6 +693,11 @@ function play(end) {
   if (document.querySelector('#options [data-wire][aria-pressed="true"]'))
     Viewer.reset();
   const group = batch();
+  if (end == null && playbackEnd == null && t >= group.end && group.stop < page.phases.length && !page.repair && !page.wiring) {
+    Viewer.reset();
+    seek(group.stop / page.phases.length);
+    return play(batch().end);
+  }
   end ??= playbackEnd ?? group.end;
   playbackEnd = end;
   if (t >= end) {
@@ -712,6 +729,7 @@ function play(end) {
                 : p === 25 ? [5200,7200,5300,8500,5300,4900,6400][step]
                 : p === 24 && !page.optional && step === 4 ? 6900
                 : p === 33 && [4,6].includes(step) ? 6400
+                : [42,45].includes(p) && page.phases[step]?.[0].ids[0] === 176 ? 5900
                 : p === 36 && step >= 4 ? (step === 5 ? 7600 : 5400)
                 : p === 16 && step <= 1 ? 6100
                 : (p === 12 && [0, 5].includes(step)) ||
@@ -1348,7 +1366,12 @@ window.addEventListener("beforeprint", () => {
       L(draft) +
       "</p>";
 });
-el("seek").oninput = (e) => locate(+e.target.value / 1000);
+el("seek").oninput = (e) => {
+  const group = batch(), x = +e.target.value / 1000;
+  locate(group.total > 1 && !page.wiring && !page.repair
+    ? Math.min(group.end, (group.start+x*(group.stop-group.start))/page.phases.length)
+    : x);
+};
 el("autoplay").onchange = (e) => {
   state.autoChosen = true;
   state.auto = e.target.checked;

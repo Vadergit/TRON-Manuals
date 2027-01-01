@@ -427,6 +427,26 @@ function fittings(T, scene, pieces, latch, driveCAD) {
   recess.position.z = .6;
   setBolt.add(end, recess);
   driveParts[7].add(setBolt);
+  // M3 × 12 canopy studs. Local +Z is the socket end, facing the spacer.
+  const studBody = new T.CylinderGeometry(1.5,1.5,12,48,1,true);
+  studBody.rotateX(Math.PI/2);
+  ThreadForm.prepare(studBody, [[3,12,[0,0,0],[0,0,1],[0,studBody.attributes.position.count],0]]);
+  studBody.computeBoundingBox();
+  const studs = [1,-1].map(side=>{
+    const o = new T.Mesh(studBody,mat(0x8194ab));
+    o.userData.illustratedDiameter = 3;
+    o.userData.id = 176;
+    o.name = "M3 × 12";
+    ThreadForm.attach(o);
+    for(const source of [end,recess]) {
+      const face = source.clone();
+      face.material = source.material.clone();
+      face.position.z += 4;
+      o.add(face);
+    }
+    root.add(o);
+    return o;
+  });
   const routes = [],
     flexible = [];
   // The lead ends stay threaded under the tray. Offset only the upper bends.
@@ -1139,6 +1159,28 @@ function fittings(T, scene, pieces, latch, driveCAD) {
       for (const lead of leads) lead.g.visible = false;
     }
     extraFixings.update(model, t, sel, proof, selSet);
+    const frontPost = pieces.get(176);
+    const mirror = extraFixings.entries.find(e=>e.id===176 && e.src)?.item;
+    for (const [i, stud] of studs.entries()) {
+      const post = i ? mirror : frontPost, sign = i ? -1 : 1;
+      const fitting = !proof && !model.repair && n === (i ? 45 : 42);
+      const u = step - (i ? 10 : 5);
+      stud.visible = !!post?.visible && (!fitting || u >= 0);
+      if (!stud.visible) continue;
+      if (i) stud.position.setFromMatrixPosition(post.matrix);
+      else stud.position.copy(post.position);
+      const loose = fitting ? 1-T.MathUtils.smoothstep(u,.49,.97) : 0;
+      stud.position.z -= sign * 14 * loose;
+      stud.rotation.set(0, i ? 0 : Math.PI, loose*8*Math.PI);
+      stud.userData.threadCentre = u < 1 ? -4 : 4;
+      const live = fitting && u < 2;
+      stud.material.color.set(live ? 0xff641b : 0x8194ab);
+      for(const m of [stud,...stud.children]) {
+        m.material.transparent = post.material.transparent;
+        m.material.opacity = post.material.opacity;
+        m.material.depthWrite = post.material.depthWrite;
+      }
+    }
     roots[0].visible =
       n === 57 && sel === null && (proof || (classic && step >= 1));
     roots[1].visible = n === 59 && sel === null && (classic || proof);
@@ -1174,6 +1216,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
     microBall,
     motor,
     setBolt,
+    studs,
     wiringParts: [fbl, motor, power, phases, tie, frontTie, escStrap],
     rollerParts,
     belt,
@@ -1627,6 +1670,17 @@ function supplemental(T, root, pieces, mat) {
           const event = model.phases.findIndex(
             (g) => g[0].axis === "M" && g[0].ids.includes(id),
           );
+          if (id === 176 && event >= 0 && !proof) {
+            const v = step - event;
+            item.visible = v >= -1;
+            const spin = T.MathUtils.smoothstep(v,.71,.97);
+            const c = o.position;
+            item.matrix.premultiply(offset(-c.x,-c.y,0))
+              .premultiply(new M().makeRotationZ(spin*8*Math.PI))
+              .premultiply(offset(c.x,c.y,-22+16*T.MathUtils.smoothstep(v,.49,.71)+6*spin));
+            if (v >= 0 && v < 1) item.material.color.set(0xff641b);
+            continue;
+          }
           if (event < 0) continue;
           const u = step - event;
           item.visible = proof || u >= -1e-8;

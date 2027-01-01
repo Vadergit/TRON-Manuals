@@ -391,7 +391,7 @@ sheet(
   42,
   "Erste CFK-Seitenplatte vorbereiten|Prepare the first carbon frame|准备第一块碳纤侧板",
   "173",
-  "z13 39;S14 40 41;z26 32 33 35 36;S18 37 38;z18 279;Z14 176;z25 63-66 69 70 252-255;S16 67 68",
+  "z13 39;S14 40 41;z26 32 33 35 36;S18 37 38;z18 279;V0 176;Z22 176;z25 63-66 69 70 252-255;S16 67 68",
   "Die lose Seitenplatte #173 abstützen. Akkuschiene innen anlegen und von aussen verschrauben. Reglerauflage, Querbolzen und vormontierte Rollenführung nacheinander befestigen. Die verbundene Servo- und Heckbaugruppe von Seite 39 bleibt bis zum nächsten Schritt auf der Werkbank.|Support loose panel #173. Fit the battery rail inside and secure from outside. Attach the ESC tray, cross post and complete idler assembly in turn. Leave the joined servo and boom assembly from page 39 on the bench until the next step.|支好独立侧板 #173。内侧装电池导轨，从外侧固定。依次装电调板、横柱和预装的导轮组件。第39页已连接的舵机与尾管夹组件留到下一步安装。",
   "back",
 );
@@ -415,7 +415,7 @@ sheet(
   45,
   "Zweite CFK-Seitenplatte|Second carbon side frame|第二块碳纤侧板",
   "271 0-14 47 60 61 272-274 276-278 24 265 266 267 269 257 15-18 22 23 263 268 258 34 49 50 51-54 57 58 48 62 173 39-41 32 33 35-38 279 176 63-66 69 70 252-255 67 68 55 56 59 270 256 175 26 28 43-46 25 27 29-31",
-  "M12 39;M14 40 41;z36 84 85 86 172;M13 25;M18 27 31;M18 29 30;M18 37 38;M18 55 56 59 270;M18 67 68;M17 256 175 26 176;H14 271",
+  "M12 39;M14 40 41;z36 84 85 86 172;M13 25;M18 27 31;M18 29 30;M18 37 38;M18 55 56 59 270;M18 67 68;M17 256 175 26;V0 176;M22 176;H14 271",
   "Zweite Akkuschiene innen an #84 befestigen. Mini sitzt an #84, Micro bleibt an #173. Platte gerade ansetzen. Die Bohrungen müssen ohne Zug fluchten. Verstärkung und Baugruppen von aussen befestigen. Vor dem Festziehen beide Seiten auf Verzug prüfen. Gespiegelte Befestigungen am Kit abgleichen. Motorhalter nur leicht anlegen. Erst nach dem Einstellen des Flankenspiels auf Seite 56 festziehen.|Fit the second rail inside #84. Mini rides on #84, Micro stays on #173. Bring the panel in square. Holes must line up without force. Secure brace and assemblies from outside. Check both sides for twist before tightening. Verify mirrored fasteners on the kit. Leave the motor mount adjustable until gear mesh is set on page 56.|在#84内侧固定第二条导轨。Mini随#84移动，Micro留在#173。平行合拢，孔位应自然对齐。由外侧固定加强条及各组件。紧固前检查两侧无扭曲，镜像件以实物为准。 电机座先预紧，第56页调好齿隙后再锁紧。",
   "back",
 );

@@ -723,6 +723,11 @@ function instruction(n, ids) {
     }[id];
     if (op) return info(...op);
   }
+  if ((n === 42 || n === 45) && id === 176)
+    return info(axis === "V"
+      ? "Madenschraube in den Haubenhalter drehen|Thread stud into canopy post|将紧定螺钉旋入头罩柱|Avvita il grano nel supporto|Visser la vis sans tête dans le support"
+      : "Haubenhalter in den Querbolzen schrauben|Screw post into spacer|将头罩柱旋入横柱|Avvita il supporto nel distanziale|Visser le support dans l’entretoise",
+      axis === "V" ? "M3 × 12 mm" : "#176 + M3 × 12 mm",threadlocker,"lock");
   if ([42, 43, 44, 45].includes(n)) {
     const op = {
       39: [
@@ -737,19 +742,13 @@ function instruction(n, ids) {
         "Querbolzen innen anlegen|Fit inner cross post|内放横柱",
         "1 × 48 mm",
       ],
-      176: [
-        "Haubenhalter von aussen|Canopy post from outside|从外侧装头罩柱",
-        "1 × #176",
-        threadlocker,
-        "caution",
-      ],
       63: [
         "Rollenhalter als Einheit|Complete idler assembly|完整导轮组件",
         "2 × Ø 9 mm · 4 × MR62",
       ],
       256: [
         "Haubenhalter ansetzen|Fit canopy bracket|安装头罩座",
-        n === 45 ? "#256 + #175 + M3 × 6 + #176 *" : "#256 + #175 + M3 × 6",
+        "#256 + #175 + M3 × 6",
       ],
       28: [
         "Motorgruppe von innen|Fit motor unit inside|从内侧装电机组",
@@ -971,8 +970,8 @@ function instruction(n, ids) {
     kind = "caution";
   }
   if (id === 40) {
-    care = "Kein Loctite am Kunststoff|No Loctite on plastic|塑料禁用螺纹胶";
-    kind = "factory";
+    care = "Loctite für POM-Gewinde|Loctite suitable for POM threads|适用于 POM 螺纹的 Loctite|Loctite per filetti in POM|Loctite adaptée aux filetages POM";
+    kind = "caution";
   }
   return info(name, spec, care, kind);
 }
@@ -1124,6 +1123,12 @@ function phaseNote(p, k, optional) {
       "Beide Rollgestänge und das versetzte Nickgestänge einclipsen. Alle Pfannen auf vollständigen Sitz prüfen.|Snap on both aileron links and the offset elevator link. Check that all sockets are fully seated.|扣上两根横滚连杆和偏置升降连杆，检查所有球扣就位。",
     ],
   };
+  if (p === 42 || p === 45) {
+    const post = p === 42 ? 5 : 10;
+    if (k === 1) return L("Die Schrauben greifen direkt ins POM der Akkuschiene. Verwende eine für POM geeignete Loctite-Schraubensicherung.|The screws thread directly into the POM rail. Use a Loctite threadlocker suitable for POM.|螺钉直接拧入 POM 导轨。使用适用于 POM 的 Loctite 螺纹锁固剂。|Le viti entrano direttamente nella guida in POM. Usa un frenafiletti Loctite adatto al POM.|Les vis se vissent directement dans le rail en POM. Utiliser un frein-filet Loctite adapté au POM.");
+    if (k === post) return L("Gib wenig Loctite 243 auf das Ende der Madenschraube, das in den vorderen Haubenhalter kommt. Drehe die M3 × 12 in den Halter. Das andere Ende bleibt frei.|Apply a little Loctite 243 to the end entering the front canopy post. Screw the M3 × 12 into the post, leaving the other end exposed.|在旋入前头罩柱的一端少量涂 Loctite 243。旋入 M3 × 12，另一端留在外面。|Applica poca Loctite 243 al filetto che entra nel supporto anteriore. Avvita il grano M3 × 12 lasciando libera l’altra estremità.|Appliquer un peu de Loctite 243 côté support avant. Visser la M3 × 12 dans le support en laissant l’autre extrémité libre.");
+    if (k === post+1) return L("Gib wenig Loctite 243 auf das freie Gewinde. Führe es von aussen durch die CFK-Platte und schraube den Halter zusammen mit der Madenschraube in den 48-mm-Querbolzen.|Apply a little Loctite 243 to the exposed thread. Pass it through the carbon frame from outside and turn the post and stud together into the 48 mm spacer.|外露螺纹涂少量 Loctite 243，从外穿过碳板，将组件一起旋入 48 mm 横柱。|Applica poca Loctite 243 al filetto libero. Attraversa la piastra dall’esterno e avvita il gruppo nel distanziale da 48 mm.|Appliquer un peu de Loctite 243 sur le filet libre. Traverser la plaque par l’extérieur et visser l’ensemble dans l’entretoise de 48 mm.");
+  }
   if (p === 40 && k === 2) return L("Schiebe die blau markierte Scheibe bis unter den Schraubenkopf. Drehe die Schraube von aussen in die Klemmplatte. Wiederhole das an der zweiten Bohrung.|Slide one blue washer under each screw head. Verify hardware on the kit.|每颗螺钉套上蓝色垫圈，推到螺钉头下。核对套件。|Infila una rondella blu fino alla testa di ogni vite. Verifica il kit.|Glisse une rondelle bleue sous chaque tête de vis. Vérifie le kit.");
   if (p === 40 && k === 3) return L("Schiebe auch hier zuerst die Scheibe auf jede Schraube und drehe sie dann von aussen ein. Prüfe Länge, Gewinde und Sicherung am Bausatz.|Fit each screw and washer from outside. Check length, thread and locking on the kit.|从外侧逐个装入螺钉和垫圈。核对长度、螺纹和防松方式。|Monta ogni vite con rondella dall’esterno. Controlla lunghezza, filetto e fissaggio.|Monte chaque vis avec sa rondelle par l’extérieur. Vérifie longueur, filetage et freinage.");
   return notes[p]?.[k] && L(notes[p][k]);

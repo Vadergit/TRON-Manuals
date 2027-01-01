@@ -209,6 +209,8 @@ def book(b, lang):
                 body=body.replace(image,panels([4,7],2,52)).replace('<img src="38-1.png">','<img src="de-38-2.png"><img src="38-1.png">')
             if i==41:
                 body=body.replace(image,panels([1,2,3,5],2,47)).replace('<img src="41-1.png">',f'<b>Micro *</b><img src="{lang}-41-micro.png">')
+            if i in (42,45):
+                body=body.replace(image,panels([2,5,6,"7a","7b",8] if i==42 else [2,3,10,11,"12a","12b"],3,32))
             if i==47:
                 body=body.replace(image,panels([1,3,4,5,6,7],2,32)).replace('<img src="47-1.png">',f'<img src="{lang}-47-6.png"><img src="{lang}-47-7.png">')
             if i==51:
