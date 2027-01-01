@@ -75,9 +75,9 @@ const Maintenance = (() => {
       "esc",
       -1.2,
       0.58,
-      "Warme Stecker und Litzen|Achte auf ungewöhnliche Wärme, Geruch oder Verfärbung an Akku- und Reglersteckern. Erst stromlos und abgekühlt Kontakte, Kabelausgang und Lötstelle prüfen. Markiert ist der Reglerbereich.|Verbogene Kontakte, schlechter Sitz oder gebrochene Litzen können den Widerstand erhöhen. Die Wärme kann sogar Lötstellen lösen. Vor erneutem Betrieb fachgerecht instand setzen lassen.",
-      "Hot connectors and strands|Watch for unusual heat, odour or discolouration at battery and ESC plugs. Disconnect and allow to cool before checking contacts, wire exits and solder joints. The ESC area is shown.|Bent or loose contacts and broken strands can raise resistance. Heat may even melt solder joints. Have faults repaired before use.",
-      "插头发热与断股|注意电池和电调插头是否异常发热、有异味或变色。断电冷却后检查触点、出线处和焊点。图示为电调区域。|触点弯曲、接触不良或断股会增大电阻，发热甚至可能导致脱焊。修复后才能使用。",
+      "Warme Stecker und Litzen|Achte auf ungewöhnliche Wärme, Geruch oder Verfärbung an Akku- und Reglersteckern. Prüfe Kontakte, Kabelausgang und Lötstelle erst nach dem Abkühlen. Markiert ist der Reglerbereich.|Verbogene Kontakte, schlechter Sitz oder gebrochene Litzen können den Widerstand erhöhen. Die Wärme kann sogar Lötstellen lösen. Vor erneutem Betrieb fachgerecht instand setzen lassen.",
+      "Hot connectors and strands|Watch for unusual heat, odour or discolouration at battery and ESC plugs. Allow to cool before checking contacts, wire exits and solder joints. The ESC area is shown.|Bent or loose contacts and broken strands can raise resistance. Heat may even melt solder joints. Have faults repaired before use.",
+      "插头发热与断股|注意电池和电调插头是否异常发热、有异味或变色。冷却后检查触点、出线处和焊点。图示为电调区域。|触点弯曲、接触不良或断股会增大电阻，发热甚至可能导致脱焊。修复后才能使用。",
     ],
     [
       -1,

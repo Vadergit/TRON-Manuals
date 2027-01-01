@@ -31,7 +31,7 @@ const safetyNotes = [
   ],
   [
     "Bei einer Störung",
-    "Beende den Flug sofort sicher. Warte, bis beide Rotoren stillstehen, und trenne die Akkus. Ermittle und behebe die Ursache. Ersetze defekte Teile durch neue und führe alle nötigen Wartungsarbeiten durch. Fliege erst wieder, wenn der Fehler behoben ist."
+    "Beende den Flug sofort sicher. Warte, bis beide Rotoren stillstehen. Ermittle und behebe die Ursache. Ersetze defekte Teile durch neue und führe alle nötigen Wartungsarbeiten durch. Fliege erst wieder, wenn der Fehler behoben ist."
   ],
   [
     "Verantwortung und Flugregeln",

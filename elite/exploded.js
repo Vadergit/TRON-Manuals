@@ -151,7 +151,7 @@ const assemblies = {
   capFit: gripCapSequence(false),
   capOut: gripCapSequence(true),
   rodCheck: {
-    warning: "Alle Stromquellen trennen! Nach dem Seitenwechsel den Servohebel vorsichtig von Hand über den gesamten vorgesehenen Stellweg bewegen. Kugelkopf und Kugelpfanne dürfen auch in beiden Endlagen nirgends anstossen. Bei Widerstand sofort stoppen, nichts erzwingen!",
+    warning: "Nach dem Seitenwechsel den Servohebel vorsichtig von Hand über den gesamten vorgesehenen Stellweg bewegen. Kugelkopf und Kugelpfanne dürfen auch in beiden Endlagen nirgends anstossen. Bei Widerstand sofort stoppen, nichts erzwingen!",
     focus: [14,-104,540,1040], view: [Math.PI/2,-1.54],
     stages: [
       ["Zu wenig Bogen", "Hier verläuft das Gestänge fast gerade. Ohne genügend Vorspannung kann es im Flug schwingen und wie ein loser Riemen rattern.", {}],
@@ -1172,7 +1172,7 @@ const assemblies = {
     stages: [
       ["Beide Klemmschrauben lösen", "Löse die beiden schrägen Schrauben A an den Heckrohrklemmen im Rahmen, bis sich das Rohr verschieben lässt.", {}],
       ["Heckrohr zurückziehen", "Ziehe das Heckrohr kräftig und gleichmässig nach hinten, bis der Riemen gespannt ist. Halte das Rohr in dieser Position.", {}],
-      ["Drehrichtung prüfen", "Drehe den Hauptrotor stromlos von Hand von oben gesehen im Uhrzeigersinn. Von der Nabenseite muss der Heckrotor gegen den Uhrzeigersinn drehen. Bei falschem Lauf zuerst die Riemenführung korrigieren.", {}],
+      ["Drehrichtung prüfen", "Drehe den Hauptrotor von Hand im Uhrzeigersinn, von oben gesehen. Von der Nabenseite muss der Heckrotor gegen den Uhrzeigersinn drehen. Bei falschem Lauf zuerst die Riemenführung korrigieren.", {}],
       ["Beide Klemmschrauben sichern", "Halte den Zug am Heckrohr aufrecht. Sichere beide Klemmschrauben A mit Loctite 243 und ziehe sie fest. Lass das Rohr erst los, wenn beide Klemmen halten.", {}],
     ],
   },

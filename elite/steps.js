@@ -134,7 +134,7 @@ const rows =
 58|Haube befestigen|0-317 492-497 596-656 657-658||snapLocks|Prüfe auf beiden Seiten, ob der vordere und der hintere Verschluss eingerastet sind. Kontrolliere die Sicherung aller vier Endkappenschrauben.|TR732-151 · 4 × TR734-245
 59|Hauptrotorblätter montieren|0-658||mainBlades|Prüfe beide Blatthalter. Oben und unten muss je eine passende Scheibe sitzen. Bei 14 mm Blattwurzel je 2 mm, bei 12 mm je 3 mm (S. 57).|685–730 mm
 59|Heckrotorblätter montieren|0-658||tailBlades|Prüfe beide Heckblätter. Die Scheiben der Blattlagerwelle gehören nicht an die Blattwurzel. Beachte bei abweichender Blattdicke die Herstellervorgaben.|105–115 mm
-59|Drehrichtung prüfen|0-658||rotationCheck|Hauptrotor von oben im Uhrzeigersinn, Heckrotor von der Nabenseite gegen den Uhrzeigersinn. Bei falscher Drehrichtung nicht starten. Prüfe den Riemenverlauf auf Seite 51 und 52.|Antrieb stromlos lassen. Nur von Hand drehen.
+59|Drehrichtung prüfen|0-658||rotationCheck|Hauptrotor von oben im Uhrzeigersinn, Heckrotor von der Nabenseite gegen den Uhrzeigersinn. Bei falscher Drehrichtung nicht starten. Prüfe den Riemenverlauf auf Seite 51 und 52.|Nur von Hand drehen.
 60|Wartung und Vorflugkontrolle|366-491|472-477||Prüfe die Schrauben regelmässig und die Kugelpfannen häufig auf Spiel. Ersetze ausgeschlagene Pfannen. Gehe vor jedem Flug die vollständige Liste auf Seite 60 durch.|Wartung gemäss Intervallen und Vorflugkontrolle`
     .split("\n")
     .map((r) => r.split("|"));
