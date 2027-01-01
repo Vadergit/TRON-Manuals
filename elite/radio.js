@@ -8,8 +8,8 @@ const RadioImages = (() => {
   const bootTitle = () => text("Startbilder","Splash screens","Écrans de démarrage","Schermate iniziali","开机画面");
   function setupBoot(start) {
     const screens = [
+      ["800x480","TX16S Mark III"],
       ["480x272","TX16S / MKII · T16 / T18 · Horus X10S / X12S"],
-      ["800x480","TX16S MK3"],
       ["480x320","TX15 · T15 / Pro · PL18 / EV"],
       ["320x240","Flysky PA01"],
       ["320x480","Flysky NV14 / EL18"]
