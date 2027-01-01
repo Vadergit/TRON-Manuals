@@ -20,3 +20,11 @@
 .radioViews button[aria-pressed=true] {border-color:#d94b08;color:#ad3704;background:#fff2e9}
 @media(max-width:480px){.radioViews button{font-size:12px}}
 .radioViews small {display:block;margin-top:3px;font-size:12px;font-weight:500}
+.radioTabs {display:flex;gap:4px;margin:12px 5% 0;padding:3px;background:#edf2f7;border-radius:10px}
+.radioTabs button {flex:1;border:0;padding:10px 2px;color:#314760;background:none;font:inherit;font-weight:700;border-radius:8px}
+.radioTabs button[aria-pressed=true]{background:#183450;color:white}
+.radioBoot {padding:14px 5%;font-weight:700}
+.radioBoot select {display:block;width:100%;padding:9px 6px;border:1px solid #a4bcd4;border-radius:8px;margin:6px 0 10px;background:white;color:#183450;font:inherit}
+#radioImages .radioBoot p {font-weight:400}
+#radioImages .radioBoot .radioViews a {padding:0 0 7px;overflow:hidden;margin:0;text-align:center;background:#eef3f9;border:1px solid #cddbe8}
+.radioBoot .radioViews img {aspect-ratio:auto;max-height:220px;margin-bottom:6px}

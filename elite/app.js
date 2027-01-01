@@ -348,7 +348,7 @@ function route() {
     return;
   }
   Repair.close();
-  const openRadio = location.hash === "#1-radio";
+  const openRadio = ["#1-radio", "#1-splash"].includes(location.hash) && location.hash;
   if (openRadio) history.replaceState(null, "", "#1");
   const openLever = location.hash === "#60-maintenance-tail-lever";
   const openResonance = location.hash === "#60-maintenance-resonance";
@@ -1214,6 +1214,7 @@ function results() {
     `<a href="${href}" onclick="finder.close()"><b>${page}</b> <span>${title}</span> <span class="hitChapter">${tr(group(page,step))}</span></a>`;
   el("hits").innerHTML =
     (preflightHit ? hit("#60-preflight",60,0,tr("Vorflugcheck")) : "") +
+    (q && [RadioImages.bootTitle(), "Startbilder", "Splash Screen", "EdgeTX", "TX16S", "TX15", "RadioMaster"].some(s => norm(s).includes(q)) ? hit("#1-splash",1,0,RadioImages.bootTitle() + " · EdgeTX") : "") +
     (radioHit ? hit("#1-radio",1,0,RadioImages.title()) : "") +
     (resonanceHit ? hit("#60-maintenance-resonance",60,0,Maintenance.resonanceTitle()) : "") +
     (maintenanceHit ? hit("#60-maintenance",60,0,Maintenance.title()) : "") + searchIndex

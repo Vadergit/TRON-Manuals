@@ -1,11 +1,49 @@
 const RadioImages = (() => {
   const text = (de, en, fr, it, zh) => ({de, en, fr, it, zh})[ManualLanguages.code] || en;
-  const title = () => text("Modellbilder für den Sender", "Transmitter model images", "Images pour la radio", "Immagini per la radio", "遥控器模型图片");
+  const title = () => text("Modell- und Startbilder", "Transmitter images", "Images pour la radio", "Immagini per la radio", "遥控器模型图片");
   const dialog = document.getElementById("radioImages");
   const button = document.getElementById("radioOpen");
   const file = (path, size, use = "") =>
     `<a href="radio/${path}" download="${path.split("/").pop()}">${use ? use+" · " : ""}${size} ${path.split(".").pop().toUpperCase()} ↓</a>`;
-  function open() {
+  const bootTitle = () => text("Startbilder","Splash screens","Écrans de démarrage","Schermate iniziali","开机画面");
+  function setupBoot(start) {
+    const screens = [
+      ["480x272","TX16S / MKII · T16 / T18 · Horus X10S / X12S"],
+      ["800x480","TX16S MK3"],
+      ["480x320","TX15 · T15 / Pro · PL18 / EV"],
+      ["320x240","Flysky PA01"],
+      ["320x480","Flysky NV14 / EL18"]
+    ];
+    const designs = ["midnight","carbon","race","speed","black","snow"];
+    const tabs = dialog.querySelector(".radioTabs");
+    const models = dialog.querySelector(".radioBody");
+    const boot = dialog.querySelector(".radioBoot");
+    boot.innerHTML = `
+      <label>EdgeTX · ${text("Sender","Radio","Radio","Radio","遥控器")}
+        <select>${screens.map(([size,name])=>`<option value="${size}">${size.replace("x"," × ")} · ${name}</option>`).join("")}</select>
+      </label>
+      <p>${text("Wähle deinen Sender und tippe zum Herunterladen auf ein Bild. Sichere das bisherige Startbild und speichere die neue Datei als","Select the radio and tap an image to download. Back up the old image and save the new one as","Sélectionne la radio et touche une image. Sauvegarde l’ancienne image et enregistre la nouvelle sous","Seleziona la radio e tocca un’immagine. Salva una copia della precedente e usa il nome","选择遥控器，点击图片下载。备份原图，将新图片保存为")} <b>IMAGES/splash.png</b></p>
+      <div class="radioViews"></div>
+      <a href="radio/TRON-EdgeTX.zip" download>EdgeTX · ${text("Alle Formate","All sizes","Tous les formats","Tutti i formati","全部尺寸")} · ZIP ↓</a>`;
+    const select = boot.querySelector("select");
+    select.onchange = () => {
+      boot.querySelector(".radioViews").innerHTML = designs.map(k => {
+        const url = `radio/boot/${k}/${select.value}/splash.png`;
+        return `<a href="${url}" download="splash.png"><img src="${url}" alt="">${k[0].toUpperCase()+k.slice(1)} ↓</a>`;
+      }).join("");
+    };
+    function show(isBoot) {
+      models.hidden = isBoot;
+      boot.hidden = !isBoot;
+      if (isBoot && !boot.querySelector("img")) select.onchange();
+      [...tabs.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===Number(isBoot))));
+      dialog.scrollTop = 0;
+    }
+    tabs.children[0].onclick = () => show(false);
+    tabs.children[1].onclick = () => show(true);
+    show(start);
+  }
+  function open(start = false) {
     const side = text("Seite","Side","Profil","Lato","侧面");
     const angle = text("Schräg","Angled","Trois-quarts","Obliqua","斜视");
     const withoutBlades = text("Ohne Blätter","Without blades","Sans pales","Senza pale","无桨叶");
@@ -18,6 +56,8 @@ const RadioImages = (() => {
     ];
     dialog.innerHTML = `
       <form method="dialog"><strong id="radioTitle">${title()}</strong><button aria-label="${tr("Schliessen")}">×</button></form>
+      <div class="radioTabs"><button type="button">${text("Modellbilder","Model images","Modèles","Modelli","模型图片")}</button><button type="button">${bootTitle()} · EdgeTX</button></div>
+      <div class="radioBoot" hidden></div>
       <div class="radioBody">
         <div class="radioViews">${views.map(([dir,id,label,perspective],i) =>
           `<button type="button" aria-pressed="${!i}"><img src="radio/${dir ? dir + "/" : ""}VBar${id}.png" alt="">${label}<small>${perspective}</small></button>`).join("")}</div>
@@ -52,14 +92,15 @@ const RadioImages = (() => {
         a.download = name.split("/").pop();
       });
     });
+    setupBoot(start);
     dialog.showModal();
     dialog.scrollTop = 0;
   }
-  button.onclick = open;
+  button.onclick = () => open();
   function update(page, direct) {
     button.hidden = page !== 1 && page !== 6;
     button.textContent = title() + " ↓";
-    if (direct) open();
+    if (direct) open(direct === "#1-splash");
   }
-  return { title, update, close: () => dialog.close() };
+  return { title, bootTitle, update, close: () => dialog.close() };
 })();
