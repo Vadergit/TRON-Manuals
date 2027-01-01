@@ -1560,11 +1560,13 @@ function supplemental(T, root, pieces, mat) {
             ? 0xff641b
             : 0x232931,
       );
-      if (mesh.material.transparent !== servo.material.transparent)
-        mesh.material.needsUpdate = true;
-      mesh.material.transparent = servo.material.transparent;
-      mesh.material.opacity = servo.material.opacity;
-      mesh.material.depthWrite = servo.material.depthWrite;
+      // Only the servo case fades during installation. Wiring views keep their mask.
+      const solid = n === 40 && !model.repair && sel === null;
+      const transparent = !solid && servo.material.transparent;
+      if (mesh.material.transparent !== transparent) mesh.material.needsUpdate = true;
+      mesh.material.transparent = transparent;
+      mesh.material.opacity = solid ? 1 : servo.material.opacity;
+      mesh.material.depthWrite = solid || servo.material.depthWrite;
     }
     for (const ent of entries) {
       const { item, id, required, src, pt, axis, xform, when } = ent,
