@@ -417,6 +417,11 @@ const Maintenance = (() => {
         "Prüfe das Heckservokabel an der inneren Carbonplatte neben dem Distanzhalter. Achte besonders auf die Seite des Kabels, die zur Rahmenkante zeigt.",
       ][edge], warn: "Achte auf Abrieb, Kerben und freiliegende Litzen. Ersetze beschädigte Kabel und beseitige die Scheuerstelle vor dem nächsten Flug." },
     ]),
+    [20, 0, 15, "463 464", 0.24, 0.47,
+      "Lange Kugelbolzen der Taumelscheibe|Prüfe nach den ersten 20 Flügen beide langen Kugelbolzen am Innenring der Taumelscheibe auf festen Sitz. Von ihnen führen die Gestänge nach oben zu den Blatthaltern.|Prüfe beide Seiten einzeln. Sichere lose Kugelbolzen vor dem nächsten Flug wie auf Seite 15 beschrieben.",
+      "Long swashplate ball studs|After the first 20 flights, check that both long ball studs on the inner swashplate ring are secure. Their links run up to the blade grips.|Check each side separately. Secure loose studs as shown on page 15 before flying again.",
+      "十字盘长球头螺栓|首次飞满20次后，检查十字盘内圈上的两颗长球头螺栓是否牢固。两根连杆从这里向上连接至桨夹。|逐侧检查。下次飞行前按第15页说明固定松动的球头螺栓。",
+    ],
   ];
   const leverCheck = data.findIndex(row => row[3] === "522 523");
   const pinCheck = data.findIndex(row => row[3] === "562 563");
@@ -511,15 +516,17 @@ const Maintenance = (() => {
   const ids = () => {
     if (mode === "time" && filter === 0)
       return [...impactChecks, ...all.filter(isLink), ...all.filter(i => data[i][0] !== 0 && !isLink(i))];
-    if (initial()) return all.filter(i => data[i][0] !== 0);
+    if (initial()) return all.filter(i => data[i][0] !== 0)
+      .sort((a,b) => Number(data[b][0] === 20) - Number(data[a][0] === 20));
     return all.filter((i) => {
       const [period] = data[i];
-      if (mode === "due") return period > 0 && filter % period === 0;
+      if (mode === "due") return period !== 20 && period > 0 && filter % period === 0;
       if (filter === null) return true;
       if (mode === "time" && filter === -1)
         return period === -1 || [4, 6, 8].includes(i);
       return by(data[i], mode) === filter;
-    });
+    }).sort((a,b) => mode === "area" ? data[a][1] - data[b][1]
+      : times.indexOf(data[a][0]) - times.indexOf(data[b][0]));
   };
   function layout() {
     panel.innerHTML = `<div class="tourWrap">
@@ -640,6 +647,7 @@ const Maintenance = (() => {
       : hardware && zoneIndex ? t(zones[zoneIndex][4]) : how;
     for (const button of get("tourZone").children)
       button.setAttribute("aria-pressed", Number(button.dataset.zone) === zoneIndex);
+    for (const button of panel.querySelectorAll(".ballLinkButton")) button.disabled = !mounted;
     get("runout").disabled = !mounted;
     const tailSpindle = page === 19 && data[current][3] === "529";
     get("runout").hidden = !tailSpindle && !(page === 9 && data[current][3] === "368");
@@ -861,6 +869,7 @@ const Maintenance = (() => {
       Viewer.classic(false);
       Viewer.open(completeModel);
       mounted = true;
+      for (const button of panel.querySelectorAll(".ballLinkButton")) button.disabled = false;
       get("runout").disabled = false;
       focus();
     }

@@ -5696,6 +5696,7 @@ const Viewer = (() => {
     const boomEntry = inspectionView === "entry";
     const shaft = ids === "524 547";
     const drivers = ids === "419-448 466 468";
+    const longStuds = ids === "463 464";
     const swash = ids === "450-469";
     const grips = ids === "379 386 389 396";
     const holder = selected.has(569);
@@ -5723,7 +5724,7 @@ const Viewer = (() => {
     for (const [id, o] of pieces) {
       const on = selected.has(id);
       const accent = drivers ? id === 433 || id === 448 : id === 450;
-      const context = tourEdge?.[5].includes(id) || (lever && id >= 508 && id <= 521) || (ids === "wires" && id === 127 && cableIndex !== 9)
+      const context = (longStuds && id >= 450 && id <= 469) || tourEdge?.[5].includes(id) || (lever && id >= 508 && id <= 521) || (ids === "wires" && id === 127 && cableIndex !== 9)
         || (boom && (id === 73 || id === 74)) || (shaft || holder || zone === 3 || zone === 4) && ((id >= 500 && id < 596) || (id >= 660 && id < 670))
         || (grips || zone === 1) && ((id >= 366 && id <= 491) || id >= 670);
       const sliderLinks = (id >= 552 && id <= 557) || id === 532 || id === 538;
@@ -5789,6 +5790,7 @@ const Viewer = (() => {
       : linkage ? 88
       : lever ? 78
       : pin ? 22
+      : longStuds ? 104
       : swash ? 124
       : drivers ? 90
       : grips ? 340
@@ -5893,6 +5895,8 @@ const Viewer = (() => {
       parts.get(123).material = shade(new T.MeshStandardMaterial({color:0xf2b75a,metalness:.29,roughness:.34,side:T.DoubleSide}),51);
       return parts;
     },
+    // Upper blade-grip link socket. Isolate the demo from the installed CAD part.
+    ballLinkGeometry: () => pieces.get(472).geometry.clone().center().rotateX(-Math.PI/2),
     edgeChecks, tour, stopTour:()=>cancelAnimationFrame(tourFrame), inspect,
     spread,
     mark,

@@ -641,14 +641,9 @@ body.inTour main > :is(.desk, .links, #parts, #measurements, footer) {
 .blContent p b { display:block; margin-bottom:3px }
 .blGrid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px }
 .blGrid figure { margin:0; background:#f4f7fa; border:1px solid #dde5ee; border-radius:10px; overflow:hidden }
-.blGrid svg { width:100%; height:clamp(115px,25vh,206px); display:block }
+.blGrid canvas { touch-action:pan-y; cursor:grab; width:100%; object-fit:contain; height:clamp(115px,25vh,206px); display:block }
 .blGrid figcaption { padding:8px 4px; text-align:center; font-weight:700; font-size:14px; background:#eaf0f6 }
 .blGrid figure:not(:first-child) figcaption { color:#a43308; background:#fff0e7 }
-.blOval { transform-origin:85px 70px; transform:scale(1.28,.80) }
-.blCrack { stroke:#ff7935; stroke-width:3 }
-.fine .blOval { transform:scale(1.055,.955) }
-.fine .blGuide { display:none }
-.fine .blCrack { stroke:#101923; stroke-width:1.1 }
 .blContent label { display:flex; align-items:center; gap:6px; margin:12px 0; font-weight:600; cursor:pointer }
 .blContent input { width:18px; height:18px; accent-color:#c53d00 }
 .blContent .blWarn { margin-top:12px; padding:10px 14px; border-left:4px solid #c43b08; background:#fff2eb; border-radius:5px }
@@ -656,6 +651,6 @@ body.inTour main > :is(.desk, .links, #parts, #measurements, footer) {
 #tour .ballLinkButton:hover { background:#dcefff }
 @media(max-width:620px) {
   .blGrid { grid-template-columns:repeat(2,1fr) }
-  .blGrid svg { height:128px }
+  .blGrid canvas { height:128px }
   .blContent { font-size:14px }
 }

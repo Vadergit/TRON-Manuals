@@ -1248,7 +1248,14 @@ document.onkeydown = (e) => {
     return findStep();
   }
   if (!el("tour").hidden) {
-    if (e.key === "Escape" && !document.querySelector("dialog[open]") && !e.target.matches("select,input")) jump(-1);
+    if (e.defaultPrevented || e.target.isContentEditable || e.target.matches("textarea,select,input") ||
+        e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector("dialog[open]")) return;
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+      e.preventDefault();
+      el(e.key === "ArrowLeft" || e.key === "ArrowUp" ? "prevCheck" : "nextCheck").click();
+      return;
+    }
+    if (e.key === "Escape") jump(-1);
     return;
   }
   if (Repair.active) return;
