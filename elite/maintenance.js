@@ -543,6 +543,13 @@ const Maintenance = (() => {
     <select id="compactRange" aria-label="${t("Prüfpunkte filtern|Filter checks|筛选检查项目")}"></select>
     <form id="flightForm"><label>${t("Flug Nr.|Flight no.|飞行次数")} <input id="flights" type="number" min="1" max="99999" required placeholder="100" inputmode="numeric"></label>${btn("due", "Was ist fällig?|Due now|应检查")}</form>
    </div><div id="ranges"></div>
+   <dialog id="resonanceDialog" aria-labelledby="resonanceHeading">
+     <form method="dialog"><strong id="resonanceHeading">${resonanceTitle()}</strong>
+       <button aria-label="${tr("Schliessen")}">×</button></form>
+     <p>${resonanceCause()}</p>
+     <p class="tracking"><strong>${t("Spurlauf der Hauptrotorblätter prüfen|Check main blade tracking|检查主桨轨迹")}</strong>${t("Beide Blattspitzen sollen auf derselben Höhe laufen. Ein ungenauer Spurlauf kann die Schwingungen verstärken und den Drehzahlbereich vergrössern, in dem der Heli wobbelt. Korrigiere den Spurlauf, bevor du die Kopfdrehzahl änderst.|Both blade tips should track at the same height. Poor tracking can intensify oscillations and widen the speed range in which the helicopter wobbles. Correct the tracking before changing head speed.|两片主桨的桨尖应在同一高度运行。桨叶轨迹不一致可能加剧振荡，并扩大出现摆动的转速范围。调整主旋翼转速前，先校正桨叶轨迹。")}</p>
+     <p>${resonanceExample()}</p>
+   </dialog>
    <div id="explain"></div>
    <div class="tourGrid">
     <div class="tourModel">
@@ -559,7 +566,7 @@ const Maintenance = (() => {
      <div class="tourCount"><b id="counter"></b><span id="score"></span></div>
      <progress id="tourProgress"></progress>
      <select id="picker" aria-label="${title()}"></select>
-     <div class="checkText"><div id="how" aria-live="polite"></div><button id="linkExamples" class="ballLinkButton" aria-haspopup="dialog" hidden>${BallLinks.label()}</button><button id="guideDetail" hidden></button><button id="runout" aria-haspopup="dialog" hidden></button><div id="warn"></div></div>
+     <div class="checkText"><div id="how" aria-live="polite"></div><button id="resonanceInfo" aria-haspopup="dialog" aria-controls="resonanceDialog" hidden>${t("Wobbeln und Spurlauf|Wobble and blade tracking|摆动与桨叶轨迹")}</button><button id="linkExamples" class="ballLinkButton" aria-haspopup="dialog" hidden>${BallLinks.label()}</button><button id="guideDetail" hidden></button><button id="runout" aria-haspopup="dialog" hidden></button><div id="warn"></div></div>
      <div class="tourActs"><button id="prevCheck" aria-label="${t("Zurück|Back|上一项")}">←</button>${btn("pass", "In Ordnung|OK|正常")}${btn("fail", "Auffällig|Issue|异常")}<button id="nextCheck" aria-label="${t("Weiter|Next|下一项")}">→</button></div>
      <div id="outcome" role="status"></div>
     </div>
@@ -628,12 +635,7 @@ const Maintenance = (() => {
       : mode === "time" && filter === 0 ? impactNote()
       : mode === "due" ? t("Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.|The list includes all checks due at this flight count. Previous checks are not stored.|清单列出该飞行次数应做的所有检查。系统不保存以往检查记录。")
       : mode === "time" && filter === null ? initialNote() : "";
-    if (mode === "time" && filter === -1) {
-      const note = document.createElement("div");
-      note.className = "resonanceNote";
-      note.innerHTML = `<strong>${resonanceTitle()}</strong><p>${resonanceCause()}</p><p>${resonanceExample()}</p>`;
-      get("explain").append(note);
-    }
+    get("resonanceInfo").hidden = current !== damperCheck;
     if (mode === "time" && filter === 0) {
       const examples = get("linkExamples").cloneNode(true);
       examples.removeAttribute("id");
@@ -758,6 +760,7 @@ const Maintenance = (() => {
       render();
       focus();
     };
+    get("resonanceInfo").onclick = () => get("resonanceDialog").showModal();
     get("linkExamples").onclick = BallLinks.open;
     get("guideDetail").onclick = () => {
       guideDetail = !guideDetail;
@@ -871,6 +874,7 @@ const Maintenance = (() => {
     if (mode === "due") get("flights").value = filter;
     document.body.classList.add("inTour");
     panel.hidden = false;
+    if (openResonance) get("resonanceDialog").showModal();
     fitZones();
     requestModel();
     function mount() {
@@ -897,6 +901,7 @@ const Maintenance = (() => {
     mount();
   }
   function exit() {
+    get("resonanceDialog")?.close();
     clearTimeout(timer);
     Viewer.stopTour();
     if (mounted) {

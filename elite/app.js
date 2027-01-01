@@ -1203,7 +1203,7 @@ function results() {
               ? 1
               : 0;
   const preflightHit = q === "60" || [...ManualLanguages.terms("Vorflugcheck"), "Vorflugkontrolle", "preflight"].some(s => norm(s).includes(q));
-  const resonanceHit = q && [Maintenance.resonanceTitle(), "Resonanz", "Wobbeln", "Oszillation", "Kopfdrehzahl", "resonance", "wobble", "résonance", "risonanza", "共振"].some(s => norm(s).includes(q));
+  const resonanceHit = q && [Maintenance.resonanceTitle(), "Resonanz", "Wobbeln", "Spurlauf", "Tracking", "Oszillation", "Kopfdrehzahl", "resonance", "wobble", "résonance", "risonanza", "共振"].some(s => norm(s).includes(q));
   const maintenanceHit = q === "60" || [Maintenance.title(), "Nachflugkontrolle", "Wartungsplan", "Post-flight checks", "飞行后检查"].some(s => norm(s).includes(q));
   const hit = (href, page, step, title) =>
     `<a href="${href}" onclick="finder.close()"><b>${page}</b> <span>${title}</span> <span class="hitChapter">${tr(group(page,step))}</span></a>`;
