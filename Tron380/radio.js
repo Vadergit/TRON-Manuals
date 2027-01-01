@@ -67,7 +67,7 @@ const RadioImages = (() => {
       const address=location.hash;
       loading ??= new Promise((resolve,reject)=>{
         const script=document.createElement("script");
-        script.src="radio-images.js?v=pilot38";
+        script.src="radio-images.js?v=sender38a";
         script.onload=resolve;script.onerror=reject;document.head.append(script);
       });
       try { await loading; }
@@ -147,7 +147,7 @@ const RadioImages = (() => {
       links.forEach(a => {
         const path=a.dataset.file;
         const splash=path.endsWith("splash.png");
-        a.href=radioAsset(splash ? path : (dir||"side")+"/"+path);
+        a.href=radioAsset((dir||"side")+"/"+path);
         a.download=splash ? "splash.png" : path.replace(/\./,id+".");
       });
     });
