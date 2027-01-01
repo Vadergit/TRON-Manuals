@@ -89,6 +89,10 @@ function tailWorkshop(T, scene, pieces) {
     const shift = (i, d) => pieces.get(i).position.copy(home(i)).add(d);
     if (n === 25) {
       for (const { id, g, nozzle, drop, film } of tools) {
+        // Run each nozzle only when its own end is in the close-up.
+        const local = id === 169 ? u : 1 + (u - 3.36) / .64;
+        const phase = id === 169 || u >= 4 ? u - (id === 169 ? 0 : 2) : local;
+        const ease = (a,b) => T.MathUtils.smoothstep(phase,a,b);
         const o = pieces.get(id),
           axis = new V(0, 0, 1).applyQuaternion(o.userData.rest);
         // Keep the 26 mm applicator clear at the 22 mm approach position.
@@ -98,7 +102,7 @@ function tailWorkshop(T, scene, pieces) {
         g.quaternion.copy(o.userData.rest);
         g.position.copy(o.position);
         const feed = ease(1.12, 1.4) - ease(1.68, 1.93);
-        nozzle.visible = u >= 1 && u < 2;
+        nozzle.visible = phase >= 1 && phase < 2;
         nozzle.position.z = 22 - 16.3 * feed;
         nozzle.position.y = 10 * (1 - ease(1, 1.12) + ease(1.93, 2));
         const flow = ease(1.39, 1.52) - ease(1.55, 1.7);
@@ -113,7 +117,7 @@ function tailWorkshop(T, scene, pieces) {
         const socket = id === 169 ? 167 : 168;
         if (!model.ids.includes(socket)) continue;
         const link = pieces.get(socket),
-          travel = 19 * (1 - ease(4.03, 4.76));
+          travel = 19 * (1 - T.MathUtils.smoothstep(u,6.23,6.8));
         const turn = new T.Quaternion().setFromAxisAngle(
           axis,
           -6 * Math.PI * Math.min(1, travel / 9),
@@ -125,7 +129,7 @@ function tailWorkshop(T, scene, pieces) {
           .add(home(id))
           .addScaledVector(axis, -travel - offset);
         link.quaternion.copy(link.userData.rest).premultiply(turn);
-        link.userData.pending = u < 4 && !proof;
+        link.userData.pending = u < 6 && !proof;
       }
     }
     if (n === 26) {
@@ -176,7 +180,7 @@ function tailWorkshop(T, scene, pieces) {
       !model.repair &&
       selected === null &&
       u >= 1 &&
-      u < 3.8;
+      u < 5.1;
     label.hidden =
       proof ||
       model.service ||
@@ -191,11 +195,15 @@ function tailWorkshop(T, scene, pieces) {
           : u < 2
             ? "2K-Epoxidharz · schematisch|Two-part epoxy · illustrative|双组分环氧胶 · 示意"
             : u < 3
-              ? "CFK-Rohr einschieben|Insert carbon tube|插入碳管"
+              ? "Servo · CFK|Servo · carbon|舵机端 · 碳管"
               : u < 4
-                ? "Beide Enden fixieren|Secure both ends|固定两端"
-                : u < 4.78
-                  ? "Kugelpfanne aufdrehen|Thread on ball link|旋入球头扣"
+                ? "Heckrotor · 2K-Epoxidharz|Tail · epoxy|尾端 · 环氧胶"
+                : u < 5
+                  ? "Heckrotor · CFK|Tail · carbon|尾端 · 碳管"
+                  : u < 6
+                    ? "Beide Enden fixieren|Secure both ends|固定两端"
+                    : u < 6.8
+                      ? "Kugelpfanne aufdrehen|Thread on ball link|旋入球头扣"
                   : !model.micro
                     ? "Mini · CAD ≈ 502,5 mm Mitte–Mitte|Mini · CAD ≈ 502.5 mm centre to centre|Mini · 模型中心距约 502.5 mm"
                     : "Micro · Anschluss prüfen|Micro · verify linkage|Micro · 核对连接"
@@ -216,7 +224,7 @@ function tailWorkshop(T, scene, pieces) {
                       : u < 12
                         ? "Seitlich einklipsen|Snap in through side slot|从侧面卡入"
                         : "Pfanne auf die Kugel drücken|Snap socket onto ball|球头扣压到球上";
-    label.classList.toggle("gold", model.number === 25 && u >= 1 && u < 2);
+    label.classList.toggle("gold", model.number === 25 && ((u >= 1 && u < 2) || (u >= 3 && u < 4)));
     label.hidden = !msg;
     label.textContent = L(msg);
   }

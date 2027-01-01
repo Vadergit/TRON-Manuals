@@ -97,6 +97,23 @@ function instruction(n, ids) {
     care: L(care),
     kind,
   });
+  if (n === 33 && (id === 9 || id === 12))
+    return info(id === 9
+      ? "Servohalter unten links|Lower left servo mount|左下舵机座|Supporto servo inferiore sinistro|Support inférieur gauche"
+      : "Servohalter unten rechts|Lower right servo mount|右下舵机座|Supporto servo inferiore destro|Support inférieur droit",
+      L("Schenkel nach aussen|Upright facing out|竖边朝外|Lato verticale all’esterno|Côté vertical vers l’extérieur"));
+  if (n === 15 && id === 228)
+    return axis === "V"
+      ? info("Klemmschraube vorne herausdrehen|Remove front clamp screw|旋出前夹紧螺钉|Estrarre la vite di serraggio anteriore|Retirer la vis de serrage avant", L("Aussenring · schematisch|Outer ring · schematic|外环 · 示意|Anello esterno · schema|Bague extérieure · schéma"))
+      : info("Klemmschraube leicht anziehen|Lightly tighten clamp screw|轻拧夹紧螺钉|Serrare leggermente la vite|Serrer légèrement la vis", L("Vordere Klemmung|Front clamp|前夹紧处|Serraggio anteriore|Serrage avant"), threadlocker, "lock");
+  if (n === 22 && axis === "C" && id === 142) return info("Querbohrung ausrichten|Align the cross hole|对准横孔|Allineare il foro trasversale|Aligner le trou transversal", "20T");
+  if (n === 22 && id === 90) return axis === "s"
+    ? info("Madenschraube nur ansetzen|Start the set screw loosely|稍旋入紧定螺钉|Avviare il grano senza serrare|Engager la vis sans serrer", "M3 × 4 mm", threadlocker, "lock")
+    : info("Madenschraube festziehen|Tighten the set screw|拧紧紧定螺钉|Serrare il grano|Serrer la vis sans tête", "M3 × 4 mm");
+  if (n === 22 && axis === "C" && id === 89) return info("Eingriff von Hand prüfen|Check engagement by hand|手动检查啮合|Verificare a mano|Contrôler à la main", L("Anschlag in beide Richtungen|Stops in both directions|双向止挡|Battuta in entrambi i sensi|Butée dans les deux sens"));
+  if (n === 24 && id === 149) return info("Sechskantstütze anlegen|Position hex support|放置六角支柱|Posizionare il supporto esagonale|Positionner le support hexagonal", "#149");
+  if (n === 36 && axis === "C" && id === 43) return info("Ritzel bis zum Anschlag absenken|Press pinion down to its stop|将齿轮下压到底|Premere il pignone a battuta|Pousser le pignon en butée","18T");
+  if (n === 36 && axis === "C" && id === 45) return info("Ritzel am Anschlag sichern|Secure pinion at the stop|在止挡位置锁紧齿轮|Bloccare il pignone in battuta|Bloquer le pignon en butée","M3 × 4 mm");
   if (n === 48 && axis === "C")
     return info("Sitz am Bund prüfen|Check seating at the flange|检查凸缘处贴合|Controllare la battuta|Vérifier l’appui", "Ø 12 mm");
   if (n === 55) {
@@ -585,8 +602,8 @@ function instruction(n, ids) {
     );
   if (n === 36 && id === 44)
     return info(
-      "Ritzel mit Ring aufschieben|Slide on the pinion and ring|装入小齿轮和环|Infilare il pignone con anello|Enfiler le pignon avec sa bague",
-      "18T · Ø 5 mm · M3 × 4 mm",
+      "Ritzel lose aufschieben|Slide pinion on loosely|松套齿轮|Infilare senza serrare|Enfiler sans serrer",
+      "18T · Ø 5 mm",
     );
   if (n === 56 && id === 28)
     return info(
@@ -805,18 +822,16 @@ function instruction(n, ids) {
         : "",
     );
   if (n === 25) {
+    if (axis === "E" || id === 169 && axis === "d" || id === 171 && axis === "D") {
+      const end = id === 169 ? L("Vorne · Servo|Front · servo|前端 · 舵机|Davanti · servo|Avant · servo") : L("Hinten · Heckrotor|Rear · tail rotor|后端 · 尾旋翼|Dietro · rotore|Arrière · rotor");
+      return axis === "E" ? info(end + " · " + L("innen verkleben|apply epoxy inside|内壁涂胶|incollare l’interno|encoller l’intérieur"), L("2K-Epoxidharz · gold|Two-part epoxy · gold|双组分环氧胶 · 金色|Epossidica · oro|Époxy · or"))
+        : info(end + " · " + L("Rohr einsetzen|seat tube|插入碳管|inserire il tubo|insérer le tube"),"Ø 2 × 3 mm");
+    }
     if (axis === "C")
       return info(
         "Endstücke trocken prüfen|Dry fit end fittings|试装端头",
         "2 × Ø 3.8 × 32 mm",
         "Hülse mit Gewindeansatz|Sleeve with threaded end|带螺纹端套",
-      );
-    if (axis === "E")
-      return info(
-        "Epoxidharz innen auftragen|Apply epoxy inside sleeves|套内涂环氧胶",
-        "2K-Epoxidharz · gold markiert|Two-part epoxy · gold highlight|双组分环氧胶 · 金色",
-        "Aussengewinde frei halten|Keep external threads clean|外螺纹勿沾胶",
-        "caution",
       );
     if (axis === "L")
       return info(
@@ -824,12 +839,6 @@ function instruction(n, ids) {
         "Gegen Verschieben sichern|Prevent axial movement|防止轴向移动",
         "Vollständig aushärten lassen|Allow full cure|等待完全固化",
         "caution",
-      );
-    if (id === 169)
-      return info(
-        "CFK-Rohr einschieben|Insert carbon tube|插入碳管",
-        "Ø 2 × 3 × 463 mm",
-        "Beide Enden bis zum Sitz führen|Seat both ends|两端装到位",
       );
     return info(
       ids.includes(167)
@@ -988,14 +997,48 @@ const fixingKey =
 function phaseNote(p, k, optional) {
   if (optional) return;
   const notes = {
+    25: [
+      "Beide Endstücke trocken anpassen. Nur bei bestätigter Klebeausführung 2K-Epoxidharz nach Herstellerangabe verwenden.|Dry fit both ends. Use two-part epoxy per manufacturer instructions only for confirmed bonded fittings.|先试装两端。仅在确认胶接时按厂家要求用环氧胶。|Prova a secco e usa epossidica secondo istruzioni solo per terminali da incollare.|Essayer à sec. Utiliser l’époxy selon la notice uniquement pour les embouts à coller.",
+      "Servoseite im Schnitt. Das Harz innen auf die Wand der Hülse auftragen. Die goldene Schicht zeigt die Klebefläche. Aussengewinde frei halten.|Servo end in section. Coat the inner sleeve wall as shown in gold. Keep external threads clean.|舵机端剖面，金色显示内壁涂胶处。外螺纹勿沾胶。|Lato servo in sezione. Applica la resina sulla parete interna dorata. Evita il filetto esterno.|Coupe côté servo. Appliquer sur la paroi intérieure dorée. Garder le filetage propre.",
+      "Vorderes Endstück gerade bis zum Sitz auf das CFK-Rohr schieben. Gegen Zurückrutschen halten.|Seat the front fitting squarely on the carbon tube and keep it in place.|将前端套直推到底，防止回弹。|Infila il terminale anteriore fino in sede e trattienilo.|Emmancher l’embout avant à fond et le maintenir.",
+      "Jetzt zum Heckrotor wechseln. Auch hier das Harz auf der Innenwand verteilen. Das Gewinde bleibt frei.|Move to the tail rotor end. Coat the inner wall and keep the threads clean.|尾旋翼端同样涂内壁，避开螺纹。|Lato coda. Distribuisci la resina sulla parete interna evitando il filetto.|Côté rotor arrière. Enduire la paroi intérieure sans toucher le filetage.",
+      "Hinteres Endstück bis zum Sitz aufschieben. Kontrolliere nochmals beide Enden.|Seat the rear fitting and check both ends again.|后端套推到底并复查两端。|Inserisci il terminale posteriore e verifica entrambi i lati.|Emmancher l’embout arrière et vérifier les deux extrémités.",
+      "Eingeschlossene Luft kann die Endstücke herausdrücken. Beide Enden bis zur vollständigen Aushärtung fixieren.|Trapped air can push fittings back. Restrain both ends until fully cured.|困气可能推出端套，固定两端直到完全固化。|L’aria può spingere fuori i terminali. Blocca entrambi fino a completa induritura.|L’air peut repousser les embouts. Maintenir les deux jusqu’au durcissement complet.",
+      "Erst nach dem Aushärten beide Kugelpfannen aufdrehen.|Thread both sockets on only after curing.|待固化后再旋入两个球扣。|Avvita gli uniball solo dopo l’indurimento.|Visser les chapes après durcissement."
+    ],
+    24: [
+      "Die Führungsrolle ist bereits montiert. Halte die Rolle mit beiden Distanzhülsen zusammen. Drehe die Achsschraube ganz heraus und hebe das komplette Paket nach oben ab.|Hold the installed roller with both spacers. Remove the axle screw completely, then lift the roller and spacers together.|托住已装导轮及两侧隔套。完全旋出轴螺钉后整组向上取下。|Tieni il rullo montato con entrambi i distanziali. Estrai la vite, poi solleva il gruppo completo.|Maintenir le galet monté avec ses deux entretoises. Retirer la vis d’axe puis soulever l’ensemble.",
+      "Riemen zwischen die Bordscheiben legen. Prüfe den Zahneingriff, bevor die Rolle zurückkommt.|Fit the belt between the flanges. Check tooth engagement before refitting the roller.|将皮带放入挡边间，检查齿啮合。|Inserisci la cinghia tra le flange e verifica l’ingranamento.|Placer la courroie entre les flasques et contrôler l’engrènement.",
+      "Setze die Rolle von oben über den oberen Riemenstrang. Auf jeder Seite bleibt eine Distanzhülse.|Lower the roller over the upper belt run with a spacer on each side.|从上方放回导轮，两侧各留一隔套。|Riposiziona il rullo sopra la cinghia con un distanziale per lato.|Reposer le galet sur le brin supérieur avec une entretoise de chaque côté.",
+      "Die Achsschraube durch beide Hülsen und die Rolle schieben und sichern. Freien Lauf prüfen.|Refit and secure the axle through both spacers and roller. Check free movement.|穿过两侧隔套和导轮并锁紧轮轴，检查转动。|Fissa l’asse attraverso i distanziali e verifica la rotazione.|Fixer l’axe à travers les entretoises et vérifier la rotation.",
+      "Die Sechskantstütze für den Deckel ansetzen. Die beiden MR52 bleiben vorerst draussen.|Position the hex support. Leave both MR52 bearings out for now.|放好六角支柱，暂不装 MR52。|Posiziona il supporto senza i due MR52.|Positionner le support sans les deux MR52.",
+      "Deckel aufsetzen und die drei Bohrungen ausrichten.|Fit the cover and align its three holes.|放上盖板，对齐三个孔。|Allinea i tre fori del coperchio.|Aligner les trois trous du couvercle.",
+      "Den Deckel mit beiden seitlichen Schrauben befestigen.|Fasten both side screws on the cover.|拧紧盖板两侧螺钉。|Fissa le due viti laterali.|Fixer les deux vis latérales.",
+      "Den Deckel mit der Sechskantstütze verschrauben. Erst danach den Niederhalter einsetzen.|Fasten the cover to the hex support before fitting the keeper.|锁紧盖板与支柱，再装压带轮。|Avvita il coperchio al supporto prima del pressore.|Visser le couvercle au support avant de monter le presseur.",
+      "Die 0,5-mm-Scheibe zwischen die beiden MR52 legen. Das Paket von oben an die Stütze führen.|Place the 0.5 mm shim between both MR52 bearings. Lower the assembly into place.|在两个 MR52 之间放 0.5 mm 垫片，整组从上方放入。|Inserisci il rasamento da 0,5 mm tra i due MR52. Abbassa il gruppo.|Placer la rondelle de 0,5 mm entre les MR52 et abaisser l’ensemble.",
+      "Niederhalter von der Gegenseite mit M2 × 10 an der Stütze befestigen.|Fasten the keeper to the support with M2 × 10 from the other side.|从另一侧用 M2 × 10 固定压带轮。|Fissa il pressore dal lato opposto con M2 × 10.|Fixer le presseur par le côté opposé avec la M2 × 10.",
+      "Von hinten prüfen, dass zwischen Riemenrücken und Niederhalter ein kleiner Spalt sichtbar bleibt.|Check from behind for a small gap between the belt back and keeper.|从后方检查皮带背面与压带轮之间的间隙。|Verifica da dietro il piccolo spazio tra cinghia e pressore.|Vérifier de derrière le léger jeu entre courroie et presseur."
+    ],
+    15: [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "An der Vorderseite sitzt die Klemmschraube quer zum Schlitz. Drehe sie heraus und halte den Aussenring zusammen. Die Schraube ist schematisch dargestellt.|Remove the clamp screw across the front slot. Keep the outer ring together. Screw shown schematically.|旋出前侧跨槽夹紧螺钉，保持外环完整。螺钉为示意。|Svita la vite trasversale sulla fessura anteriore. Tieni unito l’anello esterno. Vite illustrativa.|Retirer la vis qui traverse la fente avant. Maintenir la bague extérieure assemblée. Vis schématique.",
+      "Wenig Loctite 243 auf das Schraubengewinde geben. Die Schraube wieder eindrehen und den Schlüssel nur mit zwei Fingern führen. Zu festes Anziehen beschädigt das Lager.|Apply a little Loctite 243 to the threads. Refit the screw and turn the driver lightly using only two fingers. Overtightening damages the bearing.|在螺纹上少量涂 Loctite 243。装回螺钉，仅用两指轻拧工具。过紧会损坏轴承。|Applica poco Loctite 243 al filetto. Riavvita tenendo la chiave con due dita. Un serraggio eccessivo danneggia il cuscinetto.|Déposer un peu de Loctite 243 sur le filetage. Revisser en tenant la clé avec deux doigts seulement. Un serrage excessif endommage le roulement.",
+      "Prüfe den freien Lauf nach dem Klemmen. Innenring und Unterring zusammenlassen.|Check free movement after clamping. Keep the inner and lower rings together.|检查夹紧后运动顺畅。内环和下环保持组装。|Verifica la scorrevolezza dopo il serraggio.|Contrôler la liberté de mouvement après serrage."
+    ],
     33: [
       "Setze den vorbereiteten Lagerbock auf die Mittelplatte. Das lange Ende der Platte zeigt zum Heck.|Seat the bearing block on the centre plate, long end towards the tail.|将轴承座放到中板上，长端朝尾部。",
       "Befestige den Lagerbock von unten. Sichere jede Schraube einzeln.|Secure the bearing block from below, one screw at a time.|从下方逐颗固定轴承座。",
       "Setze den gemeinsamen Servoträger oben auf den Lagerbock.|Place the upper servo mount on the bearing block.|将上舵机座放到轴承座上。",
       "Befestige den oberen Träger an den drei gezeigten Bohrungen.|Fasten the upper mount at the three holes shown.|在所示三个孔处固定上支架。",
-      "Lege den ersten unteren Servohalter an der Mittelplatte an.|Position the first lower servo mount against the centre plate.|将第一个下舵机座放到中板上。",
+      "Richte den ersten unteren Halter so aus, dass der senkrechte Schenkel aussen steht. Die beiden Befestigungsbohrungen zeigen zur Mitte der Platte.|Position this lower mount with the upright leg on the outside and the two mounting holes towards the centre.|下支架竖边朝外，两固定孔朝中间。|Posiziona il lato verticale all’esterno e i due fori verso il centro.|Placer le côté vertical à l’extérieur et les deux trous vers le centre.",
       "Sichere beide Schrauben dieses Halters, bevor du zur Gegenseite wechselst.|Secure both screws before moving to the opposite side.|固定两颗螺钉后再换到另一侧。",
-      "Setze den zweiten Servohalter auf der Gegenseite an.|Position the second mount on the opposite side.|将第二个舵机座装到另一侧。",
+      "Richte den zweiten unteren Halter so aus, dass der senkrechte Schenkel aussen steht. Die beiden Befestigungsbohrungen zeigen zur Mitte der Platte.|Position this lower mount with the upright leg on the outside and the two mounting holes towards the centre.|下支架竖边朝外，两固定孔朝中间。|Posiziona il lato verticale all’esterno e i due fori verso il centro.|Placer le côté vertical à l’extérieur et les deux trous vers le centre.",
       "Befestige auch diesen Halter mit zwei Schrauben.|Secure this mount with two screws as well.|同样用两颗螺钉固定。"
     ],
     48: [
@@ -1015,11 +1058,21 @@ function phaseNote(p, k, optional) {
       "Den Querbolzen von der Gegenseite durch Zentralstück und Welle führen und festziehen. Nur den Bolzen drehen. Die Mutter bleibt in der Ausfräsung. Anschliessend die Taumelscheibe vorbereiten.|Insert the cross bolt from the opposite side through the hub and shaft and tighten it. Turn only the bolt, keeping the nut seated. Next prepare the swashplate.|从另一侧穿过中央座和主轴并拧紧横栓。只转动横栓，螺母保持在槽内。接着准备十字盘。|Inserire la vite trasversale dal lato opposto attraverso mozzo e albero e serrarla. Girare solo la vite, lasciando il dado in sede. Preparare il piatto oscillante.|Passer la vis transversale de l’autre côté à travers le moyeu et l’arbre et la serrer. Tourner uniquement la vis en maintenant l’écrou dans son logement. Préparer ensuite le plateau cyclique.",
     ],
     22: [
-      "Lege die blaue Passscheibe auf der Finnenseite an das orange Riemenrad. Setze beides zusammen von unten ein. Die Bordscheiben bleiben montiert.|Place the blue shim against the orange pulley on the fin side. Insert both from below with flanges fitted.|蓝色垫片靠在橙色带轮的垂尾侧，从下方一起装入，保留挡片。|Appoggia il rasamento blu sul lato deriva della puleggia arancione. Inserisci entrambi dal basso senza smontare le flange.|Place la cale bleue côté dérive contre la poulie orange. Insère les deux par le bas sans retirer les flasques."
+      "Lege die blaue Passscheibe auf der Finnenseite an das orange Riemenrad. Setze beides zusammen von unten ein. Die Bordscheiben bleiben montiert.|Place the blue shim against the orange pulley on the fin side. Insert both from below with flanges fitted.|蓝色垫片靠在橙色带轮的垂尾侧，从下方一起装入，保留挡片。|Appoggia il rasamento blu sul lato deriva della puleggia arancione. Inserisci entrambi dal basso senza smontare le flange.|Place la cale bleue côté dérive contre la poulie orange. Insère les deux par le bas sans retirer les flasques.",
+      "Heckwelle von der Nabenseite durch Lager und Riemenrad schieben.|Slide the shaft through the bearing and pulley from the hub side.|从轮毂侧把轴穿过轴承和带轮。|Infila l’albero dal lato del mozzo attraverso cuscinetto e puleggia.|Introduire l’arbre côté moyeu à travers le roulement et la poulie.",
+      "Beide Stifte in die Ringnut schwenken und die Welle ins zweite Lager führen.|Engage both pins in the groove and slide the shaft into the second bearing.|两个销转入环槽并将轴推入另一轴承。|Inserisci i perni nella gola e l’albero nel secondo cuscinetto.|Engager les deux axes dans la gorge et l’arbre dans le second roulement.",
+      "Schau durch die Gewindebohrung im Riemenrad. Drehe das Rad, bis die Querbohrung der Welle mittig darunter liegt. Die blaue Linie zeigt die gemeinsame Achse im schematischen Schnitt.|Look through the threaded opening. Turn the pulley until the shaft cross hole is centred underneath. The blue line marks the common axis in the schematic section.|通过螺孔观察，转动带轮使轴横孔对中。蓝线为剖面示意中的共同轴线。|Guarda nel foro filettato. Ruota la puleggia finché il foro trasversale è centrato. La linea blu indica l’asse comune nello schema.|Regarder dans le taraudage. Tourner la poulie pour centrer le trou transversal. La ligne bleue indique l’axe commun en coupe schématique.",
+      "Loctite 243 auf das Gewinde geben. Die M3 × 4 nur so weit eindrehen, dass die Spitze in die Querbohrung greift. Noch nicht festziehen.|Apply Loctite 243. Start the M3 × 4 just far enough for its tip to enter the shaft hole. Leave it loose.|涂 Loctite 243，将 M3 × 4 尖端刚好旋入横孔，暂不锁紧。|Applica Loctite 243. Avvita la M3 × 4 solo finché la punta entra nel foro. Non serrare ancora.|Appliquer la Loctite 243. Engager juste la pointe de la M3 × 4 dans le trou. Ne pas serrer.",
+      "Riemenrad festhalten. Heckrotor von Hand leicht nach links und rechts drehen. Wenig Spiel mit einem klaren Anschlag auf beiden Seiten deutet auf korrekten Eingriff hin. Fehlt ein Anschlag, Stift zurückdrehen und Bohrungen erneut ausrichten.|Hold the pulley and gently rock the rotor. Slight play with a clear stop both ways indicates engagement. If either stop is missing, back out the screw and realign the holes.|固定带轮，左右轻转尾旋翼。少许间隙且双向有明显止挡表示已接合。否则退回螺钉重新对孔。|Tieni ferma la puleggia e muovi il rotore nei due sensi. Un lieve gioco con arresti netti indica l’innesto. Se manca un arresto, svita e riallinea.|Tenir la poulie et tourner doucement le rotor dans les deux sens. Un léger jeu avec deux butées nettes indique l’engagement. Sinon dévisser et réaligner.",
+      "Erst nach der Prüfung die Madenschraube festziehen. Der Stift muss in der Querbohrung sitzen. Der Riemen folgt auf Seite 24.|Tighten only after checking that the tip sits in the cross hole. Fit the belt on page 24.|确认螺钉进入横孔后才锁紧。第24页装皮带。|Serra solo dopo aver verificato l’innesto nel foro. Cinghia a pagina 24.|Serrer uniquement après avoir vérifié l’engagement dans le trou. Courroie page 24."
     ],
     36: [
-      "Den Ring zum Motor ausrichten. Die Verzahnung zeigt zum freien Wellenende. Das Ritzel auf die 5-mm-Welle schieben. Ritzelhöhe prüfen und das Ritzel mit der seitlichen Madenschraube M3 × 4 mm sichern.|Face the ring towards the motor and the teeth towards the shaft tip. Slide onto the 5 mm shaft. Check the pinion height and secure it with the radial M3 × 4 mm set screw.|环朝向电机，齿部朝向轴端。套到 5 mm 轴上。核对小齿轮高度，用侧面的 M3 × 4 mm 紧定螺钉固定。|Anello verso il motore, denti verso la punta dell’albero da 5 mm. Controllare l’altezza e fissare il pignone con il grano laterale M3 × 4 mm.|Bague côté moteur, dents côté extrémité de l’arbre de 5 mm. Vérifier la hauteur et bloquer le pignon avec la vis sans tête latérale M3 × 4 mm.",
+      "Ring zum Motor, Verzahnung zum freien Wellenende. Ritzel lose aufschieben. Die Madenschraube noch nicht anziehen.|Ring towards the motor, teeth towards the free shaft end. Slide on loosely. Leave the set screw loose.|环朝电机，齿朝轴端。松套齿轮，暂不锁紧。|Anello verso il motore, denti verso l’estremità libera. Non serrare il grano.|Bague côté moteur, dents vers le bout libre. Ne pas serrer la vis sans tête.",
       "Die vier Bohrungen am 25-mm-Lochkreis ausrichten. Motor mit Ritzel von oben absenken und das Wellenende ins Gegenlager führen.|Align the four holes on the 25 mm bolt circle. Lower the motor with its pinion and guide the shaft into the support bearing.|对准 25 mm 分布圆上的四孔。电机连同小齿轮从上方放入，轴端插入支撑轴承。|Allineare i quattro fori sul diametro di 25 mm. Abbassare il motore con il pignone e guidare l’albero nel cuscinetto.|Aligner les quatre trous sur le cercle de 25 mm. Descendre le moteur avec le pignon et guider l’arbre dans le roulement.",
+      "Motor mit den beiden längeren Schrauben durch den Lagerbock befestigen. Das Ritzel bleibt verschiebbar.|Fit both longer screws through the bearing support. Leave the pinion free to slide.|穿过轴承座安装两颗长螺钉，齿轮保持可滑动。|Fissa le due viti lunghe nel supporto. Lascia scorrere il pignone.|Visser les deux vis longues à travers le support. Laisser le pignon libre.",
+      "Beide kürzeren Schrauben durch die Motorplatte einsetzen. Alle vier Motorschrauben festziehen.|Fit both shorter screws through the plate. Tighten all four motor screws.|穿过电机板装两颗短螺钉。拧紧全部四颗。|Inserisci le due viti corte e serra tutte e quattro le viti motore.|Insérer les deux vis courtes et serrer les quatre vis du moteur.",
+      "Erst bei fest verschraubtem Motor das Ritzel auf der Welle nach unten bis zum Anschlag am Gegenlager drücken.|With the motor bolted in place, push the pinion down to the stop at the support bearing.|固定电机后，将齿轮向下压至支承轴承止挡。|A motore fissato premi il pignone verso il cuscinetto fino a battuta.|Moteur fixé, pousser le pignon en butée vers le roulement.",
+      "Ritzel am unteren Anschlag halten und die Madenschraube M3 × 4 im Ring festziehen. Das Flankenspiel wird auf Seite 56 eingestellt.|Hold the pinion against the stop and tighten the M3 × 4 set screw in the ring. Set backlash on page 56.|保持齿轮到底，锁紧环上的 M3 × 4。第56页调整齿隙。|Tieni il pignone a battuta e serra il grano M3 × 4. Gioco a pagina 56.|Maintenir le pignon en butée et serrer la vis M3 × 4 de la bague. Réglage du jeu page 56."
     ],
     55: [
       "Das Gestänge ist bereits montiert. Prüfe, ob die vordere Pfanne vollständig auf der Kugel des Servohebels sitzt. Bei Servomitte muss der Hebel im rechten Winkel zum Heckrohr stehen.|The pushrod is already installed. Check that the front socket is fully seated on the servo ball. At neutral the horn must be at 90° to the boom.|推杆已装好。确认前球扣完全扣在舵臂球头上。舵机回中时，舵臂应与尾管成 90°。",

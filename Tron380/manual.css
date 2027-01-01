@@ -834,3 +834,9 @@ body:not(.full) #viewport:has(.reading:not([hidden])) #intro {
 
 .checkShortcuts { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0 }
 .checkShortcuts a { background:#eef5fb; color:#154f75; font-weight:650; padding:.7rem; border-radius:8px }
+
+#supply .clampWarning {
+  display:block; padding:9px 12px; border-radius:6px;
+  background:#ad2115; color:#fff; text-align:center;
+  font-size:clamp(16px,1.25vw,21px); line-height:1.22;
+}

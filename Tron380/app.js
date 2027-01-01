@@ -210,12 +210,14 @@ const assemblyGroups = {
   10: [2, 3],
   12: [2, 2, 2],
   14: [3, 3],
-  15: [4, 4],
+  15: [4, 3, 3],
   16: [2, 4],
   17: [4, 3, 3],
   19: [4, 2],
-  24: [4, 3, 3],
-  25: [3, 2],
+  22: [3, 3, 1],
+  24: [4, 4, 3],
+  25: [3, 2, 2],
+  36: [2, 2, 2],
   26: [2, 3, 3, 2, 3],
   33: [2, 2, 2, 2],
   34: [3, 2],
@@ -597,6 +599,12 @@ function cue(k) {
             op.care +
             "</span>"
           : "");
+    if (p === 15 && (k === 7 || k === 8)) {
+      const warning = document.createElement("strong");
+      warning.className = "clampWarning";
+      warning.textContent = L("Achtung! Nur mit zwei Fingern leicht anziehen!|Caution! Tighten lightly with two fingers only!|注意！仅用两指轻轻拧紧！|Attenzione! Serrare leggermente con due dita!|Attention ! Serrer légèrement avec deux doigts seulement !");
+      el("supply").append(warning);
+    }
     const note =
       p === 55 && page.micro && k === 0
         ? L(
@@ -699,7 +707,12 @@ function play(end) {
                 ? 6800
                 : p === 13 && !page.optional ? 7800
                 : p === 14 ? [7400, 6300, 8800, 5600, 7300, 7400][step]
-                : p === 15 ? [5400, 4900, 4200, 4200, 4700, 4400, 5100, 3300][step]
+                : p === 15 ? [5400, 4900, 4200, 4200, 4700, 4400, 5100, 5300, 7500, 3300][step]
+                : p === 22 && step >= 3 ? 6200
+                : p === 25 ? [5200,7200,5300,8500,5300,4900,6400][step]
+                : p === 24 && !page.optional && step === 0 ? 6900
+                : p === 33 && [4,6].includes(step) ? 6400
+                : p === 36 && step >= 4 ? 5400
                 : p === 16 && step <= 1 ? 6100
                 : (p === 12 && [0, 5].includes(step)) ||
                     ([51, 52].includes(p) && step === 0) ||

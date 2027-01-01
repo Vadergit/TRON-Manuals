@@ -400,7 +400,7 @@ function fittings(T, scene, pieces, latch, driveCAD) {
       "18T ring",
     ][i];
     o.rotation.x = i < 6 ? Math.PI / 2 : -Math.PI / 2;
-    o.rotateOnWorldAxis(new T.Vector3(0, 1, 0), i < 6 ? Math.PI / 4 : 0.107765);
+    o.rotateOnWorldAxis(new T.Vector3(0, 1, 0), i < 6 ? Math.PI / 4 : Math.PI + 0.107765);
     o.position.set(-49.3, i < 6 ? 4 : -51.25, 0);
     motor.add(o);
     return o;
@@ -1045,15 +1045,15 @@ function fittings(T, scene, pieces, latch, driveCAD) {
     const raised = fitting ? 55 * (1 - ease((step - 1.28) / 0.68)) : 0;
     for (const o of driveParts.slice(6)) {
       o.position.y =
-        -51.25 - (fitting ? 25 * (1 - ease((step - 0.12) / 0.54)) : 0);
+        -51.25 + (fitting ? 1.6 * (1 - ease((step - 4.38) / .52)) - 26.6 * (1 - ease((step - .12) / .73)) : 0);
       o.material.emissive.set(
-        (fitting && step < 1) || (n === 56 && (step < 1 || step >= 2))
+        (fitting && (step < 1 || step >= 4)) || (n === 56 && (step < 1 || step >= 2))
           ? 0x793206
           : 0,
       );
     }
-    const tighten = fitting ? ease((step - .67) / .32) : 1;
-    setBolt.visible = !fitting || step >= .67;
+    const tighten = fitting ? ease((step - 5.31) / .56) : 1;
+    setBolt.visible = !fitting || step >= 5;
     setBolt.position.set(-4.5 - 7 * (1 - tighten), 0, 9);
     setBolt.rotation.set(0, -Math.PI / 2, (1 - tighten) * 8 * Math.PI);
     setBolt.material.emissive.set(tighten < 1 ? 0x994009 : 0);

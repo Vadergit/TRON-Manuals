@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.on("console", lambda e: errors.append(e.text) if e.type == "error" else None)
     p.add_init_script("localStorage.setItem('Tron380Manual',JSON.stringify({auto:false,autoChosen:true}))")
-    p.goto(Path("Tron380/index.html").resolve().as_uri() + "#1")
+    p.goto(Path("Tron380/index.html").resolve().as_uri() + "#9")
     p.evaluate("requestModel()")
     p.wait_for_function("ready||err", timeout=60000)
     assert p.evaluate("ready")
@@ -55,9 +55,12 @@ with sync_playwright() as pw:
         for n, times, w, h in [
             (12, [.20/6, .92/6], 960, 610),
             ("21-detail",[0],1020,630),
-            (22, [.039], 920, 640),
-            (24, [1.44/10,2.48/10], 1050, 710),
-            (36, [.21,.485,.72,.957], 840, 565),
+            (15, [7.94/10,8.93/10], 880, 570),
+            (22, [.16/7,3.91/7,4.95/7,5.62/7], 920, 640),
+            (24, [0,.88/11,1.7/11,2.62/11,7.89/11,8.61/11], 1050, 710),
+            (25, [1.58/7,2.91/7,3.74/7,4.91/7], 880, 520),
+            (33, [4.52/8,6.52/8], 880, 610),
+            (36, [.8/6,1.96/6,2.71/6,3.8/6,4.5/6,5.69/6], 840, 565),
             (56, [.311,.49,.92], 840, 565),
             (37, [1.93/9,3.93/9,1.], 720, 655),
             (14, [.12,.255,.398,.59,.78,.93], 880, 570),

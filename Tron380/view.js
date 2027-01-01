@@ -18,7 +18,7 @@ const Viewer = (() => {
   const guide = document.createElement("div");
   guide.className = "beltGuide";
   guide.hidden = true;
-  let horns,
+  let clampScrew, horns,
     bench,
     tail,
     doseLens,
@@ -240,6 +240,13 @@ const Viewer = (() => {
     host.append(tail.label, Wiring.overlay);
     displayBlades = Finish.blades(pieces);
     scene.add(displayBlades);
+    // The STEP has the slot and both bores, but no clamp screw occurrence.
+    // Reuse the kit screw mesh for illustration without adding a BOM dimension.
+    const ring = pieces.get(228), sample = pieces.get(152);
+    clampScrew = new T.Mesh(sample.geometry, sample.material.clone());
+    clampScrew.userData.id = 152;
+    ThreadForm.attach(clampScrew);
+    ring.add(clampScrew);
     horns = hornHardware(T, pieces, scene, host);
     bench = LinkBench.create(T, pieces, host, scene.environment);
     extras = fittings(T, scene, pieces, latch, driveCAD);
@@ -895,22 +902,43 @@ const Viewer = (() => {
       [2.68,-.3,1.04,2,19,0,89,78],[3.6,-.3,1.04,-3,19,0,94,81],
       [4,-.3,.94,0,18,0,122,103],[4.64,-.23,.94,0,19,3,94,80],
       [5.63,-.25,1.09,0,19,-3,97,84],[6.52,.28,.77,23,20,0,123,95],
-      [6.94,.28,.77,23,20,0,123,95],[7.86,.38,.63,10,19,0,124,97]],
+      [6.94,.28,.77,23,20,0,123,95],[7,.38,.63,10,19,0,124,97],
+      [7.31,-1.94,.37,-19.5,15,-4,42,31],[7.87,-2.12,.27,-19.5,15,-6,37,27],
+      [8.76,-2.12,.27,-19.5,15,-6,37,27],[9,-2.46,.28,-19.5,15,-3,35,26],
+      [9.6,-3,.87,0,18,0,102,80]],
     16:[[0, -0.49, 0.13, 0, -42, 0, 172, 280], [0.4, -0.49, 0.13, 0, -42, 0, 172, 280], [1, -0.45, 0.28, 0, 22, 0, 160, 125], [1.61, -0.57, 0.17, 0, 35, 0, 113, 83], [1.86, -0.57, 0.17, 0, 35, 0, 113, 83], [2, -0.57, 0.17, 0, 35, 0, 119, 87], [5, 0.52, 0.18, 0, 41, 0, 97, 85], [5.82, 0.25, 0.1, 0, 41, 0, 90, 75], [6, -0.45, 0.29, 0, 35, 0, 145, 111]],
     17:[[0,1.05,.73,569,-49,-1,51,41],[.48,1.23,.83,569,-54,-2,42,35],[.93,1.17,.39,569,-56,-8,39,32],[1.35,.54,.38,569,-56,9,45,37],[1.95,.54,.38,569,-56,9,45,37],[2.48,2.53,.32,558,-56,-16,52,39],[2.98,2.53,.32,558,-56,-16,52,39],[3.5,.52,.28,558,-56,-8,37,32],[5,1.98,.19,562,-56,-17,53,42],[7,2.16,.27,559,-56,-17,54,72],[8,2.49,.08,565,-56,-18,53,55],[8.43,2.69,.09,570,-56,-21,42,57],[9,2.57,.17,570,-55,-21,36,40]],
     21:[[0,1.99,.2,570,-55,-9,105,76],[.28,1.95,.18,570,-55,-9,108,77],[.95,2.39,.24,570,-55,-29,52,43],[1.96,2.89,.26,570,-55,-30,44,37],[2.9,2.29,.57,570,-55,-27,51,39]],
-    22:[[0,1.12,-.54,565,-63,-6,65,62],[.85,1.21,-.36,565,-59,-4,60,56],[1.15,1.34,.14,566,-56,-32,119,82],[1.89,1.66,.45,565,-56,-23,82,62],[2.24,1.95,.65,565,-56,-23,60,47],[2.91,1.59,.56,567,-56,-20,59,43],[3.38,.76,-.95,569,-58,2,50,41]],
+    22:[[0,1.12,-.54,565,-63,-6,65,62],[.85,1.21,-.36,565,-59,-4,60,56],[1.15,1.34,.14,566,-56,-32,119,82],[1.89,1.66,.45,565,-56,-23,82,62],[2.24,1.95,.65,565,-56,-23,60,47],[2.91,1.59,.56,567,-56,-20,59,43],[3.38,-.92,-.88,569,-58,6,41,29],[3.65,-1.57,-1.076,570,-55.5,6,23,17],
+      [4,-1.57,-1.076,570,-55.5,6,23,17],[4.37,-1.53,-.43,566,-61,6,36,26],[4.99,-1.53,-.58,568,-59,6,26,19],
+      [5.32,-.5,-.46,569,-55,-15,89,63],[5.92,-.5,-.46,569,-55,-15,89,63],
+      [6.34,-1.58,-.62,569,-58,6,25,18],[6.94,-1.58,-.62,569,-58,6,25,18]],
     23:[[0,2.57,-.51,564,-87,-4,61,62],[1.8,2.28,-.34,563,-66,-11,60,58],[2.53,2.73,-.86,564,-72,-14,56,48]],
-    24:[[0,1.05,.36,558,-30,0,40,30],[1.3,.59,.18,558,-30,3,41,27],[2.71,2.27,.28,558,-30,-3,39,26],[4.56,1.54,.23,558,-32,0,49,33],[5.03,1.06,.28,567,-51,0,94,70],[5.35,.71,.37,570,-55,0,71,53],[5.97,.71,.37,570,-55,0,65,50],[6.19,1.04,.34,561,-46,0,66,53],[6.59,.91,.42,561,-49,0,63,48],[6.98,.79,.47,562,-53,0,57,43],[7.3,.64,.52,558,-52,0,69,50],[8.33,.87,.48,569,-49,1,57,43],[10.65,.32,.32,568,-53,6,52,46],[13,.32,.32,568,-53,6,52,46],[13.24,.51,.25,568,-54,-8,116,87],[13.57,Math.PI/2,0,569.194,-53,-14,116,87],[13.93,Math.PI/2,0,569.194,-48.05,0,12,9.5]],
-    25:[[0,3.05159,0.17,314,-76,0,649,136],[0.88,3.12659,0.07,585,-75,4,80,42],[1.35,3.12559,0.03,588,-75,4,55,31],[1.78,3.12559,0.03,588,-75,4,55,31],[2.08,3.12559,0.06,571,-75,4,80,41],[2.94,3.12559,0.04,540,-75,4,53,33],[3.55,3.12559,0.04,540,-75,4,53,33],[3.96,3.12559,0.15,563,-75,4,70,37],[4.72,3.12559,0.14,563,-75,4,70,37],[4.98,3.12659,0.08,315,-76,0,582,137]],
+    24:[[0,.69,.37,559,-52,1,69,48],[.6,.74,.34,558,-49,9,72,53],[1,.88,.34,559,-43,4,73,61],
+      [1.48,.71,.37,570,-55,0,71,53],[1.95,.71,.37,570,-55,0,65,50],[2.18,1.04,.34,561,-46,0,66,53],[2.99,.79,.47,562,-53,0,57,43],
+      [3.35,.64,.52,558,-52,0,69,50],[4,.87,.48,569,-49,1,57,43],
+      [5,.96,.36,569,-47,5,51,42],[6,.32,.32,568,-53,6,52,46],[8,.32,.32,568,-53,6,52,46],
+      [8.36,2.49,.36,569,-42,0,57,46],[9.83,2.61,.29,569,-48,-3,49,39],
+      [10.24,2.53,.25,568,-54,-8,116,87],[10.57,Math.PI/2,0,569.194,-53,-14,116,87],[10.93,Math.PI/2,0,569.194,-48.05,0,12,9.5]],
+    25:[[0,3.12555,.01,314,-76,0,730,150],[.78,3.12555,0,49,-76,-4,95,45],
+      [1.12,3.12555,0,48,-76,-4,50,28],[1.94,3.12555,0,48,-76,-4,50,28],
+      [2.14,3.12555,0,62,-76,-4,101,46],[2.48,3.12555,0,72,-76,-4,90,40],[2.92,3.12555,0,91,-76,-3,53,27],
+      [3.17,3.12555,0,314,-76,0,730,140],[3.38,3.12555,0,584,-75,5,50,28],
+      [3.97,3.12555,0,584,-75,5,50,28],[4.14,3.12555,0,570,-75,5,101,46],[4.48,3.12555,0,559,-75,5,90,40],
+      [4.92,3.12555,0,540,-75,4,53,27],[5.54,3.12555,0,314,-76,0,654,130],
+      [6,3.12555,0,314,-76,0,654,130],[6.25,3.12555,.14,565,-75,4,82,44],[6.82,3.12555,.14,563,-75,4,70,37],[7,3.12555,.12,315,-76,0,582,137]],
     26:[[0,-2.92,0.17,62,-58,0,113,81],[0.5,-2.92,0.12,174,-58,0,388,108],[0.96,-2.92,0.07,305,-62,0,120,76],[1.18,-2.92,0.21,566,-57,0,168,97],[1.48,-2.92,0.23,564,-57,0,137,86],[1.93,-2.92,0.32,556,-57,0,107,80],[2.11,-2.13,0.24,534,-51,57,165,200],[2.33,-2.13,0.24,511.5,-23,62,60,45],[2.95,-2.13,0.24,511.5,-23,62,60,45],[3.18,-2.13,0.27,511.5,-23,51,53,39],[4.85,-2.13,0.27,511.5,-23,51,53,39],[5.18,-1.1,0.31,531,-39,32,142,104],[5.52,-1.1,0.3,545,-58,27,110,81],[5.98,-0.56,0.27,544,-58,10,65,45],[6.19,-0.33,0.2,541,-57,10,39,30],[6.94,-0.33,0.2,541,-57,10,39,30],[7.23,0.33,0.2,546,-57,10,39,30],[7.88,0.33,0.2,546,-57,10,39,30],[8.15,1.34,0.2,550,-58,0,96,69],[8.43,2.69,0.26,544,-58,-13,58,42],[9.75,3.34,0.18,544,-58,-10,43,34],[10.09,2.56,0.23,412,-64,0,395,164],[10.36,1.92,-.65,305,-71,7,50,41],[10.98,1.86,-.72,305,-71,7,41,32],[11.14,1.69,-0.22,305,-73,4,65,46],[11.33,1.563,-0.018,305,-76,3,27,21],[11.98,1.563,-0.018,305,-76,3,27,21],[12.15,2.96,-0.39,561,-78,3,47,36],[12.97,2.96,-0.39,562,-76,3,42,33]],
     29:[[0,2.89,.52,84,-51,0,106,80],[1.93,2.89,.77,84,-51,0,99,74],[2.34,2.86,.40,84,-58,-12,98,69],[3,2.86,.40,84,-58,-9,95,67]],
     28:[[0,.38,.72,-98,-49,0,168,120],[1,.28,.96,-98,-49,0,144,108]],
     49:[[0,.34,.46,0,-39,0,151,134],[2,.34,.67,0,-32,0,158,157]],
     50:[[0,.32,-.45,0,-67,0,152,130],[2,.42,-.92,0,-78,0,156,146]],
-    33:[[0,-.42,.32,0,-18,0,129,121],[1.31,-.58,-.79,0,-35,0,87,77],[2.42,-.42,.64,0,-7,0,111,120],[3.87,-.33,.48,0,-5,0,96,97],[4.9,.42,-.63,0,-32,0,102,94]],
+    33:[[0,-.42,.32,0,-18,0,129,121],[1.31,-.58,-.79,0,-35,0,87,77],[2.42,-.42,.64,0,-7,0,111,120],[3.87,-.33,.48,0,-5,0,96,97],[4,-.33,.36,0,-17,0,112,95],
+      [4.29,-.85,.41,-7,-34,22,63,49],[4.92,-.61,.28,-7,-34,17,49,40],[5.87,-.61,-.66,-7,-35,16,63,49],
+      [6,-1.12,-.35,-4,-30,0,104,85],[6.32,-2.32,.41,-7,-34,-22,63,49],[6.92,-2.55,.28,-7,-34,-17,49,40],
+      [7.87,-2.55,-.66,-7,-35,-16,63,49],[8,-1.63,-.48,-3,-28,0,104,83]],
     35:[[0,-.72,.62,-49,-54,0,51,47],[1.23,-.51,.35,-48,-37,0,90,88]],
-    36:[[0,-.8,.14,-49,13,0,88,100],[.32,-.97,.13,-49,-4,0,52,56],[.94,-1.05,.05,-49,4,0,41,46],[1.27,-.44,.09,-49,-4,0,131,148],[1.93,-.46,.01,-49,-31,0,99,96],[2,-.46,.01,-49,-31,0,99,96],[2.28,-.63,-.86,-49,-44,0,86,76],[2.98,-.63,-1.1,-49,-44,0,69,60],[3.31,.46,-1.14,-49,-44,0,76,64],[4,.46,-1.14,-49,-44,0,72,60]],
+    36:[[0,-.8,.14,-49,13,0,88,100],[.32,-.97,.13,-49,-4,0,52,56],[.94,-1.05,.05,-49,4,0,41,46],[1.27,-.44,.09,-49,-4,0,131,148],[1.93,-.46,.01,-49,-31,0,99,96],[2,-.46,.01,-49,-31,0,99,96],[2.28,-.63,-.86,-49,-44,0,86,76],[2.98,-.63,-1.1,-49,-44,0,69,60],[3.31,.46,-1.14,-49,-44,0,76,64],[4,.46,-1.14,-49,-44,0,72,60],[4.36,.84,-.05,-49,-49,0,57,43],
+      [4.93,.94,.04,-49,-49,0,41,32],[5.32,1.16,-.17,-45,-45,0,41,32],[5.85,1.16,-.17,-45,-45,0,41,32],[6,-.81,.13,-49,-34,0,91,73]],
     37:[[0,.56,.25,0,-19,25,98,85],[1.33,1.3,.13,0,-17,16,65,60],[1.94,1.32,.14,0,-17,16,65,60],[2.42,2.35,.24,0,-18,-23,95,78],[3.31,1.84,.11,0,-17,-17,64,59],[3.94,1.84,.11,0,-17,-17,64,59],[3.96,1.84,.11,0,-17,-17,64,59],[4.25,3.14,.55,-8,-18,0,122,99],[4.56,4.38,.16,-14,-21,23,57,46],[5.32,4.64,.08,-14,-21,23,51,41],[5.96,4.64,.08,-14,-21,23,51,41],[6.21,4.71,.15,-13,-21,0,101,66],[6.47,5.05,.16,-14,-21,-23,57,46],[7.34,4.79,.08,-14,-21,-23,51,41],[7.96,4.79,.08,-14,-21,-23,51,41],[8.24,4.712389,0,-13,-18,0,91,58],[9,4.712389,0,-13,-18,0,91,58]],
     38:[[0,2.38,.24,118,-17,-6,94,77],[.94,2.77,.18,118,-17,2,74,64],[1.36,3.04,.1,119,-17,4,58,54],[1.98,3.04,.1,119,-17,4,58,54],[2.37,2.46,.24,116,-21,-4,58,50],[3.28,3.0,.11,116,-21,-4,54,42],[3.93,3,.11,116,-21,-4,54,42],[4.36,1.89,.44,118,0,5,79,63],[5.34,.51,.28,119,2,17,70,56],[5.97,.29,.19,119,2,12,59,44],[6.18,2.73,.35,58,-19,0,184,105],[6.55,2.73,.35,50,-19,0,156,101],[6.99,2.68,.26,24,-19,0,133,98],[7.37,2.54,-1.19,48,-42,11,76,60],[7.98,2.54,-1.19,48,-42,11,76,60]],
     39:[[0,-.51,.26,43,-46,0,191,152],[.94,-.31,.04,44,-32,0,175,125],[1.37,.42,-1.13,57,-47,18,84,68],[1.98,.42,-1.13,57,-47,18,84,68],[2.39,2.63,-1.19,56,-47,-18,84,68],[2.98,2.63,-1.19,56,-47,-18,84,68]],
@@ -993,8 +1021,7 @@ const Viewer = (() => {
       return false;
     let u = current * model.phases.length;
     const step = current * model.phases.length;
-    if (model.number === 24 && !model.optional)
-      u = step < 1 ? step * 4.56 : step + 4;
+
     if (model.number === 17)
       u = step < 7 ? step : step < 9 ? 7 + (step - 7) / 2 : step - 1;
     const j = list.findIndex((a) => a[0] > u);
@@ -1039,16 +1066,6 @@ const Viewer = (() => {
       target.set(558, -30.25, 0);
       frameSize = [45, 33];
     }
-    if (model.number === 24 && !model.optional && step < 1.27) {
-      const w = T.MathUtils.smoothstep(step, 0.88, 1.27);
-      angle = T.MathUtils.lerp(0.98, angle, w);
-      elevation = T.MathUtils.lerp(0.25, elevation, w);
-      target.lerp(new V(558, -30, 8 + step * 3), 1 - w);
-      frameSize = [
-        T.MathUtils.lerp(70, frameSize[0], w),
-        T.MathUtils.lerp(48, frameSize[1], w),
-      ];
-    }
     if (model.number === 12 && gripSide < 0 && step < 1.41) {
       angle += Math.PI;
       target.x *= -1;
@@ -1056,7 +1073,7 @@ const Viewer = (() => {
     }
     // The clamped assembly stays stationary. First turn to look along
     // the boom, then magnify the two keeper bearings at constant log scale.
-    if (model.number === 24 && a[0] === 13.57) {
+    if (model.number === 24 && a[0] === 10.57) {
       frameSize = [6, 7].map((i) => a[i] * Math.pow(b[i] / a[i], blend));
     }
     // Guide the camera to the tool side before the thread engages. The
@@ -1422,6 +1439,35 @@ const Viewer = (() => {
     return out;
   }
   function inspectionMarks(bg) {
+    if (model.number === 22 && current * model.phases.length >= 3.3 && selected === null && !proofing && !model.service && !model.repair && !section && directed) {
+      // Schematic axial section. The blue centre line marks the shaft bore.
+      const out=bg ? document.createElement("canvas") : gapCanvas;
+      const w=bg ? bg.width : host.clientWidth, h=bg ? bg.height : host.clientHeight;
+      const d=bg ? 1 : Math.min(devicePixelRatio || 1,2);
+      out.width=w*d; out.height=h*d; out.hidden=false;
+      const c=out.getContext("2d");
+      c.scale(d,d);
+      if(bg) c.drawImage(bg,0,0);
+      const u=current*model.phases.length, ease=(a,b)=>T.MathUtils.smoothstep(u,a,b);
+      const scale=Math.min(w/510,h/320,2.6);
+      c.translate(6,6); c.scale(scale,scale);
+      c.fillStyle="rgba(255,255,255,.97)"; c.strokeStyle="#a7bcd2";
+      c.beginPath(); c.roundRect(0,0,158,111,10); c.fill(); c.stroke();
+      c.font="bold 13px system-ui"; c.textAlign="center"; c.fillStyle="#18344a";
+      c.fillText(L("Querbohrung|Cross hole|横孔|Foro trasversale|Trou transversal"),79,17,145);
+      const x=79+24*(1-ease(3.38,3.8));
+      c.fillStyle="#91a9bf"; c.fillRect(10,67,57,30); c.fillRect(91,67,57,30);
+      c.fillStyle="#294361";c.fillRect(x-59,49,49,17);c.fillRect(x+10,49,49,17);
+      c.strokeStyle="#007bc1";c.setLineDash([4,3]);c.lineWidth=2;
+      c.beginPath();c.moveTo(79,24);c.lineTo(79,104);c.stroke();c.setLineDash([]);
+      if(u>=4) {
+        const y=43+31*ease(4.49,4.86)+9*ease(6.39,6.93);
+        c.save();c.beginPath();c.rect(0,22,158,84);c.clip();c.fillStyle="#ef580c";c.fillRect(70,y-34,18,34);
+        c.strokeStyle="#963809";c.lineWidth=1.4;
+        for(let j=1;j<8;j++){c.beginPath();c.moveTo(70,y-j*4);c.lineTo(88,y-j*4-3);c.stroke()} c.restore();
+      }
+      return out;
+    }
     if (model.number === 14) return driverMarks(bg);
     if (
       model.number === 51 &&
@@ -1573,6 +1619,18 @@ const Viewer = (() => {
     armCanvas.hidden = true;
     gapCanvas.hidden = true;
     if (!renderer || !model) return;
+    const clampStep = model.number === 15 && !model.service && !model.repair ? current * model.phases.length : 0;
+    const pull = T.MathUtils.smoothstep(clampStep,7.31,7.91) - T.MathUtils.smoothstep(clampStep,8.45,8.95);
+    const inv = pieces.get(228).userData.rest.clone().invert();
+    clampScrew.position.set(-19.5,-1.5,-3-10*pull).applyQuaternion(inv);
+    clampScrew.quaternion.copy(inv);
+    clampScrew.rotateX(Math.PI);
+    clampScrew.rotateZ(8*Math.PI*Math.min(1,pull*1.65));
+    const clampWork = clampStep >= 7 && clampStep < 9;
+    clampScrew.material.color.set(clampWork ? 0xff6519 : 0xaab8c9);
+    clampScrew.material.transparent = pieces.get(228).material.transparent;
+    clampScrew.material.opacity = pieces.get(228).material.opacity;
+    clampScrew.material.depthWrite = !clampScrew.material.transparent;
     const stageLink = linkStage();
     bench.cv.hidden = true;
     horns.cv.hidden = true;
@@ -1596,11 +1654,11 @@ const Viewer = (() => {
       model.number === 25 &&
       !model.repair &&
       selected === null &&
-      current >= 0.194 &&
-      current < 0.801;
+      current * model.phases.length >= .9 &&
+      current * model.phases.length < 5.13;
     if (rodSection || (model.number === 25 && section)) {
       const axis = direction(170, "D");
-      normal.set(0, 0, -1).addScaledVector(axis, axis.z).normalize();
+      normal.set(0, 0, 1).addScaledVector(axis, -axis.z).normalize();
     }
     renderer.clippingPlanes =
       section || rodSection
@@ -1719,7 +1777,7 @@ const Viewer = (() => {
         )
       ]?.[0]?.axis;
     const applicator =
-      model.number === 47
+      clampWork && doseId === 228 ? clampScrew : model.number === 47
         ? doseId === 84
           ? extras.button.children[currentAxis === "W" ? 0 : 4]
           : null
@@ -1917,6 +1975,10 @@ const Viewer = (() => {
         m.color.set(0x0070dc);
         m.emissive.set(0x002b72);
       }
+      if (model.number === 36 && current*model.phases.length >= 4 && !proofing && selected === null && [28,43,45,46].includes(i)) {
+        m.transparent=true; m.opacity=.13; m.depthWrite=false;
+        continue;
+      }
       const guidePair = model.number === 55 && selected === 147 && i === 170;
       const ghost =
         !guidePair && (touring || selected !== null || detailMode) && !chosen;
@@ -2100,6 +2162,15 @@ const Viewer = (() => {
         o.quaternion.copy(o.userData.rest).premultiply(r);
       }
     };
+    
+    if (n === 33 && !proofing) {
+      for (const [id,k,sign] of [[9,4,1],[12,6,-1]]) {
+        if (u < k || u >= k+1) continue;
+        const o = pieces.get(id);
+        o.position.copy(o.userData.origin);
+        o.position.z += sign*16*(1-ease(k+.46,k+.95));
+      }
+    }
     if (n === 46 && u < 1) {
       const holder = pieces.get(244);
       holder.position.z = holder.userData.origin.z + 10*(1-ease(.12,.91));
@@ -2165,24 +2236,24 @@ const Viewer = (() => {
       }
     }
     if (n === 24) {
-      const progress = model.optional ? u : u + 4;
-      if (!model.optional && u < 3) {
-        const screw = pieces.get(122);
-        screw.position.copy(screw.userData.origin);
-        screw.translateZ(3 * ease(0.03, 0.34) + 20 * ease(0.34, 0.92));
-        screw.rotateZ(((2 * Math.PI * 3) / 0.4) * ease(0.03, 0.34));
-        if (u < 1) active.add(122);
-      }
-      for (const i of [156, 157, 158, 159, 160, 161]) {
-        const part = pieces.get(i);
-        if (!model.optional) part.position.copy(part.userData.origin);
-        part.position.y += 20 * (1 - T.MathUtils.smoothstep(progress, 6, 7));
+      const lift = model.optional ? 1-ease(6,7) : ease(.59,.96)-ease(2.14,2.95);
+      for (const id of [156,157,158,159,160,161]) {
+        const part = pieces.get(id);
+        if (!model.optional) {
+          part.position.copy(part.userData.origin);
+          part.userData.pending = false;
+          if (u >= .59 && u < 1 || u >= 2 && u < 3) active.add(id);
+        }
+        part.position.y += 20 * lift;
       }
       if (!model.optional && u < 3) {
-        // Park the withdrawn axle clear of the roller, then align it.
         const bolt = pieces.get(122);
-        bolt.position.y += 20 * (1 - ease(2, 3));
-        bolt.userData.pending = u >= 0.965 && u < 2.99;
+        bolt.position.copy(bolt.userData.origin);
+        bolt.quaternion.copy(bolt.userData.rest);
+        bolt.position.z += 3*ease(.04,.27)+20*ease(.27,.58);
+        bolt.rotateZ(10*Math.PI*ease(.04,.27));
+        bolt.userData.pending = u >= .59;
+        if (u < .59) active.add(122);
       }
     }
     if (n === 30 && !model.optional) {
@@ -2307,6 +2378,20 @@ const Viewer = (() => {
       );
     }
     if (n === 22) {
+      if (!proofing) {
+        const screw = pieces.get(90), hub = new V(570,-55.5,0);
+        const axis = direction(90,"s");
+        const align = .63 * (1-ease(3.38,3.8));
+
+        rotate([142,143,144],hub,new V(0,0,1),align);
+        screw.userData.pending = u < 4;
+        screw.position.copy(screw.userData.origin).addScaledVector(axis,11* (1-ease(4.49,4.86)) + 1.05*(1-ease(6.39,6.93)));
+        screw.quaternion.copy(screw.userData.rest);
+        screw.rotateOnWorldAxis(axis,-Math.PI*(6*ease(4.7,4.96)+4*ease(6.39,6.93)));
+
+        if (u >= 4) active.add(90);
+        if (u >= 5 && u < 6) active.add(89);
+      }
       // The pressed pulley and shim enter together, without the belt.
       for (const id of [142, 143, 144, 88]) {
         const o = pieces.get(id);
@@ -2328,6 +2413,10 @@ const Viewer = (() => {
         const o = pieces.get(i);
         o.position.copy(o.userData.origin);
         o.position.z -= axial;
+        if (u >= 5 && !proofing) {
+          const spin = .07 * (ease(5.31,5.46)-2*ease(5.5,5.73)+ease(5.78,5.94));
+          rotate([i], new V(570,-55.5,0),new V(0,0,1),spin);
+        }
       }
     }
     if (n === 23) {
@@ -2538,7 +2627,7 @@ const Viewer = (() => {
     }
     for (const group of model.phases[k] || [])
       if (
-        model.number !== 40 &&
+        model.number !== 40 && !(model.number === 15 && k === 8) && !(model.number === 36 && k >= 4) &&
         ["H", "C", "Q"].includes(group.axis) &&
         !(model.number === 30 && [1, 2].includes(k))
       )
@@ -3276,7 +3365,7 @@ const Viewer = (() => {
       } else bounds = box([87, 89, 146, 147, 166, 168, 170], false);
     }
     if (model.number === 25 && mounted) {
-      pose(0.31);
+      pose(3.75 / 7);
       active.clear();
       paint();
       angle = Math.PI - 0.018;

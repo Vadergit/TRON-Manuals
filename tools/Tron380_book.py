@@ -11,7 +11,7 @@ out.mkdir(parents=True, exist_ok=True)
 
 
 def labels(i):
-    if i in (13,14,16,24,26,30,31,38,41,47,52,54):return ""
+    if i in (13,14,16,22,24,25,26,30,31,36,38,41,47,52,54):return ""
     marks = json.loads((work / f"{i}.json").read_text())
     assert all(0 < m["x"] < 1 and 0 < m["y"] < 1 for m in marks), i
     drawing = '<svg viewBox="0 0 1680 980">'
@@ -188,10 +188,17 @@ def book(b, lang):
                 body=body.replace(image,panels([1,2,3,4,5,6],3,36))
             if i==21:
                 body=body.replace(image,f'<div class="figure"><img src="{lang}-21-detail-0.png"><b>'+l("Optional · Explosionsansicht|Optional · Exploded view|选看 · 爆炸图")+'</b></div>')
+            if i==15:
+                warning=l("Achtung! Nur mit zwei Fingern leicht anziehen!|Caution! Tighten lightly with two fingers only!|注意！仅用两指轻轻拧紧！|Attenzione! Serrare leggermente con due dita!|Attention ! Serrer légèrement avec deux doigts seulement !")
+                body=body.replace(lead,lead+f'<div style="background:#ad2115;color:white;padding:2mm;text-align:center;font-weight:bold">{warning}</div>').replace('<img src="15-1.png">',panels([8,9],2,28))
             if i==22:
-                body=body.replace('<img src="22-1.png">',f'<img src="{lang}-22-0.png"><img src="22-1.png">')
+                body=body.replace(image,panels([1,4,5,6],2,39))
+            if i==25:
+                body=body.replace(image,panels([2,3,4,5],2,39)).replace('<img src="25-1.png">',f'<img src="{lang}-25-2.png">')
+            if i==33:
+                body=body.replace('<img src="33-1.png">',panels([5,7],2,29))
             if i==24:
-                body=body.replace(image,panels([2,3],2,55)).replace('src="24-1.png"',f'src="{lang}-24-rear.png"')
+                body=body.replace(image,panels(["1a","1b",2,3,8,9],2,27)).replace('src="24-1.png"',f'src="{lang}-24-rear.png"')
             if i==26:
                 body=body.replace(image,panels([4,5,9,10],2,34)).replace('<img src="26-1.png">','<img src="de-26-4.png"><img src="26-1.png">')
             if i==31:
@@ -216,7 +223,7 @@ def book(b, lang):
                 body=body.replace(image,f'<div class="figure"><img src="{lang}-54-0.png"></div>')
                 body=body.replace('<img src="54-1.png">','<img src="54-1.png"><p>Rotorflight · S1 / S2 / S3 / TAIL / ESC</p><p>'+l('Zuordnung im FBL prüfen. Sieben Profile im interaktiven Manual.|Verify channels in your FBL. Seven profiles in the interactive manual.|请在飞控中核实通道。交互手册含七种配置。')+'</p>')
             if i==36:
-                body=body.replace(image,panels([1,2,3,4],2,44))
+                body=body.replace(image,panels([1,2,3,4,5,6],3,37))
             if i==56:
                 body=body.replace(image,panels([1,2,3],3,39)).replace('<img src="56-1.png">',f'<img src="{lang}-56-2.png">')
             if i==55:
