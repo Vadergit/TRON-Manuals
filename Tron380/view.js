@@ -2469,7 +2469,9 @@ const Viewer = (() => {
       rotate([112, 113, 114], pivot, new V(0, 1, 0), angle);
       for (const i of model.phases[1][0].ids) {
         const o = pieces.get(i);
-        o.position.z -= axial;
+        // The fork race keeps its clocking but shares the shaft travel.
+        // Start from CAD for every part so the phase offset is applied only once.
+        o.position.z = o.userData.origin.z - axial;
       }
     }
     if (n === 23) {
