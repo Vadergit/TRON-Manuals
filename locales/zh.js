@@ -1,4 +1,9 @@
 ManualLanguages.register("zh", "简体中文", {
+  "Kabel auf Scheuerstellen prüfen": "检查线缆磨损",
+  "Prüfe das Kabel des Nickservos am kleinen Ausschnitt unten am Servo. Schau dir die Isolierung auf beiden Seiten der Carbonkante an.": "检查升降舵机下方小缺口处的线缆，查看碳板边缘两侧的绝缘层。",
+  "Folge der Kabelschlaufe vom Heckservo bis zur Durchführung in der äusseren Carbonplatte. Prüfe die Unterseite der Schlaufe und beide Kanten der Öffnung.": "沿尾舵机线环检查至外侧碳板的穿线口，查看线环底部和开口两侧。",
+  "Prüfe das Heckservokabel an der inneren Carbonplatte neben dem Distanzhalter. Achte besonders auf die Seite des Kabels, die zur Rahmenkante zeigt.": "检查隔柱旁内侧碳板处的尾舵机线，特别注意朝向机架边缘的一面。",
+  "Achte auf Abrieb, Kerben und freiliegende Litzen. Ersetze beschädigte Kabel und beseitige die Scheuerstelle vor dem nächsten Flug.": "检查是否有磨损、切口或裸露的线芯。下次飞行前更换损坏的线缆并消除摩擦原因。",
   "Carbonkanten": "碳板边缘",
   "Scharfe Carbonkante. Kabel vor Scheuern schützen.": "碳板边缘锋利，请保护线缆，防止磨损。",
   "Nickservo · Ausschnitt": "升降舵机 · 缺口",

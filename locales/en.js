@@ -1,4 +1,9 @@
 ManualLanguages.register("en", "English", {
+  "Kabel auf Scheuerstellen prüfen": "Check cables for chafing",
+  "Prüfe das Kabel des Nickservos am kleinen Ausschnitt unten am Servo. Schau dir die Isolierung auf beiden Seiten der Carbonkante an.": "Check the elevator servo lead at the small cutout below the servo. Inspect the insulation on both sides of the carbon edge.",
+  "Folge der Kabelschlaufe vom Heckservo bis zur Durchführung in der äusseren Carbonplatte. Prüfe die Unterseite der Schlaufe und beide Kanten der Öffnung.": "Follow the tail servo cable loop to the cutout in the outer carbon plate. Check the underside of the loop and both edges of the opening.",
+  "Prüfe das Heckservokabel an der inneren Carbonplatte neben dem Distanzhalter. Achte besonders auf die Seite des Kabels, die zur Rahmenkante zeigt.": "Inspect the tail servo lead at the inner carbon plate beside the spacer. Look closely at the side facing the frame edge.",
+  "Achte auf Abrieb, Kerben und freiliegende Litzen. Ersetze beschädigte Kabel und beseitige die Scheuerstelle vor dem nächsten Flug.": "Look for wear, cuts and exposed strands. Replace damaged cables and eliminate the cause of chafing before the next flight.",
   "Carbonkanten": "Carbon edges",
   "Scharfe Carbonkante. Kabel vor Scheuern schützen.": "Sharp carbon edge. Protect the lead from chafing.",
   "Nickservo · Ausschnitt": "Elevator servo · cutout",

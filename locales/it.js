@@ -1,4 +1,9 @@
 ManualLanguages.register("it", "Italiano", {
+  "Kabel auf Scheuerstellen prüfen": "Controllare lo sfregamento dei cavi",
+  "Prüfe das Kabel des Nickservos am kleinen Ausschnitt unten am Servo. Schau dir die Isolierung auf beiden Seiten der Carbonkante an.": "Controlla il cavo del servo di profondità nella piccola tacca sotto il servo. Esamina la guaina su entrambi i lati del bordo in carbonio.",
+  "Folge der Kabelschlaufe vom Heckservo bis zur Durchführung in der äusseren Carbonplatte. Prüfe die Unterseite der Schlaufe und beide Kanten der Öffnung.": "Segui l’ansa del cavo del servo di coda fino al passaggio nella piastra esterna in carbonio. Controlla il lato inferiore dell’ansa ed entrambi i bordi del passaggio.",
+  "Prüfe das Heckservokabel an der inneren Carbonplatte neben dem Distanzhalter. Achte besonders auf die Seite des Kabels, die zur Rahmenkante zeigt.": "Controlla il cavo del servo di coda sulla piastra interna in carbonio vicino al distanziale. Osserva soprattutto il lato rivolto verso il bordo del telaio.",
+  "Achte auf Abrieb, Kerben und freiliegende Litzen. Ersetze beschädigte Kabel und beseitige die Scheuerstelle vor dem nächsten Flug.": "Cerca abrasioni, tagli e fili scoperti. Sostituisci i cavi danneggiati ed elimina la causa dello sfregamento prima del prossimo volo.",
   "Carbonkanten": "Bordi carbonio",
   "Scharfe Carbonkante. Kabel vor Scheuern schützen.": "Bordo tagliente. Proteggi il cavo dallo sfregamento.",
   "Nickservo · Ausschnitt": "Servo elevatore · intaglio",

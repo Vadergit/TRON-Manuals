@@ -409,6 +409,14 @@ const Maintenance = (() => {
       "Tail bellcrank · upper and lower screws|Check the tail bellcrank for play and make sure the upper and lower M2.5 pivot screws are secure. Leave both screws in place during the check.|Do not fly if either screw is loose. Secure the thread with Loctite 243 as shown on page 19 and allow it to cure.",
       "尾摇臂 · 上下螺钉|检查尾摇臂是否有间隙，并确认支点上下两颗 M2.5 螺钉牢固。检查时无需拆下螺钉。|如有螺钉松动，请勿飞行。按第 19 页的说明用 Loctite 243 锁固螺纹，并等待完全固化。",
     ],
+    // Append to preserve existing check IDs. Each marked crossing has its own result.
+    ...Viewer.edgeChecks.map(([label, , az, el], edge) => [
+      100, 3, 54, "wires", az, el, null, null, null, { edge, label, how: [
+        "Prüfe das Kabel des Nickservos am kleinen Ausschnitt unten am Servo. Schau dir die Isolierung auf beiden Seiten der Carbonkante an.",
+        "Folge der Kabelschlaufe vom Heckservo bis zur Durchführung in der äusseren Carbonplatte. Prüfe die Unterseite der Schlaufe und beide Kanten der Öffnung.",
+        "Prüfe das Heckservokabel an der inneren Carbonplatte neben dem Distanzhalter. Achte besonders auf die Seite des Kabels, die zur Rahmenkante zeigt.",
+      ][edge], warn: "Achte auf Abrieb, Kerben und freiliegende Litzen. Ersetze beschädigte Kabel und beseitige die Scheuerstelle vor dem nächsten Flug." },
+    ]),
   ];
   const leverCheck = data.findIndex(row => row[3] === "522 523");
   const pinCheck = data.findIndex(row => row[3] === "562 563");
@@ -464,6 +472,10 @@ const Maintenance = (() => {
     return when(interval);
   };
   const fields = (i) => {
+    if (data[i][9] != null) {
+      const {label, how, warn} = data[i][9];
+      return [tr(label) + " · " + tr("Kabel auf Scheuerstellen prüfen"), tr(how), tr(warn)];
+    }
     const parts = data[i][6 + lang()].split("|");
     return lang() === 0 ? parts.map(field => tr(field)) : parts;
   };
@@ -507,7 +519,7 @@ const Maintenance = (() => {
     <div class="tourModel">
      <div class="modelBar">${btn("near", "Detail|Detail|局部")}${btn("wide", "Ganzer Heli|Whole model|全机")}<strong id="zone"></strong></div>
      <select id="tourCable" aria-label="${t("Kabelweg|Cable route|走线")}" hidden></select>
-     <div id="cadSpot"><span>${tr("3D-Modell wird geladen …")}</span></div>
+     <div id="cadSpot"><i id="tourEdgeMarker" hidden aria-hidden="true"></i><span>${tr("3D-Modell wird geladen …")}</span></div>
      <div class="modelBar lower"><span>${t("Ziehen zum Drehen · Mit zwei Fingern zoomen|Drag to rotate · Pinch to zoom|拖动旋转 · 双指缩放")}</span>
      <button id="minus" aria-label="Zoom −">−</button><button id="plus" aria-label="Zoom +">+</button><button id="reframe" aria-label="${t("Zentrieren|Centre|居中")}">↺</button></div>
      <div id="tourZone" role="group" aria-label="${t("Prüfbereich|Inspection area|检查区域")}" hidden>
@@ -545,9 +557,9 @@ const Maintenance = (() => {
       guideDetail ? -0.96 : zone ? zone[3] : item[5],
       wide,
       instant,
-      Number(get("tourCable").value),
+      item[9] == null ? Number(get("tourCable").value) : item[9].edge === 0 ? 2 : 5,
       zone ? (guideDetail ? 4 : zoneIndex) : null,
-      item[3] === "500" && item[4] !== 0 ? "entry" : item[3] === "449" && item[0] === 0 ? "mainShaft" : null,
+      item[9] != null ? item[9].edge : item[3] === "500" && item[4] !== 0 ? "entry" : item[3] === "449" && item[0] === 0 ? "mainShaft" : null,
     );
     get("near").classList.toggle("chosen", !wide);
     get("wide").classList.toggle("chosen", wide);
@@ -588,7 +600,7 @@ const Maintenance = (() => {
       : mode === "due" ? t("Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.|The list includes all checks due at this flight count. Previous checks are not stored.|清单列出该飞行次数应做的所有检查。系统不保存以往检查记录。")
       : mode === "time" && filter === null ? initialNote() : "";
     get("tourZone").hidden = data[current][3] !== "fasteners";
-    get("tourCable").hidden = data[current][3] !== "wires";
+    get("tourCable").hidden = data[current][3] !== "wires" || data[current][9] != null;
     get("zone").textContent = tr("S. {0}", page);
     get("counter").textContent = t(areas[area]) + " · " + (event ? when(filter) : timing(current));
     const count = list.filter((i) => results.has(i)).length;
@@ -813,7 +825,7 @@ const Maintenance = (() => {
     function mount() {
       if (panel.hidden) return;
       if (err) {
-        get("cadSpot").firstElementChild.textContent = t(
+        get("cadSpot").querySelector("span").textContent = t(
           "3D nicht verfügbar|3D unavailable|无法显示三维模型",
         );
         return;

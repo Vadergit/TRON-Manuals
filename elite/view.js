@@ -2519,9 +2519,10 @@ const Viewer = (() => {
       repeatBadge.style.left = besideLens ? (parseFloat(lens.style.width) + 19) + "px" : "";
     }
     if (!beltOverview && !driverSpacerId && host.querySelector(".rodSize")) linkageDimension();
-    if (edgeCheck && wiringView) {
-      const point = new V(...edgeCheck[1]).project(camera);
-      const marker = document.getElementById("edgeMarker");
+    const activeEdge = host.closest("#cadSpot") ? tourEdge : wiringView && edgeCheck;
+    if (activeEdge) {
+      const point = new V(...activeEdge[1]).project(camera);
+      const marker = document.getElementById(activeEdge === tourEdge ? "tourEdgeMarker" : "edgeMarker");
       marker.style.left = (1 + point.x) * 50 + "%";
       marker.style.top = (1 - point.y) * 50 + "%";
     }
@@ -5659,6 +5660,7 @@ const Viewer = (() => {
     draw();
   }
   const pinMaterials = new Map();
+  let tourEdge;
   let tourFrame, fog, bright, gapFog;
   function tour(ids, angle, elevation, wide, instant, cableIndex = 0, zone = null, inspectionView = null) {
     cancelAnimationFrame(tourFrame);
@@ -5680,6 +5682,8 @@ const Viewer = (() => {
     const lever = ids === "522 523" && !wide;
     const linkage = ids === "514-523 546-551 590" && !wide;
     const pin = ids === "562 563";
+    tourEdge = !wide && typeof inspectionView === "number" ? edgeChecks[inspectionView] : null;
+    document.getElementById("tourEdgeMarker").hidden = !tourEdge;
     const cables = ids === "wires" || ids === "esc";
     if (cables) harness ??= Wiring.create(T, scene);
     const powerContext = ids === "esc" || (!cables && (pin || fog));
@@ -5719,7 +5723,7 @@ const Viewer = (() => {
     for (const [id, o] of pieces) {
       const on = selected.has(id);
       const accent = drivers ? id === 433 || id === 448 : id === 450;
-      const context = (lever && id >= 508 && id <= 521) || (ids === "wires" && id === 127 && cableIndex !== 9)
+      const context = tourEdge?.[5].includes(id) || (lever && id >= 508 && id <= 521) || (ids === "wires" && id === 127 && cableIndex !== 9)
         || (boom && (id === 73 || id === 74)) || (shaft || holder || zone === 3 || zone === 4) && ((id >= 500 && id < 596) || (id >= 660 && id < 670))
         || (grips || zone === 1) && ((id >= 366 && id <= 491) || id >= 670);
       const sliderLinks = (id >= 552 && id <= 557) || id === 532 || id === 538;
@@ -5762,6 +5766,7 @@ const Viewer = (() => {
     }
     if (!cables && box.isEmpty()) throw Error(ids);
     if (ids === "wires" && cableIndex > 0) [angle, elevation] = focusArea.view;
+    if (tourEdge) [angle, elevation] = tourEdge.slice(2, 4);
     const a = wide ? -1.44 : angle,
       b = wide ? 0.33 : elevation;
     const pos = wide || zone === 0 ? new V(20, 0, 183) : box.getCenter(new V());
@@ -5772,9 +5777,11 @@ const Viewer = (() => {
     if (shaft && !wide) pos.set(55, -74, 958.5);
     if (gap) pos.set(20, -62.78, 955.82);
     if (cables && !wide) pos.set(focusArea.x, focusArea.y, focusArea.z);
+    if (tourEdge) pos.set(...tourEdge[1]);
     if (ids === "esc" && !wide) pos.set(20, -48, -148);
     const extent = wide || zone === 0
       ? 2380
+      : tourEdge ? tourEdge[4]
       : boom ? (boomEntry ? 185 : 304)
       : inspectionView === "mainShaft" ? box.getSize(new V()).length() * 1.65
       : zone === 4 ? 88
@@ -5886,7 +5893,7 @@ const Viewer = (() => {
       parts.get(123).material = shade(new T.MeshStandardMaterial({color:0xf2b75a,metalness:.29,roughness:.34,side:T.DoubleSide}),51);
       return parts;
     },
-    tour, stopTour:()=>cancelAnimationFrame(tourFrame), inspect,
+    edgeChecks, tour, stopTour:()=>cancelAnimationFrame(tourFrame), inspect,
     spread,
     mark,
     stageDuration: () => mode === "latch" && progress >= .75 ? 8500

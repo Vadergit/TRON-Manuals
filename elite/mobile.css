@@ -617,7 +617,7 @@ summary::-webkit-details-marker{display:none}
 }
 #edgePanel span { display:block; }
 #edgePanel button { min-width:32px; height:32px; padding:0; background:white; color:#96360c; border:1px solid #eaa575; border-radius:7px; font-size:22px; }
-#edgeMarker:not([hidden]) {
+#tourEdgeMarker:not([hidden]), #edgeMarker:not([hidden]) {
   position:absolute; z-index:4; pointer-events:none; width:42px; height:42px;
   border-radius:50%; border:3px solid #e34408; transform:translate(-50%,-50%);
   box-shadow:0 0 0 2px white,inset 0 0 0 2px white;

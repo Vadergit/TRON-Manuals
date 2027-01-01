@@ -1,4 +1,9 @@
 ManualLanguages.register("fr", "Français", {
+  "Kabel auf Scheuerstellen prüfen": "Contrôler le frottement des câbles",
+  "Prüfe das Kabel des Nickservos am kleinen Ausschnitt unten am Servo. Schau dir die Isolierung auf beiden Seiten der Carbonkante an.": "Vérifie le câble du servo de profondeur dans la petite encoche sous le servo. Examine son isolant des deux côtés du bord en carbone.",
+  "Folge der Kabelschlaufe vom Heckservo bis zur Durchführung in der äusseren Carbonplatte. Prüfe die Unterseite der Schlaufe und beide Kanten der Öffnung.": "Suis la boucle du câble du servo anticouple jusqu’au passage dans le flanc extérieur en carbone. Vérifie le dessous de la boucle et les deux bords du passage.",
+  "Prüfe das Heckservokabel an der inneren Carbonplatte neben dem Distanzhalter. Achte besonders auf die Seite des Kabels, die zur Rahmenkante zeigt.": "Vérifie le câble du servo anticouple sur le flanc intérieur en carbone près de l’entretoise. Examine surtout la face du câble tournée vers le bord du châssis.",
+  "Achte auf Abrieb, Kerben und freiliegende Litzen. Ersetze beschädigte Kabel und beseitige die Scheuerstelle vor dem nächsten Flug.": "Recherche les traces d’usure, les entailles et les brins à nu. Remplace les câbles endommagés et élimine la cause du frottement avant le prochain vol.",
   "Carbonkanten": "Bords carbone",
   "Scharfe Carbonkante. Kabel vor Scheuern schützen.": "Bord tranchant. Protégez le câble contre le frottement.",
   "Nickservo · Ausschnitt": "Servo de profondeur · encoche",
