@@ -35,7 +35,7 @@ const ControlCheck = (() => {
     const input = axis===2 ? (sign>0?t("Nach oben","Up","Haut","Su","向上"):t("Nach unten","Down","Bas","Giù","向下")) : vertical ? directions[sign>0?3:2] : directions[sign>0?1:0];
     $("#ccInput").textContent = fbl ? t("Heli von Hand bewegen · Knüppel neutral","Move by hand · sticks centred","À la main · manches au neutre","A mano · stick al centro","手动移动机身 · 摇杆回中") : stick+" · "+input;
     $("#ccResponse").textContent = reactions[2*axis+((fbl?-sign:sign)>0?1:0)];
-    $("#ccSwap").textContent = wide ? t("Detail","Detail","Détail","Dettaglio","细节") : t("Ganzer Heli","Full model","Modèle entier","Modello intero","全机");
+    $("#ccSwap").title = wide ? t("Detail","Detail","Détail","Dettaglio","细节") : t("Ganzer Heli","Full model","Modèle entier","Modello intero","全机");
     $("#ccView").textContent = wide && axis===3 ? t("Von oben","From above","Vue de dessus","Dall’alto","俯视") : axis===1 ? t("Von rechts · Nase rechts","Right side · nose right","Côté droit · nez à droite","Lato destro · muso a destra","右侧 · 机头朝右") : t("Von hinten","From behind","Vue arrière","Da dietro","后视");
     $("#ccMode").hidden=fbl;
     dialog.querySelectorAll("[data-axis]").forEach((b,i)=>{
@@ -86,7 +86,7 @@ const ControlCheck = (() => {
   function setup() {
     dialog.innerHTML=`<header><h2 id="controlTitle">${title}</h2><form method="dialog"><button aria-label="${t("Schliessen","Close","Fermer","Chiudi","关闭")}">×</button></form></header>
       <div class="ccTabs"><button data-fbl="0">${t("Steuerbefehl","Stick input","Commande","Comando","遥控输入")}</button><button data-fbl="1">${t("Heli bewegen · FBL","Move heli · FBL","Bouger l’hélico · FBL","Muovi il modello · FBL","移动机身 · FBL")}</button></div>
-      <div class="ccGrid"><div class="ccStage"><canvas id="ccCanvas" aria-hidden="true"></canvas><span id="ccView"></span><button id="ccSwap"></button><b id="ccLoading">TRON 3D …</b></div>
+      <div class="ccGrid"><div class="ccStage"><canvas id="ccCanvas" aria-hidden="true"></canvas><span id="ccView"></span><button id="ccSwap">${t("Ansicht wechseln","Switch view","Changer de vue","Cambia vista","切换视图")}</button><b id="ccLoading">TRON 3D …</b></div>
       <div class="ccPanel"><div id="ccRadio"><select id="ccMode" aria-label="Mode">${[1,2,3,4].map(i=>`<option value="${i}" ${i===2?"selected":""}>Mode ${i}</option>`).join("")}</select>
       <div class="ccSticks" aria-hidden="true"><span class="ccGimbal"></span><span class="ccGimbal"></span></div></div>
       <div class="ccTabs">${axes.map((a,i)=>`<button data-axis="${i}">${a}</button>`).join("")}</div>
