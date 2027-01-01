@@ -915,8 +915,8 @@ const Viewer = (() => {
     16:[[0, -0.49, 0.13, 0, -42, 0, 172, 280], [0.4, -0.49, 0.13, 0, -42, 0, 172, 280], [1, -0.45, 0.28, 0, 22, 0, 160, 125], [1.61, -0.57, 0.17, 0, 35, 0, 113, 83], [1.86, -0.57, 0.17, 0, 35, 0, 113, 83], [2, -0.57, 0.17, 0, 35, 0, 119, 87], [5, 0.52, 0.18, 0, 41, 0, 97, 85], [5.82, 0.25, 0.1, 0, 41, 0, 90, 75], [6, -0.45, 0.29, 0, 35, 0, 145, 111]],
     17:[[0,1.05,.73,569,-49,-1,51,41],[.48,1.23,.83,569,-54,-2,42,35],[.93,1.17,.39,569,-56,-8,39,32],[1.35,.54,.38,569,-56,9,45,37],[1.95,.54,.38,569,-56,9,45,37],[2.48,2.53,.32,558,-56,-16,52,39],[2.98,2.53,.32,558,-56,-16,52,39],[3.5,.52,.28,558,-56,-8,37,32],[5,1.98,.19,562,-56,-17,53,42],[7,2.16,.27,559,-56,-17,54,72],[8,2.49,.08,565,-56,-18,53,55],[8.43,2.69,.09,570,-56,-21,42,57],[9,2.57,.17,570,-55,-21,36,40]],
     21:[[0,1.99,.2,570,-55,-9,105,76],[.28,1.95,.18,570,-55,-9,108,77],[.95,2.39,.24,570,-55,-29,52,43],[1.96,2.89,.26,570,-55,-30,44,37],[2.9,2.29,.57,570,-55,-27,51,39]],
-    22:[[-4,.92,.33,565,-53,6,79,58],[-3,.67,.28,568,-53,6,57,48],
-      [-2,1.92,.28,569,-44,8,59,49],[-1.6,1.92,.28,569,-44,8,59,49],[-1,1.83,.27,569,-46,8,45,39],[-.33,.32,.32,568,-53,6,52,46],
+    22:[[-2,.92,.33,565,-53,6,79,58],[-1,.67,.28,568,-53,6,57,48],
+      [-.3,.67,.28,568,-53,6,57,48],
       [0,1.12,-.45,565,-63,-6,87,80],[.84,1.21,-.24,565,-59,-4,72,62],
       [1.15,1.34,.14,566,-56,-32,119,91],[1.89,1.66,.45,565,-56,-23,89,72],
       [2.49,1.83,.61,565,-56,-23,70,54],[3,1.59,.56,567,-56,-17,73,54],
@@ -930,8 +930,11 @@ const Viewer = (() => {
       [4.24,.69,.37,559,-52,1,69,48],[4.6,.74,.34,558,-49,9,72,53],[5,.88,.34,559,-43,4,73,61],
       [5.48,.71,.37,570,-55,0,71,53],[5.95,.71,.37,570,-55,0,65,50],[6.18,1.04,.34,561,-46,0,66,53],[6.99,.79,.47,562,-53,0,57,43],
       [7.35,.64,.52,558,-52,0,69,50],[8,.87,.48,569,-49,1,57,43],
-      [8.36,2.49,.36,569,-42,0,57,46],[9.83,2.61,.29,569,-48,-3,49,39],
-      [10.24,2.53,.25,568,-54,-8,116,87],[10.57,Math.PI/2,0,569.194,-53,-14,116,87],[10.93,Math.PI/2,0,569.194,-48.05,0,12,9.5]],
+      [8.2,1.34,.28,569,-32,0,65,54],[8.46,1.92,.18,569.194,-14.28,-4,30,22],
+      [10.98,1.92,.18,569.194,-14.28,-4,30,22],[11.18,1.85,.16,569.194,-14.28,0,35,24],
+      [11.96,1.85,.16,569.194,-14.28,0,35,24],[12.33,1.95,.28,569,-34,3,77,65],
+      [12.97,1.92,.32,569,-46,6,50,42],[13.83,.68,.34,569,-47,10,52,42],
+      [14.24,2.53,.25,568,-54,-8,116,87],[14.57,Math.PI/2,0,569.194,-53,-14,116,87],[14.93,Math.PI/2,0,569.194,-48.05,0,12,9.5]],
     25:[[0,3.12555,.01,314,-76,0,730,150],[.78,3.12555,0,49,-76,-4,95,45],
       [1.12,3.12555,0,48,-76,-4,50,28],[1.94,3.12555,0,48,-76,-4,50,28],
       [2.14,3.12555,0,62,-76,-4,101,46],[2.48,3.12555,0,72,-76,-4,90,40],[2.92,3.12555,0,91,-76,-3,53,27],
@@ -1035,7 +1038,7 @@ const Viewer = (() => {
     if (model.number === 17)
       u = step < 7 ? step : step < 9 ? 7 + (step - 7) / 2 : step - 1;
     // Keep shaft and roller tracks relative to their original mechanical events.
-    if (model.number === 22) u -= 4;
+    if (model.number === 22) u -= 2;
     if (model.number === 24 && !model.optional) u += 4;
     const j = list.findIndex((a) => a[0] > u);
     const a = list[j < 0 ? list.length - 1 : Math.max(0, j - 1)],
@@ -1086,14 +1089,14 @@ const Viewer = (() => {
     }
     // The clamped assembly stays stationary. First turn to look along
     // the boom, then magnify the two keeper bearings at constant log scale.
-    if (model.number === 24 && a[0] === 10.57) {
+    if (model.number === 24 && a[0] === 14.57) {
       frameSize = [6, 7].map((i) => a[i] * Math.pow(b[i] / a[i], blend));
     }
     // Guide the camera to the tool side before the thread engages. The
     // frame includes the loose head as well as the final seating surface.
     const idx = Math.min(Math.floor(step), model.phases.length - 1);
     function toolShot(k) {
-      if (model.number === 15 || (model.number === 22 && k >= 4)) return;
+      if (model.number === 15 || (model.number === 22 && k >= 2)) return;
       const group = model.phases[k]?.[0];
       if (!group) return;
       const { ids, axis, distance } = group;
@@ -1144,7 +1147,7 @@ const Viewer = (() => {
         width * 0.79,
       ];
     }
-    const prev = model.number === 22 && idx === 4 ? null : toolShot(idx - 1),
+    const prev = model.number === 22 && idx === 2 ? null : toolShot(idx - 1),
       dest = toolShot(idx);
     const weight = T.MathUtils.smoothstep(
       step - idx,
@@ -1152,8 +1155,8 @@ const Viewer = (() => {
       model.number === 24 && idx === model.phases.length - 1 ? 0.22 : 0.39,
     );
     // Pull back from the last cover screw before the pulley enters from below.
-    if (model.number === 22 && idx === 3 && step >= 3.82 && dest) {
-      const release = T.MathUtils.smoothstep(step, 3.82, 4);
+    if (model.number === 22 && idx === 1 && step >= 1.93 && dest) {
+      const release = T.MathUtils.smoothstep(step, 1.93, 2);
       dest[0] = T.MathUtils.lerp(dest[0], angle, release);
       dest[1] = T.MathUtils.lerp(dest[1], elevation, release);
       dest[2].lerp(target, release);
@@ -1476,7 +1479,7 @@ const Viewer = (() => {
       c.lineWidth=3;c.strokeStyle="#ef510b";c.stroke();
       return bg;
     }
-    if (model.number === 22 && current * model.phases.length >= 7.3 && selected === null && !proofing && !model.service && !model.repair && !section && directed) {
+    if (model.number === 22 && current * model.phases.length >= 5.3 && selected === null && !proofing && !model.service && !model.repair && !section && directed) {
       // Local section through the pulley boss and blind seat. The shaft
       // remains solid below the recess. Movement is synced to the 3D screw.
       const out=bg ? document.createElement("canvas") : gapCanvas;
@@ -1486,7 +1489,7 @@ const Viewer = (() => {
       const c=out.getContext("2d");
       c.scale(d,d);
       if(bg) c.drawImage(bg,0,0);
-      const u=current*model.phases.length-4, ease=(a,b)=>T.MathUtils.smoothstep(u,a,b);
+      const u=current*model.phases.length-2, ease=(a,b)=>T.MathUtils.smoothstep(u,a,b);
       const scale=Math.min(w/555,h/365,2.7);
       c.translate(7,7); c.scale(scale,scale);
       c.globalAlpha=ease(3.3,3.51)*(1-ease(6.84,7));
@@ -2040,7 +2043,7 @@ const Viewer = (() => {
             m.emissive.set(selected !== null ? 0x00a4cc : 0xcc4e13);
         } else m.color.set(selected !== null ? 0x00acdf : 0xff641b);
       }
-      if (selected === null && ([183, 203, 126, 130, 189, 222].includes(i) || (model.number === 22 && i === 88))) {
+      if (selected === null && ([183, 203, 126, 130, 189, 222].includes(i) || (model.number === 22 && i === 88) || (model.number === 24 && i === 162))) {
         m.color.set(0x0070dc);
         m.emissive.set(0x002b72);
       }
@@ -2217,7 +2220,7 @@ const Viewer = (() => {
   // Articulations are evaluated from the home transform on every frame.
   // Rotations follow the measured TRON 3.8 pivot centres in assembly coordinates.
   function articulate(n, u) {
-    if (n === 22) u -= 4;
+    if (n === 22) u -= 2;
     if (n === 24 && !model.optional) u += 4;
     const ease = (lo, hi) => T.MathUtils.smoothstep(u, lo, hi);
     const rotate = (ids, origin, axis, angle, offset = new V()) => {
@@ -2308,6 +2311,25 @@ const Viewer = (() => {
     }
     if (n === 24) {
       const rollerTime = u - 4;
+      if (!model.optional) {
+        // Bench assembly. The screw points toward +Z. Slide each part over
+        // the exposed tip, then turn only the screw into the aluminium post.
+        const keeper = rollerTime;
+        const move = (a,b) => T.MathUtils.smoothstep(keeper,a,b);
+        const height = 32*(1-move(8.34,8.92));
+        const approach = -1.5*(1-move(8.88,9));
+        const drive = move(7.51,7.96);
+        const stack = -6*(1-drive);
+        for (const [id,start,gap] of [[154,4,0],[151,4.43,13],[162,5,10],[150,6,9],[149,7,0]]) {
+          const part = pieces.get(id);
+          part.userData.pending = keeper < start;
+          part.position.copy(part.userData.origin);
+          part.position.y += height;
+          part.position.z += approach + (id === 149 ? 0 : stack + gap*(1-move(start+.04,Math.floor(start)+.94)));
+          part.quaternion.copy(part.userData.rest);
+          if (id === 154) part.rotateOnWorldAxis(new V(0,0,1),Math.PI*16*(1-drive));
+        }
+      }
       const lift = model.optional ? 1-ease(6,7) : ease(4.59,4.96)-ease(6.14,6.95);
       for (const id of [156,157,158,159,160,161]) {
         const part = pieces.get(id);
@@ -2462,7 +2484,7 @@ const Viewer = (() => {
         if (u >= 5 && u < 6) active.add(89);
       }
       const rock = fitting ? .07*(ease(5.26,5.43)-2*ease(5.46,5.69)+ease(5.74,5.94)) : 0;
-      rotate(pages[22].phases[5][0].ids.filter(i=>i!==93),pivot,z,up+rock);
+      rotate(pages[22].phases[3][0].ids.filter(i=>i!==93),pivot,z,up+rock);
     }
     if (n === 22) {
       // The pressed pulley and shim enter together, without the belt.
@@ -2482,7 +2504,7 @@ const Viewer = (() => {
         (35 - stroke(opening)) * remaining +
         0.01 * (1 - ease(2.96, 3));
       rotate([112, 113, 114], pivot, new V(0, 1, 0), angle);
-      for (const i of model.phases[5][0].ids) {
+      for (const i of model.phases[3][0].ids) {
         const o = pieces.get(i);
         // The fork race keeps its clocking but shares the shaft travel.
         // Start from CAD for every part so the phase offset is applied only once.
@@ -2542,7 +2564,7 @@ const Viewer = (() => {
       k = Math.min(n - 1, Math.floor(t * n));
     doseId = doseSchedule[k];
     dosePhase =
-      model.number === 22 && k === 8 ? (t*n-k-.1)/.29 : model.number === 14 && k === 2 ? (t * n - k) / .36 : model.number === 26
+      model.number === 22 && k === 6 ? (t*n-k-.1)/.29 : model.number === 14 && k === 2 ? (t * n - k) / .36 : model.number === 26
         ? (t * n - k) / 0.4
         : [13, 30].includes(model.number) && !model.optional
           ? (t * n - k - 0.32) / 0.32
@@ -2552,7 +2574,6 @@ const Viewer = (() => {
     active = new Set();
     for (const [i, { index, delta }] of motion) {
       const u =
-        model.number === 22 && i === 149 ? (t * n - index - .34) / .66 :
         model.number === 14 && i === 218 ? (t * n - index - .26) / .74 :
         model.number === 12 && i === 238
           ? (t * n - index) / 0.68
