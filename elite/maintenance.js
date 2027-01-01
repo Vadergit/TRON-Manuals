@@ -477,7 +477,19 @@ const Maintenance = (() => {
       return [tr(label) + " · " + tr("Kabel auf Scheuerstellen prüfen"), tr(how), tr(warn)];
     }
     const parts = data[i][6 + lang()].split("|");
-    return lang() === 0 ? parts.map(field => tr(field)) : parts;
+    const result = lang() === 0 ? parts.map(field => tr(field)) : parts;
+    const [interval, , , shaft] = data[i];
+    if (interval === 0 && ["368", "449", "524", "529"].includes(shaft)) {
+      const grips = shaft === "368" || shaft === "529";
+      const location = grips ? t("Prüfe bei ausgebauten Blatthaltern die Lager beider Seiten einzeln.|With the grips removed, check each bearing on both sides.|拆下桨夹后，逐一检查两侧桨夹的轴承。")
+        : shaft === "449" ? t("Bei ausgebauter Hauptrotorwelle prüfe alle Wellenlager, besonders das obere Domlager.|With the main shaft removed, check all shaft bearings, especially the top one.|拆下主轴后，检查所有主轴轴承，尤其是顶部轴承。")
+        : t("Bei ausgebauter Heckrotorwelle prüfe die Lager im Heckrotorgehäuse.|With the tail shaft removed, check the bearings in the tail rotor case.|拆下尾轴后，检查尾箱内的轴承。");
+      result[1] += " " + location + " " + t("Drücke mit der Fingerkuppe leicht auf den Innenring und drehe ihn langsam.|Press lightly on the inner ring with a fingertip and turn it slowly.|用指尖轻压轴承内圈并缓慢转动。");
+      result[2] += " " + t("Ersetze Lager, die rattern, haken oder rau laufen.|Replace bearings that rattle, catch or feel rough.|如有异响、卡顿或粗糙感，请更换轴承。");
+      if (grips) result[2] += " " + t("Schwergängige Blatthalter erschweren die präzise Steuerung.|Stiff blade grips make precise control harder.|桨夹转动不畅会影响操控精度。");
+      if (shaft === "449") result[2] += " " + t("Beschädigte Lager können Vibrationen verursachen, die Mechanik und Elektronik belasten.|Damaged bearings can cause vibration that stresses mechanical parts and electronics.|损坏的轴承可能引起振动，增加机械部件和电子设备的负担。");
+    }
+    return result;
   };
   const by = (row, mode) => (mode === "area" ? row[1] : row[0]);
   const all = data.map((_, i) => i);
@@ -493,7 +505,7 @@ const Maintenance = (() => {
   const btn = (id, label) =>
     '<button id="' + id + '">' + t(label) + "</button>";
   const initialNote = () => t("Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.|Inspect the whole helicopter once after the first 20 flights. Look for loose screws, incorrect settings, play and unusual wear.|完成最初20次飞行后，对整机进行一次全面检查。特别注意螺丝松动、设置不当、间隙和异常磨损。");
-  const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli. Kontrolliere alle Kugelpfannen und prüfe die Blatthalterlager am Haupt- und Heckrotor unter Zug. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight. Check all ball links and test the main and tail blade grip bearings under tension. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机。检查所有球头扣，并在向外拉动桨夹时检查主旋翼和尾旋翼的桨夹轴承。本清单不能替代完整的炸机后检查。如有旧记录，请先选择“重新检查”。");
+  const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli. Kontrolliere alle Kugelpfannen und prüfe die Blatthalterlager am Haupt- und Heckrotor unter Zug. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight. Check all ball links and test the main and tail blade grip bearings under tension. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机。检查所有球头扣，并在向外拉动桨夹时检查主旋翼和尾旋翼的桨夹轴承。本清单不能替代完整的炸机后检查。如有旧记录，请先选择“重新检查”。") + " " + t("Prüfe bei jedem Ausbau einer Welle oder eines Blatthalters auch alle zugänglichen Lager.|Whenever you remove a shaft or blade grip, check all accessible bearings too.|每次拆下轴或桨夹时，也要检查所有可接触到的轴承。");
   const initial = () => mode !== "area" && filter === 20;
   const ids = () => {
     if (mode === "time" && filter === 0)
