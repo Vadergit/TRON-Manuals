@@ -656,7 +656,7 @@ ManualLanguages.register("zh", "简体中文", {
   "Führe das Kabel unten aus dem rechten Rollservo durch die Aussparung im Servoträger. Lege es rechts innen unter der FBL-Platte hindurch.":
     "右横滚舵机底部的线从舵机支架开口穿过，沿机架右侧内部经飞控板下方。",
   Heckservo: "尾舵机",
-  "Führe das Kabel durch den Ausschnitt unten links am Heckservo und unter der Rahmenkante Richtung Servohorn. Lege es hinten innen nach oben. Befestige es zuerst durch beide Schlitze, dann am Steg zwischen Schlitz und Achteck und oben zwischen Achteck und waagrechtem Schlitz. Führe es zum gemeinsamen Kabelbinder. Halte Servohorn und Gestänge frei.": "将尾舵机线穿过左下方缺口，从机架下缘绕向舵臂，再沿后部内侧向上走线。依次在双槽、竖槽与八角孔之间、八角孔与水平槽之间用扎带固定，然后并入主线束扎带。避开舵臂与连杆。",
+  "Führe das Kabel durch den Ausschnitt unten links am Heckservo und unter der Rahmenkante Richtung Servohorn. Führe es innen am Distanzhalter vorbei nach oben. Befestige es zuerst durch beide Schlitze, dann am Steg zwischen Schlitz und Achteck und oben zwischen Achteck und waagrechtem Schlitz. Führe es zum gemeinsamen Kabelbinder. Halte Servohorn und Gestänge frei.": "将尾舵机线穿过左下方缺口，从机架下缘绕向舵臂，再沿隔柱内侧向上走线。依次在双槽、竖槽与八角孔之间、八角孔与水平槽之间用扎带固定，然后并入主线束扎带。避开舵臂与连杆。",
   Reglersignal: "电调信号",
   "Führe das Reglerkabel in einer kleinen Schlaufe nach unten und dann oben auf den Motorträger. Lege es parallel zur Verstärkung aussen am rechten Rahmen entlang. Befestige es mit einem Kabelbinder durch beide Schlitze. Führe es ab dem Servo mit dem Servokabel unter die FBL-Platte. Halte Abstand zu Motor, Ritzel und Hauptzahnrad.": "将电调信号线向下绕一个小弯，再铺到电机座上表面。沿右侧机架外侧平行于加强条布线。用扎带穿过两个槽孔固定。到达舵机后，沿舵机线一起走到飞控板下方。与电机、小齿轮和主齿轮保持距离。",
   "3D-Hilfe": "3D 帮助",
