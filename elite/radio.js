@@ -99,11 +99,26 @@ const RadioImages = (() => {
     dialog.showModal();
     dialog.scrollTop = 0;
   }
-  button.onclick = () => open();
+  function senderCard(target) {
+    target.classList.add("senderCard");
+    target.innerHTML = `
+      <img src="radio/boot/midnight/480x272/splash.png" width="72" height="41" alt="">
+      <span><strong>${text("Bilder für deinen Sender","Images for your radio","Images pour ta radio","Immagini per la tua radio","遥控器图片")}</strong>
+      <span>${text("4 Modellbilder · 6 Startbilder","4 model images · 6 splash screens","4 modèles · 6 écrans de démarrage","4 modelli · 6 schermate iniziali","4 张模型图片 · 6 张开机画面")}</span></span>
+      <b aria-hidden="true">→</b>`;
+    target.onclick = () => open();
+  }
+  function addPreflightCard(checklist) {
+    const card = button.cloneNode(false);
+    card.removeAttribute("id");
+    card.hidden = false;
+    senderCard(card);
+    checklist.append(card);
+  }
   function update(page, direct) {
     button.hidden = page !== 1 && page !== 6;
-    button.textContent = title() + " ↓";
+    if (!button.hidden) senderCard(button);
     if (direct) open(direct === "#1-splash");
   }
-  return { title, bootTitle, update, close: () => dialog.close() };
+  return { title, bootTitle, update, addPreflightCard, close: () => dialog.close() };
 })();

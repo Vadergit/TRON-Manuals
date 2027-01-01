@@ -1,10 +1,31 @@
-#radioOpen {
-  align-self: flex-start;
+.senderCard {
+  display: grid;
+  grid-template-columns: minmax(48px, 72px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  margin-top: 14px;
+  background: #f6f8fb;
   border: 1px solid var(--line);
-  padding: 10px 14px;
-  font-size: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.35;
 }
-#radioOpen:hover { border-color: var(--accent); }
+.senderCard:hover { border-color: var(--accent); background: #fff6f1; }
+.senderCard img { width: 100%; height: auto; border-radius: 5px; }
+.senderCard strong { color: var(--ink); }
+.senderCard > b { color: #be3c09; font-size: 18px; }
+:is(#intro, #taskBody) .senderCard span {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 450;
+  color: var(--muted);
+}
+.preflight .senderCard { max-width: 440px; margin-top: 18px; }
+@media print { .senderCard { display: none; } }
 #radioImages {
   width: min(94vw, 630px);
   max-height: 90dvh;
@@ -82,4 +103,10 @@
   .radioCover { flex-direction: column; }
   .radioViews :is(button, a), #radioImages .radioTabs button { font-size: 12px; }
   #radioTitle { font-size: 17px; }
+}
+@media (min-width: 761px) and (max-height: 840px), (min-width: 761px) and (max-width: 1200px) {
+  #taskBody #radioOpen { margin-top: 8px; padding: 6px 9px; grid-template-columns: 54px 1fr auto; gap: 7px; }
+  #taskBody #radioOpen span { font-size: 12px; }
+  #taskBody:has(#radioOpen:not([hidden])) #introHelp { padding: 7px 10px; margin: 4px 0; }
+  #taskBody:has(#radioOpen:not([hidden])) .keyTips { gap: 3px 8px; font-size: 12px; }
 }

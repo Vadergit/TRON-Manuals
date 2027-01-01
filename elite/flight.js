@@ -261,6 +261,7 @@ const Flight = (() => {
     show() {
       if (location.hash === "#60-preflight") {
         el("intro").innerHTML = checklist();
+        RadioImages.addPreflightCard($("#intro .preflight"));
         count();
       } else if (el("rpm-target")) paint();
     },
