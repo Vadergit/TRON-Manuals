@@ -67,9 +67,10 @@ const Wiring = (() => {
         [-2, -44.5, 70],
         [6, -44.5, 70],
         [13, -44.5, 70],
-        [20, -44, 71],
-        [26, -43, 74],
-        [26, -45, 80],
+        [19, -43, 66],
+        [24, -41.5, 55],
+        [30, -41.5, 49],
+        [35, -42.4, 50],
       ],
     ],
     [
@@ -293,6 +294,8 @@ const Wiring = (() => {
       const crossing = i === 0 ? centers.findIndex(p => p.x >= -1) : -1;
       const turn = i === 0 ? angle(crossing, new T.Vector3(0, 1, 0)) - start : 0;
       const entryRoll = Math.atan2(Math.sin(turn), Math.cos(turn));
+      // Lay the four ribbons flat against one another through the tie.
+      const tieIndex = i === 3 ? -1 : centers.findIndex(p => p.x > 37 && p.z >= 58);
       for (const core of [-1, 0, 1]) {
         const points = centers.map((point, k) => {
           // Turn the elevator ribbon edge-on in the narrow side opening.
@@ -305,12 +308,16 @@ const Wiring = (() => {
             start +
             entry * entryRoll +
             roll * T.MathUtils.smoothstep(k, n - 118, n - 62);
+          const flat = tieIndex < 0 ? 0 :
+            1 - T.MathUtils.smoothstep(Math.abs(k - tieIndex), 7, 28);
+          const target = angle(k, new T.Vector3(1, 0, 0)) - theta;
+          const aligned = theta + flat * Math.atan2(Math.sin(target), Math.cos(target));
           const offset =
             core * (1.09 + 1.45 * T.MathUtils.smoothstep(k, n - 13, n));
           return point
             .clone()
-            .addScaledVector(frames.normals[k], Math.cos(theta) * offset)
-            .addScaledVector(frames.binormals[k], Math.sin(theta) * offset);
+            .addScaledVector(frames.normals[k], Math.cos(aligned) * offset)
+            .addScaledVector(frames.binormals[k], Math.sin(aligned) * offset);
         });
         const wire = mesh(
           parent,
@@ -340,6 +347,7 @@ const Wiring = (() => {
       // Bundle along the RH frame. Fold back beneath the deck, then
       // rise at its front edge, leaving the USB-C end clear.
       const lane = 22 + 3.4 * i;
+      const tieY = -42.7 - 1.32 * (i === 4 ? 3 : i);
       // Nest the returns in connector order so the ribbons never swap sides.
       const bend = Array.from({ length: 13 }, (_, k) => {
         const t = (Math.PI * k) / 12;
@@ -355,11 +363,10 @@ const Wiring = (() => {
           ...(i === 3
             ? []
             : [
-                ...(i === 0 ? [] : [54, 61, 69]).map((z) => [
-                  30 + 2 * (i === 4 ? 3 : i),
-                  -42 - 2 * (i === 4 ? 3 : i),
-                  z,
-                ]),
+                [38, tieY, 54],
+                [38, tieY, 58],
+                [38, tieY, 62],
+                [37.8, tieY, 68],
                 [lane, -51.5, 94],
                 [lane, -51.5, 105],
                 [lane, -51.5, 117],
@@ -396,12 +403,30 @@ const Wiring = (() => {
       }
       return g;
     });
-    const strap = group(root, 33, -45, 61);
-    for (const sign of [-1, 1]) {
-      box(strap, black, 0, sign * 4.65, 0, 10.5, 0.55, 3);
-      box(strap, black, sign * 5, 0, 0, 0.55, 9.4, 3);
-    }
-    box(strap, black, 5, 4.4, 0, 1.6, 1.6, 3);
+    // Plate 159 spans X=40..41.8. The lower slot and the octagonal
+    // window share Z=58. Wrap around the web between them and the loom.
+    const strap = group(root, 0, 0, 58);
+    strap.name = "RH frame harness tie";
+    const loop = new T.Shape();
+    loop.moveTo(42.3, -48.75);
+    loop.lineTo(38, -48.75);
+    loop.quadraticCurveTo(35.8, -48.75, 35.8, -46.8);
+    loop.lineTo(35.8, -42.6);
+    loop.quadraticCurveTo(35.8, -40.3, 38, -40.3);
+    loop.lineTo(42.3, -40.3);
+    loop.closePath();
+    const inner = new T.Path();
+    inner.moveTo(41.85, -48.25);
+    inner.lineTo(41.85, -40.8);
+    inner.lineTo(38, -40.8);
+    inner.quadraticCurveTo(36.3, -40.8, 36.3, -42.6);
+    inner.lineTo(36.3, -46.8);
+    inner.quadraticCurveTo(36.3, -48.25, 38, -48.25);
+    inner.closePath();
+    loop.holes.push(inner);
+    mesh(strap, new T.ExtrudeGeometry(loop, {depth: 2.5, bevelEnabled: false}),
+      black, 0, 0, -1.25);
+    box(strap, black, 42.95, -41.4, 0, 2.1, 2.4, 3.5);
     // Schematic power leads can also be shown without the signal harness.
     const aerials = group(root, 0, 0, 0);
     const power = group(electronics, 0, 0, 0);

@@ -479,7 +479,7 @@ ManualLanguages.register("zh", "简体中文", {
   "Befestige die Platte mit den beiden Schrauben B an der Querstrebe.": "用两颗 B 螺丝将安装板固定在横撑上。",
   "Werkstatt-PDF (DE)": "装配简表（德语 PDF）",
   "Beide Schrauben A am Heckhebelträger sind ab Werk mit Loctite gesichert. Lass Schrauben und Lager eingebaut. Kein weiteres Loctite auftragen.": "尾舵摇臂支架上的两颗 A 螺丝出厂时已涂 Loctite。请勿拆卸螺丝和轴承，无需再涂胶。",
-  "Bündle die drei Servokabel auf Höhe des Nickservos rechts in Flugrichtung mit dem Reglerkabel. Halte den Nickservohebel frei. Prüfe die Ausgänge im Setup für Nick hinten. Ordne die Kabel anhand der Kanalnamen zu. Die Farben zeigen keine Polung. Wähle einen Kanal, um nur seine Leitung zu sehen.": "在升降舵机处，将三条舵机线与电调线一起固定在机架右侧内壁，避开舵臂。请按后置升降舵设置核对输出。按通道名称识别各线，颜色不表示极性。选择通道即可单独查看其走线。",
+  "Fädle den Kabelbinder rechts in Flugrichtung durch den kleinen Schlitz nach innen. Lege ihn um S1, S2, S3 und das Reglerkabel und führe ihn durch die achteckige Öffnung wieder nach aussen. Ziehe das Bündel an die Rahmeninnenseite, ohne die Kabel zu quetschen. Halte den Nickservohebel frei. Prüfe die Ausgänge im Setup für Nick hinten. Die Farben zeigen keine Polung. Wähle einen Kanal, um nur seine Leitung zu sehen.": "从右侧机架的小槽向内穿入扎带，绕过 S1、S2、S3 和电调信号线，再从上方八角孔穿出。将线束固定在机架内侧，避免压伤线缆。确保升降舵机摇臂活动自如。检查后置升降舵机的输出设置。颜色不表示极性。选择通道可单独查看相应线缆。",
   "Riemenlauf prüfen": "检查皮带转向",
   "Riemenverlauf ansehen": "查看皮带走向",
   "Die bewegten Markierungen zeigen, wie der Riemen im Heckrohr läuft. Prüfe die Drehrichtung vor dem Einsetzen des Hauptantriebs.":
