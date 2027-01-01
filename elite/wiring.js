@@ -124,17 +124,17 @@ const Wiring = (() => {
         [48.5, -123.8, 147.4],
         [46, -124.5, 148],
         [42, -126, 149.5],
-        [38.9, -128, 154],
-        [38.9, -130, 161],
-        [38.9, -127, 168],
+        [38.9, -125.5, 154],
+        [38.9, -128, 161],
+        [38.9, -123, 168],
         [38.9, -119, 171.5],
         [38.9, -102, 171.5],
         [38.9, -79, 171.5],
-        [38.9, -66, 171],
-        [38.9, -59, 167],
-        [38.9, -57, 160.5],
-        [38.9, -57.5, 154],
-        [38, -60, 144],
+        [38.9, -71, 170],
+        [38.9, -66.5, 166],
+        [38.9, -65.9, 160.5],
+        [38.9, -65.9, 154],
+        [38, -65.5, 144],
         [38, -65, 130],
         [38, -68, 116],
         [38, -63, 114],
@@ -424,7 +424,7 @@ const Wiring = (() => {
           tie.rotation.x = Math.PI / 2;
           tie.position.y = y;
         }
-        frameTie(160.5, -61.25, -52.45, "Tail upper tie", g, true);
+        frameTie(160.5, -71.8, -61.25, "Tail upper tie", g, true);
       }
       if (name === "ESC") {
         // Thread a flat tie through the two slots in frame plate 159.
@@ -544,7 +544,8 @@ const Wiring = (() => {
         ctx.fillText(port(i), -842, 65 + i * 49, 132);
       });
       decal.userData.finish.map.needsUpdate = true;
-      strap.visible = rearStrap.visible = all;
+      strap.visible = all;
+      rearStrap.visible = all || index === 5;
       aerials.visible = complete || (inspection && (all || index === 7));
       if (complete) return null;
 
