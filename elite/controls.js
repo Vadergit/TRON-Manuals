@@ -26,6 +26,11 @@ const ControlCheck = (() => {
   function renderUI() {
     const right = axis===0 ? mode<=2 : axis===3 ? mode>2 : axis===1 ? mode%2===0 : mode%2===1;
     const vertical = axis===1 || axis===2;
+    $("#ccRadio").hidden=fbl;
+    dialog.querySelectorAll(".ccGimbal").forEach((pad,index)=>{
+      pad.classList.toggle("active",!fbl && index===Number(right));
+      pad.classList.toggle("vertical",vertical);
+    });
     const stick = right ? t("Rechter Knüppel","Right stick","Manche droit","Stick destro","右摇杆") : t("Linker Knüppel","Left stick","Manche gauche","Stick sinistro","左摇杆");
     const input = axis===2 ? (sign>0?t("Nach oben","Up","Haut","Su","向上"):t("Nach unten","Down","Bas","Giù","向下")) : vertical ? directions[sign>0?3:2] : directions[sign>0?1:0];
     $("#ccInput").textContent = fbl ? t("Heli von Hand bewegen · Knüppel neutral","Move by hand · sticks centred","À la main · manches au neutre","A mano · stick al centro","手动移动机身 · 摇杆回中") : stick+" · "+input;
@@ -49,13 +54,15 @@ const ControlCheck = (() => {
   }
   function play() {
     cancelAnimationFrame(frame);
-    if (!model || !dialog.open) return;
+    if (!dialog.open) return;
+    const pad=$(".ccGimbal.active");
     const skip = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start=performance.now();
     function step(now) {
       const u=skip ? 1 : Math.min(1,Math.max(0,(now-start-220)/1250));
       const amount=sign*u*u*(3-2*u);
-      model.draw(axis,fbl?-amount:amount,fbl?amount:0);
+      if (pad) pad.style.setProperty("--travel",amount*34+"%");
+      model?.draw(axis,fbl?-amount:amount,fbl?amount:0);
       if(u<1) frame=requestAnimationFrame(step);
     }
     step(start);
@@ -80,7 +87,8 @@ const ControlCheck = (() => {
     dialog.innerHTML=`<header><h2 id="controlTitle">${title}</h2><form method="dialog"><button aria-label="${t("Schliessen","Close","Fermer","Chiudi","关闭")}">×</button></form></header>
       <div class="ccTabs"><button data-fbl="0">${t("Steuerbefehl","Stick input","Commande","Comando","遥控输入")}</button><button data-fbl="1">${t("Heli bewegen · FBL","Move heli · FBL","Bouger l’hélico · FBL","Muovi il modello · FBL","移动机身 · FBL")}</button></div>
       <div class="ccGrid"><div class="ccStage"><canvas id="ccCanvas" aria-hidden="true"></canvas><span id="ccView"></span><button id="ccSwap"></button><b id="ccLoading">TRON 3D …</b></div>
-      <div class="ccPanel"><select id="ccMode" aria-label="Mode">${[1,2,3,4].map(i=>`<option value="${i}" ${i===2?"selected":""}>Mode ${i}</option>`).join("")}</select>
+      <div class="ccPanel"><div id="ccRadio"><select id="ccMode" aria-label="Mode">${[1,2,3,4].map(i=>`<option value="${i}" ${i===2?"selected":""}>Mode ${i}</option>`).join("")}</select>
+      <div class="ccSticks" aria-hidden="true"><span class="ccGimbal"></span><span class="ccGimbal"></span></div></div>
       <div class="ccTabs">${axes.map((a,i)=>`<button data-axis="${i}">${a}</button>`).join("")}</div>
       <div class="ccDirs"><button data-sign="-1"></button><button data-sign="1"></button></div>
       <div aria-live="polite"><strong id="ccInput"></strong><p id="ccResponse"></p></div>
@@ -102,10 +110,12 @@ const ControlCheck = (() => {
   function attach(section) {
     const button=document.createElement("button");
     button.className="ccOpen";
-    button.textContent=title+" · 3D";
+    button.innerHTML=`<img src="radio/angleSB/VBarSB3D.png" alt="">
+      <span><strong>${title}</strong><span>${t("Vergleiche Knüppelbewegung und FBL-Gegenreaktion direkt am 3D-Modell.","Compare stick inputs and FBL corrections on the 3D model.","Compare les commandes et les corrections FBL sur le modèle 3D.","Confronta i comandi e le correzioni FBL sul modello 3D.","在三维模型上对比摇杆输入和 FBL 补偿。")}</span></span>
+      <b>${t("3D-Check öffnen","Open 3D check","Ouvrir le test 3D","Apri test 3D","打开三维检查")} →</b>`;
     button.setAttribute("aria-haspopup","dialog");
     button.setAttribute("aria-controls","controlCheck");
-    section.querySelector("progress").after(button);
+    section.prepend(button);
     button.onclick=()=>{
       if(!dialog.children.length) setup();
       dialog.showModal();
