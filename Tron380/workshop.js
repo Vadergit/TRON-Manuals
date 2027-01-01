@@ -402,12 +402,10 @@ function instruction(n, ids) {
       "Erst nach Einstellen des Flankenspiels|Only after adjusting backlash|先调整齿隙",
       "caution",
     );
-  if (n === 53 && axis === "C")
-    return info(
-      "Regler mit Band sichern|Strap down ESC|用绑带固定电调",
-      "1 × " + L("Sicherungsband|safety strap|绑带"),
-      "Um Regler und Auflage|Around ESC and tray|绕过电调和托板",
-    );
+  if (n === 53)
+    return axis === "C"
+      ? info("Regler befestigen|Secure the ESC|固定电调|Fissare il regolatore|Fixer le contrôleur","1 × Sicherungsband|1 × safety strap|1 × 绑带|1 × fascetta di sicurezza|1 × sangle de sécurité")
+      : info("Regler ausrichten|Align the ESC|对准电调|Allineare il regolatore|Aligner le contrôleur","80 A · XT60 · U / V / W");
   if (n === 16 && axis === "L") return LinkBench.instruction(id);
   if (n === 16 && id === 191)
     return info(
@@ -623,13 +621,6 @@ function instruction(n, ids) {
     );
   if (n === 36 && id === 28)
     return info("Motor ausrichten|Align motor|对准电机", "3220 · Ø 25 mm");
-  if (n === 53)
-    return info(
-      ids.pass === "C"
-        ? "Kabelbogen kontrollieren|Check cable bends|检查线弯"
-        : "Regler mit Leitungen absenken|Lower ESC with leads|带线放下电调",
-      "80 A · XT60 · U / V / W",
-    );
   if (n === 52 && id === 177)
     return info(
       "Kopf mit Hauptwelle einsetzen|Insert head and main shaft|插入旋翼头及主轴",
@@ -996,6 +987,10 @@ const fixingKey =
 function phaseNote(p, k, optional) {
   if (optional) return;
   const notes = {
+    53: [
+      "Die orange markierte Reglerplatte sitzt vorne am Rahmen. Richte den Regler mittig darüber aus. Der XT60 zeigt zur Nase, die drei Motorleitungen zeigen zum Motor.|Centre the ESC over the orange tray at the front of the frame. The XT60 faces the nose and the three phase leads face the motor.|将电调对准机架前方橙色托板中央。XT60 朝机头，三根相线朝电机。|Centra il regolatore sopra la piastra arancione anteriore. Orienta il connettore XT60 verso il muso e i tre cavi verso il motore.|Centrer le contrôleur au-dessus de la platine orange à l’avant du châssis. Orienter le XT60 vers le nez et les trois fils vers le moteur.",
+      "Führe die drei Motorleitungen mittig unter die Platte. Senke den Regler ab und befestige ihn nach Herstellervorgabe. Lege das Sicherungsband um Regler und Platte. Halte die Kühlrippen frei und klemme keine Kabel ein.|Route the three phase leads under the centre of the tray. Lower the ESC and mount it as specified by the manufacturer. Wrap the strap around the ESC and tray. Keep the fins clear and avoid pinching wires.|将三根相线穿过托板下方中央。放下电调并按厂家说明固定。用绑带绕过电调与托板，勿压线或挡住散热片。|Passa i tre cavi motore sotto il centro della piastra. Abbassa il regolatore e fissalo secondo le istruzioni del produttore. Avvolgi la fascetta attorno a regolatore e piastra. Lascia libere le alette e non schiacciare i cavi.|Passer les trois fils moteur sous le centre de la platine. Abaisser le contrôleur et le fixer selon les instructions du fabricant. Entourer la platine et le contrôleur avec la sangle. Dégager les ailettes sans pincer les fils.",
+    ],
     25: [
       "Beide Endstücke trocken anpassen. Nur bei bestätigter Klebeausführung 2K-Epoxidharz nach Herstellerangabe verwenden.|Dry fit both ends. Use two-part epoxy per manufacturer instructions only for confirmed bonded fittings.|先试装两端。仅在确认胶接时按厂家要求用环氧胶。|Prova a secco e usa epossidica secondo istruzioni solo per terminali da incollare.|Essayer à sec. Utiliser l’époxy selon la notice uniquement pour les embouts à coller.",
       "Servoseite im Schnitt. Das Harz innen auf die Wand der Hülse auftragen. Die goldene Schicht zeigt die Klebefläche. Aussengewinde frei halten.|Servo end in section. Coat the inner sleeve wall as shown in gold. Keep external threads clean.|舵机端剖面，金色显示内壁涂胶处。外螺纹勿沾胶。|Lato servo in sezione. Applica la resina sulla parete interna dorata. Evita il filetto esterno.|Coupe côté servo. Appliquer sur la paroi intérieure dorée. Garder le filetage propre.",

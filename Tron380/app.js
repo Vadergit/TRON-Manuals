@@ -730,6 +730,7 @@ function play(end) {
         t +
           (elapsed * rate) /
             ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 4800 : p === 56 ? 2400 : [48,49].includes(p) ? 5600 : 3650)
+              : p === 53 ? (step === 0 ? 5600 : 6100)
               : p === 22 ? [3900,7300,5400,4100,3700,4000,4700,4900,3900][step]
               : p === 51 && step >= 2
               ? step === 2

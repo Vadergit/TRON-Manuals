@@ -11,7 +11,7 @@ out.mkdir(parents=True, exist_ok=True)
 
 
 def labels(i):
-    if i in (13,14,16,22,24,25,26,30,31,36,38,41,47,52,54):return ""
+    if i in (13,14,16,22,24,25,26,30,31,36,38,41,47,52,53,54):return ""
     marks = json.loads((work / f"{i}.json").read_text())
     assert all(0 < m["x"] < 1 and 0 < m["y"] < 1 for m in marks), i
     drawing = '<svg viewBox="0 0 1680 980">'
@@ -160,7 +160,7 @@ def book(b, lang):
             detail = {
                 25: "2K-Epoxidharz · Schnitt|Two-part epoxy · section|双组分环氧胶 · 剖面",
                 26: "Seitlicher Clip|Side clip|侧向卡扣",
-                53: "Reglerauflage|ESC tray|电调板",
+                53: "Regler befestigen|Secure the ESC|固定电调|Fissare il regolatore|Fixer le contrôleur",
                 54: "Schlaufe und Kabelbinder|Loop and cable tie|线环与扎带",
                 55: "Führungsöse|Guide eye|导向孔",
             }.get(i, "Einbaulage|Installed view|安装位置")

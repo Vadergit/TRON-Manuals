@@ -478,10 +478,10 @@ sheet(
 );
 sheet(
   53,
-  "Regler und Stecker|ESC and connector|电调与插头",
+  "Regler montieren|Mount the ESC|安装电调|Montare il regolatore|Monter le contrôleur",
   "271 0-23 47 60 61 263 268 258 272-274 276-278 28 43-46 34 48-54 57 58 62-66 69 70 252-255 32 33 35 36 39 279 84 173 85 86 172 25-27 29-31 37 38 40 41 55 56 59 270 67 68 256 175 176 26 244-248 251 24 266 267 265 269 257 87-139 142-145 148-163 146 147 164-171 71-83 177-187 196-208 238 239 241 242 189-193 211-214 219-226 188 194 195 228-237 217 218 227 240 259-262 264",
-  "Y16 42 243;C0 42",
-  "Die Leitungen bleiben am Regler. Die drei Motorleitungen vor dem Absenken mittig unter der Platte durchführen. Regler mit drei Ausgängen zum Motor und XT60 zur Nase aufsetzen. Biegeradien, Zugentlastung und Abstand zum Akku prüfen. Regler zusätzlich mit einem Sicherungsband um Regler und Auflage sichern. Keine Leitung einklemmen.|Keep the leads attached. Feed the three motor leads under the tray centre before lowering the ESC. Point its three outputs towards the motor and XT60 towards the nose. Check bends, strain relief and battery clearance. Wrap a safety strap around the ESC and tray. Keep all leads clear.|导线保持连接。落下电调前先将三相线从托板下方居中穿过。三输出朝电机，XT60朝机头。检查弯曲半径、应力和电池间隙。 用绑带将电调和托板一起扎牢，勿夹线。",
+  "Y46 42 243;C0 42",
+  "Regler mittig auf der vorderen Platte ausrichten. XT60 zur Nase, drei Motorleitungen zum Motor. Die Leitungen vor dem Absenken mittig unter die Platte führen. Regler nach Herstellervorgabe befestigen und mit einem Band um Regler und Platte sichern. Kühlrippen frei halten. Kabel und Freigang zum Akku prüfen.|Centre the ESC on the front tray with the XT60 facing forward and the three phase leads towards the motor. Route the leads under the centre of the tray before lowering the ESC. Mount as specified by the manufacturer and secure with a strap around the ESC and tray. Keep the cooling fins clear. Check leads and battery clearance.|将电调对准前托板中央，XT60 朝前，三根相线朝电机。落下前将相线从托板下方中央穿过。按厂家说明固定并用绑带绕过电调与托板。勿遮挡散热片，检查导线和电池间隙。|Centra il regolatore sulla piastra anteriore con XT60 verso il muso e tre cavi verso il motore. Prima di abbassarlo passa i cavi sotto il centro della piastra. Fissalo secondo le istruzioni del produttore e assicuralo con una fascetta attorno alla piastra e al regolatore. Lascia libere le alette e verifica lo spazio per cavi e batteria.|Centrer le contrôleur sur la platine avant, XT60 vers le nez et trois câbles vers le moteur. Passer les câbles sous le centre de la platine avant de descendre le contrôleur. Le fixer selon les instructions du fabricant et entourer le contrôleur et la platine d’une sangle. Dégager les ailettes et vérifier le passage des fils et de la batterie.",
   "front",
 );
 sheet(

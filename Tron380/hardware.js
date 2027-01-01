@@ -460,7 +460,10 @@ function fittings(T, scene, pieces, latch, driveCAD) {
   });
   const routes = [],
     flexible = [];
-  // The lead ends stay threaded under the tray. Offset only the upper bends.
+  // As in the Elite view, move the three short ESC ends with the controller.
+  // Share the original path at the join so the installed route stays unchanged.
+  const escEnds = new T.Group();
+  phases.add(escEnds);
   function followEsc(mesh, weight, atMotor = false) {
     const pos = mesh.geometry.attributes.position;
     const home = pos.array.slice(),
@@ -500,11 +503,24 @@ function fittings(T, scene, pieces, latch, driveCAD) {
       mat(c),
     );
     g.add(m);
-    if (g === phases)
-      followEsc(m, (i, p) => {
-        const v = Math.floor(i / 11) / m.geometry.parameters.tubularSegments;
-        return 1 - T.MathUtils.smoothstep(v, 0.08, 0.28);
-      }, true);
+    if (g === phases) {
+      const geo = m.geometry;
+      const rings = geo.parameters.tubularSegments, sides = geo.parameters.radialSegments;
+      const at = u => curve.getPointAt(u);
+      let j = 1;
+      while (j < rings && at(j/rings).y > -40) j++;
+      const split = j * sides * 6;
+      const end = new T.Mesh(geo.clone(),m.material);
+      end.geometry.setDrawRange(0,split);
+      escEnds.add(end);
+      geo.setDrawRange(split,geo.index.count-split);
+      const tip = new T.Mesh(new T.CylinderGeometry(r+.18,r+.18,2.6,16),mat(0x222632));
+      const a=at((j-5)/rings),b=at(j/rings);
+      tip.position.lerpVectors(a,b,.5);
+      tip.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize());
+      escEnds.add(tip);
+      followEsc(m, () => 0, true);
+    }
     if (g.name === "42")
       followEsc(m, (i, p) => 1 - T.MathUtils.smoothstep(p.getX(i), -125, -76));
     routes.push({
@@ -1066,12 +1082,14 @@ function fittings(T, scene, pieces, latch, driveCAD) {
         ? pieces.get(42).position.y - pieces.get(42).userData.origin.y
         : 0;
     escStrap.visible =
-      ((n === 53 && step >= 1) || installed || all) &&
+      ((n === 53 && step >= 1.73) || installed || all) &&
       !model.repair &&
       (sel === null || sel === 42);
     escStrap.position.set(-111, -34, 0);
-    web.color.set(n === 53 && step >= 1 && step < 1.92 ? 0xee641a : 0x1e2935);
-    power.position.y = lift;
+    web.color.set(n === 53 && step >= 1.73 && step < 1.95 ? 0xee641a : 0x1e2935);
+    web.transparent = n === 53 && step < 1.87;
+    web.opacity = web.transparent ? ease((step-1.73)/.14) : 1;
+    power.position.y = escEnds.position.y = lift;
     // Fit the pinion from the free shaft end above the plate, then lower
     // the shaft into the counterbearing. Collar and gear move together.
     const fitting = n === 36 && !proof;
