@@ -60,8 +60,8 @@ const RadioImages = (() => {
       <div class="radioBoot" hidden></div>
       <div class="radioBody">
         <div class="radioViews">${views.map(([dir,id,label,perspective],i) =>
-          `<button type="button" aria-pressed="${!i}"><img src="radio/${dir ? dir + "/" : ""}VBar${id}.png" alt="">${label}<small>${perspective}</small></button>`).join("")}</div>
-        <div class="radioCover"><strong aria-live="polite">${withoutBlades} · ${side}</strong><a href="radio/TR7radio.zip" download>${text("Alle Bilder","All images","Toutes les images","Tutte le immagini","全部图片")} · ZIP ↓</a></div>
+          `<button type="button" aria-pressed="${!i}"><img src="radio/${dir ? dir + "/" : ""}VBar${id}.png${dir === "sideSB" ? "?v=level" : ""}" alt="">${label}<small>${perspective}</small></button>`).join("")}</div>
+        <div class="radioCover"><strong aria-live="polite">${withoutBlades} · ${side}</strong><a href="radio/TR7radio.zip?v=level" download>${text("Alle Bilder","All images","Toutes les images","Tutte le immagini","全部图片")} · ZIP ↓</a></div>
         <section><h3>VBar Control Touch / EVO</h3>
           <p>${text("In der VStabi Cloud beim Modell hochladen und den Sender synchronisieren. Beide Dateien sind im Querformat 16:9.","Upload to the model in VStabi Cloud and sync your radio. Both files use 16:9.","Ajoute l’image au modèle dans VStabi Cloud et synchronise la radio. Format 16:9.","Carica l’immagine nel modello su VStabi Cloud e sincronizza la radio. Formato 16:9.","在 VStabi Cloud 中将图片上传到对应模型，然后同步遥控器。两种文件均为 16:9。")}</p>
           ${file("VBar.jpg","960 × 540")}${file("VBar.png","960 × 540")}
@@ -88,7 +88,7 @@ const RadioImages = (() => {
       links.forEach((a,j) => {
         const path = paths[j];
         const name = dir ? dir + "/" + path.replace(/^(TR7elite|TR7list|TR7jeti|TR7ethos|VBar)\./,(_,stem) => files[stem] + id + ".") : path;
-        a.href = "radio/" + name;
+        a.href = "radio/" + name + (dir === "sideSB" ? "?v=level" : "");
         a.download = name.split("/").pop();
       });
     });
