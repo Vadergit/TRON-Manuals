@@ -1098,6 +1098,7 @@ const Viewer = (() => {
       if (overlay.hidden) return;
       overlay.setAttribute("aria-label", tr("Heckrohr zurückziehen"));
       const start = new V(20,-74,190).project(camera);
+      overlay.style.transformOrigin = `${(1+start.x)*50}% ${(1-start.y)*50}%`;
       const end = new V(20,-74,220).project(camera);
       const x = (end.x-start.x)*w, y = (start.y-end.y)*h;
       if (Math.hypot(x,y) < 8) return;
@@ -4990,6 +4991,7 @@ const Viewer = (() => {
       const label = document.createElement("span");
       const overlay = document.createElement("canvas");
       overlay.className = "rodSize";
+      if (mode === "boomTension") overlay.classList.add("boomPull");
       overlay.setAttribute("role", "img");
       host.append(overlay);
       label.className = "threadSide";

@@ -2865,6 +2865,15 @@ body:not(.full) .desk:has(.wideGuide:not([hidden])) #viewport,
   z-index: 2;
   pointer-events: none;
 }
+@keyframes boomPullPulse {
+  0%, 100% { transform: scale(1); opacity: .72; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #space .rodSize.boomPull:not([hidden]) {
+    animation: boomPullPulse 1.35s ease-in-out infinite;
+  }
+}
 #space .threadSide {
   z-index: 3;
 }
