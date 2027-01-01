@@ -1,5 +1,7 @@
 const BallLinks = (() => {
   const label = () => tr("Kugelpfannen · Schäden im Bild");
+  const direction = () => tr("Halte den Hebel fest. Drücke die Pfanne vorsichtig abwechselnd zum Hebel hin und von ihm weg, entlang der Achse des Kugelbolzens.");
+  const replaceNow = () => tr("Springt die Pfanne schon bei leichtem Druck ab oder hat sie zu viel Spiel, ersetze sie sofort, auch wenn kein Schaden sichtbar ist.");
   const captions = ["Rund · Vergleich", "Oval verformt", "Risse am Rand", "Riss am Gewinde"];
   function studio(dialog) {
     const T = THREE, scene = new T.Scene();
@@ -41,7 +43,7 @@ const BallLinks = (() => {
     };
     const mesh = new T.Mesh(original,material);
     scene.add(mesh);
-    const frames = dialog.querySelectorAll("canvas");
+    const frames = dialog.querySelectorAll(".blGrid canvas");
     let yaw = -.24;
     function render() {
       enhanced.value = dialog.querySelector("input").checked ? 1 : 0;
@@ -79,7 +81,59 @@ const BallLinks = (() => {
       canvas.ondblclick = () => { yaw = 0; render(); };
     }
     render();
+    // The stud on arm 411 is threaded along assembly Z. Only the socket moves.
+    const [arm, stud, socket] = Viewer.ballLinkJoint();
+    const testScene = new T.Scene();
+    for (const light of scene.children) if (light.isLight) testScene.add(light.clone());
+    testScene.add(arm,stud,socket);
+    const testCamera = new T.OrthographicCamera(-11,11,12.76,-12.76,.1,150);
+    const ball = new T.Vector3(51.5,99,0);
+    testCamera.position.copy(ball).add(new T.Vector3(42,3,20));
+    testCamera.lookAt(ball);
+    const arrows = [-1,1].map(sign => {
+      const arrow = new T.ArrowHelper(new T.Vector3(0,0,sign),
+        ball.clone().add(new T.Vector3(0,5.45,sign*.35)),5,0xf25b0c,1.5,1.35);
+      arrow.line.visible = false;
+      const shaft = new T.Mesh(new T.CylinderGeometry(.13,.13,3.6,10),arrow.cone.material);
+      shaft.position.y = 1.8;
+      arrow.add(shaft);
+      testScene.add(arrow);
+      return arrow;
+    });
+    const ctx = dialog.querySelector(".blTest canvas").getContext("2d");
+    const play = dialog.querySelector(".blPlay");
+    const rest = socket.position.z;
+    let frame;
+    function showTest(offset) {
+      socket.position.z = rest + offset * .52;
+      arrows.forEach((a,i) => {
+        a.setColor(!offset || (i===0 ? offset<0 : offset>0) ? 0xe64a00 : 0xbecada);
+        a.position.z = (i===0 ? -1 : 1)*.35 + offset*.95;
+      });
+      renderer.render(testScene,testCamera);
+      ctx.clearRect(0,0,500,300);
+      ctx.drawImage(renderer.domElement,0,140,500,300,0,0,500,300);
+    }
+    play.onclick = () => {
+      cancelAnimationFrame(frame);
+      const start = performance.now();
+      function tick(now) {
+        const u = Math.max(0,(now-start)/4400);
+        if (u >= 1) return showTest(0);
+        showTest(-Math.sin(u*4*Math.PI));
+        frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    showTest(0);
     return {render, dispose() {
+      cancelAnimationFrame(frame);
+      for (const part of [arm,stud,socket]) { part.geometry.dispose(); part.material.dispose(); }
+      for (const arrow of arrows) {
+        arrow.children.forEach(child => child.geometry.dispose());
+        arrow.cone.material.dispose();
+        arrow.line.material.dispose();
+      }
       original.dispose(); oval.dispose(); material.dispose();
       renderer.dispose(); renderer.forceContextLoss();
     }};
@@ -100,8 +154,15 @@ const BallLinks = (() => {
         <p>${tr("Bei einem Crash können hohe Kräfte die Kunststoffpfanne verformen oder anreissen. Prüfe jede Pfanne bei gutem Licht von allen Seiten. Haarrisse sind oft kaum sichtbar.")}</p>
         <div class="blGrid">${captions.map((_,i)=>figure(i)).join("")}</div>
         <label><input type="checkbox" checked> ${tr("Schäden überzeichnet anzeigen")}</label>
-        <p><b>${tr("Spiel prüfen")}</b> ${tr("Halte den Hebel fest. Greife die Pfanne am Schaft und drücke und ziehe sie vorsichtig in Längsrichtung des Gestänges. Achte auf Spiel zwischen Pfanne und Kugel. Schwenken allein ist normal.")}</p>
-        <p class="blWarn">${tr("Eine gerissene Pfanne kann sich im Flug von der Kugel lösen. Ersetze rissige, ovale oder lose Pfannen vor dem nächsten Flug. Im Zweifel ersetzen.")}</p>
+        <div class="blTest">
+          <canvas width="500" height="300" aria-hidden="true"></canvas>
+          <div><b>${tr("Spiel prüfen")}</b>
+            <p>${direction()} ${tr("Schwenken allein ist normal.")}</p>
+            <button type="button" class="blPlay">▶ ${tr("Prüfrichtung zeigen")}</button>
+            <small>${tr("Bewegung überzeichnet")}</small>
+          </div>
+        </div>
+        <p class="blWarn">${replaceNow()} ${tr("Ersetze auch rissige oder oval verformte Pfannen.")}</p>
       </div>`;
     document.body.append(dialog);
     dialog.querySelector("button").onclick = () => dialog.close();
@@ -111,5 +172,5 @@ const BallLinks = (() => {
     dialog.onclose = () => { model.dispose(); dialog.remove(); };
     dialog.showModal();
   }
-  return {label, open};
+  return {label, open, direction, replaceNow};
 })();

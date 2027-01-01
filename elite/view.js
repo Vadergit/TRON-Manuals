@@ -5896,6 +5896,16 @@ const Viewer = (() => {
       return parts;
     },
     // Upper blade-grip link socket. Isolate the demo from the installed CAD part.
+    ballLinkJoint() {
+      // Keep the installed CAD coordinates, independent of the current tour pose.
+      return [411, 412, 472].map(id => {
+        const source = pieces.get(id);
+        const mesh = new T.Mesh(source.geometry.clone(), mat(source.userData.type).clone());
+        mesh.position.copy(source.userData.home);
+        mesh.quaternion.copy(source.userData.q);
+        return mesh;
+      });
+    },
     ballLinkGeometry: () => pieces.get(472).geometry.clone().center().rotateX(-Math.PI/2),
     edgeChecks, tour, stopTour:()=>cancelAnimationFrame(tourFrame), inspect,
     spread,

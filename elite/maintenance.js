@@ -163,9 +163,9 @@ const Maintenance = (() => {
       "472-477",
       -1.28,
       0.12,
-      "Kugelpfannen am Rotorkopf|Prüfe beide Enden der zwei Blatthaltergestänge bei gutem Licht von allen Seiten. Halte den Hebel fest und drücke und ziehe die Pfanne vorsichtig in Längsrichtung des Gestänges. Nach einem Crash sofort prüfen.|Suche feine Risse am Rand und am Schaft, aufgeweitete oder ovale Öffnungen und Spiel. Verdächtige oder lose Pfannen ersetzen. Die häufige kurze Kontrolle bleibt wichtig.",
-      "Ball links · rotor head|Inspect both ends of both grip links from all sides in good light. Hold the arm still and gently push and pull the socket along the rod axis. Check immediately after a crash.|Look for hairline cracks at rim or stem, stretched or oval openings and play. Replace suspect or loose sockets. Continue frequent quick checks.",
-      "仔细检查球头扣|在良好光线下从各角度检查两根桨夹连杆的两端。固定摇臂，沿连杆轴向轻轻推拉球头扣。炸机后立即检查。|查看边缘和柄部是否有细裂纹、孔口扩大、变椭圆或有间隙。更换可疑或松动的球头扣，平时仍需经常检查。",
+      "Kugelpfannen am Rotorkopf|Prüfe nach einem Crash beide Enden der zwei Blatthaltergestänge bei gutem Licht von allen Seiten.|Achte auf Haarrisse und ovale Öffnungen.",
+      "Ball links · rotor head|After a crash, inspect both ends of both blade grip links from all sides in good light.|Look for hairline cracks and oval openings.",
+      "仔细检查球头扣|炸机后，在光线充足处从各个角度检查两根桨夹连杆的两端。|检查有无细裂纹或椭圆形孔口。",
     ],
     [
       50,
@@ -484,6 +484,11 @@ const Maintenance = (() => {
     }
     const parts = data[i][6 + lang()].split("|");
     const result = lang() === 0 ? parts.map(field => tr(field)) : parts;
+    if (isLink(i)) {
+      result[1] += " " + BallLinks.direction();
+      result[2] += " " + BallLinks.replaceNow();
+      if (data[i][3] === "472-477") result[2] += " " + tr("Ersetze auch rissige oder oval verformte Pfannen.");
+    }
     const [interval, , , shaft] = data[i];
     if (interval === 0 && ["368", "449", "524", "529"].includes(shaft)) {
       const grips = shaft === "368" || shaft === "529";
