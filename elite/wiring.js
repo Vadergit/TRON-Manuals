@@ -65,11 +65,20 @@ const Wiring = (() => {
         // Lower rear notch in the left frame, between servo Z=68 and Z=72.
         [-12, -44.5, 70],
         [-2, -44.5, 70],
-        [6, -44.5, 70],
-        [13, -44.5, 70],
-        [19, -43, 66],
-        [24, -41.5, 55],
-        [30, -41.5, 49],
+        [1, -44.5, 70],
+        [5, -49, 70],
+        [8, -54, 70],
+        // Lay the ribbon on plate 69 (Y = -56) beneath the elevator horn.
+        [11, -55.38, 70],
+        [13, -55.38, 69],
+        [16, -55.38, 64],
+        [19, -55.38, 58],
+        [23, -55.38, 52],
+        [26, -55.38, 49],
+        [28, -54.8, 48],
+        [30, -51, 47.5],
+        [31, -45, 47.5],
+        [33, -42, 48],
         [35, -42.4, 50],
       ],
     ],
@@ -333,6 +342,16 @@ const Wiring = (() => {
               (1 - T.MathUtils.smoothstep(k, rearIndex + 8, rearIndex + 24));
           const target = angle(k, new T.Vector3(1, 0, 0)) - theta;
           let aligned = theta + flat * Math.atan2(Math.sin(target), Math.cos(target));
+          // Turn S1 flat after clearing the notch. Keep all three cores
+          // at the same height across the plate and through the return.
+          if (i === 0 && k > crossing && k < tieIndex) {
+            const tangent = frames.tangents[k];
+            const width = new T.Vector3(0, 1, 0).cross(tangent);
+            const upright = angle(k, new T.Vector3(0, 1, 0));
+            const laid = angle(k, width);
+            aligned = upright - Math.PI * .5 * T.MathUtils.smoothstep(point.x, 1, 8);
+            if (point.x >= 8) aligned = laid;
+          }
           // Keep the tail ribbon flat against the inside of the rear frame.
           if (i === 3 && point.z > 150) {
             const width = new T.Vector3(1, 0, 0).cross(frames.tangents[k]);
