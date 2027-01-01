@@ -655,8 +655,7 @@ ManualLanguages.register("zh", "简体中文", {
   "Führe das Kabel vom Heckservo durch die rechte Rahmenöffnung nach innen. Ziehe es neben dem Heckrohr hoch und unter der FBL-Platte. Halte das Heckgestänge frei.":
     "尾舵机线从右侧机架开口穿入，在尾管旁向上走线，经飞控板下方。避开尾拉杆。",
   Reglersignal: "电调信号",
-  "Führe das Reglerkabel unten am Motorträger vorbei und rechts innen unter den Servos durch. Lege es unter der FBL-Platte hindurch. Prüfe den Abstand zu Ritzel und Hauptzahnrad.":
-    "电调线从电机座下方经过，沿右侧机架内侧穿过舵机和飞控板下方，。检查与电机齿轮和主齿轮的间隙。",
+  "Führe das Reglerkabel in einer kleinen Schlaufe nach unten und dann oben auf den Motorträger. Lege es parallel zur Verstärkung aussen am rechten Rahmen entlang. Befestige es mit einem Kabelbinder durch beide Schlitze. Führe es ab dem Servo mit dem Servokabel unter die FBL-Platte. Halte Abstand zu Motor, Ritzel und Hauptzahnrad.": "将电调信号线向下绕一个小弯，再铺到电机座上表面。沿右侧机架外侧平行于加强条布线。用扎带穿过两个槽孔固定。到达舵机后，沿舵机线一起走到飞控板下方。与电机、小齿轮和主齿轮保持距离。",
   "3D-Hilfe": "3D 帮助",
   "3D-Modell bedienen": "操作 3D 模型",
   "Ab Seite 9 kannst du die 3D-Modelle drehen, vergrössern und bewegliche Teile selbst an ihren Platz ziehen.":

@@ -642,7 +642,7 @@ ManualLanguages.register("fr", "Français", {
   "Heckservo": "Servo de queue",
   "Führe das Kabel vom Heckservo durch die rechte Rahmenöffnung nach innen. Ziehe es neben dem Heckrohr hoch und unter der FBL-Platte. Halte das Heckgestänge frei.": "Alimentez le plomb servo de queue à travers l'ouverture droite châssis. Amenez-le à côté du tube de queue et sous le plateau FBL. Gardez la queue tringlerie claire.",
   "Reglersignal": "Signal variateur",
-  "Führe das Reglerkabel unten am Motorträger vorbei und rechts innen unter den Servos durch. Lege es unter der FBL-Platte hindurch. Prüfe den Abstand zu Ritzel und Hauptzahnrad.": "Faites passer le câble variateur sous le support du moteur et sous les servos à l'intérieur du châssis droit. Passez sous le plateau FBL. Vérifiez l'autorisation du pignon et couronne principale.",
+  "Führe das Reglerkabel in einer kleinen Schlaufe nach unten und dann oben auf den Motorträger. Lege es parallel zur Verstärkung aussen am rechten Rahmen entlang. Befestige es mit einem Kabelbinder durch beide Schlitze. Führe es ab dem Servo mit dem Servokabel unter die FBL-Platte. Halte Abstand zu Motor, Ritzel und Hauptzahnrad.": "Forme une petite boucle vers le bas puis pose le câble du variateur sur le support moteur. Longe le renfort à l’extérieur du flanc droit. Fixe le câble avec un collier passé dans les deux fentes. Au servo, suis son câble sous la platine FBL. Reste à distance du moteur, du pignon et de la couronne.",
   "3D-Hilfe": "Aide 3D",
   "3D-Modell bedienen": "Explorez le modèle 3D",
   "Ab Seite 9 kannst du die 3D-Modelle drehen, vergrössern und bewegliche Teile selbst an ihren Platz ziehen.": "À partir de la page 9, faites pivoter et zoomer les modèles 3D et faites glisser les parties mobiles en place.",

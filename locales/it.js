@@ -642,7 +642,7 @@ ManualLanguages.register("it", "Italiano", {
   "Heckservo": "Servo di coda",
   "Führe das Kabel vom Heckservo durch die rechte Rahmenöffnung nach innen. Ziehe es neben dem Heckrohr hoch und unter der FBL-Platte. Halte das Heckgestänge frei.": "Alimenta il cavo servo di coda attraverso l'apertura telaio. Portalo accanto al tubo di coda e sotto il vassoio FBL. Tenere la coda tirante chiara.",
   "Reglersignal": "Segnale regolatore",
-  "Führe das Reglerkabel unten am Motorträger vorbei und rechts innen unter den Servos durch. Lege es unter der FBL-Platte hindurch. Prüfe den Abstand zu Ritzel und Hauptzahnrad.": "Eseguire il cavo regolatore sotto il supporto del motore e sotto i servo all'interno del telaio. Passare sotto il vassoio FBL. Verificare l'autorizzazione dal pignone e corona principale.",
+  "Führe das Reglerkabel in einer kleinen Schlaufe nach unten und dann oben auf den Motorträger. Lege es parallel zur Verstärkung aussen am rechten Rahmen entlang. Befestige es mit einem Kabelbinder durch beide Schlitze. Führe es ab dem Servo mit dem Servokabel unter die FBL-Platte. Halte Abstand zu Motor, Ritzel und Hauptzahnrad.": "Forma una piccola ansa verso il basso e posa il cavo del regolatore sopra il supporto motore. Segui il rinforzo sul lato esterno del telaio destro. Fissa il cavo con una fascetta attraverso entrambe le asole. Dal servo segui il suo cavo sotto la piastra FBL. Mantieni la distanza da motore, pignone e corona.",
   "3D-Hilfe": "Guida 3D",
   "3D-Modell bedienen": "Esplora il modello 3D",
   "Ab Seite 9 kannst du die 3D-Modelle drehen, vergrössern und bewegliche Teile selbst an ihren Platz ziehen.": "Dalla pagina 9, ruotare e zoomare i modelli 3D e trascinare le parti mobili in posizione.",
