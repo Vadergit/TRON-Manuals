@@ -111,7 +111,7 @@ function instruction(n, ids) {
     ? info("Madenschraube nur ansetzen|Start the set screw loosely|稍旋入紧定螺钉|Avviare il grano senza serrare|Engager la vis sans serrer", "M3 × 4 mm", threadlocker, "lock")
     : info("Madenschraube festziehen|Tighten the set screw|拧紧紧定螺钉|Serrare il grano|Serrer la vis sans tête", "M3 × 4 mm");
   if (n === 22 && axis === "C" && id === 89) return info("Eingriff von Hand prüfen|Check engagement by hand|手动检查啮合|Verificare a mano|Contrôler à la main", L("Anschlag in beide Richtungen|Stops in both directions|双向止挡|Battuta in entrambi i sensi|Butée dans les deux sens"));
-  if (n === 24 && id === 149) return info("Sechskantstütze anlegen|Position hex support|放置六角支柱|Posizionare il supporto esagonale|Positionner le support hexagonal", "#149");
+  if (n === 22 && id === 149) return info("Sechskantstütze anlegen|Position hex support|放置六角支柱|Posizionare il supporto esagonale|Positionner le support hexagonal", "#149");
   if (n === 36 && axis === "C" && id === 43) return info("Ritzel bis zum Anschlag absenken|Press pinion down to its stop|将齿轮下压到底|Premere il pignone a battuta|Pousser le pignon en butée","18T");
   if (n === 36 && axis === "C" && id === 45) return info("Ritzel am Anschlag sichern|Secure pinion at the stop|在止挡位置锁紧齿轮|Bloccare il pignone in battuta|Bloquer le pignon en butée","M3 × 4 mm",threadlocker,"lock");
   if (n === 50 && axis === "Y")
@@ -799,7 +799,7 @@ function instruction(n, ids) {
       "Oberer Riemenstrang unter der Rolle|Upper run beneath the roller|上侧皮带从导轮下方通过",
       "caution",
     );
-  if (n === 24 && id === 148)
+  if (n === 22 && id === 148)
     return info(
       "Deckel aufsetzen|Fit cover|装盖板|Posiziona il coperchio|Poser le couvercle",
       "#148",
@@ -1005,10 +1005,6 @@ function phaseNote(p, k, optional) {
       "Erst nach dem Aushärten beide Kugelpfannen aufdrehen.|Thread both sockets on only after curing.|待固化后再旋入两个球扣。|Avvita gli uniball solo dopo l’indurimento.|Visser les chapes après durcissement."
     ],
     24: [
-      "Die Sechskantstütze für den Deckel ansetzen. Die beiden MR52 bleiben vorerst draussen.|Position the hex support. Leave both MR52 bearings out for now.|放好六角支柱，暂不装 MR52。|Posiziona il supporto senza i due MR52.|Positionner le support sans les deux MR52.",
-      "Deckel aufsetzen und die drei Bohrungen ausrichten.|Fit the cover and align its three holes.|放上盖板，对齐三个孔。|Allinea i tre fori del coperchio.|Aligner les trois trous du couvercle.",
-      "Den Deckel mit beiden seitlichen Schrauben befestigen.|Fasten both side screws on the cover.|拧紧盖板两侧螺钉。|Fissa le due viti laterali.|Fixer les deux vis latérales.",
-      "Den Deckel mit der Sechskantstütze verschrauben. Als Nächstes die Führungsrolle abnehmen.|Fasten the cover to the hex support before fitting the keeper.|锁紧盖板与支柱，再装压带轮。|Avvita il coperchio al supporto prima del pressore.|Visser le couvercle au support avant de monter le presseur.",
       "Die Führungsrolle ist bereits montiert. Halte die Rolle mit beiden Distanzhülsen zusammen. Drehe die Achsschraube ganz heraus und hebe das komplette Paket nach oben ab.|Hold the installed roller with both spacers. Remove the axle screw completely, then lift the roller and spacers together.|托住已装导轮及两侧隔套。完全旋出轴螺钉后整组向上取下。|Tieni il rullo montato con entrambi i distanziali. Estrai la vite, poi solleva il gruppo completo.|Maintenir le galet monté avec ses deux entretoises. Retirer la vis d’axe puis soulever l’ensemble.",
       "Riemen zwischen die Bordscheiben legen. Prüfe den Zahneingriff, bevor die Rolle zurückkommt.|Fit the belt between the flanges. Check tooth engagement before refitting the roller.|将皮带放入挡边间，检查齿啮合。|Inserisci la cinghia tra le flange e verifica l’ingranamento.|Placer la courroie entre les flasques et contrôler l’engrènement.",
       "Setze die Rolle von oben über den oberen Riemenstrang. Auf jeder Seite bleibt eine Distanzhülse.|Lower the roller over the upper belt run with a spacer on each side.|从上方放回导轮，两侧各留一隔套。|Riposiziona il rullo sopra la cinghia con un distanziale per lato.|Reposer le galet sur le brin supérieur avec une entretoise de chaque côté.",
@@ -1048,6 +1044,10 @@ function phaseNote(p, k, optional) {
       "Den Querbolzen von der Gegenseite durch Zentralstück und Welle führen und festziehen. Nur den Bolzen drehen. Die Mutter bleibt in der Ausfräsung. Anschliessend die Taumelscheibe vorbereiten.|Insert the cross bolt from the opposite side through the hub and shaft and tighten it. Turn only the bolt, keeping the nut seated. Next prepare the swashplate.|从另一侧穿过中央座和主轴并拧紧横栓。只转动横栓，螺母保持在槽内。接着准备十字盘。|Inserire la vite trasversale dal lato opposto attraverso mozzo e albero e serrarla. Girare solo la vite, lasciando il dado in sede. Preparare il piatto oscillante.|Passer la vis transversale de l’autre côté à travers le moyeu et l’arbre et la serrer. Tourner uniquement la vis en maintenant l’écrou dans son logement. Préparer ensuite le plateau cyclique.",
     ],
     22: [
+      "Die Sechskantstütze für den Deckel ansetzen. Die beiden MR52 bleiben vorerst draussen.|Position the hex support. Leave both MR52 bearings out for now.|放好六角支柱，暂不装 MR52。|Posiziona il supporto senza i due MR52.|Positionner le support sans les deux MR52.",
+      "Deckel aufsetzen und die drei Bohrungen ausrichten.|Fit the cover and align its three holes.|放上盖板，对齐三个孔。|Allinea i tre fori del coperchio.|Aligner les trois trous du couvercle.",
+      "Den Deckel mit beiden seitlichen Schrauben befestigen.|Fasten both side screws on the cover.|拧紧盖板两侧螺钉。|Fissa le due viti laterali.|Fixer les deux vis latérales.",
+      "Den Deckel mit der Sechskantstütze verschrauben. Die Führungsrolle bleibt beim Einsetzen der Heckwelle montiert.|Fasten the cover to the hex support. Leave the guide roller installed while inserting the shaft.|将盖板锁紧到六角支柱。插入尾轴时保持导轮就位。|Avvita il coperchio al supporto esagonale. Lascia il rullo montato mentre inserisci l’albero.|Visser le couvercle au support hexagonal. Laisser le galet en place pendant l’insertion de l’arbre.",
       "Lege die blaue Passscheibe auf der Finnenseite an das orange Riemenrad. Setze beides zusammen von unten ein. Die Bordscheiben bleiben montiert.|Place the blue shim against the orange pulley on the fin side. Insert both from below with flanges fitted.|蓝色垫片靠在橙色带轮的垂尾侧，从下方一起装入，保留挡片。|Appoggia il rasamento blu sul lato deriva della puleggia arancione. Inserisci entrambi dal basso senza smontare le flange.|Place la cale bleue côté dérive contre la poulie orange. Insère les deux par le bas sans retirer les flasques.",
       "Heckwelle von der Nabenseite durch Lager und Riemenrad schieben.|Slide the shaft through the bearing and pulley from the hub side.|从轮毂侧把轴穿过轴承和带轮。|Infila l’albero dal lato del mozzo attraverso cuscinetto e puleggia.|Introduire l’arbre côté moyeu à travers le roulement et la poulie.",
       "Beide Stifte in die Ringnut schwenken und die Welle ins zweite Lager führen.|Engage both pins in the groove and slide the shaft into the second bearing.|两个销转入环槽并将轴推入另一轴承。|Inserisci i perni nella gola e l’albero nel secondo cuscinetto.|Engager les deux axes dans la gorge et l’arbre dans le second roulement.",

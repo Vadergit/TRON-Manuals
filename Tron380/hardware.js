@@ -1977,7 +1977,7 @@ function driveBelt(T, root, pieces) {
     return { line, widths };
   }
   function update(n, u, sel, proof) {
-    const short = n === 24 && u >= 5,
+    const short = n === 24 && u >= 1,
       tail = short || n === 26;
     root.visible =
       (sel === null || tail) &&
@@ -2009,7 +2009,7 @@ function driveBelt(T, root, pieces) {
     const wheel = pieces.get(142);
     const dx = wheel.position.x - wheel.userData.origin.x;
     const dy = wheel.position.y - wheel.userData.origin.y;
-    const slack = short ? 1 - T.MathUtils.smoothstep(u, 5.17, 5.92) : 0;
+    const slack = short ? 1 - T.MathUtils.smoothstep(u, 1.17, 1.92) : 0;
     const lift = short
       ? Math.min(
           1.8,

@@ -192,13 +192,13 @@ def book(b, lang):
                 warning=l("Achtung! Nur mit zwei Fingern leicht anziehen!|Caution! Tighten lightly with two fingers only!|注意！仅用两指轻轻拧紧！|Attenzione! Serrare leggermente con due dita!|Attention ! Serrer légèrement avec deux doigts seulement !")
                 body=body.replace(lead,lead+f'<div style="background:#ad2115;color:white;padding:2mm;text-align:center;font-weight:bold">{warning}</div>').replace('<img src="15-1.png">',panels([8,9],2,28))
             if i==22:
-                body=body.replace(image,panels([1,2,4,5,6,7],3,34))
+                body=body.replace(image,panels([1,2,4,5,6,7,8,9,11],3,28))
             if i==25:
                 body=body.replace(image,panels([2,3,4,5],2,39)).replace('<img src="25-1.png">',f'<img src="{lang}-25-2.png">')
             if i==33:
                 body=body.replace('<img src="33-1.png">',panels([5,7],2,29))
             if i==24:
-                body=body.replace(image,panels([4,"5a","5b",6,7,9],2,27)).replace('src="24-1.png"',f'src="{lang}-24-rear.png"')
+                body=body.replace(image,panels(["1a","1b",2,3,4,5],2,27)).replace('src="24-1.png"',f'src="{lang}-24-rear.png"')
             if i==26:
                 body=body.replace(image,panels([4,5,9,10],2,34)).replace('<img src="26-1.png">','<img src="de-26-4.png"><img src="26-1.png">')
             if i==31:
