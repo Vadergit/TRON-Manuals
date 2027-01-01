@@ -76,7 +76,7 @@ const operations = {
   48: "Hintere Platte anschrauben|Secure rear tray|固定后板",
   27: "Leisten und Motorplatte|Braces and motor plate|加强条和电机板",
   37: "Vordere Querbolzen|Front posts|前隔柱",
-  40: "Akkuschienen aus POM|POM battery rails|POM 电池导轨",
+  40: "Führungsschiene verschrauben|Fasten the battery rail|固定电池导轨|Avvitare la guida|Visser le rail",
   55: "Heckrohrklemmen am Rahmen|Boom clamps to frame|尾管夹座与侧板",
   67: "Rollenhalter am Rahmen|Idler mount to frame|导轮座与侧板",
   248: "Kufenhalter seitlich|Skid mounts from sides|侧装起落架座",
@@ -732,7 +732,7 @@ function instruction(n, ids) {
     const op = {
       39: [
         "Akkuschiene innen anlegen|Position rail inside|导轨放内侧",
-        "POM · #39",
+        "#39",
       ],
       32: [
         "Reglerauflage einsetzen|Seat ESC tray|装电调板",
@@ -971,7 +971,7 @@ function instruction(n, ids) {
   }
   if (id === 40) {
     care = "Loctite für POM-Gewinde|Loctite suitable for POM threads|适用于 POM 螺纹的 Loctite|Loctite per filetti in POM|Loctite adaptée aux filetages POM";
-    kind = "caution";
+    kind = "lock";
   }
   return info(name, spec, care, kind);
 }
@@ -1125,7 +1125,7 @@ function phaseNote(p, k, optional) {
   };
   if (p === 42 || p === 45) {
     const post = p === 42 ? 5 : 10;
-    if (k === 1) return L("Die Schrauben greifen direkt ins POM der Akkuschiene. Verwende eine für POM geeignete Loctite-Schraubensicherung.|The screws thread directly into the POM rail. Use a Loctite threadlocker suitable for POM.|螺钉直接拧入 POM 导轨。使用适用于 POM 的 Loctite 螺纹锁固剂。|Le viti entrano direttamente nella guida in POM. Usa un frenafiletti Loctite adatto al POM.|Les vis se vissent directement dans le rail en POM. Utiliser un frein-filet Loctite adapté au POM.");
+    if (k === 1) return L("Gib wenig für POM geeignetes Loctite auf das Gewinde jeder Linsenkopfschraube. Schraube die Führungsschiene von aussen mit beiden M3 × 5 mm fest.|Apply a small amount of POM-compatible Loctite to each button-head screw. Fasten the rail from outside with both M3 × 5 mm screws.|在两颗 M3 × 5 mm 圆头螺钉的螺纹上涂少量适用于 POM 的 Loctite，从外侧固定导轨。|Applica poco frenafiletti Loctite adatto al POM sul filetto di ciascuna vite. Fissa la guida dall’esterno con le due viti a testa bombata M3 × 5 mm.|Appliquer un peu de Loctite adaptée au POM sur chaque filet. Fixer le rail de l’extérieur avec les deux vis à tête bombée M3 × 5 mm.");
     if (k === post) return L("Gib wenig Loctite 243 auf das Ende der Madenschraube, das in den vorderen Haubenhalter kommt. Drehe die M3 × 12 in den Halter. Das andere Ende bleibt frei.|Apply a little Loctite 243 to the end entering the front canopy post. Screw the M3 × 12 into the post, leaving the other end exposed.|在旋入前头罩柱的一端少量涂 Loctite 243。旋入 M3 × 12，另一端留在外面。|Applica poca Loctite 243 al filetto che entra nel supporto anteriore. Avvita il grano M3 × 12 lasciando libera l’altra estremità.|Appliquer un peu de Loctite 243 côté support avant. Visser la M3 × 12 dans le support en laissant l’autre extrémité libre.");
     if (k === post+1) return L("Gib wenig Loctite 243 auf das freie Gewinde. Führe es von aussen durch die CFK-Platte und schraube den Halter zusammen mit der Madenschraube in den 48-mm-Querbolzen.|Apply a little Loctite 243 to the exposed thread. Pass it through the carbon frame from outside and turn the post and stud together into the 48 mm spacer.|外露螺纹涂少量 Loctite 243，从外穿过碳板，将组件一起旋入 48 mm 横柱。|Applica poca Loctite 243 al filetto libero. Attraversa la piastra dall’esterno e avvita il gruppo nel distanziale da 48 mm.|Appliquer un peu de Loctite 243 sur le filet libre. Traverser la plaque par l’extérieur et visser l’ensemble dans l’entretoise de 48 mm.");
   }

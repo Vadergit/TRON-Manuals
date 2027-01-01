@@ -406,44 +406,55 @@ function fittings(T, scene, pieces, latch, driveCAD) {
     return o;
   });
   // Supplemental M3 × 4 in the radial bore of the STEP collar (local −X).
-  const setBody = new T.CylinderGeometry(1.5, 1.5, 4, 48, 1, true);
-  setBody.rotateX(Math.PI / 2);
-  ThreadForm.prepare(setBody, [[3, 4, [0,0,0], [0,0,1], [0,setBody.attributes.position.count], 0]]);
-  setBody.computeBoundingBox();
-  const setBolt = new T.Mesh(setBody, mat(0x475462));
+  // Keep both ends in the same mesh as the thread. The Elite applicator
+  // renders the fastener geometry separately from the assembly hierarchy.
+  function setScrewBody(length) {
+    const h = length / 2, bevel = .29, rim = 1.5 - bevel;
+    const outer = (top,bottom,height,z) =>
+      new T.CylinderGeometry(top,bottom,height,60,1,true)
+        .rotateX(Math.PI/2).translate(0,0,z).toNonIndexed();
+    const barrel = outer(1.5,1.5,length-2*bevel,0);
+    const face = new T.Shape(), socket = new T.Path();
+    face.absarc(0,0,rim,0,2*Math.PI,false);
+    for (let j=0;j<=6;j++) {
+      const angle = -j*Math.PI/3;
+      socket[j ? "lineTo" : "moveTo"](.866*Math.cos(angle),.866*Math.sin(angle));
+    }
+    face.holes.push(socket);
+    const walls = new T.ExtrudeGeometry(new T.Shape(socket.getPoints().slice(0,6)),
+      {depth:1.35,bevelEnabled:false}).translate(0,0,h-1.35);
+    // Reverse the six walls and floor so the hex socket is recessed and closed.
+    const pos = walls.attributes.position, inside = [];
+    for (let i=0;i<pos.count;i+=3) {
+      if ([0,1,2].every(j=>pos.getZ(i+j)>h-.001)) continue;
+      for (const j of [0,2,1]) inside.push(pos.getX(i+j),pos.getY(i+j),pos.getZ(i+j));
+    }
+    const cavity = new T.BufferGeometry();
+    cavity.setAttribute("position",new T.Float32BufferAttribute(inside,3));
+    cavity.computeVertexNormals();
+    const surfaces = [barrel,outer(rim,1.5,bevel,h-bevel/2),
+      outer(1.5,rim,bevel,-h+bevel/2),
+      new T.CircleGeometry(rim,60).rotateY(Math.PI).translate(0,0,-h).toNonIndexed(),
+      new T.ShapeGeometry(face,30).translate(0,0,h).toNonIndexed(),cavity];
+    const geo = new T.BufferGeometry();
+    for (const key of ["position","normal"])
+      geo.setAttribute(key,new T.Float32BufferAttribute(surfaces.flatMap(g=>Array.from(g.attributes[key].array)),3));
+    ThreadForm.prepare(geo,[[3,length,[0,0,0],[0,0,1],[0,barrel.attributes.position.count],0]]);
+    geo.computeBoundingBox();
+    return geo;
+  }
+  const setBolt = new T.Mesh(setScrewBody(4), mat(0x475462));
   setBolt.userData.illustratedDiameter = 3;
   setBolt.name = "M3 × 4";
   ThreadForm.attach(setBolt);
-  const rim = new T.Shape(), setSocket = new T.Path();
-  rim.absarc(0, 0, 1.5, 0, Math.PI * 2, false);
-  for (let j = 0; j <= 6; ++j) {
-    const a = -j * Math.PI / 3;
-    setSocket[j ? "lineTo" : "moveTo"](.866 * Math.cos(a), .866 * Math.sin(a));
-  }
-  rim.holes.push(setSocket);
-  const end = new T.Mesh(new T.ExtrudeGeometry(rim, {depth: 1.4, bevelEnabled: false}), mat(0x566373));
-  end.position.z = .6;
-  const recess = new T.Mesh(new T.CircleGeometry(1, 24), mat(0x161923));
-  recess.position.z = .6;
-  setBolt.add(end, recess);
   driveParts[7].add(setBolt);
-  // M3 × 12 canopy studs. Local +Z is the socket end, facing the spacer.
-  const studBody = new T.CylinderGeometry(1.5,1.5,12,48,1,true);
-  studBody.rotateX(Math.PI/2);
-  ThreadForm.prepare(studBody, [[3,12,[0,0,0],[0,0,1],[0,studBody.attributes.position.count],0]]);
-  studBody.computeBoundingBox();
-  const studs = [1,-1].map(side=>{
+  const studBody = setScrewBody(12);
+  const studs = [1,-1].map(()=>{
     const o = new T.Mesh(studBody,mat(0x8194ab));
     o.userData.illustratedDiameter = 3;
     o.userData.id = 176;
     o.name = "M3 × 12";
     ThreadForm.attach(o);
-    for(const source of [end,recess]) {
-      const face = source.clone();
-      face.material = source.material.clone();
-      face.position.z += 4;
-      o.add(face);
-    }
     root.add(o);
     return o;
   });

@@ -120,8 +120,9 @@ function threadLens(T, scene, renderer, host) {
   });
   const profiled = ThreadForm.shade(steel.clone());
   const caption = document.createElement("span");
+  const label = document.createElement("strong");
   badge.append(caption);
-  return function render(cam, object, phase) {
+  return function render(cam, object, phase, spec, product, count) {
     badge.hidden = true;
     if (!object || phase <= 0 || phase > 1) return;
     const type = partTypes[object.userData.id];
@@ -144,12 +145,7 @@ function threadLens(T, scene, renderer, host) {
     const end = Math.min(bb.min.dot(local), bb.max.dot(local));
     const half = 1.02,
       center = object.userData.threadCentre ?? end + 1.68 * scale;
-    const anchor = object
-      .getWorldPosition(new V())
-      .addScaledVector(
-        local.clone().applyQuaternion(object.quaternion),
-        center,
-      );
+    const anchor = object.localToWorld(local.clone().multiplyScalar(center));
     const w = host.clientWidth,
       h = host.clientHeight;
     const x = anchor.clone().project(cam).x;
@@ -178,19 +174,31 @@ function threadLens(T, scene, renderer, host) {
     badge.hidden = false;
 
     badge.dataset.part = object.userData.id;
-    caption.textContent = "Loctite 243";
+    caption.textContent = count ? product + " · " + count : product;
+    if (spec) {
+      label.textContent = spec;
+      if (!label.parentNode) badge.prepend(label);
+    } else label.remove();
     badge.style.cssText =
       "left:" + left + "px;width:" + iw + "px;--lens:" + ih + "px";
-    const lensTop = badge.offsetTop + badge.clientTop;
+    for (const line of badge.children) {
+      line.style.fontSize = "";
+      if (line.scrollWidth > iw)
+        line.style.fontSize = parseFloat(getComputedStyle(line).fontSize)*(iw-5)/line.scrollWidth+"px";
+    }
+    const lensTop = badge.offsetTop + badge.clientTop + label.offsetHeight;
     bolt.geometry = object.geometry;
-    bolt.scale.copy(object.scale);
+    // The assembly may mirror an entire side frame. The dose position and
+    // shank axis above are in native part coordinates, so show the original
+    // screw in this independent view while retaining its actual dimensions.
+    bolt.scale.set(Math.abs(object.scale.x), Math.abs(object.scale.y), Math.abs(object.scale.z));
     bolt.material = object.geometry.attributes.threadUVW ? profiled : steel;
     bolt.quaternion.setFromUnitVectors(local, X);
     bolt.position.set(-center, 0, 0);
     animate(lens, phase, scale, half, false);
     // Fit the entire rotated CAD part, keeping the applicator anchored at the origin.
     // The nozzle moves, so only the bolt bounds should determine framing.
-    camera.position.set(8, 6, 90);
+    camera.position.set(object.userData.illustratedDiameter && spec ? 42 : 8, 6, 90);
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
     bolt.updateMatrix();

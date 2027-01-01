@@ -1820,6 +1820,14 @@ const Viewer = (() => {
                     (doseId !== 271 || (model.number === 45) === e.pt.z < 0),
                 )?.item
               : pieces.get(doseId);
+    const rail = (model.number === 42 || model.number === 45) && doseId === 40;
+    const dosing = currentBolt && slot(current * model.phases.length);
+    const pinion = model.number === 36 && doseId === 45 && current * model.phases.length >= 5;
+    const fastener = pinion ? extras.setBolt : currentBolt || applicator;
+    const type = partTypes[fastener?.userData.id];
+    const doseSpec = pinion || doseId === 176 ? fastener.name + " mm"
+      : !fastener?.userData.illustratedDiameter && /^M[0-9.]+ × [0-9]+/.test(labels[type] || "")
+        ? decimal(screwName(type)) : "";
     doseLens(
       camera,
       proofing ||
@@ -1829,8 +1837,11 @@ const Viewer = (() => {
         classicMode ||
         !host.clientWidth
         ? null
-        : model.number === 36 && doseId === 45 && current*model.phases.length >= 5 ? extras.setBolt : currentBolt || applicator,
+        : fastener,
       dosePhase,
+      doseSpec,
+      rail ? "Loctite · POM" : "Loctite 243",
+      dosing ? (dosing.index+1) + " / " + dosing.bolts.length : "",
     );
   }
   function isSelected(i) {
