@@ -227,7 +227,7 @@ const assemblyGroups = {
   42: [2, 2, 3, 2],
   45: [3, 4, 3, 3],
   47: [2, 3, 2, 2],
-  48: [3, 4],
+
   52: [4, 4, 1, 4],
   54: [2, 3, 2],
 };
@@ -714,9 +714,9 @@ function play(end) {
         end,
         t +
           (elapsed * rate) /
-            ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 4800 : p === 56 ? 2400 : 3650)
+            ((Viewer.fixingCount(step) ? Viewer.fixingCount(step) * (p === 40 ? 4800 : p === 56 ? 2400 : [49,50].includes(p) ? 5600 : 3650)
               : p === 22 ? [5400,4100,3700,4000,4700,4900,3900][step]
-              : p === 48 && step === 2 ? 6500
+              : p === 48 ? 4700
               : p === 51 && step >= 2
               ? step === 2
                 ? 5900
@@ -974,6 +974,7 @@ function render() {
     21: sliderDetail,
     24: tailRollerDetail,
     30: frameRollerDetail,
+    48: driveDetail,
   };
   if (key === p + "-detail" && details[p]) page = details[p];
   Wiring.mount(!!page.wiring);
@@ -1144,13 +1145,13 @@ function render() {
   $("#gestureHelp .brief").textContent = tr("3D-Hilfe");
   $("#gestureHelp .wide").textContent = tr("Drehen · Zoomen · Auswählen");
   el("time").hidden = el("sequenceBar").hidden = !animated;
-  const serviceDriver = [13, 30].includes(p) && !page.optional;
+  const serviceDriver = [13, 30, 48, 49, 50].includes(p) && !page.optional;
   $("#sequenceBar button").textContent = serviceDriver
     ? L("Vormontiert|Preassembled|预装")
     : p === 55
       ? L("Servo|Servo|舵机")
       : tr("Explodiert");
-  el("run").textContent = serviceDriver
+  el("run").textContent = p === 48 && !page.optional ? L("Prüfen ▶|Check ▶|检查 ▶|Verifica ▶|Vérifier ▶") : serviceDriver
     ? L("Schrauben sichern ▶|Secure screws ▶|锁固螺钉 ▶")
     : batch(0).total > 1
       ? L("Abschnitt ▶|Section ▶|本段 ▶")

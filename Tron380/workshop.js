@@ -114,8 +114,12 @@ function instruction(n, ids) {
   if (n === 24 && id === 149) return info("Sechskantstütze anlegen|Position hex support|放置六角支柱|Posizionare il supporto esagonale|Positionner le support hexagonal", "#149");
   if (n === 36 && axis === "C" && id === 43) return info("Ritzel bis zum Anschlag absenken|Press pinion down to its stop|将齿轮下压到底|Premere il pignone a battuta|Pousser le pignon en butée","18T");
   if (n === 36 && axis === "C" && id === 45) return info("Ritzel am Anschlag sichern|Secure pinion at the stop|在止挡位置锁紧齿轮|Bloccare il pignone in battuta|Bloquer le pignon en butée","M3 × 4 mm",threadlocker,"lock");
+  if (n === 48 && axis === "Y")
+    return info("Aufbau des Hauptantriebs|Main drive layout|主传动结构|Componenti della trasmissione|Composition de la transmission","110T · HF1216 · 80T");
+  if (n === 48 && id === 78)
+    return info("Vormontierten Antrieb prüfen|Check preassembled drive|检查预装传动|Controllare il gruppo premontato|Contrôler le groupe préassemblé","110T + 80T");
   if (n === 48 && axis === "C")
-    return info("Sitz am Bund prüfen|Check seating at the flange|检查凸缘处贴合|Controllare la battuta|Vérifier l’appui", "Ø 12 mm");
+    return info("Freilauf von Hand prüfen|Check clutch by hand|手动检查单向轴承|Verificare a mano la ruota libera|Vérifier la roue libre à la main", "HF1216 · Ø 12 mm");
   if (n === 55) {
     if (id === 167)
       return info(
@@ -1040,12 +1044,7 @@ function phaseNote(p, k, optional) {
       "Befestige auch diesen Halter mit zwei Schrauben.|Secure this mount with two screws as well.|同样用两颗螺钉固定。"
     ],
     48: [
-      "Schiebe die erste POM-Scheibe vom freien Ende der Hülse bis zum Bund. Die Hülse hält die Teile zentriert.|Slide the first POM washer onto the free end of the sleeve up to its flange. The sleeve centres the stack.|从轴套自由端套入第一片POM垫圈，推至凸缘。",
-      "Schiebe die erste Distanzscheibe auf die Hülse, bis sie an der POM-Scheibe anliegt.|Slide the first spacer up to the POM washer.|将第一片隔圈推至POM垫圈。",
-      "Setze den Freilauf HF1216 in die Nabe. Prüfe die Sperrrichtung und schiebe die Nabe auf die Hülse.|Seat the HF1216 in the hub. Check its locking direction and slide the hub onto the sleeve.|将HF1216装入轮毂，检查锁止方向后将轮毂套到轴套上。",
-      "Schiebe die zweite Distanzscheibe bis an die Nabe.|Slide the second spacer up to the hub.|将第二片隔圈推至轮毂。",
-      "Schiebe zuletzt die zweite POM-Scheibe auf.|Fit the second POM washer last.|最后装上第二片POM垫圈。",
-      "Prüfe, ob alle vier Scheiben plan anliegen. Die POM-Scheiben liegen aussen.|Check that all four washers are flat, with the POM washers on the outside.|确认四个垫圈平贴，POM垫圈在外侧。"
+      "Der Antrieb ist vormontiert. Lass ihn zusammen. Prüfe, ob der Deckel oben und die Bordscheibe am unteren Riemenrad rundum plan anliegen.|Leave the preassembled drive intact. Check that the top cover and lower pulley flange sit flush all around.|无需拆卸。检查上盖与下皮带轮挡片是否平贴。|Non smontare il gruppo. Controlla che il coperchio e la flangia inferiore appoggino in piano.|Ne démonte pas le groupe. Vérifie que le couvercle et le flasque inférieur reposent bien à plat."
     ],
     14: [
       "An beiden Hebeln gleich vorgehen. Die Schraube von aussen gerade durch die Lager schieben. Das Gewinde steht auf der Innenseite zum Zentralstück hin über.|Repeat on both arms. Push the screw straight through the bearings from outside. The thread projects on the hub side.|两侧相同。从外侧将螺钉穿过轴承，螺纹朝中心座伸出。|Ripetere su entrambe le leve. Inserire la vite dall’esterno attraverso i cuscinetti. Il filetto sporge verso il mozzo.|Répéter sur les deux bras. Passer la vis dans les roulements depuis l’extérieur. Le filetage dépasse côté moyeu.",
