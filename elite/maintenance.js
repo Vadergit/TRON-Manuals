@@ -629,7 +629,7 @@ const Maintenance = (() => {
       : mode === "due" ? t("Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.|The list includes all checks due at this flight count. Previous checks are not stored.|清单列出该飞行次数应做的所有检查。系统不保存以往检查记录。")
       : mode === "time" && filter === null ? initialNote() : "";
     if (mode === "time" && filter === -1) {
-      const note = document.createElement("aside");
+      const note = document.createElement("div");
       note.className = "resonanceNote";
       note.innerHTML = `<strong>${resonanceTitle()}</strong><p>${resonanceCause()}</p><p>${resonanceExample()}</p>`;
       get("explain").append(note);
