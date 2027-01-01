@@ -16,7 +16,7 @@ TX16S: 480 x 272 (includes Mark II)
 TX16SMK3: 800 x 480
 TX15: 480 x 320
 
-JETI DC/DS-24
+JETI DC/DS-14 II, 16 II, 24
 Copy TR7jeti.png to Img and select it as the model image.
 
 FrSky ETHOS
@@ -32,6 +32,20 @@ Original, angle = Ohne Blätter / Without blades
 
 VBar* = VBar Control
 TR7L* = EdgeTX Model Manager
-TR7* (ohne L / without L) = EdgeTX Model Info
+TR7*.png (ohne L / without L) = EdgeTX Model Info
 Jeti* = JETI
 Ethos* = FrSky
+
+Weitere Sender / Additional radios
+FrSky ETHOS X18: X18*.bmp (180 x 168) -> bitmaps/models
+Spirit Wave: Wave*.png (800 x 480) -> Web upload, Image
+Spektrum iX12 / iX20: iX*.jpg (266 x 164) -> Gallery
+Futaba T18MZ-WC / T32MZ: MZ*.jpg (168 x 80) -> Linkage Menu, Picture
+PowerBox CORE / ATOM: Core*.jpg (215 x 100)
+EdgeTX monochrome 212 x 64: BW*.bmp (64 x 32, 4 bit) -> IMAGES
+Graupner mz-16 / mz-32: Image/ (24 bit BMP, 72 dpi)
+  2X1_TR7*.bmp -> 2X1_Modelname.bmp
+  TR7*.bmp (158 x 106) -> Modelname.bmp
+  6X4_TR7*.bmp -> 6X4_Modelname.bmp
+  Modelname durch den exakten Modellnamen im Sender ersetzen.
+  Replace Modelname with the exact name on the transmitter.

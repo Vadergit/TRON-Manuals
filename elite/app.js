@@ -1207,14 +1207,14 @@ function results() {
               ? 1
               : 0;
   const preflightHit = q === "60" || [...ManualLanguages.terms("Vorflugcheck"), "Vorflugkontrolle", "preflight"].some(s => norm(s).includes(q));
-  const radioHit = q && [RadioImages.title(), "Senderbilder", "Modellbild", "Fernsteuerung", "VBar Control", "VStabi", "RadioMaster", "EdgeTX", "JETI", "FrSky", "ETHOS", "TX16S", "TX15"].some(s => norm(s).includes(q));
+  const radioHit = q && [RadioImages.title(), "Senderbilder", "Modellbild", "Fernsteuerung", "VBar Control", "VStabi", "RadioMaster", "EdgeTX", "JETI", "FrSky", "ETHOS", "X18", "X20", "Spirit Wave", "Spektrum", "iX12", "iX20", "PowerBox", "CORE", "ATOM", "Futaba", "T18MZ", "T32MZ", "Graupner", "mz-16", "mz-32", "Jumper", "Flysky", "TX16S", "TX15"].some(s => norm(s).includes(q));
   const resonanceHit = q && [Maintenance.resonanceTitle(), "Resonanz", "Wobbeln", "Spurlauf", "Tracking", "Oszillation", "Kopfdrehzahl", "resonance", "wobble", "résonance", "risonanza", "共振"].some(s => norm(s).includes(q));
   const maintenanceHit = q === "60" || [Maintenance.title(), "Nachflugkontrolle", "Wartungsplan", "Post-flight checks", "飞行后检查"].some(s => norm(s).includes(q));
   const hit = (href, page, step, title) =>
     `<a href="${href}" onclick="finder.close()"><b>${page}</b> <span>${title}</span> <span class="hitChapter">${tr(group(page,step))}</span></a>`;
   el("hits").innerHTML =
     (preflightHit ? hit("#60-preflight",60,0,tr("Vorflugcheck")) : "") +
-    (q && [RadioImages.bootTitle(), "Startbilder", "Splash Screen", "EdgeTX", "TX16S", "TX15", "RadioMaster"].some(s => norm(s).includes(q)) ? hit("#1-splash",1,0,RadioImages.bootTitle() + " · EdgeTX") : "") +
+    (q && [RadioImages.bootTitle(), "Startbilder", "Splash Screen", "EdgeTX", "TX16S", "TX15", "RadioMaster"].some(s => norm(s).includes(q)) ? hit("#1-splash",1,0,RadioImages.bootTitle() + " & Logos") : "") +
     (radioHit ? hit("#1-radio",1,0,RadioImages.title()) : "") +
     (resonanceHit ? hit("#60-maintenance-resonance",60,0,Maintenance.resonanceTitle()) : "") +
     (maintenanceHit ? hit("#60-maintenance",60,0,Maintenance.title()) : "") + searchIndex
