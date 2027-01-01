@@ -662,3 +662,10 @@ body.inTour main > :is(.desk, .links, #parts, #measurements, footer) {
   .blTest { grid-template-columns:1fr; gap:8px }
   .blTest canvas { max-width:260px; justify-self:center }
 }
+
+#tour .resonanceNote {
+  padding:12px 16px; border-left:4px solid #1674a6; border-radius:7px;
+  background:#edf6ff; color:#223c55; font-size:14px; line-height:1.42;
+}
+#tour .resonanceNote strong { color:#075889; font-size:15px }
+#tour .resonanceNote p { margin:4px 0 0 }

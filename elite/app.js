@@ -348,7 +348,8 @@ function route() {
   }
   Repair.close();
   const openLever = location.hash === "#60-maintenance-tail-lever";
-  if (openLever) history.replaceState(null, "", "#60-maintenance");
+  const openResonance = location.hash === "#60-maintenance-resonance";
+  if (openLever || openResonance) history.replaceState(null, "", "#60-maintenance");
   const tourPage = location.hash === "#60-maintenance";
   const preflight = location.hash === "#60-preflight";
   const m = location.hash.slice(1).split("-").map(Number);
@@ -569,7 +570,7 @@ function route() {
   $(".task").scrollTop = 0;
   el("taskBody").scrollTop = 0;
   window.scrollTo(0, 0);
-  if (tourPage) Maintenance.start(openLever);
+  if (tourPage) Maintenance.start(openLever, openResonance);
 }
 let inkMode = false;
 try {
@@ -1202,11 +1203,13 @@ function results() {
               ? 1
               : 0;
   const preflightHit = q === "60" || [...ManualLanguages.terms("Vorflugcheck"), "Vorflugkontrolle", "preflight"].some(s => norm(s).includes(q));
+  const resonanceHit = q && [Maintenance.resonanceTitle(), "Resonanz", "Wobbeln", "Oszillation", "Kopfdrehzahl", "resonance", "wobble", "résonance", "risonanza", "共振"].some(s => norm(s).includes(q));
   const maintenanceHit = q === "60" || [Maintenance.title(), "Nachflugkontrolle", "Wartungsplan", "Post-flight checks", "飞行后检查"].some(s => norm(s).includes(q));
   const hit = (href, page, step, title) =>
     `<a href="${href}" onclick="finder.close()"><b>${page}</b> <span>${title}</span> <span class="hitChapter">${tr(group(page,step))}</span></a>`;
   el("hits").innerHTML =
     (preflightHit ? hit("#60-preflight",60,0,tr("Vorflugcheck")) : "") +
+    (resonanceHit ? hit("#60-maintenance-resonance",60,0,Maintenance.resonanceTitle()) : "") +
     (maintenanceHit ? hit("#60-maintenance",60,0,Maintenance.title()) : "") + searchIndex
       .filter(({ a, text }) => (/^\d+$/.test(q) ? a === +q : text.includes(q)))
       .sort((left, right) => score(right) - score(left))

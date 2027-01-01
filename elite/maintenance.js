@@ -423,6 +423,7 @@ const Maintenance = (() => {
       "十字盘长球头螺栓|首次飞满20次后，检查十字盘内圈上的两颗长球头螺栓是否牢固。两根连杆从这里向上连接至桨夹。|逐侧检查。下次飞行前按第15页说明固定松动的球头螺栓。",
     ],
   ];
+  const damperCheck = data.findIndex(row => row[3] === "369-376");
   const leverCheck = data.findIndex(row => row[3] === "522 523");
   const pinCheck = data.findIndex(row => row[3] === "562 563");
   // Keep the crash-only inspections together, followed by shared checks.
@@ -515,20 +516,23 @@ const Maintenance = (() => {
   const get = (id) => panel.querySelector("#" + id);
   const btn = (id, label) =>
     '<button id="' + id + '">' + t(label) + "</button>";
+  const resonanceTitle = () => t("Leichtes Wobbeln bei bestimmter Kopfdrehzahl|Slight wobble at a particular head speed|特定主旋翼转速下的轻微摆动");
+  const resonanceCause = () => t("Schwingt der Heli trotz guter Abstimmung nur in einem engen Drehzahlbereich leicht um eine Achse? Je nach Setup kann eine Resonanz die Ursache sein. Prüfe zuerst die Mechanik, besonders die Kopfdämpfung.|If a well-tuned helicopter oscillates slightly about one axis only within a narrow speed range, your setup may be prone to resonance there. Check the mechanics first, especially the head dampers.|如果直升机调校良好，却只在很窄的转速范围内绕某一轴轻微摆动，可能是当前配置下产生了共振。先检查机械部件，尤其是旋翼头阻尼件。");
+  const resonanceExample = () => t("Ist die Mechanik in Ordnung, reichen oft schon kleine Änderungen der Kopfdrehzahl. Wobbelt der Heli bei 1 300 U/min, teste zum Beispiel 1 250 oder 1 350 U/min. Die Schrittweite von 50 U/min ist ein Richtwert. Bleibe im zulässigen Drehzahlbereich deines Setups.|If the mechanics are sound, a small change in head speed often helps. For example, try 1,250 or 1,350 rpm instead of 1,300 rpm. Even smaller steps may work. Stay within the permitted speed range for your setup.|若机械部件正常，小幅调整主旋翼转速往往就有帮助。例如，在 1,300 转/分时出现摆动，可试用 1,250 或 1,350 转/分。更小的调整也可能有效。请保持在当前配置允许的转速范围内。");
   const initialNote = () => t("Prüfe nach den ersten 20 Flügen einmalig den gesamten Heli. Achte besonders auf lose Schrauben, falsche Einstellungen, Spiel und ungewöhnlichen Verschleiss.|Inspect the whole helicopter once after the first 20 flights. Look for loose screws, incorrect settings, play and unusual wear.|完成最初20次飞行后，对整机进行一次全面检查。特别注意螺丝松动、设置不当、间隙和异常磨损。");
   const impactNote = () => t("Prüfe nach einem Crash, Schlag oder Neuaufbau vor dem nächsten Flug den gesamten Heli. Kontrolliere alle Kugelpfannen und prüfe die Blatthalterlager am Haupt- und Heckrotor unter Zug. Die Liste ersetzt keine vollständige Crash-Inspektion. Bei alten Häkchen zuerst «Neue Prüfung» wählen.|After a crash, impact or rebuild, inspect the entire helicopter before the next flight. Check all ball links and test the main and tail blade grip bearings under tension. This list does not replace a full post-crash inspection. Select “New check” to clear old results.|炸机、撞击或重新组装后，下次飞行前检查整机。检查所有球头扣，并在向外拉动桨夹时检查主旋翼和尾旋翼的桨夹轴承。本清单不能替代完整的炸机后检查。如有旧记录，请先选择“重新检查”。") + " " + t("Prüfe bei jedem Ausbau einer Welle oder eines Blatthalters auch alle zugänglichen Lager.|Whenever you remove a shaft or blade grip, check all accessible bearings too.|每次拆下轴或桨夹时，也要检查所有可接触到的轴承。");
   const initial = () => mode !== "area" && filter === 20;
   const ids = () => {
     if (mode === "time" && filter === 0)
       return [...impactChecks, ...all.filter(isLink), ...all.filter(i => data[i][0] !== 0 && !isLink(i))];
+    if (mode === "time" && filter === -1)
+      return [damperCheck, ...all.filter(i => data[i][0] === -1 || [4, 6, 8].includes(i))];
     if (initial()) return all.filter(i => data[i][0] !== 0)
       .sort((a,b) => Number(data[b][0] === 20) - Number(data[a][0] === 20));
     return all.filter((i) => {
       const [period] = data[i];
       if (mode === "due") return period !== 20 && period > 0 && filter % period === 0;
       if (filter === null) return true;
-      if (mode === "time" && filter === -1)
-        return period === -1 || [4, 6, 8].includes(i);
       return by(data[i], mode) === filter;
     }).sort((a,b) => mode === "area" ? data[a][1] - data[b][1]
       : times.indexOf(data[a][0]) - times.indexOf(data[b][0]));
@@ -624,6 +628,12 @@ const Maintenance = (() => {
       : mode === "time" && filter === 0 ? impactNote()
       : mode === "due" ? t("Die Liste zeigt alle bei dieser Flugzahl fälligen Kontrollen. Frühere Prüfungen werden nicht gespeichert.|The list includes all checks due at this flight count. Previous checks are not stored.|清单列出该飞行次数应做的所有检查。系统不保存以往检查记录。")
       : mode === "time" && filter === null ? initialNote() : "";
+    if (mode === "time" && filter === -1) {
+      const note = document.createElement("aside");
+      note.className = "resonanceNote";
+      note.innerHTML = `<strong>${resonanceTitle()}</strong><p>${resonanceCause()}</p><p>${resonanceExample()}</p>`;
+      get("explain").append(note);
+    }
     if (mode === "time" && filter === 0) {
       const examples = get("linkExamples").cloneNode(true);
       examples.removeAttribute("id");
@@ -838,9 +848,15 @@ const Maintenance = (() => {
     get("cadSpot").addEventListener("wheel", Viewer.stopTour, true);
     get("cadSpot").ondblclick = () => focus(true);
   }
-  function start(openLever = false) {
+  function start(openLever = false, openResonance = false) {
     pause();
-    if (openLever) {
+    if (openResonance) {
+      mode = "time";
+      filter = -1;
+      current = damperCheck;
+      wide = guideDetail = false;
+      zoneIndex = 0;
+    } else if (openLever) {
       mode = "area";
       filter = 1;
       current = leverCheck;
@@ -898,7 +914,7 @@ const Maintenance = (() => {
       focus(true);
     }
   });
-  return { start, exit, title, checks: () => [
+  return { start, exit, title, resonanceTitle, checks: () => [
     [when(20), title(), initialNote()],
     [when(0), title(), impactNote()],
     ...all.map(i => [timing(i), ...fields(i)]),
