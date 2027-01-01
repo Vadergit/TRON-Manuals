@@ -11,6 +11,7 @@
       sizes="180x180"
       href="../apple-touch-icon.png"
     />
+    <link rel="stylesheet" href="radio.css?v=rx1" />
     <link rel="stylesheet" href="elite.css?v=boomScale52" />
     <link rel="stylesheet" href="../locales/language.css?v=locks1" />
     <link rel="stylesheet" href="repair.css?v=frames1" />
@@ -241,6 +242,7 @@
           <div id="stepGroups" hidden></div>
           <div id="phases" class="stepList" hidden></div>
           <div id="flow"></div>
+          <button type="button" id="radioOpen" aria-haspopup="dialog" aria-controls="radioImages" hidden></button>
           <button type="button" id="gearLink" hidden>
             <img src="intro/gear-service.png" alt="" width="94" height="82" />
             <span><small class="subject"></small><strong></strong><small class="note"></small></span>
@@ -273,6 +275,7 @@
         <a href="#2">Sicherheitshinweise · Seite 2</a>
       </footer>
     </main>
+    <dialog id="radioImages" aria-labelledby="radioTitle"></dialog>
     <div id="repair" hidden></div>
     <dialog id="cageDialog" aria-labelledby="cageTitle">
       <form method="dialog" class="row">
@@ -400,7 +403,8 @@
     <script src="ball-links.js?v=studAxis2"></script>
     <script src="maintenance.js?v=playCheck60"></script>
     <script src="cage.js?v=shim8"></script>
-    <script src="app.js?v=tracking60"></script>
+    <script src="radio.js?v=rx1"></script>
+    <script src="app.js?v=rx1"></script>
     <script src="innovation.js?v=11"></script>
     <article id="printSheet"></article>
   </body>

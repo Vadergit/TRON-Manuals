@@ -327,6 +327,7 @@ function route() {
     el("washerDialog").onclose = null;
     el("washerDialog").close();
   }
+  RadioImages.close();
   if (!el("tour").hidden) Maintenance.exit();
   if (el("gestures").open) {
     el("gestures").onclose = null;
@@ -347,6 +348,8 @@ function route() {
     return;
   }
   Repair.close();
+  const openRadio = location.hash === "#1-radio";
+  if (openRadio) history.replaceState(null, "", "#1");
   const openLever = location.hash === "#60-maintenance-tail-lever";
   const openResonance = location.hash === "#60-maintenance-resonance";
   if (openLever || openResonance) history.replaceState(null, "", "#60-maintenance");
@@ -570,6 +573,7 @@ function route() {
   $(".task").scrollTop = 0;
   el("taskBody").scrollTop = 0;
   window.scrollTo(0, 0);
+  RadioImages.update(p, openRadio);
   if (tourPage) Maintenance.start(openLever, openResonance);
 }
 let inkMode = false;
@@ -1203,12 +1207,14 @@ function results() {
               ? 1
               : 0;
   const preflightHit = q === "60" || [...ManualLanguages.terms("Vorflugcheck"), "Vorflugkontrolle", "preflight"].some(s => norm(s).includes(q));
+  const radioHit = q && [RadioImages.title(), "Senderbilder", "Modellbild", "Fernsteuerung", "VBar Control", "VStabi", "RadioMaster", "EdgeTX", "JETI", "FrSky", "ETHOS", "TX16S", "TX15"].some(s => norm(s).includes(q));
   const resonanceHit = q && [Maintenance.resonanceTitle(), "Resonanz", "Wobbeln", "Spurlauf", "Tracking", "Oszillation", "Kopfdrehzahl", "resonance", "wobble", "résonance", "risonanza", "共振"].some(s => norm(s).includes(q));
   const maintenanceHit = q === "60" || [Maintenance.title(), "Nachflugkontrolle", "Wartungsplan", "Post-flight checks", "飞行后检查"].some(s => norm(s).includes(q));
   const hit = (href, page, step, title) =>
     `<a href="${href}" onclick="finder.close()"><b>${page}</b> <span>${title}</span> <span class="hitChapter">${tr(group(page,step))}</span></a>`;
   el("hits").innerHTML =
     (preflightHit ? hit("#60-preflight",60,0,tr("Vorflugcheck")) : "") +
+    (radioHit ? hit("#1-radio",1,0,RadioImages.title()) : "") +
     (resonanceHit ? hit("#60-maintenance-resonance",60,0,Maintenance.resonanceTitle()) : "") +
     (maintenanceHit ? hit("#60-maintenance",60,0,Maintenance.title()) : "") + searchIndex
       .filter(({ a, text }) => (/^\d+$/.test(q) ? a === +q : text.includes(q)))
@@ -1237,7 +1243,7 @@ el("query").oninput = () => {
 };
 document.onkeydown = (e) => {
 
-  if (el("cageDialog").open || el("designs").open || el("plates").open || el("gestures").open || el("washerDialog").open) return;
+  if (el("radioImages").open || el("cageDialog").open || el("designs").open || el("plates").open || el("gestures").open || el("washerDialog").open) return;
   if (e.key === "Escape" && shown) return clearArticle();
   if (el("finder").open) {
     if (e.key === "Enter") {

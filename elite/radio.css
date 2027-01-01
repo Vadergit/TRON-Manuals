@@ -1,0 +1,16 @@
+#radioOpen { align-self:flex-start; padding:10px 14px; font:inherit; font-size:14px; font-weight:700; border:1px solid #b3d1e7; background:#eef7ff; color:#075889; border-radius:9px }
+#radioOpen:hover { background:#dbedff }
+#radioImages { width:min(94vw,630px); max-height:90dvh; padding:0; overflow:auto; overscroll-behavior:contain; border:0; border-radius:14px; color:#203349; background:white; font-size:14px }
+#radioImages form { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#13273c; color:white; padding:10px 5%; font-size:18px; position:sticky; top:0 }
+#radioImages form button { color:white; background:none; font-size:25px; border:0; width:38px; height:38px }
+.radioBody { padding:0 5% 10px }
+.radioCover { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0 }
+.radioCover img { width:56%; min-width:0 }
+#radioImages section { padding:14px 0; border-top:1px solid #dee5ec }
+#radioImages h3 { color:#14283b; font-size:16px; margin:0 0 3px }
+#radioImages p { margin:0; line-height:1.45; color:#43576c }
+#radioImages a { display:inline-block; color:#075889; background:#eef7ff; border-radius:7px; padding:9px 12px; margin:7px 6px 0 0; font-weight:700; font-size:13px; text-decoration:none }
+#radioImages .radioCover a { background:#b73805; color:white; margin:0; text-align:center }
+#radioImages a:hover { text-decoration:underline }
+#radioImages summary { cursor:pointer; font-weight:650; margin:12px 0 6px }
+@media(max-width:480px){.radioCover { flex-direction:column }.radioCover img {width:88%} #radioImages form {font-size:16px}}
