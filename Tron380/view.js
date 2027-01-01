@@ -865,7 +865,7 @@ const Viewer = (() => {
   // prettier-ignore
   const shots={
     11:[[0,-.38,.38,0,60,0,107,54],[.92,-.28,.32,0,60,0,99,54],[1.0,-.43,.43,0,60,0,174,84],[1.98,-.29,.31,0,60,0,132,70],[2.0,-.54,.36,0,60,0,160,80],[2.98,-.54,.36,0,60,0,131,74],[3.0,-.68,.52,0,60,0,179,108],[3.87,-.64,.44,0,60,0,153,92]],
-    56:[[0,-.29,-.31,-40,-49,0,82,57],[.32,-.16,-.7,-42,-52,0,42,32],[.97,-.16,-.7,-42,-52,0,42,32],[1.28,-.14,.14,-48,-41,27,87,65],[1.52,-.14,.14,-48,-41,27,87,65],[1.88,-3,.16,-48,-41,-27,87,65],[2.36,-3,-.64,-40,-51,0,62,44],[3,-3,-.53,-40,-51,0,55,39]],
+    56:[[0,-.29,-.31,-20,-49,0,127,86],[.32,-.16,-.7,-36,-52,0,61,42],[.97,-.16,-.7,-36,-52,0,61,42],[1.28,-.14,.14,-48,-41,27,87,65],[1.52,-.14,.14,-48,-41,27,87,65],[1.88,-3,.16,-48,-41,-27,87,65],[2.36,-3,-.64,-35,-51,0,71,49],[2.7,-3,-.53,-35,-51,0,71,49],[3,-3,-.45,-23,-51,0,124,85]],
     // Keep the whole carrier in view while moving around to the screw side.
     27:[[0,-.83,.21,62,-36,35,65,57],[.22,-.83,.21,62,-36,35,65,57],
       [.88,-1.02,.16,63,-36,30,59,52],[1,-1.02,.16,63,-36,35,62,53],
@@ -1923,6 +1923,8 @@ const Viewer = (() => {
       for (const [node, material] of faded) node.material = material;
     }
   }
+  // Main gear, lower belt pulley, hub, flanges and cross bolt.
+  const mainDriveIds = new Set(range("71-83 240"));
   function renderAssembly(view = camera) {
     const n = model.number,
       u = current * model.phases.length;
@@ -1938,7 +1940,10 @@ const Viewer = (() => {
       if (meshCheck) {
         focus.add(extras.motor);
         focus.add(extras.belt.root);
-        focus.add(pieces.get(78));
+        for (const id of mainDriveIds) focus.add(pieces.get(id));
+        for (const {id, item} of extras.extraFixings.entries)
+          if (mainDriveIds.has(id)) focus.add(item);
+        focus.add(extras.extraFixings.driveNut);
         for (const id of [28, 43, 44]) surfaces.add(pieces.get(id));
       } else if (tailLink) {
         focus.add(extras.microBall.parent);
@@ -2001,7 +2006,7 @@ const Viewer = (() => {
         const frame = [0, 28, 34, 49, 50, 63, 66, 84, 173, 271].includes(i);
         const guide = i >= 252 && i <= 255;
         const tail = i === 146 || (n === 51 && i >= 87 && i <= 166 && i !== 147);
-        const drive = n === 52 && ((i >= 71 && i <= 83) || i === 240);
+        const drive = n === 52 && mainDriveIds.has(i);
         retain = frame || guide || tail || drive;
       }
       if (retain) (part.material.opacity < 0.5 ? surfaces : keep).add(part);
@@ -2100,7 +2105,7 @@ const Viewer = (() => {
         };
         if (model.number === 46 && u < 2 && [84,173].includes(i) && !proofing) dim(.22);
         if (model.number === 40 && u >= 2 && u < 3.99 && [85,174].includes(i) && !proofing) dim(.36);
-        if (model.number === 56 && !proofing && (u < 1 || u >= 2) && i !== 78)
+        if (model.number === 56 && !proofing && (u < 1 || u >= 2) && !mainDriveIds.has(i))
           dim([28, 43, 44].includes(i) ? 0.14 : 0.026);
         if (model.number === 55 && !proofing) {
           if (u < 1 && ![85, 174, 86, 172, 167, 169, 170].includes(i))
