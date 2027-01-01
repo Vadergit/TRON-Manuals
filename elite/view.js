@@ -2461,7 +2461,12 @@ const Viewer = (() => {
       }
     }
     for (const [id, o] of pieces) {
-      if (mode === "springPreload" && (id === 159 || (id >= 69 && id <= 85) || (id >= 198 && id <= 205) || (id >= 498 && id <= 587))) o.visible = !sliced && id!==564;
+      // Remove the hardware with its parent plate, crossbar or boom clamp.
+      if (mode === "springPreload" && (
+        id === 159 || (id >= 69 && id <= 86) || (id >= 89 && id <= 93) ||
+        id === 152 || id === 153 || (id >= 197 && id <= 205) ||
+        id === 209 || (id >= 228 && id <= 231) || (id >= 498 && id <= 587)
+      )) o.visible = !sliced && id !== 564;
       const plane = isSectioned(o) ? section.plane : null;
       if (plane) showSection(id, o, plane);
       else if (o.userData.cap) o.userData.cap.visible = false;
@@ -3473,7 +3478,7 @@ const Viewer = (() => {
     return {
       frame: [20+21.8*zoom-17*cut+15*widen, -55-21.25*zoom, -24+110.65*zoom, 510-449*zoom-32*cut+48*widen],
       // Stay on the socket side (+X) as the plate opens.
-      view: [plan.view[0]-.07*cut, plan.view[1]-.09*cut], turns,
+      view: [plan.view[0]-.07*cut, plan.view[1]*(1-cut)], turns,
     };
   }
   function makeHexKey() {
@@ -3768,8 +3773,13 @@ const Viewer = (() => {
       }
       for (let j=0;j<=96;j++) {
         const z = 79+j*8.75;
-        const a = half*ease((z-112)/745);
-        const y = -85.4+8.65*ease((z-79)/65)+3*ease((z-144)/680);
+        const twistStart = 112 + 46*seat;
+        const a = half*ease((z-twistStart)/(857-twistStart));
+        // Keep both installed strands level through the guides. Transition
+        // to the tail pulley inside the boom, away from the tensioner.
+        const tautY = -85.4 + 11.65 * Math.max(0,(z-158)/(919-158));
+        const looseY = -85.4+8.65*ease((z-79)/65)+3*ease((z-144)/680);
+        const y = looseY + (tautY-looseY)*seat;
         knot((3.25+5*ease((z-79)/85))*Math.cos(a),y+sign*10.75*Math.sin(a),z,a);
       }
       for (let j=0;j<=24;j++) {
