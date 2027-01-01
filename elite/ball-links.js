@@ -1,7 +1,7 @@
 const BallLinks = (() => {
   const label = () => tr("Kugelpfannen · Schäden im Bild");
-  const direction = () => tr("Halte den Hebel fest. Drücke die Pfanne vorsichtig abwechselnd zum Hebel hin und von ihm weg, entlang der Achse des Kugelbolzens.");
-  const replaceNow = () => tr("Springt die Pfanne schon bei leichtem Druck ab oder hat sie zu viel Spiel, ersetze sie sofort, auch wenn kein Schaden sichtbar ist.");
+  const direction = () => tr("Halte den Hebel fest. Drücke die Pfanne entlang der Achse des Kugelbolzens kräftig vor und zurück, abwechselnd zum Hebel hin und von ihm weg.");
+  const replaceNow = () => tr("Springt die Pfanne dabei leicht von der Kugel ab oder hat sie zu viel Spiel, ersetze sie sofort, auch wenn kein Schaden sichtbar ist.");
   const captions = ["Rund · Vergleich", "Oval verformt", "Risse am Rand", "Riss am Gewinde"];
   function studio(dialog) {
     const T = THREE, scene = new T.Scene();
