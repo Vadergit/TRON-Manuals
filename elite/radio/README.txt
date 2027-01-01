@@ -21,3 +21,16 @@ Copy TR7jeti.png to Img and select it as the model image.
 
 FrSky ETHOS
 Copy TR7ethos.bmp to bitmaps/models and select it under Edit model.
+
+Ansichten / Views
+Original = Dateien im Hauptordner / files at the top level
+angle = Schrägansicht / angled view (3D)
+sideSB = Seitenansicht / side view (SB)
+angleSB = Schrägansicht / angled view (SB3D)
+SB = SpinBlades Black Belt inspired rendering from the manual.
+
+VBar* = VBar Control
+TR7L* = EdgeTX Model Manager
+TR7* (ohne L / without L) = EdgeTX Model Info
+Jeti* = JETI
+Ethos* = FrSky
