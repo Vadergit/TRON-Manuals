@@ -119,10 +119,9 @@ const Wiring = (() => {
         [45, -87, 149],
         [43, -80, 143],
         [37, -78, 133],
-        [37, -66, 119],
-        [37, -55.8, 116],
-        [33, -54, 120],
-        [32.2, -51.5, 124],
+        [38, -68, 116],
+        [38, -63, 114],
+        [38, -60.2, 116],
       ],
     ],
     [
@@ -296,6 +295,7 @@ const Wiring = (() => {
       const entryRoll = Math.atan2(Math.sin(turn), Math.cos(turn));
       // Lay the four ribbons flat against one another through the tie.
       const tieIndex = i === 3 ? -1 : centers.findIndex(p => p.x > 37 && p.z >= 58);
+      const rearIndex = centers.findIndex(p => p.x > 37 && p.y > -61 && p.z >= 122.5);
       for (const core of [-1, 0, 1]) {
         const points = centers.map((point, k) => {
           // Turn the elevator ribbon edge-on in the narrow side opening.
@@ -308,8 +308,10 @@ const Wiring = (() => {
             start +
             entry * entryRoll +
             roll * T.MathUtils.smoothstep(k, n - 118, n - 62);
-          const flat = tieIndex < 0 ? 0 :
-            1 - T.MathUtils.smoothstep(Math.abs(k - tieIndex), 7, 28);
+          const flat = i === 3
+            ? 1 - T.MathUtils.smoothstep(Math.abs(k - rearIndex), 8, 24)
+            : T.MathUtils.smoothstep(k, tieIndex - 28, tieIndex - 7) *
+              (1 - T.MathUtils.smoothstep(k, rearIndex + 8, rearIndex + 24));
           const target = angle(k, new T.Vector3(1, 0, 0)) - theta;
           const aligned = theta + flat * Math.atan2(Math.sin(target), Math.cos(target));
           const offset =
@@ -348,13 +350,16 @@ const Wiring = (() => {
       // rise at its front edge, leaving the USB-C end clear.
       const lane = 22 + 3.4 * i;
       const tieY = -42.7 - 1.32 * (i === 4 ? 3 : i);
+      // The tail servo joins below the other four leads at the rear slot.
+      const rearY = -54.35 - 1.32 * [0, 1, 2, 4, 3][i];
+      const radius = (38 - (39 - lane)) / 2;
       // Nest the returns in connector order so the ribbons never swap sides.
       const bend = Array.from({ length: 13 }, (_, k) => {
         const t = (Math.PI * k) / 12;
         return [
-          19.5 + (lane - 19.5) * Math.cos(t),
-          -51.5 + (6.5 * k) / 12,
-          126 + (lane - 19.5) * Math.sin(t),
+          38 - radius * (1 - Math.cos(t)),
+          rearY + (-45 - rearY) * T.MathUtils.smoothstep(k, 0, 12),
+          128 + radius * Math.sin(t),
         ];
       });
       const path = new T.CatmullRomCurve3(
@@ -367,10 +372,13 @@ const Wiring = (() => {
                 [38, tieY, 58],
                 [38, tieY, 62],
                 [37.8, tieY, 68],
-                [lane, -51.5, 94],
-                [lane, -51.5, 105],
-                [lane, -51.5, 117],
+                [37.8, tieY - 4, 94],
+                [37.8, tieY - 5, 105],
+                [38, rearY + 1, 115],
               ]),
+          [38, rearY, 120],
+          [38, rearY, 122.5],
+          [38, rearY, 125],
           ...bend,
           [39 - lane + 1, -45, 118 - i * 2],
           [x - 5, -45, 99 - i * 2],
@@ -405,28 +413,33 @@ const Wiring = (() => {
     });
     // Plate 159 spans X=40..41.8. The lower slot and the octagonal
     // window share Z=58. Wrap around the web between them and the loom.
-    const strap = group(root, 0, 0, 58);
-    strap.name = "RH frame harness tie";
-    const loop = new T.Shape();
-    loop.moveTo(42.3, -48.75);
-    loop.lineTo(38, -48.75);
-    loop.quadraticCurveTo(35.8, -48.75, 35.8, -46.8);
-    loop.lineTo(35.8, -42.6);
-    loop.quadraticCurveTo(35.8, -40.3, 38, -40.3);
-    loop.lineTo(42.3, -40.3);
-    loop.closePath();
-    const inner = new T.Path();
-    inner.moveTo(41.85, -48.25);
-    inner.lineTo(41.85, -40.8);
-    inner.lineTo(38, -40.8);
-    inner.quadraticCurveTo(36.3, -40.8, 36.3, -42.6);
-    inner.lineTo(36.3, -46.8);
-    inner.quadraticCurveTo(36.3, -48.25, 38, -48.25);
-    inner.closePath();
-    loop.holes.push(inner);
-    mesh(strap, new T.ExtrudeGeometry(loop, {depth: 2.5, bevelEnabled: false}),
-      black, 0, 0, -1.25);
-    box(strap, black, 42.95, -41.4, 0, 2.1, 2.4, 3.5);
+    function frameTie(z, bottom, top, name) {
+      const tie = group(root, 0, 0, z);
+      tie.name = name;
+      const loop = new T.Shape();
+      loop.moveTo(42.3, bottom - .25);
+      loop.lineTo(38, bottom - .25);
+      loop.quadraticCurveTo(35.8, bottom - .25, 35.8, bottom + 1.7);
+      loop.lineTo(35.8, top - 2.05);
+      loop.quadraticCurveTo(35.8, top + .25, 38, top + .25);
+      loop.lineTo(42.3, top + .25);
+      loop.closePath();
+      const inner = new T.Path();
+      inner.moveTo(41.85, bottom + .25);
+      inner.lineTo(41.85, top - .25);
+      inner.lineTo(38, top - .25);
+      inner.quadraticCurveTo(36.3, top - .25, 36.3, top - 2.05);
+      inner.lineTo(36.3, bottom + 1.7);
+      inner.quadraticCurveTo(36.3, bottom + .25, 38, bottom + .25);
+      inner.closePath();
+      loop.holes.push(inner);
+      mesh(tie, new T.ExtrudeGeometry(loop, {depth: 2.5, bevelEnabled: false}),
+        black, 0, 0, -1.25);
+      box(tie, black, 42.95, top - .85, 0, 2.1, 2.4, 3.5);
+      return tie;
+    }
+    const strap = frameTie(58, -48.5, -40.55, "RH frame harness tie");
+    const rearStrap = frameTie(122.5, -61.25, -52.45, "Rear harness tie");
     // Schematic power leads can also be shown without the signal harness.
     const aerials = group(root, 0, 0, 0);
     const power = group(electronics, 0, 0, 0);
@@ -494,7 +507,7 @@ const Wiring = (() => {
         ctx.fillText(port(i), -842, 65 + i * 49, 132);
       });
       decal.userData.finish.map.needsUpdate = true;
-      strap.visible = all;
+      strap.visible = rearStrap.visible = all;
       aerials.visible = complete || (inspection && (all || index === 7));
       if (complete) return null;
 
