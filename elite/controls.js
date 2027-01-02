@@ -185,12 +185,34 @@ const ControlCheck = (() => {
       const grip=x=>pivot(20,99,0,new M().makeRotationZ(Math.asin(lift(x,0)/(x-20))));
       transform([...ids(379,388),400,403,404,405,408,410,...ids(411,414),...ids(675,679)],grip(48.8));
       transform([...ids(389,399),401,402,406,407,409,...ids(415,418),...ids(670,674)],grip(-8.8));
-      for(const [side,start] of [[1,419],[-1,436]]) {
-        const dy=lift(20,side*19);
-        transform(ids(start,start+4),pivot(20,63,-side*9,new M().makeRotationX(-side*dy/33)));
-        transform(ids(start+5,start+7),move(0,dy,0));
-      }
+      for (const driver of drivers) driver(swash);
     }
+    // Both joints turn around X. Screw A stays on the hub, screw D travels
+    // with the lever. Solve the triangle in YZ to keep the lower link rigid.
+    const drivers = [[419,430,433,468],[436,447,448,466]].map(([arm,screwD,screwA,ball])=>{
+      const point=id=>new V().setFromMatrixPosition(home.get(id));
+      const base=point(screwA), joint=point(screwD), socket=point(ball);
+      const side=Math.sign(socket.z);
+      const span=(p,q)=>Math.hypot(q.y-p.y,q.z-p.z);
+      const direction=(p,q)=>Math.atan2(q.z-p.z,q.y-p.y);
+      const radius=span(base,joint), length=span(joint,socket);
+      const leverAngle=end=>{
+        const d=span(base,end);
+        const cos=(radius*radius+d*d-length*length)/(2*radius*d);
+        return direction(base,end)-side*Math.acos(T.MathUtils.clamp(cos,-1,1));
+      };
+      const rest=leverAngle(socket);
+      const turn=(p,a)=>pivot(p.x,p.y,p.z,new M().makeRotationX(a));
+      return swash=>{
+        const end=socket.clone().applyMatrix4(swash);
+        const lever=turn(base,leverAngle(end)-rest);
+        transform([...ids(arm,arm+4),screwD],lever);
+        const next=joint.clone().applyMatrix4(lever);
+        const angle=direction(next,end)-direction(joint,socket);
+        const link=move(0,next.y-joint.y,next.z-joint.z).multiply(turn(joint,angle));
+        transform(ids(arm+5,arm+7),link);
+      };
+    });
     function view(x,y,w,h,center,dir,width,height) {
       const span=Math.max(width,h?height*w/h:0);
       camera.left=-span/2;camera.right=span/2;
