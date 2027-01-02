@@ -1,9 +1,8 @@
-.dealerChoice,#dealerFeedback button,#dealerDialog .dealerGeo {
+.dealerChoice,#dealerDialog .dealerGeo {
   background:transparent;color:#075987;font:inherit;font-size:14px;font-weight:700;
   text-align:left;padding:8px 0;cursor:pointer;white-space:normal
 }
 .dealerChoice {margin-bottom:6px}
-#dealerFeedback {padding:10px 14px;margin:8px 0;background:#edf6fc;border-radius:10px;font-size:14px;line-height:1.45}
 #dealerDialog {
   width:min(94vw,580px);padding:20px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;
   border:1px solid #d9e1eb;border-radius:18px;color:#203148;background:#fff;
@@ -35,5 +34,4 @@
   #dealerDialog .dealerList {max-height:36dvh}
   #dealerDialog h2 {font-size:20px}
 }
-@media print {.dealerChoice,#dealerFeedback,#dealerDialog {display:none!important}}
-.catalog > #dealerFeedback {display:block;grid-column:1/-1;min-width:0}
+@media print {.dealerChoice,#dealerDialog {display:none!important}}

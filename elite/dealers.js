@@ -54,18 +54,19 @@ const Dealers = (() => {
     return s.base+(s.search ? s.search+encodeURIComponent(sku) : '/');
   }
   const action=(s,sku)=>known(s,sku)?product:s.search?search:open;
-  const control=()=>'<button type="button" class="dealerChoice">'+(shop?shop.name+' · '+change:choose)+' ›</button>';
+  const choiceLabel=()=>shop ? shop.name+' · '+change+(persist?'':t(' (nur diese Sitzung)',' (session only)',' (session uniquement)',' (solo questa sessione)','（仅本次会话）')) : choose;
+  const control=()=>'<button type="button" class="dealerChoice">'+choiceLabel()+' ›</button>';
   function link(sku,label,cls=''){
     return '<a aria-label="'+sku+' · '+(shop?action(shop,sku):choose)+'" class="'+cls+'" data-order="'+sku+'" href="'+(shop?url(shop,sku):'#dealerDialog')+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
   }
   function save(s){
-    document.querySelector('#dealerFeedback')?.remove();
     shop=s;
     origin=find('select').value;
     try {
       localStorage.setItem(key,JSON.stringify({id:s.id,country:origin}));
+      persist=true;
     } catch {persist=false;}
-    document.querySelectorAll('.dealerChoice').forEach(b=>b.textContent=s.name+' · '+change+' ›');
+    document.querySelectorAll('.dealerChoice').forEach(b=>b.textContent=choiceLabel()+' ›');
     document.querySelectorAll('[data-order]').forEach(a=>{
       a.href=url(s,a.dataset.order);
       a.setAttribute('aria-label',a.dataset.order+' · '+action(s,a.dataset.order));
@@ -110,7 +111,6 @@ const Dealers = (() => {
           save(s);
           if(pending && absent(s,pending)){showMissing();render();return;}
           dialog.close();
-          if(pending)feedback(pending);
         };
         list.append(item);
       }
@@ -123,25 +123,6 @@ const Dealers = (() => {
     box.innerHTML='<b>'+shop.name+' · '+pending+'</b><br>'+missing+' ('+TronListings.date+'). '+ask+
       '<div><a target="_blank" rel="noopener noreferrer" href="'+shop.base+(shop.contact||'/')+'">'+t('Händler kontaktieren','Contact dealer','Contacter le revendeur','Contatta il rivenditore','联系经销商')+' ↗</a> · <a target="_blank" rel="noopener noreferrer" href="'+url(shop,pending)+'">'+search+' ↗</a></div>';
     dialog.scrollTop=0;
-  }
-  function feedback(sku){
-    const trigger=[...document.querySelectorAll('[data-order]')].find(a=>a.dataset.order===sku && a.getClientRects().length);
-    if(!trigger)return;
-    const box=document.querySelector('#dealerFeedback')||document.createElement('div');
-    box.id='dealerFeedback';
-    const group=trigger.closest('.catalog,.rxActions,.kitLink');
-    const anchor=trigger.closest('.catalog > div')||group||trigger;
-    anchor.after(box);
-    box.hidden=false;
-    box.innerHTML='<b>'+shop.name+' · '+sku+'</b> '+ask+' <button>'+change+' ›</button>';
-    const contact=document.createElement('a');
-    contact.href=shop.base+(shop.contact||'/');
-    contact.target='_blank';
-    contact.rel='noopener noreferrer';
-    contact.textContent=shop.host.replace(/^www[.]/,'')+' ↗';
-    box.append(' ',contact);
-    box.querySelector('button').onclick=()=>show(sku);
-    if(!persist)box.prepend(t('Nur für diese Sitzung. ','Session only. ','Session uniquement. ','Solo per questa sessione. ','仅限本次会话。'));
   }
   function show(sku=''){
     pending=sku;
@@ -200,7 +181,7 @@ const Dealers = (() => {
     if(!sku||!shop||absent(shop,sku)){
       e.preventDefault();
       show(sku);
-    }else feedback(sku);
+    }
   });
   return {link,control};
 })();
