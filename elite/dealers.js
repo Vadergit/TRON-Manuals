@@ -14,7 +14,6 @@ const Dealers = (() => {
     ['hely','GB','Hely-Shop','www.hely-shop.co.uk'],
     ['amain','US','AMain Hobbies','www.amainhobbies.com','/search?s='],
     ['hd','US','HeliDirect','www.helidirect.com','/pages/search-results-page?q='],
-    ['bk','US','BK Hobbies','www.bkhobbies.com','/search?q='],
     ['rq','CA','RotorQuest','rotorquest.com','/search?q='],
     ['zen','AU','ZEN RC','www.zenrc.com.au','/?post_type=product&s=']
   ].map(([id,country,name,host,search,contact])=>({id,country,name,host,search,contact,base:'https://'+host}));
@@ -27,6 +26,9 @@ const Dealers = (() => {
   let saved;
   try {saved=JSON.parse(localStorage.getItem(key));} catch {}
   let shop=stores.find(s=>s.id===saved?.id), persist=true;
+  if (saved?.id && !shop) {
+    try {localStorage.removeItem(key);} catch {}
+  }
   const region=navigator.languages.map(l=>l.split('-').slice(1).find(c=>centres[c])).find(Boolean);
   let origin=centres[saved?.country] ? saved.country :
     ({'Europe/Zurich':'CH','Europe/Vienna':'AT','Europe/Berlin':'DE','Europe/Paris':'FR','Europe/Rome':'IT','Europe/London':'GB','Europe/Brussels':'BE','Europe/Amsterdam':'NL'}[Intl.DateTimeFormat().resolvedOptions().timeZone] || region || '');

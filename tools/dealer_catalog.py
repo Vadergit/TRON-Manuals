@@ -61,7 +61,7 @@ def german():
                 products[match[1].upper()] = path
     return products, []
 
-for key, fn in [('rc',german),('bk',lambda: shopify('www.bkhobbies.com','tron-7-0-elite-parts')),('hd',lambda:shopify('www.helidirect.com','tron-helicopters-parts')),('ch',swiss)]:
+for key, fn in [('rc',german),('hd',lambda:shopify('www.helidirect.com','tron-helicopters-parts')),('ch',swiss)]:
     try:
         links, missing = fn()
         print(key,len(links),missing,flush=True)
