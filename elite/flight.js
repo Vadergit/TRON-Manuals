@@ -113,11 +113,10 @@ const Flight = (() => {
       box.replaceChildren();
       return;
     }
-    const shop = "https://tronhelicopters.com/";
     const cards = [];
-    function card(label, description, path, included, action = msg("Shop")) {
+    function card(label, description, code, included, action = msg("Shop")) {
       cards.push(`<div><div><b>${label}</b>${included ? kitBadge(included) : ""}<span>${description.replace(/TR[0-9]+-[0-9]+/g, code => code + skuButton(code))}</span></div>
-        <a href="${shop}${path}" target="_blank" rel="noopener" aria-label="${action} · ${label}">${action} ↗</a></div>`);
+        ${Dealers.link(code,action+" ↗")}</div>`);
     }
     // The Elite shop lists 6 mm pinions under different SKUs from page 36.
     const skus = {12: "TR731-112", 13: "TR731-113", 14: "TR731-114", 15: "TR731-115"};
@@ -128,16 +127,16 @@ const Flight = (() => {
       const label = msg("Motorritzel") + " · " + teeth + "T";
       if (sku) {
         card(label + " · Ø 6 mm", "SKU " + sku,
-          `produkt/motor-pinion-${teeth}t_6mm-${sku.toLowerCase()}/`, teeth === kit.pinion && teeth);
+          sku, teeth === kit.pinion && teeth);
       } else {
         card(label, manual,
-          "produkt-kategorie/tron-7-0-elite-drivetrain-parts-2/", false, msg("Antrieb im Shop"));
+          refs[35][i], false, msg("Antrieb im Shop"));
       }
     });
     const pulley = tail === 22 ? "TR730-322" : "TR730-323";
     card(msg("Heckriemenrad") + " · " + tail + "T", "SKU " + pulley,
-      `produkt/tail-pulley-${tail}t-${pulley.toLowerCase()}/`, tail === kit.pulley && tail);
-    box.innerHTML = `<h2>${msg("Teile zum RPM-Rechner")}</h2><div class="catalog">${cards.join("")}</div>`;
+      pulley, tail === kit.pulley && tail);
+    box.innerHTML = `<h2>${msg("Teile zum RPM-Rechner")}</h2>${Dealers.control()}<div class="catalog">${cards.join("")}</div>`;
   }
   function paint(root = $("#intro .flight"), printing = false) {
     if (!root) return;

@@ -332,7 +332,7 @@ const Repair = (() => {
     document.title =
       tr("Explosionsübersicht") + " · " + tr(group.label) + " · TRON 7.0 Elite";
     root.hidden = false;
-    root.innerHTML = `<div class="rxHeading"><div><small>TRON 7.0 ELITE</small><h2>${tr("Explosionsübersicht")}</h2></div>
+    root.innerHTML = `<div class="rxHeading"><div><small>TRON 7.0 ELITE</small><h2>${tr("Explosionsübersicht")}</h2>${Dealers.control()}</div>
  <div class="rxGroups">${Object.entries(groups)
    .map(
      ([key, g]) =>
@@ -612,7 +612,7 @@ const Repair = (() => {
  ${warning ? `<p class="rxWarn">⚠ ${tr(warning)}</p>` : ""}
  <div class="rxActions"><button id="rxSolo" aria-pressed="${solo}" ${ready ? "" : "disabled"}>${tr(solo ? "Baugruppe zeigen" : "Einzeln ansehen")}</button>
  ${step ? `<a href="${href}">${tr("S. {0}", page)} · ${tr(step[1])} →</a>` : ""}
- ${refs.map((r) => `<span class="skuGroup"><a class="rxShop" href="https://tronhelicopters.com/?s=${r.code}&amp;post_type=product" target="_blank" rel="noopener">${r.set ? tr("Gruppe") : tr("Shop")} · ${r.code} ↗</a>${skuButton(r.code)}</span>`).join("")}
+ ${refs.map((r) => `<span class="skuGroup">${Dealers.link(r.code, (r.set ? tr("Gruppe") : tr("Shop")) + " · " + r.code + " ↗", "rxShop")}${skuButton(r.code)}</span>`).join("")}
  ${refs.length ? "" : `<small>${tr("Keine Artikelnummer hinterlegt")}</small>`}</div>`;
     el("rxSolo").onclick = () => {
       if (solo) return reset();

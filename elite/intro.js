@@ -118,17 +118,15 @@ function guidePage(p, row) {
       .map(
         ([start, end, title]) =>
           "<section>" +
-          heading(title) +
+          heading(title) + (start === 7 ? Dealers.control() : "") +
           kitItems
             .slice(start, end)
             .map(([id, name, desc, code, product]) => {
               const img = `<img src="${kitImage(id)}" alt="">`;
               if (!product) return `<article>${img}<div>${body(name, desc)}</div></article>`;
-              const url = "https://tronhelicopters.com/produkt/" + product + "/";
               const shop = tr("Shop ↗");
               return `<article class="kitProduct">${img}<div>${body(name, desc)}
-                <div class="kitLink"><span>${code}</span>${skuButton(code)}<a href="${url}" target="_blank" rel="noopener noreferrer"
-                  aria-label="${tr(name)} · ${code} · ${shop}">${shop}</a></div>
+                <div class="kitLink"><span>${code}</span>${skuButton(code)}${Dealers.link(code,shop)}</div>
               </div></article>`;
             })
             .join("") +

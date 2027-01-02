@@ -204,27 +204,18 @@ function renderArticles() {
       : "") +
     "<h2>" +
     tr("Artikel auf Seite {0}", p) +
-    '</h2><div class="catalog"></div>';
+    '</h2>' + Dealers.control() + '<div class="catalog"></div>';
   for (const code of refs[p - 1]) {
     const card = document.createElement("div");
     card.dataset.code = code;
     const label = articleLabel(code);
-    const pinion = manualPinion.test(code);
-    const shopPath = pinion
-      ? "produkt-kategorie/tron-7-0-elite-drivetrain-parts-2/"
-      : "?s=" + code + "&post_type=product";
     card.innerHTML =
       '<button aria-pressed="false">' +
       code +
       "<span>" +
       label +
-      '</span></button>' + skuButton(code) + '<a aria-label="' +
-      (pinion ? tr("Antrieb im Shop") : tr("{0} im Shop suchen", code)) +
-      '" target="_blank" rel="noopener" href="https://tronhelicopters.com/' +
-      shopPath +
-      '">' +
-      tr("Shop ↗") +
-      "</a>";
+      '</span></button>' + skuButton(code) + Dealers.link(code,tr("Shop ↗"));
+
     card.querySelector("button").disabled = wantsModel && !ready;
     card.onpointerenter = (e) => {
       if (e.pointerType === "mouse") previewArticle(code);
