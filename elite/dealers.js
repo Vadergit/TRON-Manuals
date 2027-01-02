@@ -62,6 +62,20 @@ const Dealers = (() => {
   function link(sku,label,cls=''){
     return '<a aria-label="'+sku+' · '+(shop?action(shop,sku):choose)+'" class="'+cls+'" data-order="'+sku+'" href="'+(shop?url(shop,sku):'#dealerDialog')+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
   }
+  function dealerIcon(s, label=''){
+    const tile=document.createElement('div');
+    tile.className='dealerIcon brand-'+s.id;
+    const icon=new Image();
+    icon.alt=label;
+    icon.onerror=()=>tile.remove();
+    icon.src='dealer-icons/'+s.id+'.'+(iconTypes[s.id]||'png');
+    tile.append(icon);
+    return tile;
+  }
+  function markCard(card){
+    card.querySelector('.dealerIcon')?.remove();
+    if(shop)card.prepend(dealerIcon(shop,shop.name));
+  }
   function save(s){
     shop=s;
     origin=find('select').value;
@@ -69,6 +83,7 @@ const Dealers = (() => {
       localStorage.setItem(key,JSON.stringify({id:s.id,country:origin}));
       persist=true;
     } catch {persist=false;}
+    document.querySelectorAll('#parts [data-code]').forEach(markCard);
     document.querySelectorAll('.dealerChoice').forEach(b=>b.textContent=choiceLabel()+' ›');
     document.querySelectorAll('[data-order]').forEach(a=>{
       a.href=url(s,a.dataset.order);
@@ -110,14 +125,7 @@ const Dealers = (() => {
         if(s===shop)item.setAttribute('aria-current','true');
         const hint=!pending?'›':direct?action(s,pending)+'\u00a0↗':missing;
         item.innerHTML='<span><b>'+(s===shop?'✓ ':'')+s.name+'</b><small>'+country(s.country)+' · '+s.host.replace(/^www\./,'')+'</small></span><strong>'+hint+'</strong>';
-        const tile=document.createElement('div');
-        tile.className='dealerIcon brand-'+s.id;
-        const icon=new Image();
-        icon.alt='';
-        icon.onerror=()=>tile.remove();
-        icon.src='dealer-icons/'+s.id+'.'+(iconTypes[s.id]||'png');
-        tile.append(icon);
-        item.prepend(tile);
+        item.prepend(dealerIcon(s));
         item.onclick=()=>{
           save(s);
           if(pending && absent(s,pending)){showMissing();render();return;}
@@ -194,5 +202,5 @@ const Dealers = (() => {
       show(sku);
     }
   });
-  return {link,control};
+  return {link,control,markCard};
 })();

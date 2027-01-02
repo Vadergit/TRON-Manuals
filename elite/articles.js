@@ -216,6 +216,7 @@ function renderArticles() {
       label +
       '</span></button>' + skuButton(code) + Dealers.link(code,tr("Shop ↗"));
 
+    Dealers.markCard(card);
     card.querySelector("button").disabled = wantsModel && !ready;
     card.onpointerenter = (e) => {
       if (e.pointerType === "mouse") previewArticle(code);
