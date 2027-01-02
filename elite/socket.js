@@ -2,7 +2,7 @@
 (() => {
   const button=document.getElementById("socketOpen"), dialog=document.getElementById("socketDialog");
   const t=(de,en,fr,it,zh)=>({de,en,fr,it,zh})[ManualLanguages.code] || en;
-  const title=t("Kugelpfanne richtig aufdrücken","Fitting the ball link","Monter la chape","Montare l’uniball","安装球头扣");
+  const title=t("Kugelpfanne am Kugelkopf ausrichten","Align the link with the ball","Orienter la chape sur la boule","Orientare l’uniball sulla sfera","对准球头扣与球头");
   const labels=[
     t("Aussenseite","Outside","Extérieur","Esterno","外侧"),
     t("Innenseite","Inside","Intérieur","Interno","内侧"),
@@ -10,12 +10,34 @@
   ];
   const notes=[
     t("Die Aussenseite ist glatt. Die Öffnung ist hier etwas kleiner.","The outside is smooth and has the slightly smaller opening.","La face extérieure est lisse. Son ouverture est légèrement plus petite.","La faccia esterna è liscia e ha il foro leggermente più piccolo.","外侧平滑，开口略小。"),
-    t("Ein feiner Ring um die etwas grössere Öffnung kennzeichnet die Innenseite.","A fine ring around the slightly larger opening marks the inside.","Un fin anneau entoure l’ouverture légèrement plus grande de la face intérieure.","Un anello sottile circonda il foro leggermente più grande sul lato interno.","内侧开口稍大，边缘有一圈细环。"),
-    t("Richte die Seite mit dem Ring zur Kugel aus und drücke die Pfanne gerade auf.","Face the ring towards the ball and press the link straight on.","Oriente l’anneau vers la boule et emboîte la chape bien dans l’axe.","Rivolgi l’anello verso la sfera e premi l’uniball in asse.","将带环的一侧朝向球头，对正后压入。")
+    t("Auf der Innenseite siehst du zwei feine Ringe. Der äussere reicht bis zur Verstärkung am Schaft.","Two fine rings mark the inside. The outer ring reaches the reinforcement on the shank.","La face intérieure porte deux anneaux fins. L’anneau extérieur rejoint le renfort de la tige.","Sul lato interno ci sono due anelli sottili. Quello esterno arriva fino al rinforzo del gambo.","内侧有两道细环，外环延伸至杆部加强筋。"),
+    t("Setze die etwas grössere Öffnung mit den beiden Ringen auf die Kugel und drücke die Pfanne gerade auf.","Place the slightly larger opening with the two rings against the ball and press the link straight on.","Présente l’ouverture légèrement plus grande avec les deux anneaux face à la boule et emboîte la chape dans l’axe.","Rivolgi il foro leggermente più grande con i due anelli verso la sfera e premi l’uniball in asse.","将带有两道细环的稍大开口对准球头，沿轴线压入。")
   ];
   const replay=t("Wiederholen","Replay","Rejouer","Ripeti","重播");
   const $=s=>dialog.querySelector(s);
-  button.textContent=t("Kugelpfanne · Ring zur Kugel","Ball link · Ring faces ball","Chape · Anneau vers la boule","Uniball · Anello verso la sfera","球头扣 · 带环面朝向球头")+"  ▶";
+  button.textContent=title+"  ▶";
+  const note=document.getElementById("socketNote");
+  const orientation=t(
+    "Beim Aufdrücken zeigt die etwas grössere Öffnung mit den beiden Ringen zur Kugel.",
+    "When fitting the link, face the slightly larger opening with the two rings towards the ball.",
+    "Pour emboîter la chape, tourne l’ouverture légèrement plus grande avec les deux anneaux vers la boule.",
+    "Quando monti l’uniball, rivolgi il foro leggermente più grande con i due anelli verso la sfera.",
+    "压入时，将带两道细环的稍大开口朝向球头。");
+  const sliderNote=t(
+    "Die beiden Pfannen am Pitchschieber sind spiegelbildlich montiert. Richte jede Öffnung auf den zugehörigen Kugelkopf aus.",
+    "The two links on the pitch slider are mirror images. Align each opening with its matching ball.",
+    "Les deux chapes du coulisseau sont montées en miroir. Aligne chaque ouverture sur la boule correspondante.",
+    "Le due coppette del cursore sono montate a specchio. Allinea ogni apertura alla sfera corrispondente.",
+    "变距滑套上的两个球头扣对称安装。将每个开口对准相应的球头。");
+  window.updateSocketHint=(page,row,ready)=>{
+    const link=(page===16 && ["y-158","pitchRods","servoRods"].includes(row[4])) ||
+      row[4]==="tailRod" || (page===57 && (row[3]==="472-486" || row[4]==="rodCheck"));
+    const slider=page===21 && row[4]==="x60";
+    note.hidden=!(link || slider);
+    note.textContent=slider ? sliderNote : link ? orientation : "";
+    button.hidden=!link;
+    button.disabled=!ready;
+  };
   let draw,frame,time=0,playing=false;
   function studio(){
     const T=THREE, renderer=new T.WebGLRenderer({canvas:$("canvas"),alpha:true,antialias:true});
@@ -49,7 +71,11 @@
     const rim=new T.Mesh(new T.RingGeometry(2.43,2.63,120),new T.MeshStandardMaterial({side:T.DoubleSide}));
     rim.rotation.x=-Math.PI/2;
     rim.position.set(cx,2.035,cz);
-    link.add(rim);
+    // Outer witness line at the 3.5 mm radius where the face meets the chamfer.
+    const outer=new T.Mesh(new T.RingGeometry(3.36,3.50,160),rim.material.clone());
+    outer.rotation.copy(rim.rotation);
+    outer.position.copy(rim.position);
+    link.add(rim,outer);
     const grey=new T.Color(0x8998ab),orange=new T.Color(0xff6518);
     return ms=>{
       const ease=(a,b)=>{const u=Math.min(1,Math.max(0,(ms-a)/(b-a)));return u*u*(3-2*u)};
@@ -66,6 +92,7 @@
       camera.zoom=1.13-.45*side;
       camera.updateProjectionMatrix();
       rim.material.color.copy(grey).lerp(orange,ease(3650,4150)-ease(8500,9350));
+      outer.material.color.copy(grey).lerp(orange,ease(4100,4600)-ease(8500,9350));
       renderer.render(scene,camera);
     };
   }
@@ -100,7 +127,7 @@
       <canvas aria-hidden="true"></canvas>
       <div class="row"><button class="socketPlay"></button><input type="range" min="0" max="10100" aria-label="${title}"></div>
       <p aria-live="polite"></p>
-      <small>${t("Ring und Grössenunterschied sind zur Orientierung verstärkt dargestellt.","Ring and size difference exaggerated for clarity.","Anneau et différence de taille accentués pour plus de clarté.","Anello e differenza di diametro accentuati per chiarezza.","环和开口差异已放大示意。")}</small>`;
+      <small>${t("Die Ringe und der Grössenunterschied sind zur Orientierung hervorgehoben.","Rings and size difference exaggerated for clarity.","Anneaux et différence de taille accentués pour plus de clarté.","Anelli e differenza di diametro accentuati per chiarezza.","两道环和开口差异已放大示意。")}</small>`;
     draw=studio();
     dialog.addEventListener("close",stop);
     $(".socketPlay").onclick=()=>playing?stop():play();

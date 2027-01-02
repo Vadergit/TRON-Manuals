@@ -1,3 +1,4 @@
+#socketNote:not([hidden]) {margin:10px 0 0;padding-left:10px;border-left:3px solid #4596c8;color:#234762;font-size:15px;line-height:1.4;font-weight:600}
 #socketOpen:not([hidden]) {padding:10px 12px;background:#eef7ff;color:#095683;border:1px solid #bbdbef;border-radius:9px;font-size:14px;font-weight:700;text-align:left;margin:7px 0}
 #socketDialog {padding:16px;width:min(94vw,560px);max-height:94dvh}
 #socketDialog .row {display:flex;justify-content:space-between;align-items:center;gap:10px}

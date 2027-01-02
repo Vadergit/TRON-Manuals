@@ -326,6 +326,7 @@ function route() {
   el("cageOpen").hidden = true;
   if (el("cageDialog").open) el("cageDialog").close();
   el("washerCompare").hidden = true;
+  el("socketNote").hidden = true;
   el("socketOpen").hidden = true;
   if (el("socketDialog").open) {
     el("socketDialog").onclose = null;
@@ -798,9 +799,7 @@ function switchView(show) {
   $("#sequenceBar button:first-child").onclick = () => locate(row[4] === "freewheel" ? 6 / 7 : 0);
   el("flow").hidden = !!(cad && seq);
   el("next").textContent = normalNext();
-  el("socketOpen").hidden = !((p===16 && ["y-158","pitchRods","servoRods"].includes(row[4])) ||
-    row[4]==="tailRod" || (p===57 && row[3]==="472-486"));
-  el("socketOpen").disabled = !ready;
+  updateSocketHint(p, row, ready);
   el("cageOpen").hidden = !thrustRaces[row[4]];
   el("washerCompare").hidden = !["elevator", "rollOne", "rollTwo"].includes(row[4]);
   el("text").textContent = tr(row[5]);
