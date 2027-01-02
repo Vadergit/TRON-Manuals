@@ -19,7 +19,7 @@
 .ccStage {position:relative;border:1px solid var(--line);border-radius:14px;background:radial-gradient(white,#edf2f7);overflow:hidden;min-height:360px}
 .ccStage canvas {pointer-events:none;z-index:0;position:absolute;width:100%;height:100%;inset:0}
 .ccStage:after {content:"";pointer-events:none;position:absolute;bottom:0;right:0;width:34%;height:27%;border-radius:12px 0 0;border:1px solid var(--line)}
-#ccView,#ccLoading {position:absolute;top:10px;left:10px;padding:5px 9px;border-radius:7px;font-size:13px;font-weight:700;background:#fffffff2}
+#ccLoading {position:absolute;top:10px;left:10px;padding:5px 9px;border-radius:7px;font-size:13px;font-weight:700;background:#fffffff2}
 #ccLoading {top:45%;left:35%}
 .ccPanel {display:flex;flex-direction:column;gap:12px;align-self:center;font-size:16px}
 #controlCheck p {margin:5px 0 0;line-height:1.4}
@@ -29,13 +29,28 @@
 @media(max-width:760px){
  #controlCheck {padding:12px}
  .ccGrid {grid-template-columns:100%;gap:10px;margin:10px 0}
- .ccStage {min-height:0;height:clamp(190px,32dvh,330px)}
+ .ccStage {min-height:0;height:clamp(256px,32dvh,330px)}
  .ccPanel {gap:8px;font-size:15px}
  #controlCheck h2 {font-size:18px}
  #controlCheck button {font-size:13px}
 }
-#controlCheck #ccSwap {position:absolute;left:10px;bottom:10px;padding:7px 10px;font-size:13px;background:#fffffff5}
-#controlCheck #ccView {z-index:1}
+#ccView, #controlCheck #ccSwap {
+  position:absolute;left:10px;z-index:1;color:white;line-height:1.2;
+  border-radius:10px;box-shadow:0 2px 6px #172a4030;
+}
+#ccView {
+  top:10px;padding:8px 13px;background:#19334c;
+  max-width:calc(100% - 20px);font-size:18px;font-weight:750;
+}
+#controlCheck #ccSwap {
+  bottom:10px;padding:9px 14px;min-height:44px;max-width:calc(66% - 18px);
+  background:#c64005;border:1px solid white;font-size:15px;
+}
+#controlCheck #ccSwap:hover {background:#ac3500}
+@media(max-width:760px) {
+  #ccView {font-size:16px;padding:7px 10px}
+  #controlCheck #ccSwap {font-size:14px;padding:7px 10px}
+}
 
 .preflight .ccOpen {
   display:grid;grid-template-columns:clamp(120px,17cqw,205px) 1fr auto;align-items:center;
