@@ -17,6 +17,7 @@ const Dealers = (() => {
     ['rq','CA','RotorQuest','rotorquest.com','/search?q='],
     ['zen','AU','ZEN RC','www.zenrc.com.au','/?post_type=product&s=']
   ].map(([id,country,name,host,search,contact])=>({id,country,name,host,search,contact,base:'https://'+host}));
+  const iconTypes = {ac:'jpg',mid:'jpg',rq:'jpg',nl:'ico'};
   const lang=ManualLanguages.code;
   const t=(de,en,fr,it,zh)=>({de,en,fr,it,zh}[lang]||en);
   const labels=new Intl.DisplayNames([lang],{type:'region'});
@@ -107,8 +108,16 @@ const Dealers = (() => {
         if(direct){item.href=url(s,pending);item.target='_blank';item.rel='noopener noreferrer';}
         item.className='dealerRow';
         if(s===shop)item.setAttribute('aria-current','true');
-        const hint=!pending?'›':direct?action(s,pending)+' ↗':missing;
+        const hint=!pending?'›':direct?action(s,pending)+'\u00a0↗':missing;
         item.innerHTML='<span><b>'+(s===shop?'✓ ':'')+s.name+'</b><small>'+country(s.country)+' · '+s.host.replace(/^www\./,'')+'</small></span><strong>'+hint+'</strong>';
+        const tile=document.createElement('div');
+        tile.className='dealerIcon brand-'+s.id;
+        const icon=new Image();
+        icon.alt='';
+        icon.onerror=()=>tile.remove();
+        icon.src='dealer-icons/'+s.id+'.'+(iconTypes[s.id]||'png');
+        tile.append(icon);
+        item.prepend(tile);
         item.onclick=()=>{
           save(s);
           if(pending && absent(s,pending)){showMissing();render();return;}

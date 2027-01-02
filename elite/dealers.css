@@ -19,19 +19,32 @@
 #dealerDialog input,#dealerDialog select {font-size:16px;background:white;color:#1f3045;padding:8px;width:100%;height:44px;min-width:0;border:1px solid #bdcddd;border-radius:9px}
 #dealerDialog .dealerList {max-height:40dvh;overflow-y:auto;padding:0 4px 4px;scrollbar-width:thin}
 #dealerDialog h3 {font-size:14px;color:#4d6076;margin:13px 0 6px;letter-spacing:0;text-transform:none}
-#dealerDialog .dealerRow {width:100%;color:inherit;text-decoration:none;text-align:left;border:1px solid #d5dfeb;background:white;padding:12px;border-radius:11px;margin:5px 0;line-height:1.35;white-space:normal;font-size:15px}
+#dealerDialog .dealerRow {width:100%;color:inherit;text-decoration:none;text-align:left;border:1px solid #d5dfeb;background:white;gap:10px;padding:10px;border-radius:11px;margin:5px 0;line-height:1.35;white-space:normal;font-size:15px}
 #dealerDialog .dealerRow:is(:hover,:focus-visible,[aria-current]) {background:#fff3ea;border-color:#f55515}
-#dealerDialog .dealerRow span {min-width:0;overflow-wrap:anywhere}
+#dealerDialog .dealerRow span {flex:1;min-width:0;overflow-wrap:anywhere}
 #dealerDialog small {display:block;color:#536479;font-size:13px;letter-spacing:normal;text-transform:none;font-weight:500}
-#dealerDialog strong {color:#ae3607;font-size:14px;max-width:36%}
+#dealerDialog strong {color:#ae3607;font-size:13px;max-width:31%;text-align:right;text-wrap:balance;overflow-wrap:anywhere}
 #dealerDialog .dealerAlert {background:#fff2e7;color:#883207;padding:12px;border-radius:10px;margin-bottom:10px}
 #dealerDialog .dealerAlert div {margin-top:6px}
 #dealerDialog .dealerFoot {border-top:1px solid #dae2ec;padding-top:12px;color:#586a7f;font-size:13px}
 #dealerDialog a:not(.dealerRow) {color:#075987;font-weight:700}
+#dealerDialog .dealerRow b {font-size:14px}
+#dealerDialog .dealerRow small {font-size:12px;margin-top:2px}
+#dealerDialog .dealerIcon {
+  display:grid;place-items:center;width:38px;height:38px;flex:none;
+  background:white;border:1px solid #e0e6ee;border-radius:10px;overflow:hidden
+}
+#dealerDialog .dealerIcon img {width:26px;height:26px;object-fit:contain}
+/* Show the emblem at the left of the Modellsport wordmark. */
+#dealerDialog .brand-ch img {height:30px;width:auto;max-width:none;justify-self:start;margin-left:5px}
+#dealerDialog .brand-ac {width:68px;background:#101019}
+#dealerDialog .brand-ac img {width:100%;height:100%}
 @media (max-width:520px){
+  #dealerDialog .dealerRow {gap:8px;padding:9px}
+  #dealerDialog .dealerRow strong {font-size:12px}
   #dealerDialog {padding:14px}
   #dealerDialog .dealerFields {grid-template-columns:1fr;gap:6px}
-  #dealerDialog .dealerList {max-height:36dvh}
+  #dealerDialog .dealerList {max-height:40dvh}
   #dealerDialog h2 {font-size:20px}
 }
 @media print {.dealerChoice,#dealerDialog {display:none!important}}
