@@ -199,6 +199,7 @@ const Repair = (() => {
       ) ?? -1
     );
   }
+  const shopping=shoppingList(id=>byId.get(id),key=>tr(groups[key].label));
   function catalog() {
     if (all && catalog.language === el("language").value) return;
     catalog.language = el("language").value;
@@ -332,7 +333,7 @@ const Repair = (() => {
     document.title =
       tr("Explosionsübersicht") + " · " + tr(group.label) + " · TRON 7.0 Elite";
     root.hidden = false;
-    root.innerHTML = `<div class="rxHeading"><div><small>TRON 7.0 ELITE</small><h2>${tr("Explosionsübersicht")}</h2>${Dealers.control()}</div>
+    root.innerHTML = `<div class="rxHeading"><div class="rxTitle"><small>TRON 7.0 ELITE</small><h2>${tr("Explosionsübersicht")}</h2>${Dealers.control()}${shopping.control()}</div>
  <div class="rxGroups">${Object.entries(groups)
    .map(
      ([key, g]) =>
@@ -612,8 +613,9 @@ const Repair = (() => {
  ${warning ? `<p class="rxWarn">⚠ ${tr(warning)}</p>` : ""}
  <div class="rxActions"><button id="rxSolo" aria-pressed="${solo}" ${ready ? "" : "disabled"}>${tr(solo ? "Baugruppe zeigen" : "Einzeln ansehen")}</button>
  ${step ? `<a href="${href}">${tr("S. {0}", page)} · ${tr(step[1])} →</a>` : ""}
- ${refs.map((r) => `<span class="skuGroup">${Dealers.link(r.code, (r.set ? tr("Gruppe") : tr("Shop")) + " · " + r.code + " ↗", "rxShop")}${skuButton(r.code)}</span>`).join("")}
- ${refs.length ? "" : `<small>${tr("Keine Artikelnummer hinterlegt")}</small>`}</div>`;
+ ${refs.map((r) => `<span class="skuGroup">${Dealers.link(r.code, (r.set ? tr("Gruppe") : tr("Shop")) + " · " + r.code + " ↗", "rxShop")}${skuButton(r.code)}${shopping.button(instance,r.code)}</span>`).join("")}
+ ${refs.length ? "" : `<small>${tr("Keine Artikelnummer hinterlegt")}</small>${shopping.button(instance)}`}</div>`;
+    shopping.update();
     el("rxSolo").onclick = () => {
       if (solo) return reset();
       solo = true;

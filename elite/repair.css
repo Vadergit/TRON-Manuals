@@ -397,3 +397,43 @@
 #rxList button span {
   overflow-wrap: anywhere;
 }
+
+/* Shared list across the exploded assemblies. */
+.rxHeading .rxTitle {display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.rxTitle h2,.rxTitle small {width:100%;margin:0}
+.rxTitle .dealerChoice {margin:0;flex:1 1 150px}
+#rxShopOpen,#rxShopping [data-act="copy"] {background:#1b354e;color:#fff;padding:9px 12px;font-weight:700;font-size:14px;border-radius:10px}
+#rxShopCount {background:#fff;color:#19334c;display:inline-block;border-radius:12px;min-width:22px;line-height:22px;margin-left:4px;padding:0 5px}
+.rxActions .skuGroup {flex-wrap:wrap}
+.rxActions .rxAdd {background:#edf7ff;border:1px solid #b6d9ee;color:#095683;min-height:36px}
+.rxActions .rxAdd.listed {background:#fff1e8;border-color:#f39e75;color:#ac3800}
+#rxShopping {width:min(95vw,630px);max-height:92dvh;padding:18px;overflow:auto;overscroll-behavior:contain}
+#rxShopping[open] {display:flex;flex-direction:column}
+#rxShopping :is(.slHead,.slTools,.slName,.slQty,.slCode,.slFoot) {display:flex;align-items:center;gap:8px}
+#rxShopping :is(.slHead,.slName,.slFoot) {justify-content:space-between}
+#rxShopping h2 {font-size:21px;margin:0;letter-spacing:-.035em}
+#rxShopping [data-act] {min-height:38px;border-radius:8px;font-weight:650;font-size:14px;padding:7px 9px}
+#rxShopping [data-act="close"] {background:#eff3f6;min-width:40px;font-size:22px;line-height:1}
+#rxShopping p {margin:16px 0 4px;font-size:15px}
+#rxShopping ul {overflow:auto;padding:0;margin:4px 0;list-style:none;min-height:100px;overscroll-behavior:contain}
+#rxShopping li {border:1px solid #d9e2ec;padding:11px;border-radius:12px;margin:0 0 8px}
+#rxShopping .slName a {font-size:15px;font-weight:700;overflow-wrap:anywhere}
+#rxShopping :is([data-act="remove"],[data-act="clear"]) {color:#ab3806;background:transparent}
+#rxShopping .slTools {margin-top:5px;flex-wrap:wrap}
+#rxShopping .slCode {margin-right:auto;font-size:14px}
+#rxShopping .slQty {gap:0;border-radius:9px;background:#edf2f7}
+#rxShopping .slQty button {font-size:19px;width:36px;background:transparent}
+#rxShopping .slQty b {min-width:24px;text-align:center;font-size:15px}
+#rxShopping .slTools a {color:#075681;background:#e9f5ff;border-radius:9px;font-size:14px;padding:10px;font-weight:700}
+#rxShopping .slStatus:not(:empty) {color:#095683;font-size:14px;padding:5px}
+#rxShopping .slFoot {border-top:1px solid #d9e2ec;padding-top:10px}
+@media(max-width:790px){
+  .rxHeading .rxTitle{width:100%}
+  #rxShopping {padding:12px}
+  #rxShopping li {padding:8px}
+  #rxShopping .slTools {gap:5px}
+  #rxShopping .slCode {gap:4px}
+  #rxShopping .slTools a {padding:10px 7px}
+  #rxShopping [data-act="remove"] {font-size:13px;padding:4px}
+}
+@media print {#rxShopOpen,.rxActions .rxAdd {display:none}}

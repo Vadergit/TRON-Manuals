@@ -16,7 +16,7 @@ document.addEventListener("click", async (event) => {
     window.prompt(tr("Artikelnummer zum Kopieren"), code);
     return;
   }
-  let status = document.getElementById("skuStatus");
+  let status = button.closest("dialog")?.querySelector(".slStatus") || document.getElementById("skuStatus");
   if (!status) {
     status = document.createElement("div");
     status.id = "skuStatus";
