@@ -1,0 +1,16 @@
+#socketOpen:not([hidden]) {padding:10px 12px;background:#eef7ff;color:#095683;border:1px solid #bbdbef;border-radius:9px;font-size:14px;font-weight:700;text-align:left;margin:7px 0}
+#socketDialog {padding:16px;width:min(94vw,560px);max-height:94dvh}
+#socketDialog .row {display:flex;justify-content:space-between;align-items:center;gap:10px}
+#socketDialog h2 {margin:0;font-size:21px}
+#socketDialog button {font-size:14px;padding:10px 7px;border-radius:8px;font-weight:700}
+#socketDialog form button {background:#eef2f6;padding:5px 11px;font-size:23px}
+#socketDialog nav {display:flex;position:static;padding:4px;gap:3px;border-radius:11px;background:#edf1f5;margin:12px 0;height:auto}
+#socketDialog nav button {flex:1;color:#45566b;background:transparent}
+#socketDialog nav [aria-pressed=true] {background:white;color:#b33700;box-shadow:0 1px 4px #14243620}
+#socketDialog canvas {display:block;width:100%;aspect-ratio:1100/720;background:radial-gradient(white,#e7eef5);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+#socketDialog .socketPlay {color:white;background:#1b344d;min-width:120px}
+#socketDialog input {min-width:0;flex:1;accent-color:#ea500f}
+#socketDialog p {font-size:16px;line-height:1.4;min-height:3em;margin:12px 0 6px}
+#socketDialog small {display:block;text-transform:none;letter-spacing:normal;font-weight:500;color:#586b80;font-size:13px}
+@media(max-width:480px){#socketDialog {padding:10px}#socketDialog nav button {font-size:12px;min-width:0;overflow-wrap:anywhere;padding-inline:2px}}
+@media print {#socketOpen:not([hidden]) {display:none}}

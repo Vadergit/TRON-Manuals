@@ -302,7 +302,10 @@ function stepContent(i, label, measure) {
 
 function compareWashers() {
   el("tailWasherNote").hidden = p !== 40;
-  const dialog = el("washerDialog"), running = !!raf, origin = row, end = stopAt;
+  showAssemblyDialog(el("washerDialog"));
+}
+function showAssemblyDialog(dialog) {
+  const running = !!raf, origin = row, end = stopAt;
   pause();
   dialog.onclose = () => {
     if (running && origin === row && cad && !document.hidden && !Repair.active) {
@@ -323,6 +326,11 @@ function route() {
   el("cageOpen").hidden = true;
   if (el("cageDialog").open) el("cageDialog").close();
   el("washerCompare").hidden = true;
+  el("socketOpen").hidden = true;
+  if (el("socketDialog").open) {
+    el("socketDialog").onclose = null;
+    el("socketDialog").close();
+  }
   if (el("washerDialog").open) {
     el("washerDialog").onclose = null;
     el("washerDialog").close();
@@ -790,6 +798,9 @@ function switchView(show) {
   $("#sequenceBar button:first-child").onclick = () => locate(row[4] === "freewheel" ? 6 / 7 : 0);
   el("flow").hidden = !!(cad && seq);
   el("next").textContent = normalNext();
+  el("socketOpen").hidden = !((p===16 && ["y-158","pitchRods","servoRods"].includes(row[4])) ||
+    row[4]==="tailRod" || (p===57 && row[3]==="472-486"));
+  el("socketOpen").disabled = !ready;
   el("cageOpen").hidden = !thrustRaces[row[4]];
   el("washerCompare").hidden = !["elevator", "rollOne", "rollTwo"].includes(row[4]);
   el("text").textContent = tr(row[5]);
@@ -1245,7 +1256,7 @@ el("query").oninput = () => {
 };
 document.onkeydown = (e) => {
 
-  if (el("controlCheck").open || el("radioImages").open || el("cageDialog").open || el("designs").open || el("plates").open || el("gestures").open || el("washerDialog").open) return;
+  if (el("socketDialog").open || el("controlCheck").open || el("radioImages").open || el("cageDialog").open || el("designs").open || el("plates").open || el("gestures").open || el("washerDialog").open) return;
   if (e.key === "Escape" && shown) return clearArticle();
   if (el("finder").open) {
     if (e.key === "Enter") {

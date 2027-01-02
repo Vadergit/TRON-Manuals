@@ -5912,10 +5912,9 @@ const Viewer = (() => {
     ballLinkJoint() {
       // Keep the installed CAD coordinates, independent of the current tour pose.
       return [411, 412, 472].map(id => {
-        const source = pieces.get(id);
-        const mesh = new T.Mesh(source.geometry.clone(), mat(source.userData.type).clone());
-        mesh.position.copy(source.userData.home);
-        mesh.quaternion.copy(source.userData.q);
+        const type = kitType(id);
+        const mesh = new T.Mesh(geometries[type].clone(), mat(type).clone());
+        mesh.applyMatrix4(new T.Matrix4().set(...placements[id].slice(1),0,0,0,1));
         return mesh;
       });
     },
