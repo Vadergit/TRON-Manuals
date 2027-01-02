@@ -150,8 +150,8 @@ const ControlCheck = (() => {
       for (const id of list) parts.get(id).matrix.premultiply(m);
     }
     for(const mesh of parts.values()) mesh.updateMatrix();
-    // Index the tail rotor vertically. Its upper blade travels aft (CCW from the hub).
-    transform([...ids(525,545),...ids(551,557),...ids(662,664),...ids(667,669)],pivot(70.75,-73.75,958.5,new M().makeRotationX(Math.PI/2)));
+    // Index the tail shaft and integral hub (524) together with the spindle and grips. Its upper blade travels aft (CCW from the hub).
+    transform([...ids(524,545),...ids(551,557),...ids(662,664),...ids(667,669)],pivot(70.75,-73.75,958.5,new M().makeRotationX(Math.PI/2)));
     const home=new Map();
     for (const [id,o] of parts) {
       o.matrixAutoUpdate=false;
