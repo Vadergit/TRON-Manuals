@@ -8,7 +8,7 @@
 #socketDialog nav {display:flex;position:static;padding:4px;gap:3px;border-radius:11px;background:#edf1f5;margin:12px 0;height:auto}
 #socketDialog nav button {flex:1;color:#45566b;background:transparent}
 #socketDialog nav [aria-pressed=true] {background:white;color:#b33700;box-shadow:0 1px 4px #14243620}
-#socketDialog canvas {display:block;width:100%;aspect-ratio:1100/720;background:radial-gradient(white,#e7eef5);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+#socketDialog canvas {display:block;width:100%;height:auto;aspect-ratio:1100/720;object-fit:contain;touch-action:pan-y;cursor:default;background:radial-gradient(white,#e7eef5);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
 #socketDialog .socketPlay {color:white;background:#1b344d;min-width:120px}
 #socketDialog input {min-width:0;flex:1;accent-color:#ea500f}
 #socketDialog p {font-size:16px;line-height:1.4;min-height:3em;margin:12px 0 6px}

@@ -79,7 +79,7 @@
     const grey=new T.Color(0x8998ab),orange=new T.Color(0xff6518);
     return ms=>{
       const ease=(a,b)=>{const u=Math.min(1,Math.max(0,(ms-a)/(b-a)));return u*u*(3-2*u)};
-      const turn=ease(1600,3200), side=ease(5700,7300), fit=ease(8000,10100);
+      const turn=ease(900,3200), side=ease(5700,7300), fit=ease(8000,10100);
       const gap=10*(1-fit);
       link.position.copy(rest);link.position.z+=gap;
       // Bring the stud into view only once the ring is visible in profile.
@@ -98,7 +98,7 @@
   }
   function paint(ms){
     time=ms;
-    const index=ms<2400?0:ms<5750?1:2;
+    const index=ms<2050?0:ms<5750?1:2;
     for(const [i,b] of [...dialog.querySelectorAll("nav button")].entries())
       b.setAttribute("aria-pressed",i===index);
     if($("p").textContent!==notes[index]) $("p").textContent=notes[index];
@@ -140,7 +140,7 @@
   button.onclick=()=>{
     if(!draw)init();
     showAssemblyDialog(dialog);
-    paint(0);stop();
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)play();
+    time=0;
+    play();
   };
 })();
